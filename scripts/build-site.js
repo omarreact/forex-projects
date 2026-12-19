@@ -574,6 +574,28 @@ function writeCustomCss(buildDir) {
   fs.writeFileSync(path.join(buildDir, "css", "custom.css"), css);
 }
 
+function pruneUnreferenced(buildDir) {
+  const removed = [];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const files = walkFiles(buildDir);
+    const texts = files
+      .filter((file) => /\.(html|css|js)$/i.test(file))
+      .map((file) => fs.readFileSync(file, "utf8"));
+    const haystack = texts.join("\n");
+    for (const file of files) {
+      const base = path.basename(file);
+      if (/\.html$/i.test(base) || base === "sitemap.xml" || base === "robots.txt") continue;
+      if (haystack.includes(base)) continue;
+      fs.unlinkSync(file);
+      removed.push(path.relative(buildDir, file).replace(/\\/g, "/"));
+      changed = true;
+    }
+  }
+  return removed;
+}
+
 function main() {
   const site = process.argv[2];
   const cfg = SITES[site];
@@ -665,6 +687,9 @@ function main() {
     `\n</urlset>\n`;
   fs.writeFileSync(path.join(buildDir, "sitemap.xml"), sitemap);
   fs.writeFileSync(path.join(buildDir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${cfg.origin}/sitemap.xml\n`);
+  const removed = pruneUnreferenced(buildDir);
+  console.log(`Removed ${removed.length} unreferenced files`);
+  for (const file of removed) console.log("  " + file);
 
   console.log(`Built ${pages.length} pages for ${site} -> ${buildDir}`);
   if (decorative) console.log(`Decorative demo image kept: ${decorative.original}`);

@@ -30,6 +30,16 @@ def parse_front_matter(text: str):
     return meta, body
 
 
+def rewrite_combined_links(text: str) -> str:
+    """Point copied index links at pages/ from content/_combined/."""
+    text = text.replace("](./pages/", "](../pages/")
+    text = text.replace("](pages/", "](../pages/")
+    text = text.replace("`./pages/", "`../pages/")
+    text = text.replace("`./pages`", "`../pages`")
+    text = text.replace("](./_combined/", "](./")
+    return text
+
+
 def build_site(site_slug: str, domain: str):
     content_dir = ROOT / "sites" / site_slug / "content"
     pages_dir = content_dir / "pages"
@@ -59,7 +69,7 @@ def build_site(site_slug: str, domain: str):
             "",
             "<!-- ========== 00-INDEX.md ========== -->",
             "",
-            index_path.read_text(encoding="utf-8").strip(),
+            rewrite_combined_links(index_path.read_text(encoding="utf-8").strip()),
             "",
         ]
 
