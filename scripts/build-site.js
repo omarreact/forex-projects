@@ -320,7 +320,20 @@ function renderContent(parsed, family, layout, isFaq, decorative) {
               : layout === "privacy-policy.html"
                 ? "section legal-hero"
                 : "section features-hero";
-  const h1Class = family === "kovra" ? (layout === "index.html" ? "heading-h1" : "heading-h1 is-page") : "section-heading";
+  const h1Class =
+    family === "kovra"
+      ? layout === "index.html"
+        ? "heading-h1"
+        : "heading-h1 is-page"
+      : layout === "index.html"
+        ? "home-hero-heading"
+        : layout === "about.html"
+          ? "about-hero-heading"
+          : layout === "contact.html"
+            ? "contact-hero-heading"
+            : layout === "features.html"
+              ? "features-hero-heading"
+              : "section-heading";
   let html = `<main class="page-content" data-page-content>`;
   html += `<section class="${heroClass}"><div class="container"><div class="hero-copy"><h1 class="${h1Class}">${esc(parsed.h1)}</h1>`;
   if (decorative) {
@@ -504,7 +517,7 @@ function shellPage(opts) {
   const nav =
     family === "kovra"
       ? `<div class="navbar"><a href="/" class="nav-logo w-inline-block text-logo">${esc(domain)}</a><nav class="nav-menu">${navHtml}</nav><div class="nav-actions"><a href="/contact/" class="nav-link is-strong">Contact</a></div></div>`
-      : `<div class="navbar w-nav" role="banner"><div class="container w-container"><div class="navbar-wrapper"><div class="navbar-block"><a href="/" class="brand-logo-wrap w-nav-brand text-logo">${esc(domain)}</a><nav role="navigation" class="navigation w-nav-menu"><ul role="list" class="nav-list">${navHtml}</ul></nav><div class="w-nav-button"><div class="hamburger-wrap"><div class="hamburger-line is-top"></div><div class="hamburger-line is-middle"></div><div class="hamburger-line is-bottom"></div></div></div></div></div></div></div>`;
+      : `<div class="navbar w-nav" data-collapse="medium" data-animation="default" data-duration="400" role="banner"><div class="container w-container"><div class="navbar-wrapper"><div class="navbar-block"><a href="/" class="brand-logo-wrap w-nav-brand text-logo">${esc(domain)}</a><nav role="navigation" class="navigation w-nav-menu"><ul role="list" class="nav-list">${navHtml}</ul></nav><div class="w-nav-button"><div class="hamburger-wrap"><div class="hamburger-line is-top"></div><div class="hamburger-line is-middle"></div><div class="hamburger-line is-bottom"></div></div></div></div></div></div></div>`;
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   const bodyScripts = scripts.map((tag) => rootAsset(tag, renameMap)).join("\n");
   return `<!DOCTYPE html>
@@ -539,12 +552,20 @@ function writeCustomCss(buildDir) {
 .text-logo{font-weight:700;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 .page-content .container{width:min(1120px,92%);margin:0 auto}
 .page-content .content-section,.page-content .faq-group,.page-content .intro-copy{margin:0 0 2rem}
-.page-content h2,.page-content h3{margin:0 0 .75rem}
+.page-content h1,.page-content h2,.page-content h3{margin:0 0 .75rem;opacity:1;visibility:visible;transform:none;color:#111}
 .page-content p,.page-content li{margin:0 0 .75rem}
+.navbar{background:#fff!important;position:relative;z-index:40}
+.navbar .nav-link,.navbar .nav-link-text,.navbar .nav-dropdown-link,.navbar .text-logo,.text-logo{color:#111!important}
+.w-nav-menu{display:block}
+.navbar-block{flex-wrap:wrap;column-gap:1rem;row-gap:.35rem}
+.nav-list{flex-wrap:wrap;column-gap:.85rem;row-gap:.35rem}
+.navigation{max-width:100%}
+.page-header{margin-top:0;padding-top:2rem}
+.home-hero,.features-hero,.about-hero,.contact-hero,.legal-hero,.blog-hero{overflow:visible}
+.home-hero-heading,.contact-hero-heading,.about-hero-heading,.features-hero-heading,.section-heading{color:#111;position:relative;z-index:2}
 .content-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
 .content-table{width:100%;border-collapse:collapse;margin:1rem 0}
 .content-table th,.content-table td{border:1px solid rgba(0,0,0,.15);padding:.5rem .65rem;text-align:left;vertical-align:top}
-.decorative-image{display:block;max-width:100%;height:auto;margin-top:1.25rem;border-radius:12px}
 .navbar .nav-menu{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center}
 .footer-columns,.footer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
 .footer-link{display:block;margin:.2rem 0}
@@ -616,7 +637,7 @@ function main() {
     const assets = extractHeadAssets(layoutHtml);
     const parsed = parseBody(page.body);
     const isFaq = /faq/i.test(page.row.content_page) || page.href.includes("/faq/");
-    const contentHtml = renderContent(parsed, cfg.family, page.layout, isFaq, decorative);
+    const contentHtml = renderContent(parsed, cfg.family, page.layout, isFaq, null);
     const title = String(page.data.title || parsed.h1);
     const description = firstSentence(page.body);
     const html = shellPage({
