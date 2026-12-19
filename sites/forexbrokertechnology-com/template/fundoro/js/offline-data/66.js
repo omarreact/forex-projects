@@ -1,0 +1,1 @@
+(window.__WAS_OFFLINE_DATA__=window.__WAS_OFFLINE_DATA__||{})["images/6ac0601001feff5bc223bb2e_Frame_1707482445.svg"]={t:"image/svg+xml",s:"<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M16 9V23M9 16H23\" stroke=\"#191919\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"};

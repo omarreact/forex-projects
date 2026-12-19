@@ -1,0 +1,331 @@
+{
+  "tool": "Web Audit Studio SiteMirror",
+  "version": "2.0.1",
+  "source": "https://fundoro.webflow.io/",
+  "createdAt": "2026-12-19T20:30:50.484Z",
+  "options": {
+    "maxPages": 500,
+    "maxDepth": 25,
+    "maxBytes": 524288000,
+    "includeSubdomains": false,
+    "respectRobots": false,
+    "singlePage": false,
+    "allSrcsetCandidates": true
+  },
+  "totals": {
+    "pages": 48,
+    "assets": 440,
+    "bytes": 12949923,
+    "embeddedDataBytes": 2650935,
+    "failed": 0,
+    "skipped": 0
+  },
+  "assetsByKind": {
+    "image": 418,
+    "js": 12,
+    "css": 2,
+    "data": 1,
+    "font": 7
+  },
+  "pages": [
+    {
+      "url": "https://fundoro.webflow.io/",
+      "file": "index.html",
+      "status": 200,
+      "title": "Fundoro - Webflow HTML Website Template"
+    },
+    {
+      "url": "https://fundoro.webflow.io/blogs",
+      "file": "blogs.html",
+      "status": 200,
+      "title": "Fundoro Blog – Fintech & Financial Insights"
+    },
+    {
+      "url": "https://fundoro.webflow.io/about-us-v2",
+      "file": "about-us-v2.html",
+      "status": 200,
+      "title": "About Fundoro – Financial Technology Platform"
+    },
+    {
+      "url": "https://fundoro.webflow.io/about-us-v1",
+      "file": "about-us-v1.html",
+      "status": 200,
+      "title": "About Fundoro – Fintech SaaS Company"
+    },
+    {
+      "url": "https://fundoro.webflow.io/features",
+      "file": "features.html",
+      "status": 200,
+      "title": "Fundoro Features – Powerful Fintech SaaS Tools"
+    },
+    {
+      "url": "https://fundoro.webflow.io/case-study",
+      "file": "case-study.html",
+      "status": 200,
+      "title": "Fundoro Case Studies – Fintech SaaS Success"
+    },
+    {
+      "url": "https://fundoro.webflow.io/blog/smart-financial-planning-strategies-to-grow-your-business",
+      "file": "blog-smart-financial-planning-strategies-to-grow-your-business.html",
+      "status": 200,
+      "title": "Smart Financial Planning Strategies to Grow Your Business - Fundoro Blog – Fintech Insights & Updates"
+    },
+    {
+      "url": "https://fundoro.webflow.io/home-v2",
+      "file": "home-v2.html",
+      "status": 200,
+      "title": "Fundoro – Modern Fintech SaaS Solution"
+    },
+    {
+      "url": "https://fundoro.webflow.io/about-us-v3",
+      "file": "about-us-v3.html",
+      "status": 200,
+      "title": "Our Story – Fundoro Fintech SaaS"
+    },
+    {
+      "url": "https://fundoro.webflow.io/integrations",
+      "file": "integrations.html",
+      "status": 200,
+      "title": "Fundoro Integrations – Connect Your Tools"
+    },
+    {
+      "url": "https://fundoro.webflow.io/case-study/how-brightcore-improved-cash-flow-visibility-by-80",
+      "file": "case-study-how-brightcore-improved-cash-flow-visibility-by-80.html",
+      "status": 200,
+      "title": "How brightcore improved cash flow visibility by 80% - Case Studies – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/career",
+      "file": "career.html",
+      "status": 200,
+      "title": "Careers at Fundoro – Join Our Fintech Team"
+    },
+    {
+      "url": "https://fundoro.webflow.io/home-v3",
+      "file": "home-v3.html",
+      "status": 200,
+      "title": "Fundoro – Powerful Financial Management SaaS"
+    },
+    {
+      "url": "https://fundoro.webflow.io/career/data-scientist",
+      "file": "career-data-scientist.html",
+      "status": 200,
+      "title": "Data Scientist - Careers – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/pricing-v2",
+      "file": "pricing-v2.html",
+      "status": 200,
+      "title": "Fundoro Pricing – Simple SaaS Plans"
+    },
+    {
+      "url": "https://fundoro.webflow.io/integrations/bridgeai",
+      "file": "integrations-bridgeai.html",
+      "status": 200,
+      "title": "BridgeAI - Integrations – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/pricing-v3",
+      "file": "pricing-v3.html",
+      "status": 200,
+      "title": "Fundoro Plans & Pricing – Fintech SaaS"
+    },
+    {
+      "url": "https://fundoro.webflow.io/contact-v1",
+      "file": "contact-v1.html",
+      "status": 200,
+      "title": "Contact Fundoro – Fintech SaaS Support"
+    },
+    {
+      "url": "https://fundoro.webflow.io/contact-v2",
+      "file": "contact-v2.html",
+      "status": 200,
+      "title": "Contact Fundoro – Get in Touch"
+    },
+    {
+      "url": "https://fundoro.webflow.io/licenses",
+      "file": "licenses.html",
+      "status": 200,
+      "title": "Fundoro License – Webflow Template"
+    },
+    {
+      "url": "https://fundoro.webflow.io/pricing-v1",
+      "file": "pricing-v1.html",
+      "status": 200,
+      "title": "Fundoro Pricing – Flexible Fintech SaaS Plans"
+    },
+    {
+      "url": "https://fundoro.webflow.io/contact-v3",
+      "file": "contact-v3.html",
+      "status": 200,
+      "title": "Get in Touch with Fundoro – Fintech SaaS"
+    },
+    {
+      "url": "https://fundoro.webflow.io/changelog",
+      "file": "changelog.html",
+      "status": 200,
+      "title": "Fundoro Changelog – Product Updates"
+    },
+    {
+      "url": "https://fundoro.webflow.io/404",
+      "file": "404.html",
+      "status": 200,
+      "title": "Page Not Found – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/blog/how-automation-can-transform-your-finance-workflow",
+      "file": "blog-how-automation-can-transform-your-finance-workflow.html",
+      "status": 200,
+      "title": "How automation can transform your finance workflow - Fundoro Blog – Fintech Insights & Updates"
+    },
+    {
+      "url": "https://fundoro.webflow.io/style-guide",
+      "file": "style-guide.html",
+      "status": 200,
+      "title": "Fundoro Style Guide – Webflow Template"
+    },
+    {
+      "url": "https://fundoro.webflow.io/terms-conditions",
+      "file": "terms-conditions.html",
+      "status": 200,
+      "title": "Terms & Conditions – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/privacy-policy",
+      "file": "privacy-policy.html",
+      "status": 200,
+      "title": "Privacy Policy – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/blog/take-control-of-your-business-finances-with-confidence",
+      "file": "blog-take-control-of-your-business-finances-with-confidence.html",
+      "status": 200,
+      "title": "Take control of your business finances with confidence - Fundoro Blog – Fintech Insights & Updates"
+    },
+    {
+      "url": "https://fundoro.webflow.io/blog/how-to-take-control-of-your-business-finances",
+      "file": "blog-how-to-take-control-of-your-business-finances.html",
+      "status": 200,
+      "title": "How to take control of your business finances - Fundoro Blog – Fintech Insights & Updates"
+    },
+    {
+      "url": "https://fundoro.webflow.io/instructions",
+      "file": "instructions.html",
+      "status": 200,
+      "title": "Instructions - Template Instructions"
+    },
+    {
+      "url": "https://fundoro.webflow.io/blog/5-ways-to-build-a-healthier-business-cash-flow",
+      "file": "blog-5-ways-to-build-a-healthier-business-cash-flow.html",
+      "status": 200,
+      "title": "5 ways to build a healthier business cash flow - Fundoro Blog – Fintech Insights & Updates"
+    },
+    {
+      "url": "https://fundoro.webflow.io/blog/why-financial-automation-matters-for-modern-businesses",
+      "file": "blog-why-financial-automation-matters-for-modern-businesses.html",
+      "status": 200,
+      "title": "Why financial automation matters for modern businesses - Fundoro Blog – Fintech Insights & Updates"
+    },
+    {
+      "url": "https://fundoro.webflow.io/blog/how-ai-is-transforming-business-finance",
+      "file": "blog-how-ai-is-transforming-business-finance.html",
+      "status": 200,
+      "title": "How AI Is transforming business finance - Fundoro Blog – Fintech Insights & Updates"
+    },
+    {
+      "url": "https://fundoro.webflow.io/case-study/how-agentic-ai-transforms-customer-experience-at-scale",
+      "file": "case-study-how-agentic-ai-transforms-customer-experience-at-scale.html",
+      "status": 200,
+      "title": "How agentic ai transforms customer experience at scale - Case Studies – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/case-study/from-scattered-data-to-one-clear-financial-view",
+      "file": "case-study-from-scattered-data-to-one-clear-financial-view.html",
+      "status": 200,
+      "title": "From scattered data to one clear financial view - Case Studies – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/integrations/fusematrix",
+      "file": "integrations-fusematrix.html",
+      "status": 200,
+      "title": "FuseMatrix - Integrations – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/case-study/scaling-finance-without-adding-more-complexity",
+      "file": "case-study-scaling-finance-without-adding-more-complexity.html",
+      "status": 200,
+      "title": "Scaling finance without adding more complexity - Case Studies – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/integrations/integrr",
+      "file": "integrations-integrr.html",
+      "status": 200,
+      "title": "IntegrR - Integrations – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/integrations/zaplinker",
+      "file": "integrations-zaplinker.html",
+      "status": 200,
+      "title": "Zaplinker - Integrations – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/integrations/flowsyncer",
+      "file": "integrations-flowsyncer.html",
+      "status": 200,
+      "title": "Flowsyncer - Integrations – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/integrations/uniconnect",
+      "file": "integrations-uniconnect.html",
+      "status": 200,
+      "title": "UniConnect - Integrations – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/integrations/chainnexus",
+      "file": "integrations-chainnexus.html",
+      "status": 200,
+      "title": "ChainNexus - Integrations – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/career/backend-developer",
+      "file": "career-backend-developer.html",
+      "status": 200,
+      "title": "Backend developer - Careers – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/career/ux-designer",
+      "file": "career-ux-designer.html",
+      "status": 200,
+      "title": "UX Designer - Careers – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/career/devops-engineer",
+      "file": "career-devops-engineer.html",
+      "status": 200,
+      "title": "DevOps Engineer - Careers – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/career/frontend-developer",
+      "file": "career-frontend-developer.html",
+      "status": 200,
+      "title": "Frontend developer - Careers – Fundoro"
+    },
+    {
+      "url": "https://fundoro.webflow.io/career/product-manager",
+      "file": "career-product-manager.html",
+      "status": 200,
+      "title": "Product Manager - Careers – Fundoro"
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "externalFrames": [],
+  "needsLocalServer": false,
+  "warnings": [
+    "Forms are kept, but submitting them needs the original server."
+  ],
+  "limitations": [
+    "Content behind logins, server-side features (search, forms, carts) and content created only after user actions are not captured.",
+    "Resources whose addresses are computed at runtime and never appear in HTML, CSS or JS text may be missing."
+  ]
+}

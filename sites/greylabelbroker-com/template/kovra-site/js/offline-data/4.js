@@ -1,0 +1,1 @@
+(window.__WAS_OFFLINE_DATA__=window.__WAS_OFFLINE_DATA__||{})["images/6aee995a0c68266761cc4885_icon-status-dot.svg"]={t:"image/svg+xml",s:"<svg width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle id=\"Ellipse\" cx=\"4\" cy=\"4\" r=\"4\" fill=\"#12BFAE\"/>\n</svg>\n"};

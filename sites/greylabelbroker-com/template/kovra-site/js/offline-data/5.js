@@ -1,0 +1,1 @@
+(window.__WAS_OFFLINE_DATA__=window.__WAS_OFFLINE_DATA__||{})["images/6aeebd3f76eb50b6972b86e6_icon-close.svg"]={t:"image/svg+xml",s:"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"#0E1416\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>\n"};

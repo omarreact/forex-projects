@@ -1,0 +1,22 @@
+<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="52" height="52" rx="8" fill="url(#paint0_radial_76447_143)"/>
+<rect x="0.5" y="0.5" width="51" height="51" rx="7.5" stroke="white" stroke-opacity="0.15"/>
+<g clip-path="url(#clip0_76447_143)">
+<mask id="mask0_76447_143" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="9" y="16" width="34" height="20">
+<path d="M43 16.5H9V35.5H43V16.5Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_76447_143)">
+<path d="M27.0936 17.2687C27.5429 16.8115 28.1532 16.5547 28.7888 16.5547C31.648 16.5547 34.3425 16.5547 36.996 16.5547C42.3329 16.5547 45.0054 23.1193 41.2316 26.9586L33.0114 35.3215C32.6341 35.7054 31.9888 35.4335 31.9888 34.8905V27.5248L32.9387 26.5583C33.6935 25.7905 33.159 24.4775 32.0916 24.4775H20.0078L27.0936 17.2687Z" fill="white"/>
+<path d="M24.9047 34.7325C24.4553 35.1897 23.845 35.4465 23.2095 35.4465C20.3503 35.4465 17.6558 35.4465 15.0023 35.4465C9.66535 35.4465 6.99285 28.8819 10.7666 25.0426L18.9869 16.6797C19.3642 16.2958 20.0095 16.5677 20.0095 17.1107V24.4763L19.0595 25.4429C18.3048 26.2108 18.8393 27.5237 19.9067 27.5237L31.9906 27.5236L24.9047 34.7325Z" fill="white"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_76447_143" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 26) rotate(90) scale(99.125 41.0172)">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.3"/>
+</radialGradient>
+<clipPath id="clip0_76447_143">
+<rect width="34" height="19" fill="white" transform="translate(9 16.5)"/>
+</clipPath>
+</defs>
+</svg>

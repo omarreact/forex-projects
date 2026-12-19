@@ -1,0 +1,12 @@
+<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="52" height="52" rx="8" fill="url(#paint0_radial_76456_1021)"/>
+<rect x="0.5" y="0.5" width="51" height="51" rx="7.5" stroke="white" stroke-opacity="0.15"/>
+<path d="M28.8915 37.8527C34.4689 37.482 38.9115 32.9763 39.2771 27.3199C39.3486 26.213 39.3486 25.0666 39.2771 23.9596C38.9115 18.3032 34.4689 13.7975 28.8915 13.4268C26.9887 13.3003 25.0022 13.3006 23.1033 13.4268C17.5259 13.7975 13.0833 18.3032 12.7177 23.9596C12.6462 25.0666 12.6462 26.213 12.7177 27.3199C12.8509 29.38 13.762 31.2875 14.8346 32.8982C15.4574 34.0258 15.0464 35.4331 14.3977 36.6624C13.9299 37.5488 13.6961 37.992 13.8838 38.3122C14.0716 38.6323 14.4911 38.6426 15.33 38.663C16.989 38.7034 18.1076 38.233 18.9956 37.5782C19.4993 37.2068 19.7511 37.0211 19.9246 36.9998C20.0982 36.9784 20.4398 37.1191 21.1227 37.4004C21.7366 37.6532 22.4493 37.8092 23.1033 37.8527C25.0022 37.979 26.9887 37.9792 28.8915 37.8527Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M25.9914 26H26.0034M31.3187 26H31.3307M20.6641 26H20.676" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<radialGradient id="paint0_radial_76456_1021" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 26) rotate(90) scale(99.125 41.0172)">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.3"/>
+</radialGradient>
+</defs>
+</svg>

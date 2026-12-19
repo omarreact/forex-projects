@@ -1,0 +1,68 @@
+# Forex Projects Workspace
+
+Organized workspace built without modifying or deleting anything in the parent folder. Original exports, backups, and template archives are preserved under [`_archive/`](./_archive/). All links in this workspace are relative.
+
+## Sites Summary
+
+| Site | Domain | Template | Copy Status | Content Pages vs Template Pages | Open Issues |
+|---|---|---|---|---|---|
+| [`greylabelbroker-com`](./sites/greylabelbroker-com/SITE.md) | `greylabelbroker.com` | [`kovra-site`](./sites/greylabelbroker-com/template/kovra-site/index.html) *(approved)* | Complete (`58` full pages, `39,941` body words in [`pages/`](./sites/greylabelbroker-com/content/pages/)) | `58` content vs `33` template (`+25` content) | [`page-map.csv`](./sites/greylabelbroker-com/mapping/page-map.csv) rows are `proposed`; Pass 3 body fixes complete (`0` pages `>1%` diff vs source HTML, max `0.39%`) |
+| [`greylabelforex-org`](./sites/greylabelforex-org/SITE.md) | `greylabelforex.org` | [`sinora`](./sites/greylabelforex-org/template/sinora/index.html) *(approved)* | Complete (`58` full pages, `35,772` body words in [`pages/`](./sites/greylabelforex-org/content/pages/)) | `58` content vs `18` template (`+40` content) | [`page-map.csv`](./sites/greylabelforex-org/mapping/page-map.csv) rows are `proposed`; fill [`keywords-needed.csv`](./sites/greylabelforex-org/content/keywords-needed.csv) & run `scripts/apply-keywords.py`; `7` Google Fonts remain remote (self-host at build time); Pass 3 Page 40 restored (`0` pages `>1%` diff, max `0.43%`) |
+| [`forexbrokertech-net`](./sites/forexbrokertech-net/SITE.md) | `forexbrokertech.net` | [`introx1`](./sites/forexbrokertech-net/template/introx1/index.html) *(approved)* | Structure only — copy lives in Google Docs ([`MISSING-COPY.md`](./sites/forexbrokertech-net/content/MISSING-COPY.md)) | `58` site pages + `15` blog topics vs `31` template (`+27` site / `+42` incl. blogs) | Home Doc Link uses `rowspan="58"` covering all 58 pages (plus `15` separate blog Docs); no local body copy yet; [`page-map.csv`](./sites/forexbrokertech-net/mapping/page-map.csv) rows are `proposed`; demo template content is AI-logistics themed |
+| [`forexbrokertechnology-com`](./sites/forexbrokertechnology-com/SITE.md) | `forexbrokertechnology.com` | [`fundoro`](./sites/forexbrokertechnology-com/template/fundoro/index.html) *(approved)* | Structure only — copy lives in Google Docs ([`MISSING-COPY.md`](./sites/forexbrokertechnology-com/content/MISSING-COPY.md)) | `24` Google Doc pages vs `48` template (`-24` content / `24` extra template) | No local body copy yet; [`page-map.csv`](./sites/forexbrokertechnology-com/mapping/page-map.csv) rows are `proposed`; `24` unused/variant template pages |
+
+## Directory Tree
+
+```text
+forex-projects/
+├── README.md
+├── REPORT.md
+├── CHANGELOG-BODY.md            # Pass 3 body-edit log with full SHA-256 before/after hashes
+├── MANIFEST-before.txt          # Pre-Pass-2 SHA-256 inventory of original workspace + template zips
+├── _archive/
+│   ├── source-exports/          # 4 untouched source .html files
+│   ├── old-backup/              # 04 PROJECTS CONTENT.zip
+│   └── template-zips/           # 4 untouched Webflow template zips
+├── scripts/
+│   ├── build-combined.py        # Regenerates content/_combined/<domain>.md from pages/
+│   ├── apply-keywords.py        # Writes filled keywords-needed.csv back into greylabelforex-org front matter
+│   └── verify.py                # Independent hash, HTML parity, link & template verifier
+└── sites/
+    ├── greylabelbroker-com/
+    │   ├── SITE.md
+    │   ├── content/ (00-INDEX.md, pages/, _combined/greylabelbroker.com.md)
+    │   ├── template/kovra-site/
+    │   └── mapping/page-map.csv
+    ├── greylabelforex-org/
+    │   ├── SITE.md
+    │   ├── content/ (00-INDEX.md, keywords-needed.csv, pages/, _combined/greylabelforex.org.md)
+    │   ├── template/sinora/
+    │   └── mapping/page-map.csv
+    ├── forexbrokertech-net/
+    │   ├── SITE.md
+    │   ├── content/ (00-INDEX.md, 01-page-structure.csv, 02-blog-topics.md, MISSING-COPY.md, forexbrokertech.net.md)
+    │   ├── template/introx1/
+    │   └── mapping/page-map.csv
+    └── forexbrokertechnology-com/
+        ├── SITE.md
+        ├── content/ (00-INDEX.md, 01-company-formation-pages.md, MISSING-COPY.md, forexbrokertechnology.com.md)
+        ├── template/fundoro/
+        └── mapping/page-map.csv
+```
+
+## Scripts
+
+- Rebuild generated combined files (`content/_combined/<domain>.md`, do not edit directly):
+  ```bash
+  python scripts/build-combined.py
+  ```
+- Apply filled keywords CSV to `greylabelforex-org` front matter (leaves bodies byte-identical):
+  ```bash
+  python scripts/apply-keywords.py
+  ```
+- Run independent verification suite:
+  ```bash
+  python scripts/verify.py
+  ```
+
+See [`REPORT.md`](./REPORT.md) for full verification numbers and [`CHANGELOG-BODY.md`](./CHANGELOG-BODY.md) for every Pass 3 body edit.

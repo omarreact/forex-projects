@@ -1,0 +1,240 @@
+{
+  "tool": "Web Audit Studio SiteMirror",
+  "version": "2.0.1",
+  "source": "https://kovra-site.webflow.io/",
+  "createdAt": "2026-12-19T20:34:27.370Z",
+  "options": {
+    "maxPages": 500,
+    "maxDepth": 25,
+    "maxBytes": 524288000,
+    "includeSubdomains": false,
+    "respectRobots": false,
+    "singlePage": false,
+    "allSrcsetCandidates": true
+  },
+  "totals": {
+    "pages": 33,
+    "assets": 130,
+    "bytes": 3093602,
+    "embeddedDataBytes": 36494,
+    "failed": 0,
+    "skipped": 0
+  },
+  "assetsByKind": {
+    "image": 117,
+    "js": 9,
+    "css": 1,
+    "font": 3
+  },
+  "pages": [
+    {
+      "url": "https://kovra-site.webflow.io/",
+      "file": "index.html",
+      "status": 200,
+      "title": "Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/about",
+      "file": "about.html",
+      "status": 200,
+      "title": "About - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/blog",
+      "file": "blog.html",
+      "status": 200,
+      "title": "Blog - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/platform",
+      "file": "platform.html",
+      "status": 200,
+      "title": "Platform - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/customers",
+      "file": "customers.html",
+      "status": 200,
+      "title": "Customers - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/case-study/brightpath",
+      "file": "case-study-brightpath.html",
+      "status": 200,
+      "title": "How Brightpath cut invoice processing from 4 days to 4 hours - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/case-study/northwind",
+      "file": "case-study-northwind.html",
+      "status": 200,
+      "title": "Northwind closes 6 days faster - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/pricing",
+      "file": "pricing.html",
+      "status": 200,
+      "title": "Pricing - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/integrations",
+      "file": "integrations.html",
+      "status": 200,
+      "title": "Integrations - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/sign-in",
+      "file": "sign-in.html",
+      "status": 200,
+      "title": "Sign In - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/blog/what-our-support-team-does-with-20-extra-hours-a-week",
+      "file": "blog-what-our-support-team-does-with-20-extra-hours-a-week.html",
+      "status": 200,
+      "title": "What our support team does with 20 extra hours a week - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/blog/how-to-pick-the-first-task-to-hand-to-an-agent",
+      "file": "blog-how-to-pick-the-first-task-to-hand-to-an-agent.html",
+      "status": 200,
+      "title": "How to pick the first task to hand to an agent - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/changelog",
+      "file": "changelog.html",
+      "status": 200,
+      "title": "Changelog - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/case-study/halcyon",
+      "file": "case-study-halcyon.html",
+      "status": 200,
+      "title": "Halcyon keeps its CRM clean without a Monday cleanup - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/style-guide",
+      "file": "style-guide.html",
+      "status": 200,
+      "title": "Style Guide - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/contact",
+      "file": "contact.html",
+      "status": 200,
+      "title": "Contact - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/integration/chatline",
+      "file": "integration-chatline.html",
+      "status": 200,
+      "title": "Chatline - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/blog/the-handoff-playbook",
+      "file": "blog-the-handoff-playbook.html",
+      "status": 200,
+      "title": "The handoff playbook: when an agent should stop and ask - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/blog/the-approval-rules-we-use-for-every-finance-agent",
+      "file": "blog-the-approval-rules-we-use-for-every-finance-agent.html",
+      "status": 200,
+      "title": "The approval rules we use for every finance agent - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/instructions",
+      "file": "instructions.html",
+      "status": 200,
+      "title": "Instructions - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/blog/writing-agent-briefs-that-actually-work",
+      "file": "blog-writing-agent-briefs-that-actually-work.html",
+      "status": 200,
+      "title": "Writing agent briefs that actually work - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/blog/agents-that-remember-your-edge-cases",
+      "file": "blog-agents-that-remember-your-edge-cases.html",
+      "status": 200,
+      "title": "New: agents that remember your edge cases - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/404",
+      "file": "404.html",
+      "status": 200,
+      "title": "404 - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/blog/automation-should-make-jobs-better-not-smaller",
+      "file": "blog-automation-should-make-jobs-better-not-smaller.html",
+      "status": 200,
+      "title": "Automation should make jobs better, not smaller - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/licenses",
+      "file": "licenses.html",
+      "status": 200,
+      "title": "Licenses - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/case-study/quanta",
+      "file": "case-study-quanta.html",
+      "status": 200,
+      "title": "Quanta halved its support backlog in three weeks - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/case-study/fieldstone",
+      "file": "case-study-fieldstone.html",
+      "status": 200,
+      "title": "Fieldstone reviews every vendor contract before renewal - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/integration/bookwise",
+      "file": "integration-bookwise.html",
+      "status": 200,
+      "title": "Bookwise - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/integration/ledgerly",
+      "file": "integration-ledgerly.html",
+      "status": 200,
+      "title": "Ledgerly - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/integration/helpdock",
+      "file": "integration-helpdock.html",
+      "status": 200,
+      "title": "Helpdock - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/integration/paywave",
+      "file": "integration-paywave.html",
+      "status": 200,
+      "title": "Paywave - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/integration/leadhive",
+      "file": "integration-leadhive.html",
+      "status": 200,
+      "title": "Leadhive - Kovra - Webflow HTML website template"
+    },
+    {
+      "url": "https://kovra-site.webflow.io/integration/pagebook",
+      "file": "integration-pagebook.html",
+      "status": 200,
+      "title": "Pagebook - Kovra - Webflow HTML website template"
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "externalFrames": [],
+  "needsLocalServer": false,
+  "warnings": [
+    "Forms are kept, but submitting them needs the original server."
+  ],
+  "limitations": [
+    "Content behind logins, server-side features (search, forms, carts) and content created only after user actions are not captured.",
+    "Resources whose addresses are computed at runtime and never appear in HTML, CSS or JS text may be missing."
+  ]
+}

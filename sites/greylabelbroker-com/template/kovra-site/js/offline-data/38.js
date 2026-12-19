@@ -1,0 +1,1 @@
+(window.__WAS_OFFLINE_DATA__=window.__WAS_OFFLINE_DATA__||{})["images/custom-checkbox-checkmark.589d534424.svg"]={t:"image/svg+xml",s:"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 13 11\">\n  <path fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-miterlimit=\"10\" d=\"M11 2L5.5 8.5 2 5\"/>\n</svg>\n"};

@@ -1,0 +1,230 @@
+{
+  "tool": "Web Audit Studio SiteMirror",
+  "version": "2.0.1",
+  "source": "https://introx1.webflow.io/",
+  "createdAt": "2026-12-19T20:29:15.640Z",
+  "options": {
+    "maxPages": 500,
+    "maxDepth": 25,
+    "maxBytes": 524288000,
+    "includeSubdomains": false,
+    "respectRobots": false,
+    "singlePage": false,
+    "allSrcsetCandidates": true
+  },
+  "totals": {
+    "pages": 31,
+    "assets": 217,
+    "bytes": 19852625,
+    "embeddedDataBytes": 6720796,
+    "failed": 0,
+    "skipped": 0
+  },
+  "assetsByKind": {
+    "image": 188,
+    "css": 2,
+    "js": 17,
+    "data": 1,
+    "media": 2,
+    "font": 7
+  },
+  "pages": [
+    {
+      "url": "https://introx1.webflow.io/",
+      "file": "index.html",
+      "status": 200,
+      "title": "Introx - Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/inner-pages/pricing",
+      "file": "inner-pages-pricing.html",
+      "status": 200,
+      "title": "Pricing - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/inner-pages/features",
+      "file": "inner-pages-features.html",
+      "status": 200,
+      "title": "Features - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/inner-pages/contact",
+      "file": "inner-pages-contact.html",
+      "status": 200,
+      "title": "Contact - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/inner-pages/blog",
+      "file": "inner-pages-blog.html",
+      "status": 200,
+      "title": "Blog - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/inner-pages/about",
+      "file": "inner-pages-about.html",
+      "status": 200,
+      "title": "About - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/admin/style-guide",
+      "file": "admin-style-guide.html",
+      "status": 200,
+      "title": "Style Guide - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/admin/license",
+      "file": "admin-license.html",
+      "status": 200,
+      "title": "License - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/inner-pages/integration",
+      "file": "inner-pages-integration.html",
+      "status": 200,
+      "title": "Integration - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/admin/changelog",
+      "file": "admin-changelog.html",
+      "status": 200,
+      "title": "Changelog - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/optimizing-shipping-operations-through-ai-logistics",
+      "file": "blog-optimizing-shipping-operations-through-ai-logistics.html",
+      "status": 200,
+      "title": "Optimizing Shipping Operations Through AI Logistics - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/ai-powered-logistics-solutions-transforming-shipping",
+      "file": "blog-ai-powered-logistics-solutions-transforming-shipping.html",
+      "status": 200,
+      "title": "AI-Powered Logistics Solutions Transforming Shipping - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/how-ai-is-shaping-the-future-of-shipping-logistics",
+      "file": "blog-how-ai-is-shaping-the-future-of-shipping-logistics.html",
+      "status": 200,
+      "title": "How AI is Shaping the Future of Shipping Logistics - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/revolutionizing-shipping-with-ai-driven-logistics-management",
+      "file": "blog-revolutionizing-shipping-with-ai-driven-logistics-management.html",
+      "status": 200,
+      "title": "Revolutionizing Shipping with AI-Driven Logistics Management - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/smart-shipping-ai-in-logistics-management",
+      "file": "blog-smart-shipping-ai-in-logistics-management.html",
+      "status": 200,
+      "title": "Smart Shipping: AI in Logistics Management - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/the-role-of-ai-in-modern-shipping-logistics",
+      "file": "blog-the-role-of-ai-in-modern-shipping-logistics.html",
+      "status": 200,
+      "title": "The Role of AI in Modern Shipping Logistics - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/transforming-shipping-with-artificial-intelligence-logistics",
+      "file": "blog-transforming-shipping-with-artificial-intelligence-logistics.html",
+      "status": 200,
+      "title": "Transforming Shipping with Artificial Intelligence Logistics - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/ai-enhanced-logistics-the-future-of-shipping-management",
+      "file": "blog-ai-enhanced-logistics-the-future-of-shipping-management.html",
+      "status": 200,
+      "title": "AI-Enhanced Logistics: The Future of Shipping Management - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/behance",
+      "file": "integration-behance.html",
+      "status": 200,
+      "title": "Behance - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/instagram",
+      "file": "integration-instagram.html",
+      "status": 200,
+      "title": "Instagram - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/blog/ai-innovations-driving-efficiency-in-shipping-logistics",
+      "file": "blog-ai-innovations-driving-efficiency-in-shipping-logistics.html",
+      "status": 200,
+      "title": "AI Innovations Driving Efficiency in Shipping Logistics - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/wordpress",
+      "file": "integration-wordpress.html",
+      "status": 200,
+      "title": "WordPress - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/medium",
+      "file": "integration-medium.html",
+      "status": 200,
+      "title": "Medium - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/ghost",
+      "file": "integration-ghost.html",
+      "status": 200,
+      "title": "Ghost - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/blogger",
+      "file": "integration-blogger.html",
+      "status": 200,
+      "title": "Blogger - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/wix",
+      "file": "integration-wix.html",
+      "status": 200,
+      "title": "Wix - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/squarespace",
+      "file": "integration-squarespace.html",
+      "status": 200,
+      "title": "Squarespace - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/blockguard",
+      "file": "integration-blockguard.html",
+      "status": 200,
+      "title": "BlockGuard - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/cryptovault",
+      "file": "integration-cryptovault.html",
+      "status": 200,
+      "title": "CryptoVault - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/coinshield",
+      "file": "integration-coinshield.html",
+      "status": 200,
+      "title": "CoinShield - Introx Webflow HTML Website Template"
+    },
+    {
+      "url": "https://introx1.webflow.io/integration/cryptosafe",
+      "file": "integration-cryptosafe.html",
+      "status": 200,
+      "title": "CryptoSafe - Introx Webflow HTML Website Template"
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "externalFrames": [],
+  "needsLocalServer": false,
+  "warnings": [
+    "Forms are kept, but submitting them needs the original server."
+  ],
+  "limitations": [
+    "Content behind logins, server-side features (search, forms, carts) and content created only after user actions are not captured.",
+    "Resources whose addresses are computed at runtime and never appear in HTML, CSS or JS text may be missing."
+  ]
+}

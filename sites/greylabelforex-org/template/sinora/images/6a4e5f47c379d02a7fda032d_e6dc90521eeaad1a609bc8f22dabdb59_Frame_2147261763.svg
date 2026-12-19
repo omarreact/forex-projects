@@ -1,0 +1,21 @@
+<svg width="1281" height="63" viewBox="0 0 1281 63" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<path d="M1 0H1281V62H1V0Z" fill="url(#pattern0_2082_783)"/>
+<path d="M1281 62V61.5H1V62V62.5H1281V62Z" fill="black" fill-opacity="0.1"/>
+<mask id="path-4-inside-1_2082_783" fill="white">
+<path d="M1281 62.4999H1273V54.4999H1281V62.4999Z"/>
+</mask>
+<path d="M1281 62.4999V63.4999H1282V62.4999H1281ZM1281 62.4999V61.4999H1273V62.4999V63.4999H1281V62.4999ZM1281 54.4999H1280V62.4999H1281H1282V54.4999H1281Z" fill="#0B37FE" mask="url(#path-4-inside-1_2082_783)"/>
+<mask id="path-6-inside-2_2082_783" fill="white">
+<path d="M0 62.4999H8V54.4999H0V62.4999Z"/>
+</mask>
+<path d="M0 62.4999V63.4999H-1V62.4999H0ZM0 62.4999V61.4999H8V62.4999V63.4999H0V62.4999ZM0 54.4999H1V62.4999H0H-1V54.4999H0Z" fill="#0B37FE" mask="url(#path-6-inside-2_2082_783)"/>
+<defs>
+<pattern id="pattern0_2082_783" patternUnits="userSpaceOnUse" patternTransform="matrix(16.128 0 0 25.2 0.704688 -0.188672)" preserveAspectRatio="none" viewBox="-0.421875 -0.269531 23.04 36" width="1" height="1">
+<use xlink:href="#pattern0_2082_783_inner" transform="translate(-23.04 -36)"/>
+<use xlink:href="#pattern0_2082_783_inner" transform="translate(0 -36)"/>
+<use xlink:href="#pattern0_2082_783_inner" transform="translate(-23.04 0)"/>
+<g id="pattern0_2082_783_inner">
+<path d="M24 0L0 37.5" stroke="black" stroke-opacity="0.1"/>
+</g>
+</pattern></defs>
+</svg>

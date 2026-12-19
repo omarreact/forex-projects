@@ -1,0 +1,187 @@
+{
+  "tool": "Web Audit Studio SiteMirror",
+  "version": "2.0.1",
+  "source": "https://sinora.webflow.io/",
+  "createdAt": "2026-12-19T20:33:16.011Z",
+  "options": {
+    "maxPages": 500,
+    "maxDepth": 25,
+    "maxBytes": 524288000,
+    "includeSubdomains": false,
+    "respectRobots": false,
+    "singlePage": false,
+    "allSrcsetCandidates": true
+  },
+  "totals": {
+    "pages": 18,
+    "assets": 150,
+    "bytes": 5646159,
+    "embeddedDataBytes": 24201,
+    "failed": 7,
+    "skipped": 0
+  },
+  "assetsByKind": {
+    "image": 114,
+    "css": 3,
+    "js": 12,
+    "font": 21
+  },
+  "pages": [
+    {
+      "url": "https://sinora.webflow.io/",
+      "file": "index.html",
+      "status": 200,
+      "title": "Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/contact",
+      "file": "contact.html",
+      "status": 200,
+      "title": "Contact - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/features",
+      "file": "features.html",
+      "status": 200,
+      "title": "Features - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/privacy-policy",
+      "file": "privacy-policy.html",
+      "status": 200,
+      "title": "Privacy Policy - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/blog",
+      "file": "blog.html",
+      "status": 200,
+      "title": "Blog - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/blog/power-of-real-time-financial-analytics-tools",
+      "file": "blog-power-of-real-time-financial-analytics-tools.html",
+      "status": 200,
+      "title": "Power of Real-Time Financial Analytics Tools - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/licenses",
+      "file": "licenses.html",
+      "status": 200,
+      "title": "Licenses - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/about",
+      "file": "about.html",
+      "status": 200,
+      "title": "About - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/instructions",
+      "file": "instructions.html",
+      "status": 200,
+      "title": "Instructions - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/blog/strengthening-payment-security-systems",
+      "file": "blog-strengthening-payment-security-systems.html",
+      "status": 200,
+      "title": "Strengthening Payment Security Systems - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/style-guide",
+      "file": "style-guide.html",
+      "status": 200,
+      "title": "Style Guide - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/changelog",
+      "file": "changelog.html",
+      "status": 200,
+      "title": "Changelog - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/blog/scaling-finance-across-global-markets",
+      "file": "blog-scaling-finance-across-global-markets.html",
+      "status": 200,
+      "title": "Scaling Finance Across Global Markets - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/404",
+      "file": "404.html",
+      "status": 200,
+      "title": "Page Not Found - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/401",
+      "file": "401.html",
+      "status": 200,
+      "title": "Password - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/blog/automation-in-modern-financial-systems",
+      "file": "blog-automation-in-modern-financial-systems.html",
+      "status": 200,
+      "title": "Automation in Modern Financial Systems - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/blog/scaling-financial-systems-across-global-markets",
+      "file": "blog-scaling-financial-systems-across-global-markets.html",
+      "status": 200,
+      "title": "Scaling Financial Systems Across Global Markets - Sinora - Webflow HTML website template"
+    },
+    {
+      "url": "https://sinora.webflow.io/blog/automation-transforming-modern-finance-operations-daily",
+      "file": "blog-automation-transforming-modern-finance-operations-daily.html",
+      "status": 200,
+      "title": "Automation Transforming Modern Finance Operations Daily - Sinora - Webflow HTML website template"
+    }
+  ],
+  "failed": [
+    {
+      "url": "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdJD2MHsQ&skey=c491285d6722e4fa&v=v21",
+      "reason": "This file type is not fetched",
+      "status": null
+    },
+    {
+      "url": "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdOD2MHsQ&skey=c491285d6722e4fa&v=v21",
+      "reason": "This file type is not fetched",
+      "status": null
+    },
+    {
+      "url": "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdCD2MHsQ&skey=c491285d6722e4fa&v=v21",
+      "reason": "This file type is not fetched",
+      "status": null
+    },
+    {
+      "url": "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdDD2MHsQ&skey=c491285d6722e4fa&v=v21",
+      "reason": "This file type is not fetched",
+      "status": null
+    },
+    {
+      "url": "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdND2M&skey=c491285d6722e4fa&v=v21",
+      "reason": "This file type is not fetched",
+      "status": null
+    },
+    {
+      "url": "https://fonts.gstatic.com/l/font?kit=NGSav5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjDw_IVwajeDOnOPW4KvpxA-Lexv0x&skey=68e231d243ba982&v=v9",
+      "reason": "This file type is not fetched",
+      "status": null
+    },
+    {
+      "url": "https://fonts.gstatic.com/l/font?kit=NGSav5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjDw_IVwajeDOnOPW4KvpxA-zexg&skey=68e231d243ba982&v=v9",
+      "reason": "This file type is not fetched",
+      "status": null
+    }
+  ],
+  "skipped": [],
+  "externalFrames": [],
+  "needsLocalServer": false,
+  "warnings": [
+    "Forms are kept, but submitting them needs the original server.",
+    "7 resource(s) could not be downloaded; they keep their online address."
+  ],
+  "limitations": [
+    "Content behind logins, server-side features (search, forms, carts) and content created only after user actions are not captured.",
+    "Resources whose addresses are computed at runtime and never appear in HTML, CSS or JS text may be missing."
+  ]
+}

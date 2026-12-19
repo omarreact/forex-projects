@@ -1,0 +1,1 @@
+(window.__WAS_OFFLINE_DATA__=window.__WAS_OFFLINE_DATA__||{})["images/6aeebd3fdd9498c26522236d_icon-menu.svg"]={t:"image/svg+xml",s:"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M4 7h16M4 12h16M4 17h16\" stroke=\"#0E1416\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>\n"};
