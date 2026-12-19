@@ -1,0 +1,14 @@
+{
+  "name": "forex-projects",
+  "private": true,
+  "scripts": {
+    "build:greylabelbroker-com": "node scripts/build-site.js greylabelbroker-com",
+    "build:greylabelforex-org": "node scripts/build-site.js greylabelforex-org",
+    "check:greylabelbroker-com": "node scripts/check-build.js greylabelbroker-com",
+    "check:greylabelforex-org": "node scripts/check-build.js greylabelforex-org"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12"
+  }
+}
