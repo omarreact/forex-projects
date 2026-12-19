@@ -1,22 +1,70 @@
 /* Extra styles for generated content that the template has no class for. */
+body,button,input,textarea{font-family:var(--_typography---font-body)}
+h1,h2,h3,h4,.heading-h1,.section-heading,.nav-link,.text-logo{font-family:var(--_typography---font-display)}
+
 .text-logo{font-weight:700;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
-.page-content .container{width:min(1120px,92%);margin:0 auto}
-.page-content .content-section,.page-content .faq-group,.page-content .intro-copy{margin:0 0 2rem}
-.page-content h1,.page-content h2,.page-content h3{margin:0 0 .75rem;opacity:1;visibility:visible;transform:none;color:#111}
+.navbar,.navbar-block,.nav-menu,.navigation,.w-nav-menu{opacity:1!important;visibility:visible!important;transform:none!important}
+.navbar{background:#fff!important;position:relative;z-index:50}
+.navbar .nav-link,.navbar .nav-link-text,.navbar .nav-dropdown-link,.navbar .text-logo,.text-logo{color:#111!important;font-size:13px;line-height:1.25}
+.navbar{height:auto!important;min-height:4.25rem;padding-top:.65rem;padding-bottom:.65rem;column-gap:1rem}
+.navbar .nav-link,.navbar .nav-link-text{max-width:none;white-space:normal}
+.navbar-block{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav-menu,.nav-list{display:flex;align-items:center;gap:.45rem .7rem;flex-wrap:wrap;justify-content:flex-end}
+.nav-drop{flex:0 0 auto}
+.nav-drop{position:relative}
+.nav-drop-head,.nav-drop{display:flex;align-items:center;gap:.15rem}
+.nav-drop-toggle{width:1.1rem;height:1.1rem;border:0;background:transparent;padding:0;cursor:pointer;position:relative}
+.nav-drop-toggle:after{content:"";position:absolute;left:50%;top:45%;width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.nav-drop-panel{display:none;position:absolute;top:100%;left:0;min-width:16rem;max-height:70vh;overflow:auto;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 12px 30px rgba(0,0,0,.12);padding:.5rem;z-index:60}
+.nav-drop:hover .nav-drop-panel,.nav-drop:focus-within .nav-drop-panel,.nav-drop.is-open .nav-drop-panel{display:flex;flex-direction:column}
+.nav-dropdown-link{display:block;padding:.4rem .55rem;text-decoration:none;color:#111}
+.nav-dropdown-link.is-hub{font-weight:700}
+.nav-menu-button{display:none;width:2.5rem;height:2.5rem;border:0;background:transparent;padding:.4rem;flex-direction:column;justify-content:center;gap:.28rem;cursor:pointer}
+.nav-menu-button span,.nav-menu-button .hamburger-line{display:block;height:2px;background:#111;width:100%}
+.nav-actions{display:flex;align-items:center;margin-left:auto}
+.nav-quote{white-space:nowrap}
+.breadcrumb{width:min(1120px,92%);margin:0 auto;padding:1rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem;color:#fff;position:relative;z-index:3}
+.breadcrumb a,.breadcrumb span,.breadcrumb .mono-label{color:#fff}
+.breadcrumb + .page-content > section:first-child{margin-top:-2.6rem}
+.section-hero,.page-header,.section.home-hero,.section.about-hero,.section.features-hero,.section.contact-hero,.section.legal-hero,.section.blog-hero{background-image:linear-gradient(160deg, var(--_colors---night-950) 0%, var(--_colors---night-800) 55%, var(--_colors---ink-900) 100%)!important;background-color:transparent;background-size:cover;background-position:center;min-height:0!important;height:auto;overflow:visible}
+.section-hero{padding-top:2.4rem;padding-bottom:1.4rem}
+.page-header{margin-top:0;padding-top:3.2rem;padding-bottom:1.8rem}
+.section.home-hero,.section.about-hero,.section.features-hero,.section.contact-hero,.section.legal-hero,.section.blog-hero{padding-top:3.2rem;padding-bottom:1.8rem}
+.aurora-panel{min-height:0!important;height:auto;background-image:linear-gradient(160deg, var(--_colors---night-950) 0%, var(--_colors---night-800) 55%, var(--_colors---ink-900) 100%)!important;background-color:transparent;display:flex;align-items:center;justify-content:center;padding:1.2rem 1.5rem 1.6rem}
+.hero-content{padding-top:0.4rem!important;padding-bottom:0.4rem!important}
+.hero-content,.page-header-content,.hero-copy{max-width:52rem}
+.page-header .hero-copy,.section.home-hero .hero-copy,.section.about-hero .hero-copy,.section.features-hero .hero-copy,.section.contact-hero .hero-copy,.section.legal-hero .hero-copy,.section.blog-hero .hero-copy{width:min(1120px,92%);margin:0 auto}
+.heading-h1,.heading-h1.is-page,.home-hero-heading,.about-hero-heading,.features-hero-heading,.contact-hero-heading,.page-header .section-heading,.legal-hero .section-heading,.blog-hero .section-heading{color:#fff!important;opacity:1!important;visibility:visible!important;transform:none!important;margin:0 0 .8rem}
+.page-header .intro-copy,.section-hero .intro-copy,.home-hero .intro-copy,.about-hero .intro-copy,.features-hero .intro-copy,.contact-hero .intro-copy,.legal-hero .intro-copy,.blog-hero .intro-copy,.page-header .intro-copy p,.home-hero .intro-copy p,.about-hero .intro-copy p,.features-hero .intro-copy p,.contact-hero .intro-copy p,.legal-hero .intro-copy p,.blog-hero .intro-copy p,.section-hero .intro-copy p{color:#fff}
+.page-content h1,.page-content h2,.page-content h3{opacity:1;visibility:visible;transform:none}
+.page-content .content-band .section-heading{color:inherit;margin:0 0 .85rem}
 .page-content p,.page-content li{margin:0 0 .75rem}
-.navbar{background:#fff!important;position:relative;z-index:40}
-.navbar .nav-link,.navbar .nav-link-text,.navbar .nav-dropdown-link,.navbar .text-logo,.text-logo{color:#111!important}
-.w-nav-menu{display:block}
-.navbar-block{flex-wrap:wrap;column-gap:1rem;row-gap:.35rem}
-.nav-list{flex-wrap:wrap;column-gap:.85rem;row-gap:.35rem}
-.navigation{max-width:100%}
-.page-header{margin-top:0;padding-top:2rem}
-.home-hero,.features-hero,.about-hero,.contact-hero,.legal-hero,.blog-hero{overflow:visible}
-.home-hero-heading,.contact-hero-heading,.about-hero-heading,.features-hero-heading,.section-heading{color:#111;position:relative;z-index:2}
+.content-band{padding-top:3rem;padding-bottom:3rem}
+.band-light{background:#fff}
+.band-tint{background:var(--_colors---paper-50)}
 .content-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
-.content-table{width:100%;border-collapse:collapse;margin:1rem 0}
-.content-table th,.content-table td{border:1px solid rgba(0,0,0,.15);padding:.5rem .65rem;text-align:left;vertical-align:top}
-.navbar .nav-menu{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center}
+.platform-card,.features-card,.plan-card,.pricing-card{background:#fff!important;color:#111!important;border:1px solid rgba(0,0,0,.08);border-radius:1rem;padding:1.1rem 1.15rem;height:auto;min-height:0!important;visibility:visible!important;opacity:1!important}
+.platform-card *,.features-card *,.plan-card *,.pricing-card *{color:#1b1b1b!important;visibility:visible!important;opacity:1!important}
+.table-wrap{overflow:auto;margin:1rem 0}
+.content-table{width:100%;border-collapse:collapse}
+.content-table th,.content-table td{border:1px solid rgba(0,0,0,.12);padding:.65rem .75rem;text-align:left;vertical-align:top}
+.content-table th{background:var(--_colors---night-950);color:#fff}
+.content-table tr:nth-child(even) td{background:rgba(0,0,0,.03)}
+.faq-question{cursor:pointer}
+.faq-item.is-open .faq-answer,.faq-answer.is-open{height:auto;overflow:visible}
+.faq-item.is-open .faq-bar-vertical{transform:scaleY(0)}
+.cta-band{padding:2rem 0 3rem}
+.cta-panel,.cta-card{min-height:0!important;height:auto;background-image:linear-gradient(160deg, var(--_colors---night-950) 0%, var(--_colors---night-800) 55%, var(--_colors---ink-900) 100%)!important;background-color:transparent;padding:2.4rem 1.5rem}
+.cta-content{display:flex;justify-content:center}
 .footer-columns,.footer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
 .footer-link{display:block;margin:.2rem 0}
-.faq-answer,.faq-answer-open{display:block}
+.step-list,.work-block{display:grid;gap:.85rem;margin-top:1rem}
+@media (max-width: 991px){
+  .nav-menu-button{display:flex}
+  .navbar .nav-menu,.navbar .w-nav-menu,.navbar .navigation{display:none!important;position:absolute;left:0;right:0;top:100%;background:#fff;padding:1rem;flex-direction:column;align-items:stretch;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .navbar.is-open .nav-menu,.navbar.is-open .w-nav-menu,.navbar.is-open .navigation{display:flex!important}
+  .nav-list{flex-direction:column;align-items:stretch}
+  .nav-drop-panel{position:static;box-shadow:none;border:0;max-height:none}
+  .navbar{position:relative}
+  .navbar-block,.navbar{flex-wrap:wrap}
+}

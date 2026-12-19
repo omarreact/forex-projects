@@ -5,6 +5,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const matter = require("gray-matter");
 const { marked } = require("marked");
 
@@ -154,7 +155,7 @@ function renderInline(text) {
   return marked.parseInline(text, { async: false });
 }
 
-function renderBlocks(markdown) {
+function renderBlocks(markdown, family) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const html = [];
   let i = 0;
@@ -174,11 +175,11 @@ function renderBlocks(markdown) {
       if (!bodyRows.length) continue;
       const head = bodyRows[0];
       const rest = bodyRows.slice(1);
-      html.push('<table class="content-table"><thead><tr>' + head.map((c) => `<th>${renderInline(c)}</th>`).join("") + "</tr></thead><tbody>");
+      html.push('<div class="table-wrap"><table class="content-table"><thead><tr>' + head.map((c) => `<th>${renderInline(c)}</th>`).join("") + "</tr></thead><tbody>");
       for (const row of rest) {
         html.push("<tr>" + row.map((c) => `<td>${renderInline(c)}</td>`).join("") + "</tr>");
       }
-      html.push("</tbody></table>");
+      html.push("</tbody></table></div>");
       continue;
     }
     if (/^\s*[-*]\s+/.test(line) || /^\s*\d+\.\s+/.test(line)) {
@@ -188,8 +189,31 @@ function renderBlocks(markdown) {
         items.push(lines[i].replace(/^\s*([-*]|\d+\.)\s+/, ""));
         i++;
       }
-      const tag = ordered ? "ol" : "ul";
-      html.push(`<${tag}>` + items.map((item) => `<li>${renderInline(item)}</li>`).join("") + `</${tag}>`);
+      if (ordered && family === "kovra") {
+        html.push(
+          `<div class="step-list">` +
+            items
+              .map(
+                (item, idx) =>
+                  `<div class="step-item"><div class="step-number">${idx + 1}</div><div class="step-body"><p>${renderInline(item)}</p></div></div>`
+              )
+              .join("") +
+            `</div>`
+        );
+      } else if (ordered) {
+        html.push(
+          `<div class="work-block">` +
+            items
+              .map(
+                (item, idx) =>
+                  `<div class="work-card"><div class="work-card-content"><div class="work-number">${idx + 1}</div><div class="work-bottom-content"><p>${renderInline(item)}</p></div></div></div>`
+              )
+              .join("") +
+            `</div>`
+        );
+      } else {
+        html.push(`<ul>` + items.map((item) => `<li>${renderInline(item)}</li>`).join("") + `</ul>`);
+      }
       continue;
     }
     const para = [];
@@ -249,14 +273,14 @@ function sectionHtml(section, family, asFaq) {
   const textClass = family === "kovra" ? "card-subtext" : "feature-description";
   let inner = "";
   if (section.title) inner += `<h2 class="section-heading">${esc(section.title)}</h2>\n`;
-  inner += renderBlocks(section.blocks.join("\n"));
+  inner += renderBlocks(section.blocks.join("\n"), family);
   if (section.items.length) {
     if (asFaq) {
       inner += faqList(section.items, family);
     } else {
       inner += `<div class="grid-3 content-cards">`;
       for (const item of section.items) {
-        inner += `<div class="${cardClass}"><h3 class="${titleClass}">${esc(item.title)}</h3><div class="${textClass}">${renderBlocks(item.body)}</div></div>`;
+        inner += `<div class="${cardClass}"><h3 class="${titleClass}">${esc(item.title)}</h3><div class="${textClass}">${renderBlocks(item.body, family)}</div></div>`;
       }
       inner += `</div>`;
     }
@@ -269,14 +293,8 @@ function faqList(items, family) {
     return (
       `<div class="faq-list">` +
       items
-        .map((item, idx) => {
-          const first = idx === 0;
-          const itemClass = first ? "faq-item-first" : "faq-item";
-          const toggle = first ? "faq-toggle-open" : "faq-toggle";
-          const bar = first ? "faq-bar-open" : "faq-bar";
-          const vert = first ? "faq-bar-vertical-open" : "faq-bar-vertical";
-          const answer = first ? "faq-answer-open" : "faq-answer";
-          return `<div class="${itemClass}"><div class="faq-question"><h3 class="faq-question-text">${esc(item.title)}</h3><div class="${toggle}"><div class="${bar}"></div><div class="${vert}"></div></div></div><div class="${answer}"><div class="faq-answer-inner">${renderBlocks(item.body)}</div></div></div>`;
+        .map((item) => {
+          return `<div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3 class="faq-question-text">${esc(item.title)}</h3><div class="faq-toggle"><div class="faq-bar"></div><div class="faq-bar-vertical"></div></div></div><div class="faq-answer"><div class="faq-answer-inner">${renderBlocks(item.body, family)}</div></div></div>`;
         })
         .join("") +
       `</div>`
@@ -293,7 +311,7 @@ function faqList(items, family) {
           col
             .map(
               (item) =>
-                `<div class="faq-item"><div class="faq-question"><h3 class="faq-question-title">${esc(item.title)}</h3><div class="faq-icon"><div class="faq-icon-line"></div><div class="faq-icon-line is-vertical"></div></div></div><div class="faq-answer"><div class="faq-answer-inner">${renderBlocks(item.body)}</div></div></div>`
+                `<div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3 class="faq-question-title">${esc(item.title)}</h3><div class="faq-icon"><div class="faq-icon-line"></div><div class="faq-icon-line is-vertical"></div></div></div><div class="faq-answer"><div class="faq-answer-inner">${renderBlocks(item.body, family)}</div></div></div>`
             )
             .join("") +
           `</div>`
@@ -303,115 +321,158 @@ function faqList(items, family) {
   );
 }
 
-function renderContent(parsed, family, layout, isFaq, decorative) {
-  const heroClass =
-    family === "kovra"
-      ? layout === "index.html"
-        ? "section-hero"
-        : "page-header"
-      : layout === "index.html"
-        ? "section home-hero"
-        : layout === "about.html"
-          ? "section about-hero"
-          : layout === "contact.html"
-            ? "section contact-hero"
-            : layout === "blog.html"
-              ? "section blog-hero"
-              : layout === "privacy-policy.html"
-                ? "section legal-hero"
-                : "section features-hero";
-  const h1Class =
-    family === "kovra"
-      ? layout === "index.html"
-        ? "heading-h1"
-        : "heading-h1 is-page"
-      : layout === "index.html"
-        ? "home-hero-heading"
-        : layout === "about.html"
-          ? "about-hero-heading"
-          : layout === "contact.html"
-            ? "contact-hero-heading"
-            : layout === "features.html"
-              ? "features-hero-heading"
-              : "section-heading";
-  let html = `<main class="page-content" data-page-content>`;
-  html += `<section class="${heroClass}"><div class="container"><div class="hero-copy"><h1 class="${h1Class}">${esc(parsed.h1)}</h1>`;
-  if (decorative) {
-    html += `<img class="decorative-image" src="${decorative.src}" alt="" width="${decorative.width}" height="${decorative.height}">`;
+function heroClassFor(family, layout) {
+  if (family === "kovra") return layout === "index.html" ? "section-hero" : "page-header";
+  if (layout === "index.html") return "section home-hero";
+  if (layout === "about.html") return "section about-hero";
+  if (layout === "contact.html") return "section contact-hero";
+  if (layout === "blog.html") return "section blog-hero";
+  if (layout === "privacy-policy.html" || layout === "licenses.html") return "section legal-hero";
+  return "section features-hero";
+}
+
+function h1ClassFor(family, layout) {
+  if (family === "kovra") return layout === "index.html" ? "heading-h1" : "heading-h1 is-page";
+  if (layout === "index.html") return "home-hero-heading";
+  if (layout === "about.html") return "about-hero-heading";
+  if (layout === "contact.html") return "contact-hero-heading";
+  if (layout === "features.html") return "features-hero-heading";
+  return "section-heading";
+}
+
+function breadcrumbHtml(page, pages, family) {
+  const home = pages.find((p) => p.href === "/");
+  const homeLabel = home ? home.navLabel : page.navLabel;
+  const parts = [`<a href="/" class="breadcrumb-link">${esc(homeLabel)}</a>`];
+  if (page.href !== "/") {
+    const hub = pages.find(
+      (p) =>
+        p.section === page.section &&
+        String(p.level).toLowerCase() === "main" &&
+        p.href !== page.href &&
+        p.href !== "/" &&
+        page.href.startsWith(p.href)
+    );
+    if (hub) parts.push(`<a href="${hub.href}" class="breadcrumb-link">${esc(hub.navLabel)}</a>`);
+    parts.push(`<span>${esc(page.navLabel)}</span>`);
   }
-  html += `</div></div></section>`;
+  if (family === "kovra") {
+    return `<nav class="breadcrumb" aria-label="${esc(homeLabel)}"><div class="eyebrow-dot"></div><div class="mono-label is-tracked">${parts.join(" / ")}</div></nav>`;
+  }
+  return `<nav class="breadcrumb" aria-label="${esc(homeLabel)}">${parts.join(" / ")}</nav>`;
+}
+
+function bandHtml(inner, index, family, extraClass) {
+  const tone = index % 2 === 0 ? "band-light" : "band-tint";
+  const sectionClass = family === "kovra" ? "section-band" : "section";
+  return `<section class="${sectionClass} content-band ${tone}${extraClass ? " " + extraClass : ""}"><div class="container">${inner}</div></section>`;
+}
+
+function renderSectionBody(section, family, layout, isFaq) {
+  const planLike =
+    !isFaq &&
+    section.items.length >= 2 &&
+    section.items.every((item) => item.title.split(" ").length <= 6) &&
+    (layout === "pricing.html" || /pric|package|plan/i.test(section.title || ""));
+  if (planLike) {
+    let inner = "";
+    if (section.title) inner += `<h2 class="section-heading">${esc(section.title)}</h2>`;
+    inner += renderBlocks(section.blocks.join("\n"), family);
+    const planClass = family === "kovra" ? "plan-card" : "pricing-card";
+    inner += `<div class="grid-3 content-cards">`;
+    for (const item of section.items) {
+      inner += `<div class="${planClass}"><h3 class="${family === "kovra" ? "plan-name" : "pricing-plan-name"}">${esc(item.title)}</h3>${renderBlocks(item.body, family)}</div>`;
+    }
+    inner += `</div>`;
+    return inner;
+  }
+  if (isFaq) {
+    let inner = "";
+    if (section.title) inner += `<h2 class="section-heading">${esc(section.title)}</h2>`;
+    inner += renderBlocks(section.blocks.join("\n"), family);
+    if (section.items.length) inner += faqList(section.items, family);
+    return inner;
+  }
+  return sectionHtml(section, family, false);
+}
+
+function renderContent(parsed, family, layout, isFaq, page, pages, quote) {
+  const heroClass = heroClassFor(family, layout);
+  const h1Class = h1ClassFor(family, layout);
+  const homeKovra = family === "kovra" && layout === "index.html";
+  let html = breadcrumbHtml(page, pages, family);
+  html += `<main class="page-content" data-page-content>`;
+  if (homeKovra) {
+    html += `<section class="${heroClass}"><div class="aurora-panel"><div class="hero-content"><h1 class="${h1Class}">${esc(parsed.h1)}</h1>`;
+    if (parsed.intro.trim()) html += `<div class="intro-copy hero-text">${renderBlocks(parsed.intro, family)}</div>`;
+    html += `</div></div></section>`;
+  } else {
+    const innerClass = family === "kovra" ? "page-header-content" : "hero-copy";
+    html += `<section class="${heroClass}"><div class="container"><div class="${innerClass}"><h1 class="${h1Class}">${esc(parsed.h1)}</h1>`;
+    if (parsed.intro.trim()) html += `<div class="intro-copy">${renderBlocks(parsed.intro, family)}</div>`;
+    html += `</div></div></section>`;
+  }
 
   const legal = layout === "licenses.html" || layout === "privacy-policy.html";
-  const wrapClass = legal ? (family === "sinora" ? "section legal-section" : "section") : "section";
-  html += `<section class="${wrapClass}"><div class="container">`;
-  if (legal && family === "sinora") html += `<div class="legal-content">`;
-  if (parsed.intro.trim()) html += `<div class="intro-copy">${renderBlocks(parsed.intro)}</div>`;
-
-  if (isFaq) {
-    for (const section of parsed.sections) {
-      html += `<div class="faq-group">`;
-      if (section.title) html += `<h2 class="section-heading">${esc(section.title)}</h2>`;
-      html += renderBlocks(section.blocks.join("\n"));
-      if (section.items.length) html += faqList(section.items, family);
-      html += `</div>`;
-    }
-  } else if (layout === "pricing.html" || layout === "index.html") {
-    for (const section of parsed.sections) {
-      const planLike = section.items.length >= 2 && section.items.every((item) => item.title.split(" ").length <= 6);
-      html += `<div class="content-section">`;
-      if (planLike && (layout === "pricing.html" || /pric|package|plan/i.test(section.title))) {
-        if (section.title) html += `<h2 class="section-heading">${esc(section.title)}</h2>`;
-        html += renderBlocks(section.blocks.join("\n"));
-        const planClass = family === "kovra" ? "plan-card" : "pricing-card";
-        html += `<div class="grid-3 content-cards">`;
-        for (const item of section.items) {
-          html += `<div class="${planClass}"><h3 class="${family === "kovra" ? "plan-name" : "pricing-plan-name"}">${esc(item.title)}</h3>${renderBlocks(item.body)}</div>`;
-        }
-        html += `</div>`;
-      } else {
-        html += sectionHtml(section, family, false);
-      }
-      html += `</div>`;
-    }
-  } else {
-    for (const section of parsed.sections) {
-      html += `<div class="content-section">${sectionHtml(section, family, false)}</div>`;
+  parsed.sections.forEach((section, index) => {
+    let inner = renderSectionBody(section, family, layout, isFaq);
+    if (legal && family === "sinora") inner = `<div class="legal-content">${inner}</div>`;
+    html += bandHtml(inner, index, family, legal ? "legal-section" : "");
+  });
+  html += `</main>`;
+  if (quote) {
+    if (family === "kovra") {
+      html += `<section class="section-band cta-band"><div class="container"><div class="cta-panel"><div class="cta-content"><a href="${quote.href}" class="button-primary w-inline-block"><div>${esc(quote.navLabel)}</div></a></div></div></div></section>`;
+    } else {
+      html += `<section class="section cta-band"><div class="container"><div class="cta-card"><div class="cta-content"><a href="${quote.href}" class="primary-button w-inline-block"><div class="primary-button-text">${esc(quote.navLabel)}</div></a></div></div></div></section>`;
     }
   }
-  if (legal && family === "sinora") html += `</div>`;
-  html += `</div></section></main>`;
   return html;
 }
 
+const NAV_SECTIONS = [
+  ["01-core"],
+  ["02-forex-white-label"],
+  ["03-forex-grey-label"],
+  ["04-mt-admin-license"],
+  ["05-forex-broker-turnkey"],
+  ["06-forex-liquidity"],
+  ["07-forex-crm"],
+  ["08-trading-platforms", "09-forex-company-license", "10-branding-marketing", "11-tools-for-brokers", "12-blog-and-resources"],
+];
+
+function headerPages(pages, sections) {
+  return pages.filter((p) => sections.includes(p.section) && p.href !== "/" && p.href !== "/get-quote/");
+}
+
 function buildNav(pages, family) {
-  const mains = pages.filter((p) => String(p.level).toLowerCase() === "main");
-  const subs = pages.filter((p) => String(p.level).toLowerCase() !== "main");
-  if (family === "kovra") {
-    const links = mains
-      .map((p) => `<a href="${p.href}" class="nav-link">${esc(p.navLabel)}</a>`)
+  const groups = NAV_SECTIONS.map((sections) => {
+    const list = headerPages(pages, sections);
+    const hub = list.find((p) => String(p.level).toLowerCase() === "main") || list[0];
+    return { hub, list };
+  }).filter((g) => g.hub);
+  if (groups.length > 8) throw new Error("Header has more than 8 items");
+  const panelLinks = (list, multi) =>
+    list
+      .map((p) => {
+        const hubMark = multi && String(p.level).toLowerCase() === "main" ? " is-hub" : "";
+        return `<a href="${p.href}" class="nav-dropdown-link${hubMark}">${esc(p.navLabel)}</a>`;
+      })
       .join("");
-    return { top: links, subs };
+  if (family === "kovra") {
+    return groups
+      .map((g) => {
+        const multi = new Set(g.list.map((p) => p.section)).size > 1;
+        return `<div class="nav-drop"><a href="${g.hub.href}" class="nav-link">${esc(g.hub.navLabel)}</a><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.hub.navLabel)}"></button><div class="nav-drop-panel">${panelLinks(g.list, multi)}</div></div>`;
+      })
+      .join("");
   }
-  const childrenOf = (hub) =>
-    subs.filter((sub) => {
-      const parent = mains
-        .filter((m) => sub.href.startsWith(m.href) && m.href !== sub.href)
-        .sort((a, b) => b.href.length - a.href.length)[0];
-      return parent && parent.href === hub.href;
-    });
-  const items = mains
-    .map((p) => {
-      const children = childrenOf(p);
-      if (!children.length) {
-        return `<li class="nav-list-item"><a href="${p.href}" class="nav-link w-inline-block"><div class="nav-link-text">${esc(p.navLabel)}</div></a></li>`;
-      }
-      const drop = children
-        .map((c) => `<a href="${c.href}" class="nav-dropdown-link">${esc(c.navLabel)}</a>`)
-        .join("");
-      return `<li class="nav-list-item"><div class="nav-dropdown w-dropdown"><div class="nav-dropdown-toggle w-dropdown-toggle"><div class="nav-dropdown-icon w-icon-dropdown-toggle"></div><a href="${p.href}" class="nav-link-text">${esc(p.navLabel)}</a></div><nav class="nav-dropdown-navigation w-dropdown-list">${drop}</nav></div></li>`;
+  return groups
+    .map((g) => {
+      const multi = new Set(g.list.map((p) => p.section)).size > 1;
+      return `<li class="nav-list-item"><div class="nav-dropdown nav-drop"><div class="nav-dropdown-toggle nav-drop-head"><a href="${g.hub.href}" class="nav-link-text">${esc(g.hub.navLabel)}</a><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.hub.navLabel)}"></button></div><nav class="nav-dropdown-navigation nav-drop-panel">${panelLinks(g.list, multi)}</nav></div></li>`;
     })
     .join("");
-  return { top: items, subs };
 }
 
 function buildFooter(pages, family, domain) {
@@ -512,14 +573,59 @@ function decorativeFor(family, templateDir) {
   return { src: "/images/" + renamed, width: 640, height: 360, original: pick };
 }
 
+const SITE_SCRIPT = `<script>
+(function () {
+  var nav = document.querySelector(".navbar");
+  var menuBtn = document.querySelector(".nav-menu-button");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".nav-drop-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      var drop = btn.closest(".nav-drop");
+      var open = drop.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  document.querySelectorAll(".faq-question").forEach(function (question) {
+    function toggle() {
+      var item = question.parentElement;
+      var answer = item.querySelector(".faq-answer");
+      var open = !item.classList.contains("is-open");
+      item.classList.toggle("is-open", open);
+      question.setAttribute("aria-expanded", open ? "true" : "false");
+      if (answer) answer.style.height = open ? "auto" : "0px";
+    }
+    question.addEventListener("click", toggle);
+    question.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle();
+      }
+    });
+  });
+})();
+</script>`;
+
 function shellPage(opts) {
-  const { family, domain, title, description, canonical, links, scripts, navHtml, footerHtml, contentHtml, renameMap } = opts;
+  const { family, domain, title, description, canonical, links, scripts, navHtml, footerHtml, contentHtml, renameMap, quote } = opts;
+  const quoteBtn = quote
+    ? family === "kovra"
+      ? `<a href="${quote.href}" class="button-primary w-inline-block nav-quote"><div>${esc(quote.navLabel)}</div></a>`
+      : `<a href="${quote.href}" class="primary-button w-inline-block nav-quote"><div class="primary-button-text">${esc(quote.navLabel)}</div></a>`
+    : "";
   const nav =
     family === "kovra"
-      ? `<div class="navbar"><a href="/" class="nav-logo w-inline-block text-logo">${esc(domain)}</a><nav class="nav-menu">${navHtml}</nav><div class="nav-actions"><a href="/contact/" class="nav-link is-strong">Contact</a></div></div>`
-      : `<div class="navbar w-nav" data-collapse="medium" data-animation="default" data-duration="400" role="banner"><div class="container w-container"><div class="navbar-wrapper"><div class="navbar-block"><a href="/" class="brand-logo-wrap w-nav-brand text-logo">${esc(domain)}</a><nav role="navigation" class="navigation w-nav-menu"><ul role="list" class="nav-list">${navHtml}</ul></nav><div class="w-nav-button"><div class="hamburger-wrap"><div class="hamburger-line is-top"></div><div class="hamburger-line is-middle"></div><div class="hamburger-line is-bottom"></div></div></div></div></div></div></div>`;
+      ? `<div class="navbar"><a href="/" class="nav-logo w-inline-block text-logo">${esc(domain)}</a><button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button><nav class="nav-menu">${navHtml}</nav><div class="nav-actions">${quoteBtn}</div></div>`
+      : `<div class="navbar w-nav" data-collapse="medium" data-animation="default" data-duration="400" role="banner"><div class="container w-container"><div class="navbar-wrapper"><div class="navbar-block"><a href="/" class="brand-logo-wrap w-nav-brand text-logo">${esc(domain)}</a><nav role="navigation" class="navigation w-nav-menu"><ul role="list" class="nav-list">${navHtml}</ul></nav><div class="nav-actions">${quoteBtn}</div><button type="button" class="nav-menu-button w-nav-button" aria-expanded="false" aria-label="Menu"><span class="hamburger-line is-top"></span><span class="hamburger-line is-middle"></span><span class="hamburger-line is-bottom"></span></button></div></div></div></div>`;
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   const bodyScripts = scripts.map((tag) => rootAsset(tag, renameMap)).join("\n");
+  const fontLink = family === "sinora" ? `<link rel="stylesheet" href="/css/google-fonts.css">\n` : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -532,7 +638,7 @@ function shellPage(opts) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
-${headLinks}
+${fontLink}${headLinks}
 <link rel="stylesheet" href="/css/custom.css">
 </head>
 <body>
@@ -542,36 +648,125 @@ ${contentHtml}
 ${footerHtml}
 </div>
 ${bodyScripts}
+${SITE_SCRIPT}
 </body>
 </html>
 `;
 }
 
-function writeCustomCss(buildDir) {
-  const css = `/* Extra styles for generated content that the template has no class for. */
+function writeCustomCss(buildDir, family) {
+  const fontFaces =
+    family === "sinora"
+      ? `@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-greek.woff2") format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-vietnamese.woff2") format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-tight-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-tight-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+`
+      : "";
+  const fonts =
+    family === "kovra"
+      ? `body,button,input,textarea{font-family:var(--_typography---font-body)}
+h1,h2,h3,h4,.heading-h1,.section-heading,.nav-link,.text-logo{font-family:var(--_typography---font-display)}
+`
+      : `body,button,input,textarea{font-family:var(--_font-family---primary-font)}
+h1,h2,h3,h4,.home-hero-heading,.section-heading,.nav-link-text,.text-logo{font-family:var(--_font-family---secondary-font)}
+`;
+  const gradient =
+    family === "kovra"
+      ? "linear-gradient(160deg, var(--_colors---night-950) 0%, var(--_colors---night-800) 55%, var(--_colors---ink-900) 100%)"
+      : "linear-gradient(160deg, var(--text-dark) 0%, var(--psychedelic-blue) 100%)";
+  const css = `${fontFaces}/* Extra styles for generated content that the template has no class for. */
+${fonts}
 .text-logo{font-weight:700;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
-.page-content .container{width:min(1120px,92%);margin:0 auto}
-.page-content .content-section,.page-content .faq-group,.page-content .intro-copy{margin:0 0 2rem}
-.page-content h1,.page-content h2,.page-content h3{margin:0 0 .75rem;opacity:1;visibility:visible;transform:none;color:#111}
+.navbar,.navbar-block,.nav-menu,.navigation,.w-nav-menu{opacity:1!important;visibility:visible!important;transform:none!important}
+.navbar{background:#fff!important;position:relative;z-index:50}
+.navbar .nav-link,.navbar .nav-link-text,.navbar .nav-dropdown-link,.navbar .text-logo,.text-logo{color:#111!important;font-size:13px;line-height:1.25}
+.navbar{height:auto!important;min-height:4.25rem;padding-top:.65rem;padding-bottom:.65rem;column-gap:1rem}
+.navbar .nav-link,.navbar .nav-link-text{max-width:none;white-space:normal}
+.navbar-block{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav-menu,.nav-list{display:flex;align-items:center;gap:.45rem .7rem;flex-wrap:wrap;justify-content:flex-end}
+.nav-drop{flex:0 0 auto}
+.nav-drop{position:relative}
+.nav-drop-head,.nav-drop{display:flex;align-items:center;gap:.15rem}
+.nav-drop-toggle{width:1.1rem;height:1.1rem;border:0;background:transparent;padding:0;cursor:pointer;position:relative}
+.nav-drop-toggle:after{content:"";position:absolute;left:50%;top:45%;width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.nav-drop-panel{display:none;position:absolute;top:100%;left:0;min-width:16rem;max-height:70vh;overflow:auto;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 12px 30px rgba(0,0,0,.12);padding:.5rem;z-index:60}
+.nav-drop:hover .nav-drop-panel,.nav-drop:focus-within .nav-drop-panel,.nav-drop.is-open .nav-drop-panel{display:flex;flex-direction:column}
+.nav-dropdown-link{display:block;padding:.4rem .55rem;text-decoration:none;color:#111}
+.nav-dropdown-link.is-hub{font-weight:700}
+.nav-menu-button{display:none;width:2.5rem;height:2.5rem;border:0;background:transparent;padding:.4rem;flex-direction:column;justify-content:center;gap:.28rem;cursor:pointer}
+.nav-menu-button span,.nav-menu-button .hamburger-line{display:block;height:2px;background:#111;width:100%}
+.nav-actions{display:flex;align-items:center;margin-left:auto}
+.nav-quote{white-space:nowrap}
+.breadcrumb{width:min(1120px,92%);margin:0 auto;padding:1rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem;color:#fff;position:relative;z-index:3}
+.breadcrumb a,.breadcrumb span,.breadcrumb .mono-label{color:#fff}
+.breadcrumb + .page-content > section:first-child{margin-top:-2.6rem}
+.section-hero,.page-header,.section.home-hero,.section.about-hero,.section.features-hero,.section.contact-hero,.section.legal-hero,.section.blog-hero{background-image:${gradient}!important;background-color:transparent;background-size:cover;background-position:center;min-height:0!important;height:auto;overflow:visible}
+.section-hero{padding-top:2.4rem;padding-bottom:1.4rem}
+.page-header{margin-top:0;padding-top:3.2rem;padding-bottom:1.8rem}
+.section.home-hero,.section.about-hero,.section.features-hero,.section.contact-hero,.section.legal-hero,.section.blog-hero{padding-top:3.2rem;padding-bottom:1.8rem}
+.aurora-panel{min-height:0!important;height:auto;background-image:${gradient}!important;background-color:transparent;display:flex;align-items:center;justify-content:center;padding:1.2rem 1.5rem 1.6rem}
+.hero-content{padding-top:0.4rem!important;padding-bottom:0.4rem!important}
+.hero-content,.page-header-content,.hero-copy{max-width:52rem}
+.page-header .hero-copy,.section.home-hero .hero-copy,.section.about-hero .hero-copy,.section.features-hero .hero-copy,.section.contact-hero .hero-copy,.section.legal-hero .hero-copy,.section.blog-hero .hero-copy{width:min(1120px,92%);margin:0 auto}
+.heading-h1,.heading-h1.is-page,.home-hero-heading,.about-hero-heading,.features-hero-heading,.contact-hero-heading,.page-header .section-heading,.legal-hero .section-heading,.blog-hero .section-heading{color:#fff!important;opacity:1!important;visibility:visible!important;transform:none!important;margin:0 0 .8rem}
+.page-header .intro-copy,.section-hero .intro-copy,.home-hero .intro-copy,.about-hero .intro-copy,.features-hero .intro-copy,.contact-hero .intro-copy,.legal-hero .intro-copy,.blog-hero .intro-copy,.page-header .intro-copy p,.home-hero .intro-copy p,.about-hero .intro-copy p,.features-hero .intro-copy p,.contact-hero .intro-copy p,.legal-hero .intro-copy p,.blog-hero .intro-copy p,.section-hero .intro-copy p{color:#fff}
+.page-content h1,.page-content h2,.page-content h3{opacity:1;visibility:visible;transform:none}
+.page-content .content-band .section-heading{color:inherit;margin:0 0 .85rem}
 .page-content p,.page-content li{margin:0 0 .75rem}
-.navbar{background:#fff!important;position:relative;z-index:40}
-.navbar .nav-link,.navbar .nav-link-text,.navbar .nav-dropdown-link,.navbar .text-logo,.text-logo{color:#111!important}
-.w-nav-menu{display:block}
-.navbar-block{flex-wrap:wrap;column-gap:1rem;row-gap:.35rem}
-.nav-list{flex-wrap:wrap;column-gap:.85rem;row-gap:.35rem}
-.navigation{max-width:100%}
-.page-header{margin-top:0;padding-top:2rem}
-.home-hero,.features-hero,.about-hero,.contact-hero,.legal-hero,.blog-hero{overflow:visible}
-.home-hero-heading,.contact-hero-heading,.about-hero-heading,.features-hero-heading,.section-heading{color:#111;position:relative;z-index:2}
+.content-band{padding-top:3rem;padding-bottom:3rem}
+.band-light{background:#fff}
+.band-tint{background:${family === "kovra" ? "var(--_colors---paper-50)" : "color-mix(in srgb, var(--brand-light) 28%, white)"}}
 .content-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
-.content-table{width:100%;border-collapse:collapse;margin:1rem 0}
-.content-table th,.content-table td{border:1px solid rgba(0,0,0,.15);padding:.5rem .65rem;text-align:left;vertical-align:top}
-.navbar .nav-menu{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center}
+.platform-card,.features-card,.plan-card,.pricing-card{background:#fff!important;color:#111!important;border:1px solid rgba(0,0,0,.08);border-radius:1rem;padding:1.1rem 1.15rem;height:auto;min-height:0!important;visibility:visible!important;opacity:1!important}
+.platform-card *,.features-card *,.plan-card *,.pricing-card *{color:#1b1b1b!important;visibility:visible!important;opacity:1!important}
+.table-wrap{overflow:auto;margin:1rem 0}
+.content-table{width:100%;border-collapse:collapse}
+.content-table th,.content-table td{border:1px solid rgba(0,0,0,.12);padding:.65rem .75rem;text-align:left;vertical-align:top}
+.content-table th{background:${family === "kovra" ? "var(--_colors---night-950)" : "var(--text-dark)"};color:#fff}
+.content-table tr:nth-child(even) td{background:rgba(0,0,0,.03)}
+.faq-question{cursor:pointer}
+.faq-item.is-open .faq-answer,.faq-answer.is-open{height:auto;overflow:visible}
+.faq-item.is-open .faq-bar-vertical{transform:scaleY(0)}
+.cta-band{padding:2rem 0 3rem}
+.cta-panel,.cta-card{min-height:0!important;height:auto;background-image:${gradient}!important;background-color:transparent;padding:2.4rem 1.5rem}
+.cta-content{display:flex;justify-content:center}
 .footer-columns,.footer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
 .footer-link{display:block;margin:.2rem 0}
-.faq-answer,.faq-answer-open{display:block}
+.step-list,.work-block{display:grid;gap:.85rem;margin-top:1rem}
+@media (max-width: 991px){
+  .nav-menu-button{display:flex}
+  .navbar .nav-menu,.navbar .w-nav-menu,.navbar .navigation{display:none!important;position:absolute;left:0;right:0;top:100%;background:#fff;padding:1rem;flex-direction:column;align-items:stretch;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .navbar.is-open .nav-menu,.navbar.is-open .w-nav-menu,.navbar.is-open .navigation{display:flex!important}
+  .nav-list{flex-direction:column;align-items:stretch}
+  .nav-drop-panel{position:static;box-shadow:none;border:0;max-height:none}
+  .navbar{position:relative}
+  .navbar-block,.navbar{flex-wrap:wrap}
+}
 `;
   fs.writeFileSync(path.join(buildDir, "css", "custom.css"), css);
+}
+
+const SINORA_FONT_FILES = [
+  ["inter-cyrillic.woff2", "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdJD2MHsQ&skey=c491285d6722e4fa&v=v21"],
+  ["inter-greek.woff2", "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdOD2MHsQ&skey=c491285d6722e4fa&v=v21"],
+  ["inter-vietnamese.woff2", "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdCD2MHsQ&skey=c491285d6722e4fa&v=v21"],
+  ["inter-latin-ext.woff2", "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdDD2MHsQ&skey=c491285d6722e4fa&v=v21"],
+  ["inter-latin.woff2", "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTHFXZdND2M&skey=c491285d6722e4fa&v=v21"],
+  ["inter-tight-latin-ext.woff2", "https://fonts.gstatic.com/l/font?kit=NGSav5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjDw_IVwajeDOnOPW4KvpxA-Lexv0x&skey=68e231d243ba982&v=v9"],
+  ["inter-tight-latin.woff2", "https://fonts.gstatic.com/l/font?kit=NGSav5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjDw_IVwajeDOnOPW4KvpxA-zexg&skey=68e231d243ba982&v=v9"],
+];
+
+function installSinoraFonts(buildDir) {
+  fs.mkdirSync(path.join(buildDir, "fonts"), { recursive: true });
+  for (const [name, url] of SINORA_FONT_FILES) {
+    const dest = path.join(buildDir, "fonts", name);
+    execFileSync("curl.exe", ["-fsSL", "-o", dest, url], { stdio: "inherit" });
+    if (!fs.existsSync(dest) || fs.statSync(dest).size < 1000) throw new Error("Missing font file " + name);
+  }
 }
 
 function pruneUnreferenced(buildDir) {
@@ -611,7 +806,8 @@ function main() {
     copyDir(path.join(cfg.template, dir), path.join(buildDir, dir));
   }
   const renameMap = neutralizeBuild(buildDir);
-  writeCustomCss(buildDir);
+  if (cfg.family === "sinora") installSinoraFonts(buildDir);
+  writeCustomCss(buildDir, cfg.family);
 
   const mapRows = parseCsv(fs.readFileSync(path.join(siteDir, "mapping", "page-map.csv"), "utf8"));
   const mdFiles = walkMarkdown(path.join(siteDir, "content", "pages"));
@@ -645,9 +841,9 @@ function main() {
 
   if (pages.length !== 58) throw new Error("Expected 58 pages, found " + pages.length);
 
-  const nav = buildNav(pages, cfg.family);
+  const navHtml = buildNav(pages, cfg.family);
+  const quote = pages.find((p) => p.href === "/get-quote/");
   const footerHtml = buildFooter(pages, cfg.family, cfg.domain);
-  const decorative = decorativeFor(cfg.family, cfg.template);
   const layoutCache = new Map();
 
   for (const page of pages) {
@@ -659,7 +855,7 @@ function main() {
     const assets = extractHeadAssets(layoutHtml);
     const parsed = parseBody(page.body);
     const isFaq = /faq/i.test(page.row.content_page) || page.href.includes("/faq/");
-    const contentHtml = renderContent(parsed, cfg.family, page.layout, isFaq, null);
+    const contentHtml = renderContent(parsed, cfg.family, page.layout, isFaq, page, pages, quote);
     const title = String(page.data.title || parsed.h1);
     const description = firstSentence(page.body);
     const html = shellPage({
@@ -670,10 +866,11 @@ function main() {
       canonical: page.url,
       links: assets.links,
       scripts: assets.scripts,
-      navHtml: nav.top,
+      navHtml,
       footerHtml,
       contentHtml,
       renameMap,
+      quote,
     });
     const outFile = urlToFile(buildDir, page.url);
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
@@ -692,7 +889,6 @@ function main() {
   for (const file of removed) console.log("  " + file);
 
   console.log(`Built ${pages.length} pages for ${site} -> ${buildDir}`);
-  if (decorative) console.log(`Decorative demo image kept: ${decorative.original}`);
 }
 
 main();
