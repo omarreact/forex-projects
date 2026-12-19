@@ -1,59 +1,59 @@
 content_page,content_url,section,template_page,confidence,notes
-01 - Home,https://www.greylabelforex.org/,01-core,index.html,proposed,Direct home page match
-02 - About Us,https://www.greylabelforex.org/about-us/,01-core,about.html,proposed,Direct about page match
-03 - Why Choose Us,https://www.greylabelforex.org/about-us/why-choose-us/,01-core,NEW - clone about.html,proposed,Why Choose Us subpage
-04 - Client Testimonials,https://www.greylabelforex.org/about-us/testimonials/,01-core,NEW - clone about.html,proposed,Client testimonials; sinora has no dedicated testimonials/customers page
-05 - Forex White Label,https://www.greylabelforex.org/forex-white-label/,02-forex-white-label,features.html,proposed,Primary feature/solution hub
-06 - MT4 White Label,https://www.greylabelforex.org/forex-white-label/mt4-white-label/,02-forex-white-label,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-07 - MT5 White Label,https://www.greylabelforex.org/forex-white-label/mt5-white-label/,02-forex-white-label,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-08 - White Label Pricing,https://www.greylabelforex.org/forex-white-label/pricing/,02-forex-white-label,NEW - clone features.html,proposed,Pricing page; sinora has no pricing.html
-09 - White Label vs Grey Label,https://www.greylabelforex.org/forex-white-label/vs-grey-label/,02-forex-white-label,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-10 - Forex Grey Label,https://www.greylabelforex.org/forex-grey-label/,03-forex-grey-label,NEW - clone features.html,proposed,Category hub page; clone features layout
-11 - MT4 Grey Label,https://www.greylabelforex.org/forex-grey-label/mt4-grey-label/,03-forex-grey-label,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-12 - MT5 Grey Label,https://www.greylabelforex.org/forex-grey-label/mt5-grey-label/,03-forex-grey-label,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-13 - Grey Label Pricing,https://www.greylabelforex.org/forex-grey-label/pricing/,03-forex-grey-label,NEW - clone features.html,proposed,Pricing page; sinora has no pricing.html
-14 - Upgrade Grey Label to Admin License,https://www.greylabelforex.org/forex-grey-label/upgrade-to-admin/,03-forex-grey-label,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-15 - MT4 / MT5 Admin License,https://www.greylabelforex.org/mt-admin-license/,04-mt-admin-license,NEW - clone features.html,proposed,Category hub page; clone features layout
-16 - MT4 Admin License,https://www.greylabelforex.org/mt-admin-license/mt4-admin/,04-mt-admin-license,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-17 - MT5 Admin License,https://www.greylabelforex.org/mt-admin-license/mt5-admin/,04-mt-admin-license,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-18 - Forex Broker Turnkey,https://www.greylabelforex.org/forex-broker-turnkey/,05-forex-broker-turnkey,NEW - clone features.html,proposed,Category hub page; clone features layout
-19 - Turnkey Packages,https://www.greylabelforex.org/forex-broker-turnkey/packages/,05-forex-broker-turnkey,NEW - clone features.html,proposed,Pricing page; sinora has no pricing.html
-20 - Launch in 2 Days (Process),https://www.greylabelforex.org/forex-broker-turnkey/how-it-works/,05-forex-broker-turnkey,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-21 - Forex Liquidity,https://www.greylabelforex.org/forex-liquidity/,06-forex-liquidity,NEW - clone features.html,proposed,Category hub page; clone features layout
-22 - A-Book / B-Book / Hybrid,https://www.greylabelforex.org/forex-liquidity/a-book-b-book/,06-forex-liquidity,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-23 - Liquidity Bridge,https://www.greylabelforex.org/forex-liquidity/liquidity-bridge/,06-forex-liquidity,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-24 - Prime of Prime (PoP),https://www.greylabelforex.org/forex-liquidity/prime-of-prime/,06-forex-liquidity,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-25 - Fx CRM | TradeRoom,https://www.greylabelforex.org/forex-crm/,07-forex-crm,NEW - clone features.html,proposed,Category hub page; clone features layout
-26 - Trader's Room (Client Portal),https://www.greylabelforex.org/forex-crm/traders-room/,07-forex-crm,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-27 - IB / Affiliate Portal,https://www.greylabelforex.org/forex-crm/ib-portal/,07-forex-crm,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-28 - Back Office & Admin Panel,https://www.greylabelforex.org/forex-crm/back-office/,07-forex-crm,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-29 - KYC & Compliance Module,https://www.greylabelforex.org/forex-crm/kyc/,07-forex-crm,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-30 - Deposit / Withdrawal Automation,https://www.greylabelforex.org/forex-crm/payments-automation/,07-forex-crm,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-31 - Trading Platforms (Main Room),https://www.greylabelforex.org/trading-platforms/,08-trading-platforms,NEW - clone features.html,proposed,Category hub page; clone features layout
-32 - Web Trader,https://www.greylabelforex.org/trading-platforms/web-trader/,08-trading-platforms,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-33 - Mobile Trading App (iOS / Android),https://www.greylabelforex.org/trading-platforms/mobile-app/,08-trading-platforms,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-34 - Desktop Platform,https://www.greylabelforex.org/trading-platforms/desktop/,08-trading-platforms,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-35 - Fx Company & License,https://www.greylabelforex.org/forex-company-license/,09-forex-company-license,NEW - clone features.html,proposed,Category hub page; clone features layout
-36 - Offshore Company Formation,https://www.greylabelforex.org/forex-company-license/company-formation/,09-forex-company-license,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-37 - Forex License Options,https://www.greylabelforex.org/forex-company-license/license-options/,09-forex-company-license,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-38 - Bank & Merchant Account Support,https://www.greylabelforex.org/forex-company-license/bank-merchant-account/,09-forex-company-license,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-39 - Branding & Marketing,https://www.greylabelforex.org/branding-marketing/,10-branding-marketing,NEW - clone features.html,proposed,Category hub page; clone features layout
-40 - Forex Website Design,https://www.greylabelforex.org/branding-marketing/website-design/,10-branding-marketing,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-41 - Logo & Brand Identity,https://www.greylabelforex.org/branding-marketing/brand-identity/,10-branding-marketing,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-42 - Forex SEO & Marketing,https://www.greylabelforex.org/branding-marketing/forex-marketing/,10-branding-marketing,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-43 - IB & Affiliate Marketing,https://www.greylabelforex.org/branding-marketing/ib-marketing/,10-branding-marketing,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-44 - Tools for Brokers,https://www.greylabelforex.org/tools-for-brokers/,11-tools-for-brokers,NEW - clone features.html,proposed,Category hub page; clone features layout
-45 - MT4 / MT5 Plugins,https://www.greylabelforex.org/tools-for-brokers/mt-plugins/,11-tools-for-brokers,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-46 - Risk Management Tools,https://www.greylabelforex.org/tools-for-brokers/risk-management/,11-tools-for-brokers,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-47 - Payment Gateways (PSPs),https://www.greylabelforex.org/tools-for-brokers/payment-gateways/,11-tools-for-brokers,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-48 - Reports & Analytics,https://www.greylabelforex.org/tools-for-brokers/reports/,11-tools-for-brokers,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-49 - Copy Trading / PAMM / MAM,https://www.greylabelforex.org/tools-for-brokers/copy-trading/,11-tools-for-brokers,NEW - clone features.html,proposed,Product/service subpage; clone features layout
-50 - Blogs & News (Index),https://www.greylabelforex.org/blog/,12-blog-and-resources,blog.html,proposed,Direct blog index match
-51 - Pricing / Packages,https://www.greylabelforex.org/pricing/,12-blog-and-resources,NEW - clone features.html,proposed,Pricing page; sinora has no pricing.html
-52 - Get a Quote,https://www.greylabelforex.org/get-quote/,12-blog-and-resources,NEW - clone contact.html,proposed,Get a quote form; clone contact layout
-53 - FAQ,https://www.greylabelforex.org/faq/,12-blog-and-resources,NEW - clone instructions.html,proposed,FAQ page; sinora has no faq.html
-54 - Contact,https://www.greylabelforex.org/contact/,12-blog-and-resources,contact.html,proposed,Direct contact page
-55 - Privacy Policy,https://www.greylabelforex.org/privacy-policy/,13-legal-and-sitemap,privacy-policy.html,proposed,Direct privacy policy match
-56 - Terms & Conditions,https://www.greylabelforex.org/terms-and-conditions/,13-legal-and-sitemap,NEW - clone privacy-policy.html,proposed,Legal/sitemap page; clone privacy-policy legal layout
-57 - Risk Disclosure,https://www.greylabelforex.org/risk-disclosure/,13-legal-and-sitemap,NEW - clone privacy-policy.html,proposed,Legal/sitemap page; clone privacy-policy legal layout
-58 - Sitemap (HTML),https://www.greylabelforex.org/sitemap/,13-legal-and-sitemap,NEW - clone privacy-policy.html,proposed,Legal/sitemap page; clone privacy-policy legal layout
+01 - Home,https://www.greylabelforex.org/,01-core,index.html,high,Home layout.
+02 - About Us,https://www.greylabelforex.org/about-us/,01-core,about.html,high,About layout.
+03 - Why Choose Us,https://www.greylabelforex.org/about-us/why-choose-us/,01-core,about.html,medium,About subpage; no separate why-choose layout.
+04 - Client Testimonials,https://www.greylabelforex.org/about-us/testimonials/,01-core,about.html,low,No testimonials layout. Closest is about.html.
+05 - Forex White Label,https://www.greylabelforex.org/forex-white-label/,02-forex-white-label,features.html,high,Main service hub; features layout.
+06 - MT4 White Label,https://www.greylabelforex.org/forex-white-label/mt4-white-label/,02-forex-white-label,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+07 - MT5 White Label,https://www.greylabelforex.org/forex-white-label/mt5-white-label/,02-forex-white-label,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+08 - White Label Pricing,https://www.greylabelforex.org/forex-white-label/pricing/,02-forex-white-label,features.html,low,No pricing page. Home has a pricing section; features.html is the closest inner service layout.
+09 - White Label vs Grey Label,https://www.greylabelforex.org/forex-white-label/vs-grey-label/,02-forex-white-label,features.html,medium,Comparison page; no comparison layout. Closest is features.html.
+10 - Forex Grey Label,https://www.greylabelforex.org/forex-grey-label/,03-forex-grey-label,features.html,high,Main service hub; features layout.
+11 - MT4 Grey Label,https://www.greylabelforex.org/forex-grey-label/mt4-grey-label/,03-forex-grey-label,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+12 - MT5 Grey Label,https://www.greylabelforex.org/forex-grey-label/mt5-grey-label/,03-forex-grey-label,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+13 - Grey Label Pricing,https://www.greylabelforex.org/forex-grey-label/pricing/,03-forex-grey-label,features.html,low,No pricing page. Home has a pricing section; features.html is the closest inner service layout.
+14 - Upgrade Grey Label to Admin License,https://www.greylabelforex.org/forex-grey-label/upgrade-to-admin/,03-forex-grey-label,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+15 - MT4 / MT5 Admin License,https://www.greylabelforex.org/mt-admin-license/,04-mt-admin-license,features.html,high,Main service hub; features layout.
+16 - MT4 Admin License,https://www.greylabelforex.org/mt-admin-license/mt4-admin/,04-mt-admin-license,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+17 - MT5 Admin License,https://www.greylabelforex.org/mt-admin-license/mt5-admin/,04-mt-admin-license,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+18 - Forex Broker Turnkey,https://www.greylabelforex.org/forex-broker-turnkey/,05-forex-broker-turnkey,features.html,high,Main service hub; features layout.
+19 - Turnkey Packages,https://www.greylabelforex.org/forex-broker-turnkey/packages/,05-forex-broker-turnkey,features.html,low,No pricing page. Home has a pricing section; features.html is the closest inner service layout.
+20 - Launch in 2 Days (Process),https://www.greylabelforex.org/forex-broker-turnkey/how-it-works/,05-forex-broker-turnkey,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+21 - Forex Liquidity,https://www.greylabelforex.org/forex-liquidity/,06-forex-liquidity,features.html,high,Main service hub; features layout.
+22 - A-Book / B-Book / Hybrid,https://www.greylabelforex.org/forex-liquidity/a-book-b-book/,06-forex-liquidity,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+23 - Liquidity Bridge,https://www.greylabelforex.org/forex-liquidity/liquidity-bridge/,06-forex-liquidity,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+24 - Prime of Prime (PoP),https://www.greylabelforex.org/forex-liquidity/prime-of-prime/,06-forex-liquidity,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+25 - Fx CRM | TradeRoom,https://www.greylabelforex.org/forex-crm/,07-forex-crm,features.html,high,Main service hub; features layout.
+26 - Trader's Room (Client Portal),https://www.greylabelforex.org/forex-crm/traders-room/,07-forex-crm,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+27 - IB / Affiliate Portal,https://www.greylabelforex.org/forex-crm/ib-portal/,07-forex-crm,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+28 - Back Office & Admin Panel,https://www.greylabelforex.org/forex-crm/back-office/,07-forex-crm,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+29 - KYC & Compliance Module,https://www.greylabelforex.org/forex-crm/kyc/,07-forex-crm,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+30 - Deposit / Withdrawal Automation,https://www.greylabelforex.org/forex-crm/payments-automation/,07-forex-crm,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+31 - Trading Platforms (Main Room),https://www.greylabelforex.org/trading-platforms/,08-trading-platforms,features.html,high,Main service hub; features layout.
+32 - Web Trader,https://www.greylabelforex.org/trading-platforms/web-trader/,08-trading-platforms,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+33 - Mobile Trading App (iOS / Android),https://www.greylabelforex.org/trading-platforms/mobile-app/,08-trading-platforms,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+34 - Desktop Platform,https://www.greylabelforex.org/trading-platforms/desktop/,08-trading-platforms,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+35 - Fx Company & License,https://www.greylabelforex.org/forex-company-license/,09-forex-company-license,features.html,high,Main service hub; features layout.
+36 - Offshore Company Formation,https://www.greylabelforex.org/forex-company-license/company-formation/,09-forex-company-license,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+37 - Forex License Options,https://www.greylabelforex.org/forex-company-license/license-options/,09-forex-company-license,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+38 - Bank & Merchant Account Support,https://www.greylabelforex.org/forex-company-license/bank-merchant-account/,09-forex-company-license,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+39 - Branding & Marketing,https://www.greylabelforex.org/branding-marketing/,10-branding-marketing,features.html,high,Main service hub; features layout.
+40 - Forex Website Design,https://www.greylabelforex.org/branding-marketing/website-design/,10-branding-marketing,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+41 - Logo & Brand Identity,https://www.greylabelforex.org/branding-marketing/brand-identity/,10-branding-marketing,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+42 - Forex SEO & Marketing,https://www.greylabelforex.org/branding-marketing/forex-marketing/,10-branding-marketing,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+43 - IB & Affiliate Marketing,https://www.greylabelforex.org/branding-marketing/ib-marketing/,10-branding-marketing,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+44 - Tools for Brokers,https://www.greylabelforex.org/tools-for-brokers/,11-tools-for-brokers,features.html,high,Main service hub; features layout.
+45 - MT4 / MT5 Plugins,https://www.greylabelforex.org/tools-for-brokers/mt-plugins/,11-tools-for-brokers,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+46 - Risk Management Tools,https://www.greylabelforex.org/tools-for-brokers/risk-management/,11-tools-for-brokers,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+47 - Payment Gateways (PSPs),https://www.greylabelforex.org/tools-for-brokers/payment-gateways/,11-tools-for-brokers,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+48 - Reports & Analytics,https://www.greylabelforex.org/tools-for-brokers/reports/,11-tools-for-brokers,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+49 - Copy Trading / PAMM / MAM,https://www.greylabelforex.org/tools-for-brokers/copy-trading/,11-tools-for-brokers,features.html,medium,Service/detail copy; features layout is the closest reusable service page.
+50 - Blogs & News (Index),https://www.greylabelforex.org/blog/,12-blog-and-resources,blog.html,high,Blog index layout.
+51 - Pricing / Packages,https://www.greylabelforex.org/pricing/,12-blog-and-resources,features.html,low,No pricing page. Home has a pricing section; features.html is the closest inner service layout.
+52 - Get a Quote,https://www.greylabelforex.org/get-quote/,12-blog-and-resources,contact.html,high,Quote request; contact layout.
+53 - FAQ,https://www.greylabelforex.org/faq/,12-blog-and-resources,contact.html,low,No FAQ page. Contact layout includes the FAQ accordion.
+54 - Contact,https://www.greylabelforex.org/contact/,12-blog-and-resources,contact.html,high,Contact layout.
+55 - Privacy Policy,https://www.greylabelforex.org/privacy-policy/,13-legal-and-sitemap,privacy-policy.html,high,Legal layout.
+56 - Terms & Conditions,https://www.greylabelforex.org/terms-and-conditions/,13-legal-and-sitemap,privacy-policy.html,medium,No dedicated terms/risk/sitemap layout. Closest is privacy-policy.html legal body.
+57 - Risk Disclosure,https://www.greylabelforex.org/risk-disclosure/,13-legal-and-sitemap,privacy-policy.html,medium,No dedicated terms/risk/sitemap layout. Closest is privacy-policy.html legal body.
+58 - Sitemap (HTML),https://www.greylabelforex.org/sitemap/,13-legal-and-sitemap,privacy-policy.html,medium,No dedicated terms/risk/sitemap layout. Closest is privacy-policy.html legal body.

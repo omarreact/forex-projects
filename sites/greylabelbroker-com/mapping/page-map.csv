@@ -1,59 +1,59 @@
 content_page,content_url,section,template_page,confidence,notes
-01 - Home,https://www.greylabelbroker.com/,01-core,index.html,proposed,Direct home page match
-02 - About Us,https://www.greylabelbroker.com/about-us/,01-core,about.html,proposed,Direct about page match
-03 - Why Choose Us,https://www.greylabelbroker.com/about-us/why-choose-us/,01-core,NEW - clone about.html,proposed,Why Choose Us subpage; clone about layout
-04 - Client Testimonials,https://www.greylabelbroker.com/about-us/testimonials/,01-core,customers.html,proposed,Client testimonials / social proof layout
-05 - Forex White Label,https://www.greylabelbroker.com/forex-white-label/,02-forex-white-label,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-06 - MT4 White Label,https://www.greylabelbroker.com/forex-white-label/mt4-white-label/,02-forex-white-label,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-07 - MT5 White Label,https://www.greylabelbroker.com/forex-white-label/mt5-white-label/,02-forex-white-label,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-08 - White Label Pricing,https://www.greylabelbroker.com/forex-white-label/pricing/,02-forex-white-label,NEW - clone pricing.html,proposed,Sub-product pricing/packages page; clone pricing layout
-09 - White Label vs Grey Label,https://www.greylabelbroker.com/forex-white-label/vs-grey-label/,02-forex-white-label,NEW - clone case-study-northwind.html,proposed,Comparison page (White Label vs Grey Label)
-10 - Forex Grey Label,https://www.greylabelbroker.com/forex-grey-label/,03-forex-grey-label,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-11 - MT4 Grey Label,https://www.greylabelbroker.com/forex-grey-label/mt4-grey-label/,03-forex-grey-label,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-12 - MT5 Grey Label,https://www.greylabelbroker.com/forex-grey-label/mt5-grey-label/,03-forex-grey-label,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-13 - Grey Label Pricing,https://www.greylabelbroker.com/forex-grey-label/pricing/,03-forex-grey-label,NEW - clone pricing.html,proposed,Sub-product pricing/packages page; clone pricing layout
-14 - Upgrade Grey Label to Admin License,https://www.greylabelbroker.com/forex-grey-label/upgrade-to-admin/,03-forex-grey-label,NEW - clone case-study-halcyon.html,proposed,Upgrade guide/process page
-15 - MT4 / MT5 Admin License,https://www.greylabelbroker.com/mt-admin-license/,04-mt-admin-license,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-16 - MT4 Admin License,https://www.greylabelbroker.com/mt-admin-license/mt4-admin/,04-mt-admin-license,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-17 - MT5 Admin License,https://www.greylabelbroker.com/mt-admin-license/mt5-admin/,04-mt-admin-license,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-18 - Forex Broker Turnkey,https://www.greylabelbroker.com/forex-broker-turnkey/,05-forex-broker-turnkey,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-19 - Turnkey Packages,https://www.greylabelbroker.com/forex-broker-turnkey/packages/,05-forex-broker-turnkey,NEW - clone pricing.html,proposed,Sub-product pricing/packages page; clone pricing layout
-20 - Launch in 2 Days (Process),https://www.greylabelbroker.com/forex-broker-turnkey/how-it-works/,05-forex-broker-turnkey,NEW - clone case-study-brightpath.html,proposed,2-day launch process timeline
-21 - Forex Liquidity,https://www.greylabelbroker.com/forex-liquidity/,06-forex-liquidity,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-22 - A-Book / B-Book / Hybrid,https://www.greylabelbroker.com/forex-liquidity/a-book-b-book/,06-forex-liquidity,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-23 - Liquidity Bridge,https://www.greylabelbroker.com/forex-liquidity/liquidity-bridge/,06-forex-liquidity,integration-ledgerly.html,proposed,Integration detail layout fits PSP/bridge/plugin
-24 - Prime of Prime (PoP),https://www.greylabelbroker.com/forex-liquidity/prime-of-prime/,06-forex-liquidity,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-25 - Fx CRM | TradeRoom,https://www.greylabelbroker.com/forex-crm/,07-forex-crm,platform.html,proposed,Primary product/platform hub
-26 - Trader's Room (Client Portal),https://www.greylabelbroker.com/forex-crm/traders-room/,07-forex-crm,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-27 - IB / Affiliate Portal,https://www.greylabelbroker.com/forex-crm/ib-portal/,07-forex-crm,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-28 - Back Office & Admin Panel,https://www.greylabelbroker.com/forex-crm/back-office/,07-forex-crm,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-29 - KYC & Compliance Module,https://www.greylabelbroker.com/forex-crm/kyc/,07-forex-crm,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-30 - Deposit / Withdrawal Automation,https://www.greylabelbroker.com/forex-crm/payments-automation/,07-forex-crm,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-31 - Trading Platforms (Main Room),https://www.greylabelbroker.com/trading-platforms/,08-trading-platforms,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-32 - Web Trader,https://www.greylabelbroker.com/trading-platforms/web-trader/,08-trading-platforms,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-33 - Mobile Trading App (iOS / Android),https://www.greylabelbroker.com/trading-platforms/mobile-app/,08-trading-platforms,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-34 - Desktop Platform,https://www.greylabelbroker.com/trading-platforms/desktop/,08-trading-platforms,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-35 - Fx Company & License,https://www.greylabelbroker.com/forex-company-license/,09-forex-company-license,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-36 - Offshore Company Formation,https://www.greylabelbroker.com/forex-company-license/company-formation/,09-forex-company-license,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-37 - Forex License Options,https://www.greylabelbroker.com/forex-company-license/license-options/,09-forex-company-license,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-38 - Bank & Merchant Account Support,https://www.greylabelbroker.com/forex-company-license/bank-merchant-account/,09-forex-company-license,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-39 - Branding & Marketing,https://www.greylabelbroker.com/branding-marketing/,10-branding-marketing,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-40 - Forex Website Design,https://www.greylabelbroker.com/branding-marketing/website-design/,10-branding-marketing,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-41 - Logo & Brand Identity,https://www.greylabelbroker.com/branding-marketing/brand-identity/,10-branding-marketing,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-42 - Forex SEO & Marketing,https://www.greylabelbroker.com/branding-marketing/forex-marketing/,10-branding-marketing,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-43 - IB & Affiliate Marketing,https://www.greylabelbroker.com/branding-marketing/ib-marketing/,10-branding-marketing,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-44 - Tools for Brokers,https://www.greylabelbroker.com/tools-for-brokers/,11-tools-for-brokers,NEW - clone platform.html,proposed,Category hub page; clone platform overview layout
-45 - MT4 / MT5 Plugins,https://www.greylabelbroker.com/tools-for-brokers/mt-plugins/,11-tools-for-brokers,NEW - clone integration-chatline.html,proposed,Integration detail layout fits PSP/bridge/plugin
-46 - Risk Management Tools,https://www.greylabelbroker.com/tools-for-brokers/risk-management/,11-tools-for-brokers,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-47 - Payment Gateways (PSPs),https://www.greylabelbroker.com/tools-for-brokers/payment-gateways/,11-tools-for-brokers,integration-paywave.html,proposed,Integration detail layout fits PSP/bridge/plugin
-48 - Reports & Analytics,https://www.greylabelbroker.com/tools-for-brokers/reports/,11-tools-for-brokers,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-49 - Copy Trading / PAMM / MAM,https://www.greylabelbroker.com/tools-for-brokers/copy-trading/,11-tools-for-brokers,NEW - clone platform.html,proposed,Service/feature subpage; no dedicated template page
-50 - Blogs & News (index),https://www.greylabelbroker.com/blog/,12-blog-and-resources,blog.html,proposed,Direct blog index match
-51 - Pricing / Packages,https://www.greylabelbroker.com/pricing/,12-blog-and-resources,pricing.html,proposed,Pricing hub page
-52 - Get a Quote,https://www.greylabelbroker.com/get-quote/,12-blog-and-resources,NEW - clone contact.html,proposed,Quote/demo request form page; clone contact layout
-53 - FAQ,https://www.greylabelbroker.com/faq/,12-blog-and-resources,NEW - clone instructions.html,proposed,FAQ page; no dedicated faq.html in kovra-site
-54 - Contact,https://www.greylabelbroker.com/contact/,12-blog-and-resources,contact.html,proposed,Direct contact page
-55 - Privacy Policy,https://www.greylabelbroker.com/privacy-policy/,13-legal-and-sitemap,NEW - clone licenses.html,proposed,Legal/sitemap text page; no privacy/terms/risk/sitemap pages in kovra-site
-56 - Terms & Conditions,https://www.greylabelbroker.com/terms-and-conditions/,13-legal-and-sitemap,NEW - clone licenses.html,proposed,Legal/sitemap text page; no privacy/terms/risk/sitemap pages in kovra-site
-57 - Risk Disclosure,https://www.greylabelbroker.com/risk-disclosure/,13-legal-and-sitemap,NEW - clone licenses.html,proposed,Legal/sitemap text page; no privacy/terms/risk/sitemap pages in kovra-site
-58 - Sitemap (HTML),https://www.greylabelbroker.com/sitemap/,13-legal-and-sitemap,NEW - clone licenses.html,proposed,Legal/sitemap text page; no privacy/terms/risk/sitemap pages in kovra-site
+01 - Home,https://www.greylabelbroker.com/,01-core,index.html,high,Home layout.
+02 - About Us,https://www.greylabelbroker.com/about-us/,01-core,about.html,high,About layout.
+03 - Why Choose Us,https://www.greylabelbroker.com/about-us/why-choose-us/,01-core,about.html,medium,About subpage; no separate why-choose layout.
+04 - Client Testimonials,https://www.greylabelbroker.com/about-us/testimonials/,01-core,customers.html,high,Testimonials / customers layout.
+05 - Forex White Label,https://www.greylabelbroker.com/forex-white-label/,02-forex-white-label,platform.html,high,Main service hub; platform layout.
+06 - MT4 White Label,https://www.greylabelbroker.com/forex-white-label/mt4-white-label/,02-forex-white-label,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+07 - MT5 White Label,https://www.greylabelbroker.com/forex-white-label/mt5-white-label/,02-forex-white-label,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+08 - White Label Pricing,https://www.greylabelbroker.com/forex-white-label/pricing/,02-forex-white-label,pricing.html,medium,Pricing/packages copy; pricing layout has plan cards and FAQ.
+09 - White Label vs Grey Label,https://www.greylabelbroker.com/forex-white-label/vs-grey-label/,02-forex-white-label,platform.html,medium,Comparison page; no comparison layout. Closest is platform feature layout.
+10 - Forex Grey Label,https://www.greylabelbroker.com/forex-grey-label/,03-forex-grey-label,platform.html,high,Main service hub; platform layout.
+11 - MT4 Grey Label,https://www.greylabelbroker.com/forex-grey-label/mt4-grey-label/,03-forex-grey-label,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+12 - MT5 Grey Label,https://www.greylabelbroker.com/forex-grey-label/mt5-grey-label/,03-forex-grey-label,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+13 - Grey Label Pricing,https://www.greylabelbroker.com/forex-grey-label/pricing/,03-forex-grey-label,pricing.html,medium,Pricing/packages copy; pricing layout has plan cards and FAQ.
+14 - Upgrade Grey Label to Admin License,https://www.greylabelbroker.com/forex-grey-label/upgrade-to-admin/,03-forex-grey-label,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+15 - MT4 / MT5 Admin License,https://www.greylabelbroker.com/mt-admin-license/,04-mt-admin-license,platform.html,high,Main service hub; platform layout.
+16 - MT4 Admin License,https://www.greylabelbroker.com/mt-admin-license/mt4-admin/,04-mt-admin-license,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+17 - MT5 Admin License,https://www.greylabelbroker.com/mt-admin-license/mt5-admin/,04-mt-admin-license,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+18 - Forex Broker Turnkey,https://www.greylabelbroker.com/forex-broker-turnkey/,05-forex-broker-turnkey,platform.html,high,Main service hub; platform layout.
+19 - Turnkey Packages,https://www.greylabelbroker.com/forex-broker-turnkey/packages/,05-forex-broker-turnkey,pricing.html,medium,Pricing/packages copy; pricing layout has plan cards and FAQ.
+20 - Launch in 2 Days (Process),https://www.greylabelbroker.com/forex-broker-turnkey/how-it-works/,05-forex-broker-turnkey,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+21 - Forex Liquidity,https://www.greylabelbroker.com/forex-liquidity/,06-forex-liquidity,platform.html,high,Main service hub; platform layout.
+22 - A-Book / B-Book / Hybrid,https://www.greylabelbroker.com/forex-liquidity/a-book-b-book/,06-forex-liquidity,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+23 - Liquidity Bridge,https://www.greylabelbroker.com/forex-liquidity/liquidity-bridge/,06-forex-liquidity,integration-ledgerly.html,medium,Integration/plugin/PSP detail; integration detail layout.
+24 - Prime of Prime (PoP),https://www.greylabelbroker.com/forex-liquidity/prime-of-prime/,06-forex-liquidity,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+25 - Fx CRM | TradeRoom,https://www.greylabelbroker.com/forex-crm/,07-forex-crm,platform.html,high,Main service hub; platform layout.
+26 - Trader's Room (Client Portal),https://www.greylabelbroker.com/forex-crm/traders-room/,07-forex-crm,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+27 - IB / Affiliate Portal,https://www.greylabelbroker.com/forex-crm/ib-portal/,07-forex-crm,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+28 - Back Office & Admin Panel,https://www.greylabelbroker.com/forex-crm/back-office/,07-forex-crm,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+29 - KYC & Compliance Module,https://www.greylabelbroker.com/forex-crm/kyc/,07-forex-crm,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+30 - Deposit / Withdrawal Automation,https://www.greylabelbroker.com/forex-crm/payments-automation/,07-forex-crm,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+31 - Trading Platforms (Main Room),https://www.greylabelbroker.com/trading-platforms/,08-trading-platforms,platform.html,high,Main service hub; platform layout.
+32 - Web Trader,https://www.greylabelbroker.com/trading-platforms/web-trader/,08-trading-platforms,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+33 - Mobile Trading App (iOS / Android),https://www.greylabelbroker.com/trading-platforms/mobile-app/,08-trading-platforms,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+34 - Desktop Platform,https://www.greylabelbroker.com/trading-platforms/desktop/,08-trading-platforms,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+35 - Fx Company & License,https://www.greylabelbroker.com/forex-company-license/,09-forex-company-license,platform.html,high,Main service hub; platform layout.
+36 - Offshore Company Formation,https://www.greylabelbroker.com/forex-company-license/company-formation/,09-forex-company-license,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+37 - Forex License Options,https://www.greylabelbroker.com/forex-company-license/license-options/,09-forex-company-license,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+38 - Bank & Merchant Account Support,https://www.greylabelbroker.com/forex-company-license/bank-merchant-account/,09-forex-company-license,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+39 - Branding & Marketing,https://www.greylabelbroker.com/branding-marketing/,10-branding-marketing,platform.html,high,Main service hub; platform layout.
+40 - Forex Website Design,https://www.greylabelbroker.com/branding-marketing/website-design/,10-branding-marketing,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+41 - Logo & Brand Identity,https://www.greylabelbroker.com/branding-marketing/brand-identity/,10-branding-marketing,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+42 - Forex SEO & Marketing,https://www.greylabelbroker.com/branding-marketing/forex-marketing/,10-branding-marketing,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+43 - IB & Affiliate Marketing,https://www.greylabelbroker.com/branding-marketing/ib-marketing/,10-branding-marketing,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+44 - Tools for Brokers,https://www.greylabelbroker.com/tools-for-brokers/,11-tools-for-brokers,platform.html,high,Main service hub; platform layout.
+45 - MT4 / MT5 Plugins,https://www.greylabelbroker.com/tools-for-brokers/mt-plugins/,11-tools-for-brokers,integration-ledgerly.html,medium,Integration/plugin/PSP detail; integration detail layout.
+46 - Risk Management Tools,https://www.greylabelbroker.com/tools-for-brokers/risk-management/,11-tools-for-brokers,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+47 - Payment Gateways (PSPs),https://www.greylabelbroker.com/tools-for-brokers/payment-gateways/,11-tools-for-brokers,integration-ledgerly.html,medium,Integration/plugin/PSP detail; integration detail layout.
+48 - Reports & Analytics,https://www.greylabelbroker.com/tools-for-brokers/reports/,11-tools-for-brokers,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+49 - Copy Trading / PAMM / MAM,https://www.greylabelbroker.com/tools-for-brokers/copy-trading/,11-tools-for-brokers,platform.html,medium,"Service/detail copy; platform layout has page header, feature rows and FAQ accordion."
+50 - Blogs & News (index),https://www.greylabelbroker.com/blog/,12-blog-and-resources,blog.html,high,Blog index layout. Page body is long-form; cards are not in the Markdown.
+51 - Pricing / Packages,https://www.greylabelbroker.com/pricing/,12-blog-and-resources,pricing.html,high,Pricing/packages copy; pricing layout has plan cards and FAQ.
+52 - Get a Quote,https://www.greylabelbroker.com/get-quote/,12-blog-and-resources,contact.html,high,Quote request; contact layout has the form.
+53 - FAQ,https://www.greylabelbroker.com/faq/,12-blog-and-resources,platform.html,low,No FAQ page. Closest layout with an FAQ accordion is platform.html.
+54 - Contact,https://www.greylabelbroker.com/contact/,12-blog-and-resources,contact.html,high,Contact layout.
+55 - Privacy Policy,https://www.greylabelbroker.com/privacy-policy/,13-legal-and-sitemap,licenses.html,low,No legal/sitemap layout. Closest simple text page is licenses.html.
+56 - Terms & Conditions,https://www.greylabelbroker.com/terms-and-conditions/,13-legal-and-sitemap,licenses.html,low,No legal/sitemap layout. Closest simple text page is licenses.html.
+57 - Risk Disclosure,https://www.greylabelbroker.com/risk-disclosure/,13-legal-and-sitemap,licenses.html,low,No legal/sitemap layout. Closest simple text page is licenses.html.
+58 - Sitemap (HTML),https://www.greylabelbroker.com/sitemap/,13-legal-and-sitemap,licenses.html,low,No legal/sitemap layout. Closest simple text page is licenses.html.
