@@ -22,7 +22,7 @@ forex-projects/
 ├── _archive/
 │   ├── source-exports/          # 4 untouched source .html files
 │   ├── old-backup/              # 04 PROJECTS CONTENT.zip
-│   └── template-zips/           # 4 untouched Webflow template zips
+│   └── template-zips/           # 4 untouched Webflow template zips (local only, not in git)
 ├── scripts/
 │   ├── build-combined.py        # Regenerates content/_combined/<domain>.md from pages/
 │   ├── apply-keywords.py        # Writes filled keywords-needed.csv back into greylabelforex-org front matter
@@ -51,6 +51,13 @@ forex-projects/
 ```
 
 ## Scripts
+
+- Build the static sites (output goes to `sites/<site>/build/`, which is not committed):
+  ```bash
+  npm install
+  npm run build:greylabelbroker-com && npm run check:greylabelbroker-com
+  npm run build:greylabelforex-org && npm run check:greylabelforex-org
+  ```
 
 - Rebuild generated combined files (`content/_combined/<domain>.md`, do not edit directly):
   ```bash

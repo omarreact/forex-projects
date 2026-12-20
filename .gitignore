@@ -1,3 +1,16 @@
+# Installed packages
 node_modules/
 __pycache__/
 
+# Build output (regenerate with: npm run build:<site>)
+sites/*/build/
+
+# Duplicate Webflow template zips (unzipped copies live in sites/*/template/)
+_archive/template-zips/
+
+# Local secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
