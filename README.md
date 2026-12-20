@@ -62,7 +62,8 @@ forex-projects/
   ```
 - Run independent verification suite:
   ```bash
-  python scripts/verify.py
+  python scripts/verify.py [--out results.json]
   ```
+  Originals are read from `../_old-first-pass/` (override with the `VERIFY_ORIG_ROOT` environment variable).
 
 See [`REPORT.md`](./REPORT.md) for full verification numbers and [`CHANGELOG-BODY.md`](./CHANGELOG-BODY.md) for every Pass 3 body edit.

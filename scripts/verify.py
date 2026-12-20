@@ -2,9 +2,16 @@
 """Independent verification suite for forex-projects/.
 
 Usage:
-    python scripts/verify.py
+    python scripts/verify.py [--out results.json]
+
+The original (pre-reorganization) files are looked up in, in order:
+  1. the folder named by the VERIFY_ORIG_ROOT environment variable
+  2. ../_old-first-pass (where the originals were moved)
+  3. the parent folder of forex-projects/
 """
 import hashlib
+import os
+import sys
 import html as html_lib
 import json
 import re
@@ -14,7 +21,19 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FP = Path(__file__).resolve().parent.parent
-ORIG_ROOT = FP.parent
+
+
+def find_orig_root() -> Path:
+    env = os.environ.get("VERIFY_ORIG_ROOT")
+    candidates = [Path(env)] if env else []
+    candidates += [FP.parent / "_old-first-pass", FP.parent]
+    for c in candidates:
+        if (c / "greylabelbroker-com" / "pages").is_dir():
+            return c
+    return candidates[0]
+
+
+ORIG_ROOT = find_orig_root()
 ARCHIVE = FP / "_archive"
 SITES = FP / "sites"
 
@@ -80,6 +99,7 @@ def check_manifest_and_hashes():
     exact_once = 0
     exact_multi = []
     missing = []
+    orig_not_found = []
     header_only_changed = []
     authorized_changed = []
     body_changed = []
@@ -96,7 +116,9 @@ def check_manifest_and_hashes():
                 site_slug = rel.split("/", 1)[0]
                 orig_p = ORIG_ROOT / rel
                 new_p = FP / "sites" / site_slug / "content" / rel.split("/", 1)[1]
-                if new_p.exists():
+                if not orig_p.exists():
+                    orig_not_found.append(rel)
+                elif new_p.exists():
                     old_body = extract_old_body(orig_p.read_text(encoding="utf-8"))
                     _fm, new_body = split_yaml_body(new_p.read_text(encoding="utf-8"))
                     if sha256_bytes(old_body.encode("utf-8")) == sha256_bytes(new_body.encode("utf-8")):
@@ -111,6 +133,8 @@ def check_manifest_and_hashes():
                 missing.append((rel, "not identical by hash"))
 
     return {
+        "orig_root": str(ORIG_ROOT),
+        "original_page_not_found": orig_not_found,
         "total_original_files": len(entries),
         "exact_hash_once": exact_once,
         "exact_hash_multi": exact_multi,
@@ -317,9 +341,10 @@ def main():
         "check_3_pages_and_index": check_pages_and_index(),
         "check_4_templates": check_templates(),
     }
-    print(json.dumps(report, indent=2))
-    out_json = Path(r"C:\Users\faruk\.gemini\antigravity\brain\72fe0fd3-cd98-458e-a43e-2f209adebbb5\scratch\verify_results.json")
-    out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    text = json.dumps(report, indent=2)
+    print(text)
+    if "--out" in sys.argv:
+        Path(sys.argv[sys.argv.index("--out") + 1]).write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
