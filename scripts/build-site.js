@@ -829,7 +829,7 @@ function installSinoraFonts(buildDir) {
   fs.mkdirSync(path.join(buildDir, "fonts"), { recursive: true });
   for (const [name, url] of SINORA_FONT_FILES) {
     const dest = path.join(buildDir, "fonts", name);
-    execFileSync("curl.exe", ["-fsSL", "-o", dest, url], { stdio: "inherit" });
+    execFileSync(process.platform === "win32" ? "curl.exe" : "curl", ["-fsSL", "-o", dest, url], { stdio: "inherit" });
     if (!fs.existsSync(dest) || fs.statSync(dest).size < 1000) throw new Error("Missing font file " + name);
   }
 }
