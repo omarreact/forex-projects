@@ -1,0 +1,12 @@
+/*
+Theme Name: __NAME__
+Theme URI: __ORIGIN__/
+Author: __NAME__
+Description: Block theme for __DOMAIN__. Every element is an editable block. Activating the theme creates the __NPAGES__ pages, sets Home as the front page and switches permalinks to Post name; Appearance > Theme Setup shows the status and can repair or restore pages.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 7.4
+License: GPLv2 or later
+Text Domain: __SLUG__
+*/
+/* Site styles are loaded from css/ (see inc/head.html). */

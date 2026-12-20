@@ -9,7 +9,15 @@
     "build:forexbrokertech-net": "node scripts/build-site.js forexbrokertech-net",
     "check:forexbrokertech-net": "node scripts/check-build.js forexbrokertech-net",
     "build:forexbrokertechnology-com": "node scripts/build-site.js forexbrokertechnology-com",
-    "check:forexbrokertechnology-com": "node scripts/check-build.js forexbrokertechnology-com"
+    "check:forexbrokertechnology-com": "node scripts/check-build.js forexbrokertechnology-com",
+    "wp:greylabelbroker-com": "python3 scripts/wp_theme.py greylabelbroker-com",
+    "wp-check:greylabelbroker-com": "python3 scripts/wp_compare.py greylabelbroker-com",
+    "wp:greylabelforex-org": "python3 scripts/wp_theme.py greylabelforex-org",
+    "wp-check:greylabelforex-org": "python3 scripts/wp_compare.py greylabelforex-org",
+    "wp:forexbrokertech-net": "python3 scripts/wp_theme.py forexbrokertech-net",
+    "wp-check:forexbrokertech-net": "python3 scripts/wp_compare.py forexbrokertech-net",
+    "wp:forexbrokertechnology-com": "python3 scripts/wp_theme.py forexbrokertechnology-com",
+    "wp-check:forexbrokertechnology-com": "python3 scripts/wp_compare.py forexbrokertechnology-com"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

@@ -77,3 +77,17 @@ forex-projects/
   Originals are read from `../_old-first-pass/` (override with the `VERIFY_ORIG_ROOT` environment variable).
 
 See [`REPORT.md`](./REPORT.md) for full verification numbers and [`CHANGELOG-BODY.md`](./CHANGELOG-BODY.md) for every Pass 3 body edit.
+
+## WordPress themes
+
+Each site also ships as a WordPress block theme, generated from the same build (same method as the Fexiva project):
+
+```
+npm run build:<site>          # static HTML in sites/<site>/build
+python3 scripts/wp_theme.py <site>   # theme folder + downloads/<slug>-wordpress-theme.zip
+python3 scripts/wp_compare.py <site> # compare every page of a running WordPress against the HTML
+```
+
+Install a zip with Appearance > Themes > Add New > Upload Theme. On activation the theme creates every page at the same URL,
+sets Home as the front page and switches permalinks to Post name. Appearance > Theme Setup shows the status and can repair pages.
+Needs Python 3 with `beautifulsoup4` and `lxml`. The Webflow template licence must cover this use before the site goes live.

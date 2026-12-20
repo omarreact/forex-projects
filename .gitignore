@@ -14,3 +14,6 @@ _archive/template-zips/
 *.pem
 *.key
 .claude/settings.local.json
+
+# Generated WordPress theme folders (the zips in downloads/ are committed)
+sites/*/wordpress-theme/
