@@ -5,7 +5,10 @@ level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"
 order: 34
-keywords: []
+keywords:
+  - "MT4 desktop terminal"
+  - "MT5 desktop terminal"
+  - "branded desktop trading platform"
 words: 588
 ---
 

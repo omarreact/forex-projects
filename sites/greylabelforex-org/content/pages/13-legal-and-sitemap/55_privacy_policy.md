@@ -5,7 +5,8 @@ level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
 order: 55
-keywords: []
+keywords:
+  - "privacy policy"
 words: 676
 ---
 

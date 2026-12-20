@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "02-forex-white-label"
 order: 5
-keywords: []
+keywords:
+  - "forex white label"
+  - "white label forex broker"
+  - "MT4 MT5 white label"
+  - "grey label forex white label"
 words: 744
 ---
 

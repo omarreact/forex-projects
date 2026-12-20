@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
 order: 43
-keywords: []
+keywords:
+  - "forex IB marketing"
+  - "forex partner program"
+  - "forex affiliate program"
+  - "introducing broker marketing"
 words: 560
 ---
 

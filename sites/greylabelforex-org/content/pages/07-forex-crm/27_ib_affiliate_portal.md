@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 27
-keywords: []
+keywords:
+  - "forex IB portal"
+  - "introducing broker software"
+  - "forex affiliate management"
+  - "IB commission system"
 words: 585
 ---
 

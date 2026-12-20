@@ -5,7 +5,10 @@ level: "Sub"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
 order: 19
-keywords: []
+keywords:
+  - "turnkey forex broker packages"
+  - "forex broker package price"
+  - "forex brokerage starter package"
 words: 643
 ---
 

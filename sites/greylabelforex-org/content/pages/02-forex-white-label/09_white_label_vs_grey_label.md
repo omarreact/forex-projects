@@ -5,7 +5,10 @@ level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
 order: 9
-keywords: []
+keywords:
+  - "white label vs grey label forex"
+  - "difference between white label and grey label forex"
+  - "which is better for brokers"
 words: 756
 ---
 

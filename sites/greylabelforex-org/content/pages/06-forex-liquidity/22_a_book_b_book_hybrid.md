@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
 order: 22
-keywords: []
+keywords:
+  - "a book vs b book"
+  - "forex hybrid model"
+  - "b book forex broker"
+  - "a book execution"
 words: 639
 ---
 

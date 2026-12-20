@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
 order: 18
-keywords: []
+keywords:
+  - "forex broker turnkey solution"
+  - "turnkey forex brokerage"
+  - "grey label forex turnkey"
+  - "ready made forex broker"
 words: 585
 ---
 

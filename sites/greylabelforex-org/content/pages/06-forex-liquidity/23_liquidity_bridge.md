@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
 order: 23
-keywords: []
+keywords:
+  - "forex liquidity bridge"
+  - "MT4 bridge"
+  - "MT5 bridge"
+  - "bridge for forex brokers"
 words: 604
 ---
 

@@ -5,7 +5,10 @@ level: "Sub"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
 order: 20
-keywords: []
+keywords:
+  - "launch forex broker in 2 days"
+  - "how to start a forex brokerage"
+  - "forex broker setup process"
 words: 626
 ---
 

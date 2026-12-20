@@ -5,7 +5,10 @@ level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"
 order: 38
-keywords: []
+keywords:
+  - "forex broker bank account"
+  - "merchant account for forex broker"
+  - "forex payment account"
 words: 513
 ---
 

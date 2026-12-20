@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 30
-keywords: []
+keywords:
+  - "forex deposit automation"
+  - "forex withdrawal automation"
+  - "CRM payment integration"
+  - "forex PSP integration"
 words: 530
 ---
 

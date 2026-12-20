@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "03-forex-grey-label"
 order: 10
-keywords: []
+keywords:
+  - "forex grey label"
+  - "grey label forex broker"
+  - "MT4 MT5 grey label"
+  - "branded brokerage"
 words: 702
 ---
 

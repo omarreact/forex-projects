@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
 order: 50
-keywords: []
+keywords:
+  - "grey label forex blog"
+  - "forex broker guides"
+  - "forex brokerage news"
+  - "forex industry updates"
 words: 502
 ---
 

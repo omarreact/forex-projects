@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
 order: 24
-keywords: []
+keywords:
+  - "prime of prime forex"
+  - "PoP liquidity provider"
+  - "prime of prime for small brokers"
+  - "PoP liquidity"
 words: 601
 ---
 

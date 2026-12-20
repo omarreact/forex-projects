@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "04-mt-admin-license"
 order: 15
-keywords: []
+keywords:
+  - "MT4 admin license"
+  - "MT5 admin license"
+  - "MetaTrader license for brokers"
+  - "own MetaTrader server"
 words: 633
 ---
 

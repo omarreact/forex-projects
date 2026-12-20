@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 26
-keywords: []
+keywords:
+  - "forex trader's room"
+  - "forex client portal"
+  - "trader's room software"
+  - "forex client dashboard"
 words: 528
 ---
 

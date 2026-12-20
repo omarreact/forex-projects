@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 45
-keywords: []
+keywords:
+  - "MT4 plugins for brokers"
+  - "MT5 server extensions"
+  - "MT4 MT5 server plugins"
+  - "custom plugin development"
 words: 540
 ---
 

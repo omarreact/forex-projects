@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "01-core"
 order: 1
-keywords: []
+keywords:
+  - "grey label forex"
+  - "grey label forex solutions"
+  - "forex technology provider"
+  - "launch forex brokerage in 2 days"
 words: 839
 ---
 

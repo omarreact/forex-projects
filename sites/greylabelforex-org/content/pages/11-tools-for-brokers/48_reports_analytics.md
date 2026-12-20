@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 48
-keywords: []
+keywords:
+  - "forex broker reports"
+  - "forex business analytics"
+  - "broker analytics dashboards"
+  - "MT4 MT5 trading reports"
 words: 498
 ---
 

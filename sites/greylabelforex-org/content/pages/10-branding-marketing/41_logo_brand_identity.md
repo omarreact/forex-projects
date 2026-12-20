@@ -5,7 +5,10 @@ level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
 order: 41
-keywords: []
+keywords:
+  - "forex broker logo"
+  - "forex brand identity"
+  - "forex brand design"
 words: 568
 ---
 

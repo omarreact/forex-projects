@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "09-forex-company-license"
 order: 35
-keywords: []
+keywords:
+  - "forex company formation"
+  - "forex licensing support"
+  - "forex broker license"
+  - "offshore forex company"
 words: 613
 ---
 

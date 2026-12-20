@@ -5,7 +5,8 @@ level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
 order: 57
-keywords: []
+keywords:
+  - "forex risk disclosure"
 words: 569
 ---
 

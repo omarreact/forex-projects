@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"
 order: 37
-keywords: []
+keywords:
+  - "forex broker license"
+  - "forex license cost"
+  - "forex regulation options"
+  - "forex license jurisdictions"
 words: 640
 ---
 

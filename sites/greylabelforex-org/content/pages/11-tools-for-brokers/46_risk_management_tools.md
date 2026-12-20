@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 46
-keywords: []
+keywords:
+  - "forex risk management tools"
+  - "broker risk management software"
+  - "exposure monitoring"
+  - "stop out management"
 words: 522
 ---
 

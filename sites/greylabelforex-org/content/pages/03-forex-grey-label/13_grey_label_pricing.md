@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
 order: 13
-keywords: []
+keywords:
+  - "grey label forex price"
+  - "MT4 grey label pricing"
+  - "grey label monthly fee"
+  - "cheap forex grey label"
 words: 755
 ---
 

@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 47
-keywords: []
+keywords:
+  - "forex PSP"
+  - "payment gateway for forex brokers"
+  - "forex payment processing"
+  - "crypto payment forex broker"
 words: 542
 ---
 

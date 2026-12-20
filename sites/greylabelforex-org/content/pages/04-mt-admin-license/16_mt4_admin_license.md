@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "04-mt-admin-license"
 order: 16
-keywords: []
+keywords:
+  - "MT4 admin license"
+  - "MT4 admin cost"
+  - "MT4 server license"
+  - "MT4 admin setup"
 words: 634
 ---
 

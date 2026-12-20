@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
 order: 8
-keywords: []
+keywords:
+  - "forex white label price"
+  - "white label forex cost"
+  - "MT4 white label pricing"
+  - "white label setup fee"
 words: 683
 ---
 

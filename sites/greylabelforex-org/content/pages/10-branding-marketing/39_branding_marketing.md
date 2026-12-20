@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "10-branding-marketing"
 order: 39
-keywords: []
+keywords:
+  - "forex broker branding"
+  - "forex broker marketing"
+  - "grey label forex branding"
+  - "forex brand identity"
 words: 607
 ---
 

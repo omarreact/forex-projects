@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 29
-keywords: []
+keywords:
+  - "forex KYC software"
+  - "forex compliance tools"
+  - "forex client onboarding"
+  - "KYC and compliance module"
 words: 571
 ---
 

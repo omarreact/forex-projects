@@ -5,7 +5,10 @@ level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
 order: 14
-keywords: []
+keywords:
+  - "upgrade grey label to admin license"
+  - "MT4 admin license upgrade"
+  - "grow from grey label to white label"
 words: 659
 ---
 

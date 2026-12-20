@@ -149,7 +149,11 @@ level: "Main"
 level_source: "inferred"
 section: "01-core"
 order: 1
-keywords: []
+keywords:
+  - "grey label forex"
+  - "grey label forex solutions"
+  - "forex technology provider"
+  - "launch forex brokerage in 2 days"
 words: 839
 ---
 
@@ -258,7 +262,10 @@ level: "Main"
 level_source: "inferred"
 section: "01-core"
 order: 2
-keywords: []
+keywords:
+  - "about grey label forex"
+  - "forex technology provider"
+  - "forex broker solutions company"
 words: 776
 ---
 
@@ -360,7 +367,10 @@ level: "Sub"
 level_source: "inferred"
 section: "01-core"
 order: 3
-keywords: []
+keywords:
+  - "why choose grey label forex"
+  - "best forex technology provider"
+  - "lowest pricing forex broker setup"
 words: 782
 ---
 
@@ -460,7 +470,10 @@ level: "Sub"
 level_source: "inferred"
 section: "01-core"
 order: 4
-keywords: []
+keywords:
+  - "grey label forex reviews"
+  - "forex technology provider reviews"
+  - "client testimonials"
 words: 747
 ---
 
@@ -564,7 +577,11 @@ level: "Main"
 level_source: "inferred"
 section: "02-forex-white-label"
 order: 5
-keywords: []
+keywords:
+  - "forex white label"
+  - "white label forex broker"
+  - "MT4 MT5 white label"
+  - "grey label forex white label"
 words: 744
 ---
 
@@ -667,7 +684,11 @@ level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
 order: 6
-keywords: []
+keywords:
+  - "MT4 white label"
+  - "white label MT4 forex broker"
+  - "MT4 white label package"
+  - "MT4 white label cost"
 words: 704
 ---
 
@@ -768,7 +789,11 @@ level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
 order: 7
-keywords: []
+keywords:
+  - "MT5 white label"
+  - "white label MT5 forex broker"
+  - "MT5 white label turnkey"
+  - "MT5 white label cost"
 words: 737
 ---
 
@@ -875,7 +900,11 @@ level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
 order: 8
-keywords: []
+keywords:
+  - "forex white label price"
+  - "white label forex cost"
+  - "MT4 white label pricing"
+  - "white label setup fee"
 words: 683
 ---
 
@@ -975,7 +1004,10 @@ level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
 order: 9
-keywords: []
+keywords:
+  - "white label vs grey label forex"
+  - "difference between white label and grey label forex"
+  - "which is better for brokers"
 words: 756
 ---
 
@@ -1121,7 +1153,11 @@ level: "Main"
 level_source: "inferred"
 section: "03-forex-grey-label"
 order: 10
-keywords: []
+keywords:
+  - "forex grey label"
+  - "grey label forex broker"
+  - "MT4 MT5 grey label"
+  - "branded brokerage"
 words: 702
 ---
 
@@ -1223,7 +1259,11 @@ level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
 order: 11
-keywords: []
+keywords:
+  - "MT4 grey label"
+  - "grey label MT4 broker"
+  - "MT4 grey label solution"
+  - "MT4 grey label cost"
 words: 707
 ---
 
@@ -1321,7 +1361,11 @@ level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
 order: 12
-keywords: []
+keywords:
+  - "MT5 grey label"
+  - "grey label MT5 broker"
+  - "MT5 grey label solution"
+  - "MT5 grey label cost"
 words: 661
 ---
 
@@ -1420,7 +1464,11 @@ level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
 order: 13
-keywords: []
+keywords:
+  - "grey label forex price"
+  - "MT4 grey label pricing"
+  - "grey label monthly fee"
+  - "cheap forex grey label"
 words: 755
 ---
 
@@ -1528,7 +1576,10 @@ level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
 order: 14
-keywords: []
+keywords:
+  - "upgrade grey label to admin license"
+  - "MT4 admin license upgrade"
+  - "grow from grey label to white label"
 words: 659
 ---
 
@@ -1624,7 +1675,11 @@ level: "Main"
 level_source: "inferred"
 section: "04-mt-admin-license"
 order: 15
-keywords: []
+keywords:
+  - "MT4 admin license"
+  - "MT5 admin license"
+  - "MetaTrader license for brokers"
+  - "own MetaTrader server"
 words: 633
 ---
 
@@ -1722,7 +1777,11 @@ level: "Sub"
 level_source: "inferred"
 section: "04-mt-admin-license"
 order: 16
-keywords: []
+keywords:
+  - "MT4 admin license"
+  - "MT4 admin cost"
+  - "MT4 server license"
+  - "MT4 admin setup"
 words: 634
 ---
 
@@ -1824,7 +1883,11 @@ level: "Sub"
 level_source: "inferred"
 section: "04-mt-admin-license"
 order: 17
-keywords: []
+keywords:
+  - "MT5 admin license"
+  - "MT5 admin cost"
+  - "MT5 server"
+  - "MT5 admin setup"
 words: 650
 ---
 
@@ -1925,7 +1988,11 @@ level: "Main"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
 order: 18
-keywords: []
+keywords:
+  - "forex broker turnkey solution"
+  - "turnkey forex brokerage"
+  - "grey label forex turnkey"
+  - "ready made forex broker"
 words: 585
 ---
 
@@ -2020,7 +2087,10 @@ level: "Sub"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
 order: 19
-keywords: []
+keywords:
+  - "turnkey forex broker packages"
+  - "forex broker package price"
+  - "forex brokerage starter package"
 words: 643
 ---
 
@@ -2134,7 +2204,10 @@ level: "Sub"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
 order: 20
-keywords: []
+keywords:
+  - "launch forex broker in 2 days"
+  - "how to start a forex brokerage"
+  - "forex broker setup process"
 words: 626
 ---
 
@@ -2225,7 +2298,11 @@ level: "Main"
 level_source: "inferred"
 section: "06-forex-liquidity"
 order: 21
-keywords: []
+keywords:
+  - "forex liquidity solutions"
+  - "forex liquidity for brokers"
+  - "grey label forex liquidity"
+  - "execution models"
 words: 659
 ---
 
@@ -2314,7 +2391,11 @@ level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
 order: 22
-keywords: []
+keywords:
+  - "a book vs b book"
+  - "forex hybrid model"
+  - "b book forex broker"
+  - "a book execution"
 words: 639
 ---
 
@@ -2408,7 +2489,11 @@ level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
 order: 23
-keywords: []
+keywords:
+  - "forex liquidity bridge"
+  - "MT4 bridge"
+  - "MT5 bridge"
+  - "bridge for forex brokers"
 words: 604
 ---
 
@@ -2502,7 +2587,11 @@ level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
 order: 24
-keywords: []
+keywords:
+  - "prime of prime forex"
+  - "PoP liquidity provider"
+  - "prime of prime for small brokers"
+  - "PoP liquidity"
 words: 601
 ---
 
@@ -2596,7 +2685,11 @@ level: "Main"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 25
-keywords: []
+keywords:
+  - "forex CRM"
+  - "forex broker CRM software"
+  - "forex trader's room"
+  - "grey label forex CRM"
 words: 615
 ---
 
@@ -2689,7 +2782,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 26
-keywords: []
+keywords:
+  - "forex trader's room"
+  - "forex client portal"
+  - "trader's room software"
+  - "forex client dashboard"
 words: 528
 ---
 
@@ -2781,7 +2878,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 27
-keywords: []
+keywords:
+  - "forex IB portal"
+  - "introducing broker software"
+  - "forex affiliate management"
+  - "IB commission system"
 words: 585
 ---
 
@@ -2880,7 +2981,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 28
-keywords: []
+keywords:
+  - "forex back office software"
+  - "forex admin panel"
+  - "broker back office system"
+  - "forex reporting"
 words: 538
 ---
 
@@ -2979,7 +3084,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 29
-keywords: []
+keywords:
+  - "forex KYC software"
+  - "forex compliance tools"
+  - "forex client onboarding"
+  - "KYC and compliance module"
 words: 571
 ---
 
@@ -3074,7 +3183,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 30
-keywords: []
+keywords:
+  - "forex deposit automation"
+  - "forex withdrawal automation"
+  - "CRM payment integration"
+  - "forex PSP integration"
 words: 530
 ---
 
@@ -3175,7 +3288,10 @@ level: "Main"
 level_source: "inferred"
 section: "08-trading-platforms"
 order: 31
-keywords: []
+keywords:
+  - "forex trading platforms for brokers"
+  - "broker trading platform"
+  - "MT4 MT5 desktop web mobile"
 words: 587
 ---
 
@@ -3273,7 +3389,11 @@ level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"
 order: 32
-keywords: []
+keywords:
+  - "MT4 web trader"
+  - "MT5 web trader"
+  - "browser trading platform"
+  - "white label web trading platform"
 words: 555
 ---
 
@@ -3362,7 +3482,11 @@ level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"
 order: 33
-keywords: []
+keywords:
+  - "forex mobile trading app"
+  - "broker mobile app"
+  - "white label trading app"
+  - "MT4 MT5 mobile app"
 words: 605
 ---
 
@@ -3459,7 +3583,10 @@ level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"
 order: 34
-keywords: []
+keywords:
+  - "MT4 desktop terminal"
+  - "MT5 desktop terminal"
+  - "branded desktop trading platform"
 words: 588
 ---
 
@@ -3552,7 +3679,11 @@ level: "Main"
 level_source: "inferred"
 section: "09-forex-company-license"
 order: 35
-keywords: []
+keywords:
+  - "forex company formation"
+  - "forex licensing support"
+  - "forex broker license"
+  - "offshore forex company"
 words: 613
 ---
 
@@ -3641,7 +3772,11 @@ level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"
 order: 36
-keywords: []
+keywords:
+  - "offshore forex company formation"
+  - "form a forex brokerage company"
+  - "incorporate forex broker"
+  - "offshore company formation"
 words: 558
 ---
 
@@ -3743,7 +3878,11 @@ level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"
 order: 37
-keywords: []
+keywords:
+  - "forex broker license"
+  - "forex license cost"
+  - "forex regulation options"
+  - "forex license jurisdictions"
 words: 640
 ---
 
@@ -3845,7 +3984,10 @@ level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"
 order: 38
-keywords: []
+keywords:
+  - "forex broker bank account"
+  - "merchant account for forex broker"
+  - "forex payment account"
 words: 513
 ---
 
@@ -3938,7 +4080,11 @@ level: "Main"
 level_source: "inferred"
 section: "10-branding-marketing"
 order: 39
-keywords: []
+keywords:
+  - "forex broker branding"
+  - "forex broker marketing"
+  - "grey label forex branding"
+  - "forex brand identity"
 words: 607
 ---
 
@@ -4031,7 +4177,11 @@ level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
 order: 40
-keywords: []
+keywords:
+  - "forex website design"
+  - "forex broker website"
+  - "forex website development"
+  - "forex website template"
 words: 534
 ---
 
@@ -4128,7 +4278,10 @@ level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
 order: 41
-keywords: []
+keywords:
+  - "forex broker logo"
+  - "forex brand identity"
+  - "forex brand design"
 words: 568
 ---
 
@@ -4224,7 +4377,11 @@ level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
 order: 42
-keywords: []
+keywords:
+  - "forex broker SEO"
+  - "forex marketing services"
+  - "forex lead generation"
+  - "forex digital marketing"
 words: 519
 ---
 
@@ -4322,7 +4479,11 @@ level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
 order: 43
-keywords: []
+keywords:
+  - "forex IB marketing"
+  - "forex partner program"
+  - "forex affiliate program"
+  - "introducing broker marketing"
 words: 560
 ---
 
@@ -4421,7 +4582,11 @@ level: "Main"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 44
-keywords: []
+keywords:
+  - "tools for forex brokers"
+  - "forex broker software tools"
+  - "MT4 MT5 broker tools"
+  - "grey label forex tools"
 words: 509
 ---
 
@@ -4515,7 +4680,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 45
-keywords: []
+keywords:
+  - "MT4 plugins for brokers"
+  - "MT5 server extensions"
+  - "MT4 MT5 server plugins"
+  - "custom plugin development"
 words: 540
 ---
 
@@ -4608,7 +4777,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 46
-keywords: []
+keywords:
+  - "forex risk management tools"
+  - "broker risk management software"
+  - "exposure monitoring"
+  - "stop out management"
 words: 522
 ---
 
@@ -4710,7 +4883,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 47
-keywords: []
+keywords:
+  - "forex PSP"
+  - "payment gateway for forex brokers"
+  - "forex payment processing"
+  - "crypto payment forex broker"
 words: 542
 ---
 
@@ -4809,7 +4986,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 48
-keywords: []
+keywords:
+  - "forex broker reports"
+  - "forex business analytics"
+  - "broker analytics dashboards"
+  - "MT4 MT5 trading reports"
 words: 498
 ---
 
@@ -4917,7 +5098,11 @@ level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
 order: 49
-keywords: []
+keywords:
+  - "copy trading for brokers"
+  - "PAMM software"
+  - "MAM software"
+  - "social trading platform"
 words: 544
 ---
 
@@ -5008,7 +5193,11 @@ level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
 order: 50
-keywords: []
+keywords:
+  - "grey label forex blog"
+  - "forex broker guides"
+  - "forex brokerage news"
+  - "forex industry updates"
 words: 502
 ---
 
@@ -5104,7 +5293,11 @@ level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
 order: 51
-keywords: []
+keywords:
+  - "grey label forex pricing"
+  - "forex technology packages"
+  - "forex broker setup cost"
+  - "lowest setup fee forex broker"
 words: 566
 ---
 
@@ -5224,7 +5417,10 @@ level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
 order: 52
-keywords: []
+keywords:
+  - "get a quote grey label forex"
+  - "forex broker quote"
+  - "request forex broker demo"
 words: 557
 ---
 
@@ -5320,7 +5516,10 @@ level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
 order: 53
-keywords: []
+keywords:
+  - "grey label forex faq"
+  - "forex broker setup questions"
+  - "white label grey label questions"
 words: 599
 ---
 
@@ -5456,7 +5655,10 @@ level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
 order: 54
-keywords: []
+keywords:
+  - "contact grey label forex"
+  - "forex technology provider contact"
+  - "start forex brokerage contact"
 words: 554
 ---
 
@@ -5562,7 +5764,8 @@ level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
 order: 55
-keywords: []
+keywords:
+  - "privacy policy"
 words: 676
 ---
 
@@ -5677,7 +5880,8 @@ level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
 order: 56
-keywords: []
+keywords:
+  - "terms and conditions"
 words: 599
 ---
 
@@ -5789,7 +5993,8 @@ level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
 order: 57
-keywords: []
+keywords:
+  - "forex risk disclosure"
 words: 569
 ---
 
@@ -5884,7 +6089,8 @@ level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
 order: 58
-keywords: []
+keywords:
+  - "sitemap"
 words: 655
 ---
 

@@ -5,7 +5,8 @@ level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
 order: 56
-keywords: []
+keywords:
+  - "terms and conditions"
 words: 599
 ---
 

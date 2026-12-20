@@ -5,7 +5,10 @@ level: "Sub"
 level_source: "inferred"
 section: "01-core"
 order: 3
-keywords: []
+keywords:
+  - "why choose grey label forex"
+  - "best forex technology provider"
+  - "lowest pricing forex broker setup"
 words: 782
 ---
 

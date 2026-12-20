@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"
 order: 33
-keywords: []
+keywords:
+  - "forex mobile trading app"
+  - "broker mobile app"
+  - "white label trading app"
+  - "MT4 MT5 mobile app"
 words: 605
 ---
 

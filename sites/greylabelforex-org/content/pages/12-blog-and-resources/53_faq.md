@@ -5,7 +5,10 @@ level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
 order: 53
-keywords: []
+keywords:
+  - "grey label forex faq"
+  - "forex broker setup questions"
+  - "white label grey label questions"
 words: 599
 ---
 

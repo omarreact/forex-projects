@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
 order: 51
-keywords: []
+keywords:
+  - "grey label forex pricing"
+  - "forex technology packages"
+  - "forex broker setup cost"
+  - "lowest setup fee forex broker"
 words: 566
 ---
 

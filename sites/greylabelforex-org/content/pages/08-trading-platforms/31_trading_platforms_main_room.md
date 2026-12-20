@@ -5,7 +5,10 @@ level: "Main"
 level_source: "inferred"
 section: "08-trading-platforms"
 order: 31
-keywords: []
+keywords:
+  - "forex trading platforms for brokers"
+  - "broker trading platform"
+  - "MT4 MT5 desktop web mobile"
 words: 587
 ---
 

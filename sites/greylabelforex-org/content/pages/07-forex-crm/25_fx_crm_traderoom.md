@@ -5,7 +5,11 @@ level: "Main"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 25
-keywords: []
+keywords:
+  - "forex CRM"
+  - "forex broker CRM software"
+  - "forex trader's room"
+  - "grey label forex CRM"
 words: 615
 ---
 

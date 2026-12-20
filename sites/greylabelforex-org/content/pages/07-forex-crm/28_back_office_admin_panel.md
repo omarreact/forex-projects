@@ -5,7 +5,11 @@ level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
 order: 28
-keywords: []
+keywords:
+  - "forex back office software"
+  - "forex admin panel"
+  - "broker back office system"
+  - "forex reporting"
 words: 538
 ---
 
