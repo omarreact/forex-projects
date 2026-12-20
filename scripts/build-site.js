@@ -402,15 +402,39 @@ function renderContent(parsed, family, layout, isFaq, page, pages, quote) {
   const homeKovra = family === "kovra" && layout === "index.html";
   let html = breadcrumbHtml(page, pages, family);
   html += `<main class="page-content" data-page-content>`;
+  // Home page: short hero (heading, first intro paragraph, two buttons). The rest of the
+  // intro text moves into the first band below, unchanged, so no wording is lost.
+  const isHome = layout === "index.html";
+  let leadIntro = parsed.intro;
+  let restIntro = "";
+  let heroButtons = "";
+  if (isHome) {
+    const paras = parsed.intro.replace(/\r\n/g, "\n").split(/\n\s*\n/).filter((p) => p.trim());
+    if (paras.length > 1) {
+      leadIntro = paras[0];
+      restIntro = paras.slice(1).join("\n\n");
+    }
+    const firstHub = pages.find((p) => p.href !== "/" && p.href !== "/get-quote/" && String(p.level).toLowerCase() === "main");
+    const primaryCls = family === "kovra" ? "button-primary w-inline-block" : "primary-button w-inline-block";
+    const labelOpen = family === "kovra" ? "<div>" : '<div class="primary-button-text">';
+    if (quote) heroButtons += `<a href="${quote.href}" class="${primaryCls} hero-btn">${labelOpen}${esc(quote.navLabel)}</div></a>`;
+    if (firstHub) heroButtons += `<a href="${firstHub.href}" class="hero-btn hero-btn-ghost">${esc(firstHub.navLabel)}</a>`;
+    if (heroButtons) heroButtons = `<div class="hero-actions">${heroButtons}</div>`;
+  }
   if (homeKovra) {
     html += `<section class="${heroClass}"><div class="aurora-panel"><div class="hero-content"><h1 class="${h1Class}">${esc(parsed.h1)}</h1>`;
-    if (parsed.intro.trim()) html += `<div class="intro-copy hero-text">${renderBlocks(parsed.intro, family)}</div>`;
+    if (leadIntro.trim()) html += `<div class="intro-copy hero-text">${renderBlocks(leadIntro, family)}</div>`;
+    html += heroButtons;
     html += `</div></div></section>`;
   } else {
     const innerClass = family === "kovra" ? "page-header-content" : "hero-copy";
     html += `<section class="${heroClass}"><div class="container"><div class="${innerClass}"><h1 class="${h1Class}">${esc(parsed.h1)}</h1>`;
-    if (parsed.intro.trim()) html += `<div class="intro-copy">${renderBlocks(parsed.intro, family)}</div>`;
+    if (leadIntro.trim()) html += `<div class="intro-copy">${renderBlocks(leadIntro, family)}</div>`;
+    html += heroButtons;
     html += `</div></div></section>`;
+  }
+  if (restIntro.trim()) {
+    html += bandHtml(`<div class="intro-rest">${renderBlocks(restIntro, family)}</div>`, 1, family, "intro-rest-band");
   }
 
   const legal = layout === "licenses.html" || layout === "privacy-policy.html";
@@ -430,15 +454,21 @@ function renderContent(parsed, family, layout, isFaq, page, pages, quote) {
   return html;
 }
 
-const NAV_SECTIONS = [
-  ["01-core"],
-  ["02-forex-white-label"],
-  ["03-forex-grey-label"],
-  ["04-mt-admin-license"],
-  ["05-forex-broker-turnkey"],
-  ["06-forex-liquidity"],
-  ["07-forex-crm"],
-  ["08-trading-platforms", "09-forex-company-license", "10-branding-marketing", "11-tools-for-brokers", "12-blog-and-resources"],
+// Short menu labels only. Page titles and body copy are untouched.
+// `hubless` groups hold several sections, so their label is a plain toggle, not a link to one page.
+const NAV_GROUPS = [
+  { label: "About", sections: ["01-core"] },
+  { label: "White Label", sections: ["02-forex-white-label"] },
+  { label: "Grey Label", sections: ["03-forex-grey-label"] },
+  { label: "Admin License", sections: ["04-mt-admin-license"] },
+  { label: "Turnkey", sections: ["05-forex-broker-turnkey"] },
+  { label: "Liquidity", sections: ["06-forex-liquidity"] },
+  { label: "CRM", sections: ["07-forex-crm"] },
+  {
+    label: "More",
+    hubless: true,
+    sections: ["08-trading-platforms", "09-forex-company-license", "10-branding-marketing", "11-tools-for-brokers", "12-blog-and-resources"],
+  },
 ];
 
 function headerPages(pages, sections) {
@@ -446,10 +476,10 @@ function headerPages(pages, sections) {
 }
 
 function buildNav(pages, family) {
-  const groups = NAV_SECTIONS.map((sections) => {
-    const list = headerPages(pages, sections);
+  const groups = NAV_GROUPS.map((def) => {
+    const list = headerPages(pages, def.sections);
     const hub = list.find((p) => String(p.level).toLowerCase() === "main") || list[0];
-    return { hub, list };
+    return { hub, list, label: def.label, hubless: !!def.hubless };
   }).filter((g) => g.hub);
   if (groups.length > 8) throw new Error("Header has more than 8 items");
   const panelLinks = (list, multi) =>
@@ -463,14 +493,20 @@ function buildNav(pages, family) {
     return groups
       .map((g) => {
         const multi = new Set(g.list.map((p) => p.section)).size > 1;
-        return `<div class="nav-drop"><a href="${g.hub.href}" class="nav-link">${esc(g.hub.navLabel)}</a><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.hub.navLabel)}"></button><div class="nav-drop-panel">${panelLinks(g.list, multi)}</div></div>`;
+        const head = g.hubless
+          ? `<span class="nav-link nav-link-static">${esc(g.label)}</span>`
+          : `<a href="${g.hub.href}" class="nav-link">${esc(g.label)}</a>`;
+        return `<div class="nav-drop">${head}<button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.label)}"></button><div class="nav-drop-panel">${panelLinks(g.list, multi)}</div></div>`;
       })
       .join("");
   }
   return groups
     .map((g) => {
       const multi = new Set(g.list.map((p) => p.section)).size > 1;
-      return `<li class="nav-list-item"><div class="nav-dropdown nav-drop"><div class="nav-dropdown-toggle nav-drop-head"><a href="${g.hub.href}" class="nav-link-text">${esc(g.hub.navLabel)}</a><button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.hub.navLabel)}"></button></div><nav class="nav-dropdown-navigation nav-drop-panel">${panelLinks(g.list, multi)}</nav></div></li>`;
+      const head = g.hubless
+        ? `<span class="nav-link-text nav-link-static">${esc(g.label)}</span>`
+        : `<a href="${g.hub.href}" class="nav-link-text">${esc(g.label)}</a>`;
+      return `<li class="nav-list-item"><div class="nav-dropdown nav-drop"><div class="nav-dropdown-toggle nav-drop-head">${head}<button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.label)}"></button></div><nav class="nav-dropdown-navigation nav-drop-panel">${panelLinks(g.list, multi)}</nav></div></li>`;
     })
     .join("");
 }
@@ -621,8 +657,8 @@ function shellPage(opts) {
     : "";
   const nav =
     family === "kovra"
-      ? `<div class="navbar"><a href="/" class="nav-logo w-inline-block text-logo">${esc(domain)}</a><button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button><nav class="nav-menu">${navHtml}</nav><div class="nav-actions">${quoteBtn}</div></div>`
-      : `<div class="navbar w-nav" data-collapse="medium" data-animation="default" data-duration="400" role="banner"><div class="container w-container"><div class="navbar-wrapper"><div class="navbar-block"><a href="/" class="brand-logo-wrap w-nav-brand text-logo">${esc(domain)}</a><nav role="navigation" class="navigation w-nav-menu"><ul role="list" class="nav-list">${navHtml}</ul></nav><div class="nav-actions">${quoteBtn}</div><button type="button" class="nav-menu-button w-nav-button" aria-expanded="false" aria-label="Menu"><span class="hamburger-line is-top"></span><span class="hamburger-line is-middle"></span><span class="hamburger-line is-bottom"></span></button></div></div></div></div>`;
+      ? `<div class="navbar"><a href="/" class="nav-logo w-inline-block text-logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">${esc(domain)}</span></a><button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button><nav class="nav-menu">${navHtml}</nav><div class="nav-actions">${quoteBtn}</div></div>`
+      : `<div class="navbar w-nav" data-collapse="medium" data-animation="default" data-duration="400" role="banner"><div class="container w-container"><div class="navbar-wrapper"><div class="navbar-block"><a href="/" class="brand-logo-wrap w-nav-brand text-logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">${esc(domain)}</span></a><nav role="navigation" class="navigation w-nav-menu"><ul role="list" class="nav-list">${navHtml}</ul></nav><div class="nav-actions">${quoteBtn}</div><button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span class="hamburger-line is-top"></span><span class="hamburger-line is-middle"></span><span class="hamburger-line is-bottom"></span></button></div></div></div></div>`;
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   const bodyScripts = scripts.map((tag) => rootAsset(tag, renameMap)).join("\n");
   const fontLink = family === "sinora" ? `<link rel="stylesheet" href="/css/google-fonts.css">\n` : "";
@@ -737,14 +773,43 @@ ${fonts}
 .footer-columns,.footer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
 .footer-link{display:block;margin:.2rem 0}
 .step-list,.work-block{display:grid;gap:.85rem;margin-top:1rem}
-@media (max-width: 991px){
+.text-logo{gap:.55rem;flex:0 0 auto;white-space:nowrap}
+.logo-mark{width:1.5rem;height:1.5rem;border-radius:.4rem;background:${gradient};position:relative;flex:0 0 auto}
+.logo-mark:after{content:"";position:absolute;left:.42rem;top:.3rem;width:.35rem;height:.75rem;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:skewX(-12deg)}
+.navbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.navbar-block{flex-wrap:nowrap;width:100%}
+.nav-menu,.nav-list{flex-wrap:nowrap;gap:.2rem .55rem;justify-content:center;flex:1 1 auto}
+.navbar .nav-link,.navbar .nav-link-text{white-space:nowrap;font-size:13px}
+.nav-link-static{cursor:default;color:#111}
+.nav-quote{flex:0 0 auto;white-space:nowrap;margin-left:.5rem}
+.nav-actions .nav-quote,.nav-actions .nav-quote *{white-space:nowrap}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.1rem}
+.hero-btn{display:inline-flex;align-items:center;white-space:nowrap}
+.hero-btn-ghost{padding:.7rem 1.2rem;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;text-decoration:none}
+.section-hero .intro-copy p,.home-hero .intro-copy p{max-width:44rem}
+.section-hero,.section.home-hero{padding-top:2.4rem;padding-bottom:2rem}
+.aurora-panel{justify-content:flex-start}
+.hero-content,.page-header-content,.hero-copy{text-align:left;margin-left:0;margin-right:auto}
+.section.home-hero .container,.section.about-hero .container,.section.features-hero .container,.section.contact-hero .container,.section.legal-hero .container,.section.blog-hero .container{width:min(1120px,92%);margin:0 auto}
+.section.home-hero .hero-copy,.section.about-hero .hero-copy,.section.features-hero .hero-copy,.section.contact-hero .hero-copy,.section.legal-hero .hero-copy,.section.blog-hero .hero-copy{width:100%;margin:0}
+.content-cards{align-items:stretch;grid-auto-rows:1fr}
+.content-cards>*{height:100%;display:flex;flex-direction:column}
+.intro-rest-band{padding-top:2rem;padding-bottom:1rem}
+@media (max-width:1200px){.navbar .nav-link,.navbar .nav-link-text{font-size:12px}.nav-menu,.nav-list{gap:.2rem .4rem}}
+@media (max-width:479px){div.navbar{column-gap:.5rem}.navbar .text-logo .logo-text{font-size:.95rem}.navbar .text-logo{gap:.4rem}.navbar .nav-quote{padding:.45rem .75rem;font-size:12px}.navbar>button.nav-menu-button{margin-left:.35rem}}
+@media (max-width: 1199px){
   .nav-menu-button{display:flex}
+  .navbar>.nav-actions{margin-left:auto;order:2}
+  .navbar>.nav-menu-button{order:3;margin-left:.75rem}
+  .nav-menu>.nav-drop,.nav-list>.nav-list-item{padding:.55rem 0;border-bottom:1px solid rgba(0,0,0,.08)}
   .navbar .nav-menu,.navbar .w-nav-menu,.navbar .navigation{display:none!important;position:absolute;left:0;right:0;top:100%;background:#fff;padding:1rem;flex-direction:column;align-items:stretch;box-shadow:0 12px 24px rgba(0,0,0,.08)}
   .navbar.is-open .nav-menu,.navbar.is-open .w-nav-menu,.navbar.is-open .navigation{display:flex!important}
   .nav-list{flex-direction:column;align-items:stretch}
   .nav-drop-panel{position:static;box-shadow:none;border:0;max-height:none}
-  .navbar{position:relative}
+  .navbar{position:relative;z-index:1000}
   .navbar-block,.navbar{flex-wrap:wrap}
+  .nav-menu,.nav-list{flex-wrap:wrap;flex-direction:column;align-items:stretch}
+  .navbar .nav-link,.navbar .nav-link-text{white-space:normal;font-size:14px}
 }
 `;
   fs.writeFileSync(path.join(buildDir, "css", "custom.css"), css);
