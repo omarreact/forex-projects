@@ -6,7 +6,7 @@
 - **Master Copy:** [`./content/pages/`](./content/pages/) (YAML front matter + verbatim body; do not edit `_combined/`)
 - **Generated Combined Copy:** [`./content/_combined/greylabelforex.org.md`](./content/_combined/greylabelforex.org.md)
 - **Content Index:** [`./content/00-INDEX.md`](./content/00-INDEX.md)
-- **Page Map:** [`./mapping/page-map.csv`](./mapping/page-map.csv) (all rows `proposed`)
+- **Page Map:** [`./mapping/page-map.csv`](./mapping/page-map.csv) (all rows `approved`, 2026-12-20)
 
 ## Page Count Gap
 
@@ -33,7 +33,7 @@ Sinora exported with **7 failed resources** (online Google Fonts URLs kept as re
 
 ## Open Issues
 
-- Template pairing (`sinora`, moved from `greylabelbroker-com/`) is approved; every row in `mapping/page-map.csv` is still marked `proposed`.
+- Template pairing (`sinora`, moved from `greylabelbroker-com/`) is approved; every row in `mapping/page-map.csv` is `approved` (2026-12-20).
 - Page 40 (`40_forex_website_design.md`) missing paragraph was restored verbatim in Pass 3 (logged in `../../CHANGELOG-BODY.md`).
 - Legal pages 55–57 verified to have no template disclaimer note in `greylabelforex.org.docx.html`.
 - Populate [`./content/keywords-needed.csv`](./content/keywords-needed.csv) and run `python ../../scripts/apply-keywords.py`.

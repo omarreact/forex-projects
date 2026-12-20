@@ -6,7 +6,7 @@
 - **Content Index:** [`./content/00-INDEX.md`](./content/00-INDEX.md)
 - **Company Formation Keywords:** [`./content/01-company-formation-pages.md`](./content/01-company-formation-pages.md) (3 jurisdictions × 7 primary + 7 secondary keywords)
 - **Missing Copy Tracker:** [`./content/MISSING-COPY.md`](./content/MISSING-COPY.md) (24 Google Docs total)
-- **Page Map:** [`./mapping/page-map.csv`](./mapping/page-map.csv) (all rows `proposed`)
+- **Page Map:** [`./mapping/page-map.csv`](./mapping/page-map.csv) (all rows `approved`, 2026-12-20)
 
 ## Page Count Gap
 
@@ -17,5 +17,5 @@
 ## Open Issues
 
 - **No body copy exists locally.** Google Docs were NOT fetched.
-- Template pairing (`fundoro`) is approved; every row in `mapping/page-map.csv` is still marked `proposed`.
+- Template pairing (`fundoro`) is approved; every row in `mapping/page-map.csv` is `approved` (2026-12-20).
 - Typo fixes applied to source spreadsheet labels (`Company Formaton` → `Company Formation`, `Dedicate Server for MT4` → `Dedicated Server for MT4`, `Our Soluton` → `Our Solution`, capitalization of `comoros`/`mauritius`) are listed in `../../REPORT.md`.

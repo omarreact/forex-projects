@@ -93,7 +93,7 @@ This report documents the current verified state of `forex-projects/` after Pass
 ## 6. Still Pending Your Input
 
 - **Items classified `other` in table investigation:** **None (`0`)**.
-- **Mapping approval:** All rows in the 4 `mapping/page-map.csv` files remain `proposed`.
+- **Mapping approval:** Done. All rows in the 4 `mapping/page-map.csv` files are `approved` (2026-12-20, `status` column).
 - **Content writer / Doc exports:**
   - Fill [`sites/greylabelforex-org/content/keywords-needed.csv`](./sites/greylabelforex-org/content/keywords-needed.csv) and run `python scripts/apply-keywords.py` (and confirm inferred `level` values).
   - Export copy from the Google Docs listed in [`sites/forexbrokertech-net/content/MISSING-COPY.md`](./sites/forexbrokertech-net/content/MISSING-COPY.md) (confirm the `rowspan="58"` master doc holds all 58 pages) and [`sites/forexbrokertechnology-com/content/MISSING-COPY.md`](./sites/forexbrokertechnology-com/content/MISSING-COPY.md).

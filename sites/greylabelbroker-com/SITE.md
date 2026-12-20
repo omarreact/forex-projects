@@ -6,7 +6,7 @@
 - **Master Copy:** [`./content/pages/`](./content/pages/) (YAML front matter + verbatim body; do not edit `_combined/`)
 - **Generated Combined Copy:** [`./content/_combined/greylabelbroker.com.md`](./content/_combined/greylabelbroker.com.md)
 - **Content Index:** [`./content/00-INDEX.md`](./content/00-INDEX.md)
-- **Page Map:** [`./mapping/page-map.csv`](./mapping/page-map.csv) (all rows `proposed`)
+- **Page Map:** [`./mapping/page-map.csv`](./mapping/page-map.csv) (all rows `approved`, 2026-12-20)
 
 ## Page Count Gap
 
@@ -16,7 +16,7 @@
 
 ## Open Issues
 
-- Template pairing (`kovra-site`) is approved; every row in `mapping/page-map.csv` is still marked `proposed`.
+- Template pairing (`kovra-site`) is approved; every row in `mapping/page-map.csv` is `approved` (2026-12-20).
 - No dedicated `faq.html`, `privacy-policy.html`, `terms.html`, `risk-disclosure.html`, or `sitemap.html` exists in `kovra-site`.
 - Pass 3 body fixes applied (logged in `../../CHANGELOG-BODY.md`): removed verified true-duplicate flattened table-cell blocks on 27 pages (preserving all pipe tables and trailing prose) and restored legal template disclaimer notes on Pages 55–57.
 - Source Page 25 URL was fixed from `TradeRoom` to `https://www.greylabelbroker.com/forex-crm/` (logged in `../../REPORT.md`).
