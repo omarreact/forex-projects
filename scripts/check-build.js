@@ -169,7 +169,8 @@ function main() {
     const out = urlToFile(buildDir, page.url);
     if (!fs.existsSync(out)) continue;
     const html = fs.readFileSync(out, "utf8");
-    const main = (html.match(/<main[\s\S]*?<\/main>/i) || [""])[0];
+    // Hero buttons are links to other pages, not page copy.
+    const main = (html.match(/<main[\s\S]*?<\/main>/i) || [""])[0].replace(/<div class="hero-actions">[\s\S]*?<\/div><\/section>/i, "</section>");
     const visibleWords = words(main);
     const sourceWords = words(page.body);
     const base = Math.max(sourceWords.length, 1);

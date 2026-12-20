@@ -24,6 +24,41 @@ const SITES = {
     domain: "greylabelforex.org",
     origin: "https://www.greylabelforex.org",
   },
+  "forexbrokertech-net": {
+    template: path.join(ROOT, "sites", "forexbrokertech-net", "template", "introx1"),
+    family: "introx",
+    domain: "forexbrokertech.net",
+    origin: "https://www.forexbrokertech.net",
+    blogSection: "22-blog-topics",
+    blogIndex: "/blog/",
+    nav: [
+      { label: "About", sections: ["02-about-us"] },
+      { label: "White Label", sections: ["03-forex-white-label"] },
+      { label: "Grey Label", sections: ["04-forex-grey-label"] },
+      { label: "Admin License", sections: ["05-mt-admin-license"] },
+      { label: "Turnkey", sections: ["06-forex-broker-turnkey"] },
+      { label: "Liquidity", sections: ["07-forex-liquidity"] },
+      { label: "CRM", sections: ["08-forex-crm"] },
+      {
+        label: "More",
+        hubless: true,
+        sections: ["09-trading-platforms", "10-forex-company-license", "11-branding-marketing", "12-tools-for-brokers", "13-blog", "14-pricing", "16-faq", "17-contact"],
+      },
+    ],
+  },
+  "forexbrokertechnology-com": {
+    template: path.join(ROOT, "sites", "forexbrokertechnology-com", "template", "fundoro"),
+    family: "fundoro",
+    domain: "forexbrokertechnology.com",
+    origin: "https://www.forexbrokertechnology.com",
+    nav: [
+      { label: "Company", sections: ["01-main"] },
+      { label: "Integrations", sections: ["02-integrations"] },
+      { label: "Services", sections: ["03-services"] },
+      { label: "Solutions", sections: ["04-our-solution"] },
+      { label: "Jurisdictions", hubless: true, sections: ["05-company-formation"] },
+    ],
+  },
 };
 
 const SKIP_COPY = new Set([
@@ -396,6 +431,13 @@ function renderSectionBody(section, family, layout, isFaq) {
   return sectionHtml(section, family, false);
 }
 
+function blogListHtml(posts) {
+  const cards = posts
+    .map((p) => `<a href="${p.href}" class="features-card post-card"><h3 class="feature-title">${esc(p.navLabel)}</h3><div class="feature-description"><p>${esc(firstSentence(p.body))}</p></div></a>`)
+    .join("");
+  return `<section class="section content-band band-tint blog-list-band"><div class="container"><div class="grid-3 content-cards">${cards}</div></div></section>`;
+}
+
 function renderContent(parsed, family, layout, isFaq, page, pages, quote) {
   const heroClass = heroClassFor(family, layout);
   const h1Class = h1ClassFor(family, layout);
@@ -475,8 +517,8 @@ function headerPages(pages, sections) {
   return pages.filter((p) => sections.includes(p.section) && p.href !== "/" && p.href !== "/get-quote/");
 }
 
-function buildNav(pages, family) {
-  const groups = NAV_GROUPS.map((def) => {
+function buildNav(pages, family, navGroups) {
+  const groups = (navGroups || NAV_GROUPS).map((def) => {
     const list = headerPages(pages, def.sections);
     const hub = list.find((p) => String(p.level).toLowerCase() === "main") || list[0];
     return { hub, list, label: def.label, hubless: !!def.hubless };
@@ -511,9 +553,10 @@ function buildNav(pages, family) {
     .join("");
 }
 
-function buildFooter(pages, family, domain) {
+function buildFooter(pages, family, domain, skipSection) {
   const groups = new Map();
   for (const p of pages) {
+    if (skipSection && p.section === skipSection) continue;
     if (!groups.has(p.section)) groups.set(p.section, []);
     groups.get(p.section).push(p);
   }
@@ -661,7 +704,7 @@ function shellPage(opts) {
       : `<div class="navbar w-nav" data-collapse="medium" data-animation="default" data-duration="400" role="banner"><div class="container w-container"><div class="navbar-wrapper"><div class="navbar-block"><a href="/" class="brand-logo-wrap w-nav-brand text-logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">${esc(domain)}</span></a><nav role="navigation" class="navigation w-nav-menu"><ul role="list" class="nav-list">${navHtml}</ul></nav><div class="nav-actions">${quoteBtn}</div><button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span class="hamburger-line is-top"></span><span class="hamburger-line is-middle"></span><span class="hamburger-line is-bottom"></span></button></div></div></div></div>`;
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   const bodyScripts = scripts.map((tag) => rootAsset(tag, renameMap)).join("\n");
-  const fontLink = family === "sinora" ? `<link rel="stylesheet" href="/css/google-fonts.css">\n` : "";
+  const fontLink = family !== "kovra" ? `<link rel="stylesheet" href="/css/google-fonts.css">\n` : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -690,6 +733,72 @@ ${SITE_SCRIPT}
 `;
 }
 
+// Per-template look: fonts, hero gradient, tinted band and table header, built from each template's own CSS variables.
+const NEW_FAMILY_BUTTONS = (accent, fontVar) => `body,body *{font-family:${fontVar}}
+.nav-list{flex-direction:row;list-style:none;padding-left:0;margin:0}
+.nav-list-item{list-style:none;display:block}
+.navigation,.brand-logo-wrap{float:none}
+.navigation{flex:1 1 auto;display:flex;justify-content:center}
+.brand-logo-wrap{flex-direction:row;width:auto!important;min-width:0;padding:0!important;border:0!important;min-height:0}
+div.navbar-block{flex-wrap:nowrap}
+.navbar .nav-menu-button span{width:1.5rem!important;min-width:1.5rem;flex:0 0 2px}
+.navbar a,.footer a,.breadcrumb a,.hero-btn,.primary-button,.post-card{text-decoration:none}
+.page-content p,.page-content li,.page-content td{color:#2b2b2b}
+section[class*="-hero"] h1,section[class*="-hero"] .section-heading{color:#fff!important}
+.features-card{display:flex;flex-direction:column;justify-content:flex-start;gap:.45rem}
+.content-cards h3,.post-card h3{font-size:1.1rem!important;line-height:1.35!important;letter-spacing:0}
+.primary-button{display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1.35rem;border-radius:999px;background:${accent};color:#fff;text-decoration:none;font-weight:600;line-height:1.2}
+.primary-button:hover{opacity:.9}
+.primary-button .primary-button-text{color:inherit}
+.hero-actions .primary-button,.cta-card .primary-button{background:#fff;color:#111}
+.navbar .nav-quote{padding:.55rem 1rem;font-size:13px}
+.container{width:min(1120px,92%);margin-left:auto;margin-right:auto;max-width:none}
+.footer{background:#111;color:#ddd;padding:3rem 0 2rem}
+.footer a,.footer .text-logo{color:#fff!important;text-decoration:none}
+.footer-col-title{font-weight:700;color:#fff;margin-bottom:.4rem}
+.footer-bottom{margin-top:2rem;font-size:13px;opacity:.75}
+.footer-top{display:grid;gap:1.5rem}
+.page-content h2.section-heading{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.2;font-weight:600}
+.page-content h3{font-size:1.15rem;line-height:1.35;font-weight:600}
+.heading-h1,.home-hero-heading,.features-hero-heading,.about-hero-heading,.contact-hero-heading,.section-hero h1,.page-header h1,section[class*="-hero"] h1{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.1;font-weight:600}
+`;
+const FAMILY_THEME = {
+  kovra: {
+    fonts: `body,button,input,textarea{font-family:var(--_typography---font-body)}
+h1,h2,h3,h4,.heading-h1,.section-heading,.nav-link,.text-logo{font-family:var(--_typography---font-display)}
+`,
+    gradient: "linear-gradient(160deg, var(--_colors---night-950) 0%, var(--_colors---night-800) 55%, var(--_colors---ink-900) 100%)",
+    tint: "var(--_colors---paper-50)",
+    tableHead: "var(--_colors---night-950)",
+  },
+  sinora: {
+    fonts: `body,button,input,textarea{font-family:var(--_font-family---primary-font)}
+h1,h2,h3,h4,.home-hero-heading,.section-heading,.nav-link-text,.text-logo{font-family:var(--_font-family---secondary-font)}
+`,
+    gradient: "linear-gradient(160deg, var(--text-dark) 0%, var(--psychedelic-blue) 100%)",
+    tint: "color-mix(in srgb, var(--brand-light) 28%, white)",
+    tableHead: "var(--text-dark)",
+  },
+  introx: {
+    fonts: `body,button,input,textarea,h1,h2,h3,h4,.section-heading,.nav-link-text,.text-logo{font-family:var(--fonts-family--primary-font)}
+body{color:var(--_color---black);background:#fff}
+`,
+    gradient: "linear-gradient(160deg, var(--_color---black) 0%, #2c2c2c 60%, var(--_color---dark-grey) 100%)",
+    tint: "#f4f4f4",
+    tableHead: "var(--_color---black)",
+    extra: NEW_FAMILY_BUTTONS("var(--_color---black)", "var(--fonts-family--primary-font)"),
+  },
+  fundoro: {
+    fonts: `body,button,input,textarea,h1,h2,h3,h4,.section-heading,.nav-link-text,.text-logo{font-family:var(--font-family--primary)}
+body{color:var(--color--neutral-04);background:#fff}
+`,
+    gradient: "linear-gradient(150deg, var(--color--neutral-04) 0%, #14306b 55%, var(--color--color-01) 100%)",
+    tint: "var(--color--bg)",
+    tableHead: "var(--color--neutral-04)",
+    extra: NEW_FAMILY_BUTTONS("var(--color--color-01)", "var(--font-family--primary)"),
+  },
+};
+
 function writeCustomCss(buildDir, family) {
   const fontFaces =
     family === "sinora"
@@ -702,18 +811,9 @@ function writeCustomCss(buildDir, family) {
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-tight-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 `
       : "";
-  const fonts =
-    family === "kovra"
-      ? `body,button,input,textarea{font-family:var(--_typography---font-body)}
-h1,h2,h3,h4,.heading-h1,.section-heading,.nav-link,.text-logo{font-family:var(--_typography---font-display)}
-`
-      : `body,button,input,textarea{font-family:var(--_font-family---primary-font)}
-h1,h2,h3,h4,.home-hero-heading,.section-heading,.nav-link-text,.text-logo{font-family:var(--_font-family---secondary-font)}
-`;
-  const gradient =
-    family === "kovra"
-      ? "linear-gradient(160deg, var(--_colors---night-950) 0%, var(--_colors---night-800) 55%, var(--_colors---ink-900) 100%)"
-      : "linear-gradient(160deg, var(--text-dark) 0%, var(--psychedelic-blue) 100%)";
+  const theme = FAMILY_THEME[family];
+  const fonts = theme.fonts;
+  const gradient = theme.gradient;
   const css = `${fontFaces}/* Extra styles for generated content that the template has no class for. */
 ${fonts}
 .text-logo{font-weight:700;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
@@ -755,14 +855,14 @@ ${fonts}
 .page-content p,.page-content li{margin:0 0 .75rem}
 .content-band{padding-top:3rem;padding-bottom:3rem}
 .band-light{background:#fff}
-.band-tint{background:${family === "kovra" ? "var(--_colors---paper-50)" : "color-mix(in srgb, var(--brand-light) 28%, white)"}}
+.band-tint{background:${theme.tint}}
 .content-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
 .platform-card,.features-card,.plan-card,.pricing-card{background:#fff!important;color:#111!important;border:1px solid rgba(0,0,0,.08);border-radius:1rem;padding:1.1rem 1.15rem;height:auto;min-height:0!important;visibility:visible!important;opacity:1!important}
 .platform-card *,.features-card *,.plan-card *,.pricing-card *{color:#1b1b1b!important;visibility:visible!important;opacity:1!important}
 .table-wrap{overflow:auto;margin:1rem 0}
 .content-table{width:100%;border-collapse:collapse}
 .content-table th,.content-table td{border:1px solid rgba(0,0,0,.12);padding:.65rem .75rem;text-align:left;vertical-align:top}
-.content-table th{background:${family === "kovra" ? "var(--_colors---night-950)" : "var(--text-dark)"};color:#fff}
+.content-table th{background:${theme.tableHead};color:#fff}
 .content-table tr:nth-child(even) td{background:rgba(0,0,0,.03)}
 .faq-question{cursor:pointer}
 .faq-item.is-open .faq-answer,.faq-answer.is-open{height:auto;overflow:visible}
@@ -795,6 +895,9 @@ ${fonts}
 .content-cards{align-items:stretch;grid-auto-rows:1fr}
 .content-cards>*{height:100%;display:flex;flex-direction:column}
 .intro-rest-band{padding-top:2rem;padding-bottom:1rem}
+.post-card{text-decoration:none;display:flex;flex-direction:column}
+.post-card:hover{box-shadow:0 10px 24px rgba(0,0,0,.08)}
+${theme.extra || ""}
 @media (max-width:1200px){.navbar .nav-link,.navbar .nav-link-text{font-size:12px}.nav-menu,.nav-list{gap:.2rem .4rem}}
 @media (max-width:479px){div.navbar{column-gap:.5rem}.navbar .text-logo .logo-text{font-size:.95rem}.navbar .text-logo{gap:.4rem}.navbar .nav-quote{padding:.45rem .75rem;font-size:12px}.navbar>button.nav-menu-button{margin-left:.35rem}}
 @media (max-width: 1199px){
@@ -860,7 +963,7 @@ function main() {
   const site = process.argv[2];
   const cfg = SITES[site];
   if (!cfg) {
-    console.error("Unknown site. Use greylabelbroker-com or greylabelforex-org.");
+    console.error("Unknown site. Use one of: " + Object.keys(SITES).join(", "));
     process.exit(1);
   }
   const siteDir = path.join(ROOT, "sites", site);
@@ -882,8 +985,9 @@ function main() {
     byOrder.set(order, file);
   }
 
-  const pages = mapRows.map((row) => {
-    const order = row.content_page.split(" - ")[0];
+  const pages = mapRows.map((row, index) => {
+    const prefix = row.content_page.split(" - ")[0];
+    const order = /^\d+$/.test(prefix) ? prefix : String(index + 1).padStart(2, "0");
     const file = byOrder.get(order);
     if (!file) throw new Error("Missing markdown for " + row.content_page);
     const raw = fs.readFileSync(file, "utf8");
@@ -904,11 +1008,13 @@ function main() {
     };
   });
 
-  if (pages.length !== 58) throw new Error("Expected 58 pages, found " + pages.length);
+  if (pages.length !== mapRows.length || mdFiles.length !== mapRows.length) {
+    throw new Error(`Expected ${mapRows.length} pages, found ${pages.length} mapped and ${mdFiles.length} markdown files`);
+  }
 
-  const navHtml = buildNav(pages, cfg.family);
+  const navHtml = buildNav(pages, cfg.family, cfg.nav);
   const quote = pages.find((p) => p.href === "/get-quote/");
-  const footerHtml = buildFooter(pages, cfg.family, cfg.domain);
+  const footerHtml = buildFooter(pages, cfg.family, cfg.domain, cfg.blogSection);
   const layoutCache = new Map();
 
   for (const page of pages) {
@@ -920,7 +1026,10 @@ function main() {
     const assets = extractHeadAssets(layoutHtml);
     const parsed = parseBody(page.body);
     const isFaq = /faq/i.test(page.row.content_page) || page.href.includes("/faq/");
-    const contentHtml = renderContent(parsed, cfg.family, page.layout, isFaq, page, pages, quote);
+    let contentHtml = renderContent(parsed, cfg.family, page.layout, isFaq, page, pages, quote);
+    if (cfg.blogSection && page.href === cfg.blogIndex) {
+      contentHtml = contentHtml.replace("</main>", "</main>" + blogListHtml(pages.filter((p) => p.section === cfg.blogSection)));
+    }
     const title = String(page.data.title || parsed.h1);
     const description = firstSentence(page.body);
     const html = shellPage({

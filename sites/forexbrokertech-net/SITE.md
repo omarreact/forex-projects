@@ -2,7 +2,7 @@
 
 - **Domain:** `forexbrokertech.net`
 - **Template:** `introx1` ([`./template/introx1/`](./template/introx1/))
-- **Copy Status:** `structure only - copy lives in Google Docs`
+- **Copy Status:** `pulled from Google Docs 2026-12-20` - 73 page files in [`./content/pages/`](./content/pages/) (58 pages from the master Doc + 15 blog posts), body text word for word; only the `H1:`/`H2:`/`H3:` labels became markdown headings
 - **Content Index:** [`./content/00-INDEX.md`](./content/00-INDEX.md)
 - **Missing Copy Tracker:** [`./content/MISSING-COPY.md`](./content/MISSING-COPY.md) (`1` master Google Doc cell with `rowspan="58"` covering all 58 site pages + `15` separate blog topic Google Docs = `16` distinct Doc links)
 - **Structured Table:** [`./content/01-page-structure.csv`](./content/01-page-structure.csv)
@@ -17,7 +17,9 @@
 
 ## Open Issues
 
-- **No body copy exists locally.** Google Docs were NOT fetched.
-- In `forexbrokertech.net.html`, the Home row's Doc Link cell uses `rowspan="58"`, meaning that single link covers all 58 main/sub pages (likely one master document; the URL ends in a Home heading anchor). Verify that all 58 pages exist inside that doc when exporting.
+- Copy pulled from Google Docs on 2026-12-20. `level` and `keywords` come from `01-page-structure.csv`; blog keywords from `02-blog-topics.md`.
+- Blog post URLs were not in the sources; they are `/blog/<title-slug>/`. The blog index page lists all 15 posts.
+- Built with the `introx` family in `scripts/build-site.js` (template CSS, JS and fonts; generated header, footer and sections). Live on Vercel as project `forexbrokertech-net`.
+- The master Doc held all 58 pages; every page URL in it matched the page map.
 - Template pairing (`introx1`) is approved; every row in `mapping/page-map.csv` is `approved` (2026-12-20).
 - Demo blog/integration content in `introx1` is AI-logistics/CMS themed and must be replaced.

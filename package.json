@@ -5,7 +5,11 @@
     "build:greylabelbroker-com": "node scripts/build-site.js greylabelbroker-com",
     "build:greylabelforex-org": "node scripts/build-site.js greylabelforex-org",
     "check:greylabelbroker-com": "node scripts/check-build.js greylabelbroker-com",
-    "check:greylabelforex-org": "node scripts/check-build.js greylabelforex-org"
+    "check:greylabelforex-org": "node scripts/check-build.js greylabelforex-org",
+    "build:forexbrokertech-net": "node scripts/build-site.js forexbrokertech-net",
+    "check:forexbrokertech-net": "node scripts/check-build.js forexbrokertech-net",
+    "build:forexbrokertechnology-com": "node scripts/build-site.js forexbrokertechnology-com",
+    "check:forexbrokertechnology-com": "node scripts/check-build.js forexbrokertechnology-com"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
