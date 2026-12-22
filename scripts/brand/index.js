@@ -66,6 +66,8 @@ function load(site, cfg) {
     const lib = path.join(ROOT, "shared", "photos");
     fs.mkdirSync(path.join(out, "photos"), { recursive: true });
     for (const f of fs.readdirSync(lib)) if (f.endsWith(".webp")) fs.copyFileSync(path.join(lib, f), path.join(out, "photos", f));
+    // Interactive banner layer (shared by every site that has a hero video).
+    if (hasVideo) fs.copyFileSync(path.join(__dirname, "hero-motion.js"), path.join(out, "hero-motion.js"));
     const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);
     fs.writeFileSync(path.join(artDir, "hero.svg"), heroSvg);
     VISUAL_ORDER.forEach((name, i) => fs.writeFileSync(path.join(artDir, `v${i}.svg`), art[name]({ ...p, motion: false })));
@@ -187,11 +189,24 @@ function load(site, cfg) {
   }
 
   // Looping background video behind the home banner (sites with brand/hero-video.mp4).
-  const hasVideo = fs.existsSync(path.join(brandDir, "hero-video.mp4"));
+  // Looping background video behind the home banner, with an interactive canvas
+  // layer on top (scripts/brand/hero-motion.js). Sites opt in by having
+  // brand/hero-video.mp4 and brand/hero-motion.json (made by render-hero-video.py).
+  const hasVideo = fs.existsSync(path.join(brandDir, "hero-video.mp4")) && fs.existsSync(path.join(brandDir, "hero-motion.json"));
   function heroVideo(html) {
     if (!hasVideo) return html;
-    return html.replace(/<section class="([^"]*tpl-home-hero[^"]*)">/, (m, cls) =>
-      `<section class="${cls} bf-video-hero"><!--d--><div class="bf-hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="/brand/hero-video-poster.webp" disablepictureinpicture disableremoteplayback><source src="/brand/hero-video.mp4" type="video/mp4"></video></div><!--/d-->`);
+    const motion = fs.readFileSync(path.join(brandDir, "hero-motion.json"), "utf8").replace(/</g, "\\u003c");
+    const sources = JSON.stringify({
+      desktop: ["/brand/hero-video.webm", "/brand/hero-video.mp4"],
+      mobile: ["/brand/hero-video-m.webm", "/brand/hero-video-m.mp4"],
+    }).replace(/"/g, "&quot;");
+    let done = false;
+    html = html.replace(/<section class="([^"]*tpl-home-hero[^"]*)">/, (m, cls) => {
+      done = true;
+      return `<section class="${cls} bf-video-hero"><!--d--><div class="bf-hero-video" aria-hidden="true" data-sources="${sources}"><div class="bf-hv-stage"><video autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video><canvas class="bf-hv-canvas"></canvas></div><div class="bf-hv-shade"></div></div><!--/d-->`;
+    });
+    if (!done) return html;
+    return html.replace("</body>", `<script type="application/json" id="bf-motion-data">${motion}</script>\n<script src="/brand/hero-motion.js" defer></script>\n</body>`);
   }
 
   function postProcess(html) {
@@ -258,11 +273,19 @@ footer .bf-soft,.footer .bf-soft,.footer-section .bf-soft{color:#B8C0CC}
 .bf-legal a:hover{text-decoration:underline}
 @media (max-width:640px){.bf-grid{grid-template-columns:1fr}.bf-form-section{padding:2.5rem 1rem}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.bf-video-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bf-video-bg,#0A1628)}
-.bf-hero-video{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.bf-hero-video video{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
-.bf-hero-video:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,25,.82) 0%,rgba(5,10,25,.55) 45%,rgba(5,10,25,.05) 75%)}
-@media (max-width:991px){.bf-hero-video:after{background:linear-gradient(180deg,rgba(5,10,25,.78) 0%,rgba(5,10,25,.6) 60%,rgba(5,10,25,.35) 100%)}}
+${hasVideo ? `.bf-video-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bf-video-bg,#071426)}
+.bf-hero-video{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bf-video-bg,#071426) url(/brand/hero-video-poster.webp) 70% 50%/cover no-repeat}
+.bf-hv-stage{position:absolute;inset:-3%;will-change:transform;transform-style:preserve-3d}
+.bf-hero-video video,.bf-hv-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bf-hero-video video{object-fit:cover;object-position:70% 50%;opacity:0;transition:opacity .8s ease}
+.bf-hero-video.is-playing video{opacity:1}
+.bf-hv-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,8,20,.84) 0%,rgba(3,8,20,.58) 44%,rgba(3,8,20,0) 72%),linear-gradient(0deg,rgba(3,8,20,.35) 0%,rgba(3,8,20,0) 22%)}
+@media (max-width:900px){.bf-hero-video{background-image:url(/brand/hero-video-poster-m.webp);background-position:50% 100%}.bf-hero-video video{object-position:50% 100%}
+.bf-hv-shade{background:linear-gradient(180deg,rgba(3,8,20,.84) 0%,rgba(3,8,20,.66) 48%,rgba(3,8,20,.18) 78%,rgba(3,8,20,.30) 100%)}}
+.bf-video-hero h1,.bf-video-hero .heading-h1,.bf-video-hero .hero-heading{text-shadow:0 2px 28px rgba(0,0,0,.45)}
+.bf-video-hero{--bf-video-bg:${b.key === "glf" ? "#080D24" : "#071426"};--bf-cta-glow:${b.key === "glf" ? "rgba(40,107,255,.55)" : "rgba(47,98,217,.55)"}}
+.bf-video-hero a.button-primary:not(.tpl-btn-light),.bf-video-hero a.secondary-button:not(.tpl-btn-light){box-shadow:0 12px 36px var(--bf-cta-glow)}
+.bf-video-hero a.tpl-btn-light{box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .bf-video-hero h1,.bf-video-hero .heading-h1,.bf-video-hero p,.bf-video-hero .hero-text,.bf-video-hero .section-short-title,.bf-video-hero .mono-label{color:#fff!important}
 .bf-video-hero p,.bf-video-hero .hero-text{color:rgba(255,255,255,.86)!important}
 .tpl-home-hero.bf-video-hero .hero-heading,.tpl-home-hero.bf-video-hero .section-short-title,.tpl-home-hero.bf-video-hero h1{color:#fff!important}
@@ -274,7 +297,7 @@ footer .bf-soft,.footer .bf-soft,.footer-section .bf-soft{color:#B8C0CC}
 .bf-video-hero .bf-hero-photo{padding:0;display:flex;justify-content:center}
 .bf-video-hero .bf-hero-card{position:relative;left:auto;bottom:auto;width:78%;max-width:470px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
 @media (max-width:767px){.bf-video-hero .bf-hero-card{width:100%}}
-:root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
+` : ""}:root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
 ${b.css}`;
 
   const script = `<script>
