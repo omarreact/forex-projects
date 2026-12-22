@@ -8,8 +8,8 @@ Organized workspace built without modifying or deleting anything in the parent f
 |---|---|---|---|---|---|
 | [`greylabelbroker-com`](./sites/greylabelbroker-com/SITE.md) | `greylabelbroker.com` | [`kovra-site`](./sites/greylabelbroker-com/template/kovra-site/index.html) *(approved)* | Complete (`58` full pages, `39,941` body words in [`pages/`](./sites/greylabelbroker-com/content/pages/)) | `58` content vs `33` template (`+25` content) | [`page-map.csv`](./sites/greylabelbroker-com/mapping/page-map.csv) rows `approved` (2026-12-20); Pass 3 body fixes complete (`0` pages `>1%` diff vs source HTML, max `0.39%`) |
 | [`greylabelforex-org`](./sites/greylabelforex-org/SITE.md) | `greylabelforex.org` | [`sinora`](./sites/greylabelforex-org/template/sinora/index.html) *(approved)* | Complete (`58` full pages, `35,772` body words in [`pages/`](./sites/greylabelforex-org/content/pages/)) | `58` content vs `18` template (`+40` content) | [`page-map.csv`](./sites/greylabelforex-org/mapping/page-map.csv) rows `approved` (2026-12-20); keywords filled for all `58` pages via [`keywords-needed.csv`](./sites/greylabelforex-org/content/keywords-needed.csv) (2026-12-20); `7` Google Fonts remain remote (self-host at build time); Pass 3 Page 40 restored (`0` pages `>1%` diff, max `0.43%`) |
-| [`forexbrokertech-net`](./sites/forexbrokertech-net/SITE.md) | `forexbrokertech.net` | [`introx1`](./sites/forexbrokertech-net/template/introx1/index.html) *(approved)* | Pulled from Google Docs 2026-12-20 (`73` pages: `58` + `15` blog posts, `21,805` body words in [`pages/`](./sites/forexbrokertech-net/content/pages/)) | `58` site pages + `15` blog topics vs `31` template (`+27` site / `+42` incl. blogs) | Home Doc Link uses `rowspan="58"` covering all 58 pages (plus `15` separate blog Docs); no local body copy yet; [`page-map.csv`](./sites/forexbrokertech-net/mapping/page-map.csv) rows `approved` (2026-12-20); demo template content is AI-logistics themed |
-| [`forexbrokertechnology-com`](./sites/forexbrokertechnology-com/SITE.md) | `forexbrokertechnology.com` | [`fundoro`](./sites/forexbrokertechnology-com/template/fundoro/index.html) *(approved)* | Pulled from Google Docs 2026-12-20 (`24` pages, `18,570` body words in [`pages/`](./sites/forexbrokertechnology-com/content/pages/); draft-only lines in [`EXCLUDED-DRAFT-COPY.md`](./sites/forexbrokertechnology-com/content/EXCLUDED-DRAFT-COPY.md)) | `24` Google Doc pages vs `48` template (`-24` content / `24` extra template) | No local body copy yet; [`page-map.csv`](./sites/forexbrokertechnology-com/mapping/page-map.csv) rows `approved` (2026-12-20); `24` unused/variant template pages |
+| [`forexbrokertech-net`](./sites/forexbrokertech-net/SITE.md) | `forexbrokertech.net` | [`introx1`](./sites/forexbrokertech-net/template/introx1/index.html) *(approved)* | Pulled from Google Docs 2026-12-20 (`73` pages: `58` + `15` blog posts, `21,805` body words in [`pages/`](./sites/forexbrokertech-net/content/pages/)) | `58` site pages + `15` blog topics vs `31` template (`+27` site / `+42` incl. blogs) | Home Doc Link uses `rowspan="58"` covering all 58 pages (plus `15` separate blog Docs); [`page-map.csv`](./sites/forexbrokertech-net/mapping/page-map.csv) rows `approved` (2026-12-20); demo template content is AI-logistics themed |
+| [`forexbrokertechnology-com`](./sites/forexbrokertechnology-com/SITE.md) | `forexbrokertechnology.com` | [`fundoro`](./sites/forexbrokertechnology-com/template/fundoro/index.html) *(approved)* | Pulled from Google Docs 2026-12-20 (`24` pages, `18,570` body words in [`pages/`](./sites/forexbrokertechnology-com/content/pages/); draft-only lines in [`EXCLUDED-DRAFT-COPY.md`](./sites/forexbrokertechnology-com/content/EXCLUDED-DRAFT-COPY.md)) | `24` Google Doc pages vs `48` template (`-24` content / `24` extra template) | [`page-map.csv`](./sites/forexbrokertechnology-com/mapping/page-map.csv) rows `approved` (2026-12-20); `24` unused/variant template pages |
 
 ## Directory Tree
 
@@ -60,7 +60,10 @@ forex-projects/
   npm run build:forexbrokertech-net && npm run check:forexbrokertech-net
   npm run build:forexbrokertechnology-com && npm run check:forexbrokertechnology-com
   ```
-- Live sites (Vercel, built from `main`): <https://greylabelbroker-com.vercel.app>, <https://greylabelforex-org.vercel.app>, <https://forexbrokertech-net.vercel.app>, <https://forexbrokertechnology-com.vercel.app>
+- Live sites (Vercel, built from `main`): <https://glbroker.vercel.app>, <https://glforex.vercel.app>, <https://fxbtech.vercel.app>, <https://fbtechnology.vercel.app>
+- How a page is put together: `scripts/build-site.js` reads the Markdown in `content/pages/`, `scripts/layouts/<template>.js` places each section in a component of that Webflow template, and `scripts/brand/` adds the brand (colours, logo, photos, hero video).
+- `mapping/page-map.csv` has a `component` column: empty = normal page sections, `legal` = legal text page, `article` = blog article. Change it there to move a page to another layout.
+- `vercel.json` (root) sets the security headers for all four projects. A new outside service (analytics, chat, form) must be added to its `Content-Security-Policy`, or the browser will block it.
 
 - Rebuild generated combined files (`content/_combined/<domain>.md`, do not edit directly):
   ```bash
@@ -79,6 +82,8 @@ forex-projects/
 See [`REPORT.md`](./REPORT.md) for full verification numbers and [`CHANGELOG-BODY.md`](./CHANGELOG-BODY.md) for every Pass 3 body edit.
 
 ## WordPress themes
+
+> The zips in `downloads/` were made before the December 2026 rebrand. They still have the old look. Rebuild them with the commands below before using them.
 
 Each site also ships as a WordPress block theme, generated from the same build (same method as the Fexiva project):
 
