@@ -186,9 +186,18 @@ function load(site, cfg) {
     return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith(".woff2")).sort()[0] : "";
   }
 
+  // Looping background video behind the home banner (sites with brand/hero-video.mp4).
+  const hasVideo = fs.existsSync(path.join(brandDir, "hero-video.mp4"));
+  function heroVideo(html) {
+    if (!hasVideo) return html;
+    return html.replace(/<section class="([^"]*tpl-home-hero[^"]*)">/, (m, cls) =>
+      `<section class="${cls} bf-video-hero"><!--d--><div class="bf-hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="/brand/hero-video-poster.webp" disablepictureinpicture disableremoteplayback><source src="/brand/hero-video.mp4" type="video/mp4"></video></div><!--/d-->`);
+  }
+
   function postProcess(html) {
     for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);
     html = placePhotos(headerPhoto(html));
+    html = heroVideo(html);
     // Template favicons and web-clips give way to the brand set.
     html = html.replace(/<link\b[^>]*rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*href="\/images\/[^"]*"[^>]*>\n?/g, "");
     // Logo anchors in header and footer: keep the anchor and its classes, swap its content.
@@ -249,12 +258,29 @@ footer .bf-soft,.footer .bf-soft,.footer-section .bf-soft{color:#B8C0CC}
 .bf-legal a:hover{text-decoration:underline}
 @media (max-width:640px){.bf-grid{grid-template-columns:1fr}.bf-form-section{padding:2.5rem 1rem}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.bf-video-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bf-video-bg,#0A1628)}
+.bf-hero-video{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bf-hero-video video{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
+.bf-hero-video:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,25,.82) 0%,rgba(5,10,25,.55) 45%,rgba(5,10,25,.05) 75%)}
+@media (max-width:991px){.bf-hero-video:after{background:linear-gradient(180deg,rgba(5,10,25,.78) 0%,rgba(5,10,25,.6) 60%,rgba(5,10,25,.35) 100%)}}
+.bf-video-hero h1,.bf-video-hero .heading-h1,.bf-video-hero p,.bf-video-hero .hero-text,.bf-video-hero .section-short-title,.bf-video-hero .mono-label{color:#fff!important}
+.bf-video-hero p,.bf-video-hero .hero-text{color:rgba(255,255,255,.86)!important}
+.tpl-home-hero.bf-video-hero .hero-heading,.tpl-home-hero.bf-video-hero .section-short-title,.tpl-home-hero.bf-video-hero h1{color:#fff!important}
+.tpl-home-hero.bf-video-hero .home-hero-subheading,.tpl-home-hero.bf-video-hero .tpl-hero-lead{color:rgba(255,255,255,.86)!important}
+.bf-video-hero{border-radius:0}
+.bf-video-hero .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.bf-video-hero .section-title-icon{color:#FFB547}
+.bf-video-hero .bf-hero-photo .bf-hero-img{display:none}
+.bf-video-hero .bf-hero-photo{padding:0;display:flex;justify-content:center}
+.bf-video-hero .bf-hero-card{position:relative;left:auto;bottom:auto;width:78%;max-width:470px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
+@media (max-width:767px){.bf-video-hero .bf-hero-card{width:100%}}
 :root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
 ${b.css}`;
 
   const script = `<script>
 (function(){
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)document.querySelectorAll('.bf-hero-video video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});
 if(reduce)document.querySelectorAll('.bf-hero-inline svg').forEach(function(s){if(s.pauseAnimations)s.pauseAnimations();});
 document.querySelectorAll('form.bf-form').forEach(function(f){
 var status=f.querySelector('.bf-status'),btn=f.querySelector('.bf-submit');
