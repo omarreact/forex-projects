@@ -41,7 +41,7 @@ module.exports = function kovra() {
   const bars = () =>
     `<div class="mock-card stat-card tpl-bars" aria-hidden="true"><div class="chart-bars"><div class="chart-bar is-28"></div><div class="chart-bar is-44"></div><div class="chart-bar is-36"></div><div class="chart-bar is-58"></div><div class="chart-bar is-48"></div><div class="chart-bar is-accent"></div><div class="chart-bar is-64"></div></div></div>`;
   const visual = (n) =>
-    `<div class="feature-visual"><div class="feature-panel tpl-panel" style="background-image:url('/images/${IMG.aurora[n % IMG.aurora.length]}')"><div class="dot-grid"></div>${bars()}</div></div>`;
+    `<div class="feature-visual"><div class="feature-panel tpl-panel tpl-aurora-${n % IMG.aurora.length}"><div class="dot-grid"></div>${bars()}</div></div>`;
 
   const checkList = (items) =>
     `<div class="check-list tpl-checks">${items.map((i) => `<div class="check-item">${img(IMG.check, "icon-22", 16)}<div>${i}</div></div>`).join("")}</div>`;
@@ -173,7 +173,9 @@ module.exports = function kovra() {
         `<div class="container"><div class="footer-bottom"><div>© ${new Date().getFullYear()} ${esc(ctx.domain)}</div></div></div></footer>`;
     },
 
-    css: `
+    css:
+      IMG.aurora.map((a, k) => `.tpl-aurora-${k}{background-image:url("../images/${a}")}`).join("\n") +
+      `
 .tpl-navbar{max-width:calc(var(--_size---container) + 4rem);margin:0 auto;gap:1rem;z-index:100}
 .tpl-navbar .nav-logo{flex:0 0 auto;margin-right:1rem}
 .tpl-menu{column-gap:1.1rem}
@@ -204,7 +206,7 @@ module.exports = function kovra() {
 .tpl-home-hero .hero-content{text-align:center;align-items:center}
 .tpl-home-h1{max-width:60rem}
 .tpl-hero-lead{max-width:46rem}
-.tpl-aurora{display:flex!important;justify-content:center;align-items:flex-end;gap:1.5rem;background-image:url("/images/6aee9959a336ba32844ffd3e_aurora-hero.avif");background-size:cover;background-position:center;padding-bottom:0;overflow:hidden}
+.tpl-aurora{display:flex!important;justify-content:center;align-items:flex-end;gap:1.5rem;background-image:url("../images/6aee9959a336ba32844ffd3e_aurora-hero.avif");background-size:cover;background-position:center;padding-bottom:0;overflow:hidden}
 .tpl-bars{background:#ffffffeb;border-radius:18px;padding:22px 26px 0;margin-top:0;align-self:flex-end}
 .tpl-aurora .tpl-bars:nth-child(3){margin-bottom:2.5rem;border-radius:18px;padding-bottom:22px}
 .tpl-panel .tpl-bars{border-radius:18px;padding-bottom:22px;align-self:center}

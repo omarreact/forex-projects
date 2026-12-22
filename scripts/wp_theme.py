@@ -146,8 +146,9 @@ def main():
     home = load(os.path.join(BUILD, 'index.html'))
     wrapper = home.find('div', class_='page-wrapper')
     kids = [c for c in wrapper.children if isinstance(c, Tag)]
-    header = kids[0]; footer = wrapper.find('footer')
-    assert header.get('class') and 'navbar' in header['class'], 'expected .navbar first in .page-wrapper'
+    # every layout puts the shared header first and the shared footer last in .page-wrapper
+    header, footer = kids[0], kids[-1]
+    assert len(kids) >= 3 and (header.get('role') == 'banner' or header.find(attrs={'role': 'banner'}) is not None), 'expected the header first in .page-wrapper'
     open(os.path.join(OUT, 'parts', 'header.html'), 'w', encoding='utf-8').write(convert(header, ''))
     open(os.path.join(OUT, 'parts', 'footer.html'), 'w', encoding='utf-8').write(convert(footer, ''))
 
@@ -172,7 +173,7 @@ def main():
         soup = load(f)
         if head_links(soup) != hl: diff_heads += 1
         w = soup.find('div', class_='page-wrapper')
-        content = [c for c in w.children if isinstance(c, Tag) and c is not None and c.name not in ('footer',) and 'navbar' not in (c.get('class') or [])]
+        content = [c for c in w.children if isinstance(c, Tag)][1:-1]
         body = '\n\n'.join(x for x in (convert(c, d) for c in content) if x)
         nblocks += body.count('<!-- wp:greylabel/el')
         fn = '%02d-%s.html' % (i + 1, d.replace('/', '-') or 'home')
