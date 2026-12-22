@@ -33,7 +33,7 @@ const IMG = {
   ],
 };
 
-module.exports = function kovra() {
+module.exports = function kovra(tplDir, brand) {
   const img = (name, cls, w) => `<img src="/images/${name}" loading="lazy" alt="" class="${cls}"${w ? ` width="${w}" height="${w}"` : ""}>`;
   const eyebrow = (text, dark) => deco(`<div class="eyebrow${dark ? " is-dark" : ""}"><div class="eyebrow-dot"></div><div class="mono-label is-tracked">${esc(text)}</div></div>`);
   const button = (href, label, variant) =>
@@ -41,7 +41,9 @@ module.exports = function kovra() {
   const bars = () =>
     `<div class="mock-card stat-card tpl-bars" aria-hidden="true"><div class="chart-bars"><div class="chart-bar is-28"></div><div class="chart-bar is-44"></div><div class="chart-bar is-36"></div><div class="chart-bar is-58"></div><div class="chart-bar is-48"></div><div class="chart-bar is-accent"></div><div class="chart-bar is-64"></div></div></div>`;
   const visual = (n) =>
-    `<div class="feature-visual"><div class="feature-panel tpl-panel tpl-aurora-${n % IMG.aurora.length}"><div class="dot-grid"></div>${bars()}</div></div>`;
+    brand
+      ? `<div class="feature-visual">${brand.visual(n)}</div>`
+      : `<div class="feature-visual"><div class="feature-panel tpl-panel tpl-aurora-${n % IMG.aurora.length}"><div class="dot-grid"></div>${bars()}</div></div>`;
 
   const checkList = (items) =>
     `<div class="check-list tpl-checks">${items.map((i) => `<div class="check-item">${img(IMG.check, "icon-22", 16)}<div>${i}</div></div>`).join("")}</div>`;
@@ -103,7 +105,7 @@ module.exports = function kovra() {
         return `<section class="section-hero tpl-home-hero"><div class="hero-content">${eyebrow(ctx.domain)}<h1 class="heading-h1 tpl-home-h1">${esc(h1)}</h1>` +
           (lead ? `<p class="hero-text tpl-hero-lead">${lead}</p>` : "") +
           deco(`<div class="hero-buttons">${ctx.heroLinks.map((l, n) => button(l.href, l.label, n === 0 ? "" : "tpl-btn-light")).join("")}</div>`) +
-          `</div><div class="aurora-panel tpl-aurora"><div class="dot-grid"></div>${bars()}${bars()}${bars()}</div></section>`;
+          `</div>` + (brand ? deco(brand.heroArt()) : `<div class="aurora-panel tpl-aurora"><div class="dot-grid"></div>${bars()}${bars()}${bars()}</div>`) + `</section>`;
       }
       const crumb = deco(`<div class="breadcrumb"><div class="eyebrow-dot"></div><div class="mono-label is-tracked"><a href="/" class="breadcrumb-link">${esc(ctx.domain)}</a> / ${esc(ctx.parentLabel)}</div></div>`);
       return `<section class="page-header tpl-page-header"><div class="container"><div class="page-header-content">${crumb}<h1 class="heading-h1 is-page">${esc(h1)}</h1>` +

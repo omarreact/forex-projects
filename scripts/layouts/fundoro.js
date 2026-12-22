@@ -31,7 +31,7 @@ const IMG = {
   ctaLine: "6ac1f42aa9993b2e609a7ca8_Frame_2147258461_1_.webp",
 };
 
-module.exports = function fundoro() {
+module.exports = function fundoro(tplDir, brand) {
   const img = (name, cls) => `<img src="/images/${name}" loading="lazy" alt="" class="${cls}">`;
   const tag = (text, light) =>
     deco(`<div class="cta-tag${light ? "" : " tpl-tag"}">${img(light ? IMG.tagIconLight : IMG.tagIcon, "cta-tag-icon")}<p class="cta-tag-text">${esc(text)}</p></div>`);
@@ -109,12 +109,12 @@ module.exports = function fundoro() {
       if (ctx.isHome) {
         return `<section class="primary-section tpl-hero tpl-home-hero"><div class="w-layout-blockcontainer container w-container"><div class="hero-main-content-wrapper"><div class="hero-content-wrapper"><div class="hero-section-content tpl-hero-content">` +
           tag(ctx.domain) + `<h1 class="tpl-h1">${esc(h1)}</h1>` + (lead ? `<p class="hero-subtext tpl-hero-lead">${lead}</p>` : "") + buttons +
-          `</div>${heroCards()}` +
+          `</div>${brand ? deco(brand.heroArt()) : heroCards()}` +
           `</div></div></div></section>`;
       }
       return `<section class="primary-section tpl-hero"><div class="w-layout-blockcontainer container w-container"><div class="hero-main-content-wrapper"><div class="hero-content-wrapper"><div class="hero-section-content tpl-hero-content">` +
         tag(ctx.parentLabel) + `<h1 class="tpl-h1">${esc(h1)}</h1>` + (lead ? `<p class="hero-subtext tpl-hero-lead">${lead}</p>` : "") +
-        `</div>${ctx.isHub ? heroCards() : ""}</div></div></div></section>`;
+        `</div>${ctx.isHub && !brand ? heroCards() : ""}</div></div></div></section>`;
     },
 
     introRest(ctx, list) {

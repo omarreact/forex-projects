@@ -1,0 +1,234 @@
+/**
+ * Brand layer used by scripts/build-site.js.
+ * Writes each brand's assets into build/brand/, swaps template logos and demo images,
+ * adds the quote and contact forms, the legal footer row and the head tags.
+ */
+const fs = require("fs");
+const path = require("path");
+const art = require("./art");
+const { BRANDS, SYMBOL } = require("./brands");
+
+const ROOT = path.resolve(__dirname, "..", "..");
+const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const SERVICES = {
+  glb: ["Grey label", "White label", "MT4/MT5 admin licence", "Turnkey brokerage", "Liquidity and bridge", "CRM and client portal", "Company and licence", "Other"],
+  glf: ["Grey label", "White label", "MT4/MT5 admin licence", "Turnkey brokerage", "Liquidity and bridge", "CRM and client portal", "Company and licence", "Other"],
+  fbt: ["Grey label", "White label", "MT4/MT5 admin licence", "Turnkey brokerage", "Liquidity and bridge", "CRM and client portal", "Company and licence", "Other"],
+  fbtc: ["MT4/MT5 integrations", "Data feeds", "Liquidity and bridge", "Risk management", "Forex CRM and payments", "Dedicated servers", "Web, logo and marketing", "Company formation", "Other"],
+};
+
+const VISUAL_ORDER = ["terminal", "crm", "flow", "payments", "risk", "servers"];
+const COVER_LABELS = ["Guides", "Breakdowns", "Platforms", "CRM", "Operations", "Risk", "Portals", "Labels", "Mobile"];
+
+function load(site, cfg) {
+  const b = BRANDS[site];
+  if (!b) return null;
+  const p = b.palette;
+  const symbol = (s) => SYMBOL[b.key](s);
+  const brandDir = path.join(ROOT, "sites", site, "brand");
+
+  function writeAssets(buildDir) {
+    const out = path.join(buildDir, "brand");
+    const artDir = path.join(out, "art");
+    fs.mkdirSync(artDir, { recursive: true });
+    // Committed assets: fonts and raster icons.
+    if (fs.existsSync(brandDir)) copyDir(brandDir, out);
+    const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);
+    fs.writeFileSync(path.join(artDir, "hero.svg"), heroSvg);
+    VISUAL_ORDER.forEach((name, i) => fs.writeFileSync(path.join(artDir, `v${i}.svg`), art[name]({ ...p, motion: false })));
+    for (let i = 0; i < 4; i++) fs.writeFileSync(path.join(artDir, `chip${i}.svg`), art.chip(p, i));
+    COVER_LABELS.forEach((l, i) => fs.writeFileSync(path.join(artDir, `cover${i}.svg`), art.cover(p, i, l)));
+    if (b.key === "fbtc") fs.writeFileSync(path.join(artDir, "jurisdictions.svg"), art.jurisdictions(p));
+    fs.writeFileSync(path.join(artDir, "blank.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>`);
+    fs.writeFileSync(path.join(artDir, "symbol.svg"), symbol(64).replace(/currentColor/g, p.text === "#E8EDF3" || p.text === "#E6EDF5" ? "#E6EDF5" : p.text));
+  }
+
+  function logo() {
+    return `<span class="bf-logo-mark">${symbol(30)}</span><span class="bf-logo-word">${b.word}</span>`;
+  }
+
+  function heroArt() {
+    if (b.hero === "architecture") {
+      // Inline so the reduced-motion script can pause the packets.
+      return `<div class="bf-hero-art bf-hero-inline">${art.architecture(p)}</div>`;
+    }
+    const size = { launch: [800, 600], sessions: [800, 600], stack: [800, 600] }[b.hero];
+    return `<div class="bf-hero-art"><img src="/brand/art/hero.svg" width="${size[0]}" height="${size[1]}" alt="" fetchpriority="high"></div>`;
+  }
+
+  function visual(n) {
+    return `<img src="/brand/art/v${n % VISUAL_ORDER.length}.svg" width="800" height="600" loading="lazy" alt="" class="bf-visual">`;
+  }
+
+  function form(kind, privacyHref) {
+    const quote = kind === "quote";
+    const key = process.env.WEB3FORMS_KEY || cfg.web3formsKey || "";
+    const id = `bf-${kind}`;
+    const field = (name, label, type, req, extra) =>
+      `<div class="bf-field${extra && extra.wide ? " bf-wide" : ""}"><label for="${id}-${name}">${label}${req ? ' <span class="bf-req" aria-hidden="true">*</span>' : ' <span class="bf-opt">(optional)</span>'}</label>` +
+      (type === "textarea"
+        ? `<textarea id="${id}-${name}" name="${name}" rows="5"${req ? " required" : ""} aria-describedby="${id}-${name}-err"></textarea>`
+        : type === "select"
+        ? `<select id="${id}-${name}" name="${name}"${req ? " required" : ""} aria-describedby="${id}-${name}-err"><option value="">Choose one</option>${extra.options.map((o) => `<option>${esc(o)}</option>`).join("")}</select>`
+        : `<input id="${id}-${name}" name="${name}" type="${type}"${req ? " required" : ""}${extra && extra.auto ? ` autocomplete="${extra.auto}"` : ""} aria-describedby="${id}-${name}-err">`) +
+      `<p class="bf-err" id="${id}-${name}-err" aria-live="polite"></p></div>`;
+    const consent = privacyHref
+      ? `I agree that ${esc(b.name)} may use these details to reply to this enquiry, as set out in the <a href="${privacyHref}">privacy policy</a>.`
+      : `I agree that ${esc(b.name)} may use these details to reply to this enquiry.`;
+    return `<!--d--><section class="bf-form-section" aria-labelledby="${id}-title"><div class="bf-form-wrap">` +
+      `<div class="bf-form-intro"><h2 id="${id}-title" class="bf-form-title">${quote ? "Request your quote" : "Send us a message"}</h2>` +
+      `<p>${quote ? "Tell us about your plans. Fields marked * are required." : "We read every message. Fields marked * are required."}</p></div>` +
+      `<form class="bf-form" id="${id}" novalidate data-key="${esc(key)}" data-subject="${esc((quote ? "Quote request" : "Contact message") + " from " + b.name + " website")}" data-from="${esc(b.name)} website">` +
+      `<div class="bf-grid">` +
+      field("name", "Full name", "text", true, { auto: "name" }) +
+      field("email", "Work email", "email", true, { auto: "email" }) +
+      field("company", "Company", "text", false, { auto: "organization" }) +
+      field("phone", "Phone or WhatsApp", "tel", false, { auto: "tel" }) +
+      (quote
+        ? field("service", "What do you need?", "select", true, { options: SERVICES[b.key] }) +
+          field("platform", "Platform", "select", false, { options: ["MT4", "MT5", "Both", "Not sure yet"] }) +
+          field("timeline", "When do you want to launch?", "select", false, { options: ["Within 1 month", "1 to 3 months", "3 to 6 months", "Just researching"], wide: true })
+        : "") +
+      field("message", quote ? "Your plans" : "Message", "textarea", true, { wide: true }) +
+      `</div>` +
+      `<input type="checkbox" name="botcheck" class="bf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">` +
+      `<div class="bf-consent"><input type="checkbox" id="${id}-consent" name="consent" required aria-describedby="${id}-consent-err"><label for="${id}-consent">${consent}</label></div>` +
+      `<p class="bf-err" id="${id}-consent-err" aria-live="polite"></p>` +
+      `<button type="submit" class="bf-submit">${quote ? "Send quote request" : "Send message"}</button>` +
+      `<p class="bf-status" role="status" aria-live="polite"></p>` +
+      `</form></div></section><!--/d-->`;
+  }
+
+  function legalBar(legal) {
+    if (!legal.length) return "";
+    return `<div class="bf-legal"><div class="bf-legal-in"><span>© ${new Date().getFullYear()} ${esc(b.name)}</span><nav aria-label="Legal">${legal.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join("")}</nav></div></div>`;
+  }
+
+  function head(page, origin) {
+    const img = `${origin}/brand/og.png`;
+    const ld = { "@context": "https://schema.org", "@type": "Organization", name: b.name, url: origin + "/", logo: `${origin}/brand/icon-512.png` };
+    return [
+      `<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">`,
+      `<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">`,
+      `<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">`,
+      `<meta name="theme-color" content="${b.theme}">`,
+      `<meta property="og:site_name" content="${esc(b.name)}">`,
+      `<meta property="og:image" content="${img}">`,
+      `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:image" content="${img}">`,
+      page.href === "/" ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : "",
+      `<link rel="preload" href="/brand/fonts/${firstFont()}" as="font" type="font/woff2" crossorigin>`,
+      `<link rel="stylesheet" href="/brand/fonts/fonts.css">`,
+    ].filter(Boolean).join("\n");
+  }
+
+  function firstFont() {
+    const d = path.join(brandDir, "fonts");
+    return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith(".woff2")).sort()[0] : "";
+  }
+
+  function postProcess(html) {
+    for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);
+    // Template favicons and web-clips give way to the brand set.
+    html = html.replace(/<link\b[^>]*rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*href="\/images\/[^"]*"[^>]*>\n?/g, "");
+    // Logo anchors in header and footer: keep the anchor and its classes, swap its content.
+    html = html.replace(/<a href="\/" class="([^"]*(?:tpl-brand|nav-logo)[^"]*)">[\s\S]*?<\/a>/g, (m, cls) => `<a href="/" class="${cls} bf-logo" aria-label="${esc(b.name)} home">${logo()}</a>`);
+    return html;
+  }
+
+  const css = `
+/* Brand layer: ${b.name} */
+.bf-logo{display:inline-flex!important;align-items:center;gap:.55rem;text-decoration:none;color:inherit;white-space:nowrap}
+.bf-logo-mark{display:inline-flex;flex:0 0 auto}
+footer .bf-logo,.footer .bf-logo,.footer-section .bf-logo{color:#fff!important}
+footer .bf-soft,.footer .bf-soft,.footer-section .bf-soft{color:#B8C0CC}
+.tpl-footer-card .bf-logo{color:#0A1033!important}
+.bf-logo-word{font-weight:600;font-size:1.05rem;letter-spacing:-.01em;line-height:1}
+.bf-visual{display:block;width:100%;height:auto;border-radius:16px}
+.bf-hero-art{width:100%}
+.bf-hero-inline svg{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--bf-focus);outline-offset:2px}
+.nav-drop-toggle{min-width:24px;min-height:24px}
+.bf-form-section{background:var(--bf-bg);padding:4rem 1.25rem}
+.bf-form-wrap{max-width:60rem;margin:0 auto;display:grid;gap:2rem}
+.bf-form-title{margin:0 0 .4rem;color:var(--bf-ink);font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.15}
+.bf-form-intro p{margin:0;color:var(--bf-muted)}
+.bf-form{background:var(--bf-surface);border:1px solid var(--bf-line);border-radius:calc(var(--bf-radius) * 2);padding:clamp(1.25rem,3vw,2.25rem)}
+.bf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem}
+.bf-field{display:flex;flex-direction:column;gap:.35rem}
+.bf-wide{grid-column:1/-1}
+.bf-field label,.bf-consent label{font-size:15px;font-weight:600;color:var(--bf-ink)}
+.bf-req{color:var(--bf-primary)}
+.bf-opt{font-weight:400;color:var(--bf-muted);font-size:13px}
+.bf-field input,.bf-field select,.bf-field textarea{font:inherit;font-size:16px;min-height:48px;padding:.7rem .85rem;border:1px solid var(--bf-line);border-radius:var(--bf-radius);background:var(--bf-bg);color:var(--bf-ink);width:100%;box-sizing:border-box}
+.bf-field textarea{min-height:140px;resize:vertical}
+.bf-field [aria-invalid="true"]{border-color:#C9302C;box-shadow:0 0 0 1px #C9302C}
+.bf-err{margin:0;min-height:1.1em;font-size:13px;color:#C9302C}
+.bf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.bf-consent{display:flex;gap:.6rem;align-items:flex-start;margin-top:1.25rem}
+.bf-consent input{width:20px;height:20px;margin-top:.15rem;flex:0 0 auto;accent-color:var(--bf-primary)}
+.bf-consent label{font-weight:400;font-size:14px;color:var(--bf-muted);line-height:1.5}
+.bf-consent a{color:inherit;text-decoration:underline}
+.bf-submit{margin-top:.75rem;min-height:48px;padding:.8rem 1.5rem;border:0;border-radius:var(--bf-radius);background:var(--bf-primary);color:var(--bf-primary-text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.bf-submit:hover{filter:brightness(1.07)}
+.bf-submit[disabled]{opacity:.7;cursor:progress}
+.bf-status{margin:.9rem 0 0;font-size:15px;color:var(--bf-ink)}
+.bf-status.is-ok{color:#0B7A4B;font-weight:600}
+.bf-status.is-bad{color:#C9302C}
+.bf-legal{background:var(--bf-legal-bg,#0B1016);color:#C9D2DC;font-size:14px}
+.bf-legal-in{max-width:75rem;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;align-items:center}
+.bf-legal nav{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem}
+.bf-legal a{color:#fff;text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
+.bf-legal a:hover{text-decoration:underline}
+@media (max-width:640px){.bf-grid{grid-template-columns:1fr}.bf-form-section{padding:2.5rem 1rem}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+:root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
+${b.css}`;
+
+  const script = `<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)document.querySelectorAll('.bf-hero-inline svg').forEach(function(s){if(s.pauseAnimations)s.pauseAnimations();});
+document.querySelectorAll('form.bf-form').forEach(function(f){
+var status=f.querySelector('.bf-status'),btn=f.querySelector('.bf-submit');
+function setErr(el,msg){var e=document.getElementById(el.getAttribute('aria-describedby'));if(e)e.textContent=msg||'';if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}
+function check(el){var v=(el.value||'').trim();if(el.type==='checkbox'){if(el.required&&!el.checked){setErr(el,'Please tick this box to continue.');return false;}setErr(el,'');return true;}
+if(el.required&&!v){setErr(el,'This field is required.');return false;}
+if(el.type==='email'&&v&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v)){setErr(el,'Enter a valid email address, like name@company.com.');return false;}
+if(el.type==='tel'&&v&&!/^[+()\\d\\s.-]{6,20}$/.test(v)){setErr(el,'Enter a valid phone number.');return false;}
+setErr(el,'');return true;}
+var fields=[].slice.call(f.querySelectorAll('input:not(.bf-hp),select,textarea'));
+fields.forEach(function(el){el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'blur',function(){check(el);});el.addEventListener('input',function(){if(el.getAttribute('aria-invalid'))check(el);});});
+f.addEventListener('submit',function(ev){ev.preventDefault();status.className='bf-status';status.textContent='';
+var ok=true,first=null;fields.forEach(function(el){if(!check(el)){ok=false;if(!first)first=el;}});
+if(!ok){first.focus();status.className='bf-status is-bad';status.textContent='Please fix the highlighted fields.';return;}
+if(f.querySelector('.bf-hp').checked)return;
+var key=f.getAttribute('data-key');
+if(!key){status.className='bf-status is-bad';status.textContent='Online sending is not switched on yet. Please try again later.';return;}
+var data={access_key:key,subject:f.getAttribute('data-subject'),from_name:f.getAttribute('data-from'),page:location.pathname};
+fields.forEach(function(el){if(el.type!=='checkbox')data[el.name]=el.value.trim();});
+btn.disabled=true;btn.textContent='Sending...';
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.success,j:j};});})
+.then(function(res){if(res.ok){f.reset();status.className='bf-status is-ok';status.textContent='Thank you. Your message has been sent and we will reply soon.';}else{throw new Error();}})
+.catch(function(){status.className='bf-status is-bad';status.textContent='Sorry, the message could not be sent. Please try again in a few minutes.';})
+.then(function(){btn.disabled=false;btn.textContent=f.id==='bf-quote'?'Send quote request':'Send message';});});
+});
+})();
+</script>`;
+
+  return { ...b, logo, heroArt, visual, form, legalBar, head, postProcess, css, script, writeAssets };
+}
+
+function copyDir(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    const a = path.join(src, e.name), b = path.join(dest, e.name);
+    if (e.isDirectory()) copyDir(a, b);
+    else fs.copyFileSync(a, b);
+  }
+}
+
+module.exports = { load };

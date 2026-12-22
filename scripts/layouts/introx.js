@@ -35,7 +35,7 @@ const IMG = {
   blogIcon: "69fc9f03968faa454aa4fd15_blog-button-icon.svg",
 };
 
-module.exports = function introx(tplDir) {
+module.exports = function introx(tplDir, brand) {
   const index = readTemplate(tplDir, "index.html");
   const starSvg = svgsAfter(index, 'class="subtitle-wrapper"', 1)[0] || "";
   const stepSvgs = svgsAfter(index, 'class="work-card _0', 4);
@@ -113,7 +113,7 @@ module.exports = function introx(tplDir) {
           `<div class="hero-title-wrapper"><h1 class="h1 tpl-home-h1">${esc(h1)}</h1></div>` +
           (lead ? `<p class="hero-description tpl-hero-lead">${lead}</p>` : "") +
           deco(`<div class="tpl-hero-buttons">${ctx.heroLinks.map((l, n) => (n === 0 ? primaryBtn(l.href, l.label) : `<a href="${l.href}" class="tpl-ghost-btn">${esc(l.label)}</a>`)).join("")}</div>`) +
-          `</div><div class="hero-image-wrapper">${img(IMG.dashboard, "hero-dashboard-image")}</div></div></div></div></section>`;
+          `</div><div class="hero-image-wrapper">${brand ? deco(brand.heroArt()) : img(IMG.dashboard, "hero-dashboard-image")}</div></div></div></div></section>`;
       }
       const ticker = ctx.isHub
         ? `<div class="tpl-ticker-clip"><div class="features-ticker-wrapper" aria-hidden="true">${[0, 1]
@@ -184,7 +184,7 @@ module.exports = function introx(tplDir) {
       const cards = posts
         .map(
           (p, n) =>
-            `<div class="blog-item-wrapper tpl-blog-card"><a href="${p.href}" class="blog-image-link w-inline-block">${img(IMG.blog[n % IMG.blog.length], "blog-main-image")}</a><a href="${p.href}" class="blog-main-title">${esc(p.navLabel)}</a></div>`
+            `<div class="blog-item-wrapper tpl-blog-card"><a href="${p.href}" class="blog-image-link w-inline-block" tabindex="-1" aria-hidden="true">${img(IMG.blog[n % IMG.blog.length], "blog-main-image")}</a><a href="${p.href}" class="blog-main-title">${esc(p.navLabel)}</a></div>`
         )
         .join("");
       return `<section class="solutions-section tpl-blog-list"><div class="w-layout-blockcontainer container w-container"><div class="tpl-blog-grid">${cards}</div></div></section>`;
@@ -303,8 +303,8 @@ body{background-color:var(--_color---black);color:var(--_color---white)}
 .footer-item:hover{color:#fff}
 @media (max-width:1199px){
   .nav-menu-button{display:flex;margin-left:.8rem}
-  .tpl-navbar .navbar-content-wrapper{flex-wrap:wrap}
-  .tpl-menu{display:none;order:5;width:100%;margin-top:1rem;max-height:calc(100vh - 7rem);overflow:auto;background:#232323;border:1px solid #ffffff26;border-radius:1rem;padding:1rem}
+  .tpl-navbar .navbar-content-wrapper{flex-wrap:nowrap;position:relative}
+  .tpl-menu{display:none;position:absolute;top:calc(100% + .6rem);left:0;right:0;z-index:300;max-height:calc(100vh - 7rem);overflow:auto;background:#1A2330;border:1px solid #ffffff26;border-radius:1rem;padding:1rem}
   .tpl-navbar.is-open .tpl-menu{display:block}
   .navbar-item-wrap{flex-direction:column;align-items:stretch;gap:0}
   .nav-drop{flex-wrap:wrap;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #ffffff14}

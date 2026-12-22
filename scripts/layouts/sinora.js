@@ -51,7 +51,7 @@ const IMG = {
   ],
 };
 
-module.exports = function sinora() {
+module.exports = function sinora(tplDir, brand) {
   const img = (name, cls, w, h) => `<img src="/images/${name}" loading="lazy" alt="" class="${cls}"${w ? ` width="${w}" height="${h || w}"` : ""}>`;
   const label = (text, white) => deco(`<div class="section-short-title-block${white ? " tpl-white" : ""}">${SPARK}<div class="section-short-title">${esc(text)}</div></div>`);
   const button = (href, text, cls) =>
@@ -123,7 +123,7 @@ module.exports = function sinora() {
         return `<section class="section home-hero tpl-home-hero"><div class="w-layout-blockcontainer container w-container"><div class="home-hero-wrapper"><div class="home-hero-block"><div class="home-hero-content tpl-home-content">${label(ctx.domain)}` +
           `<div class="hero-title-block"><h1 class="hero-heading">${esc(h1)}</h1>${lead ? `<p class="home-hero-subheading tpl-hero-lead">${lead}</p>` : ""}</div>` +
           deco(`<div class="hero-btn-wrap">${ctx.heroLinks.map((l, n) => button(l.href, l.label, n ? "tpl-btn-light" : "")).join("")}</div>`) +
-          `</div><div class="tpl-hero-media">${img(IMG.photos[1], "tpl-hero-photo tpl-hp-1")}${img(IMG.photos[3], "tpl-hero-photo tpl-hp-2")}${img(IMG.photos[4], "tpl-hero-photo tpl-hp-3")}<div class="tpl-hero-chip">${img(IMG.cards[3], "tpl-chip-img")}</div></div></div></div></div></section>`;
+          `</div>` + (brand ? deco(brand.heroArt()) : `<div class="tpl-hero-media">${img(IMG.photos[1], "tpl-hero-photo tpl-hp-1")}${img(IMG.photos[3], "tpl-hero-photo tpl-hp-2")}${img(IMG.photos[4], "tpl-hero-photo tpl-hp-3")}<div class="tpl-hero-chip">${img(IMG.cards[3], "tpl-chip-img")}</div></div>`) + `</div></div></div></section>`;
       }
       return `<section class="section features-hero tpl-inner-hero"><div class="w-layout-blockcontainer container w-container"><div class="features-hero-wrapper"><div class="features-hero-content">${label(ctx.parentLabel, true)}` +
         `<h1 class="features-hero-heading tpl-inner-h1">${esc(h1)}</h1>${lead ? `<p class="features-hero-text tpl-inner-lead">${lead}</p>` : ""}</div>` +

@@ -1,0 +1,24 @@
+# Brand layer
+
+Approved on 2026-12-22. Each site keeps its own template layout; this folder adds its identity on top.
+
+| Site | Brand | Direction | Display / body type | Key colours | Live URL |
+| --- | --- | --- | --- | --- | --- |
+| greylabelbroker-com | Grey Label Broker | Institutional launchpad | Funnel Display / Funnel Sans | Navy #0A1628, steel blue #2F62D9, teal #12BFAE | https://glbroker.vercel.app |
+| greylabelforex-org | Grey Label Forex | Editorial cobalt | Newsreader / Inter | Cobalt #1438F5, midnight #0A1033, amber #FFB547 | https://glforex.vercel.app |
+| forexbrokertech-net | ForexBrokerTech | Engineering dark | Space Grotesk / Inter | Slate #0B1016, electric #2E7BFF, cyan #22D3EE | https://fxbtech.vercel.app |
+| forexbrokertechnology-com | Forex Broker Technology | Enterprise ledger | IBM Plex Sans / IBM Plex Mono | Navy #0E1A3A, emerald #087A50, royal #2456E8 | https://fbtechnology.vercel.app |
+
+Files:
+
+- `brands.js`: names, logo symbols, art palettes, template-image remaps and each brand's CSS layer (it re-themes the template through its own CSS variables).
+- `art.js`: original SVG illustrations (terminal, CRM, liquidity flow, payments, risk, servers, launch track, sessions ring, architecture, stack, blog covers). Every mock-up is tagged "Illustrative" and holds no names, prices or market data.
+- `index.js`: writes the art into `build/brand/`, swaps template logos, favicons and demo images, adds the quote and contact forms, the legal footer row and the head tags (favicons, Open Graph image, Twitter card, Organization JSON-LD).
+- `render-assets.js`: renders favicons, touch icons and the 1200 x 630 social image into `sites/<site>/brand/` (committed). Run it after changing a logo: `NODE_PATH=<dir with playwright-core> node scripts/brand/render-assets.js`.
+- `sites/<site>/brand/fonts/`: self-hosted latin `woff2` files (SIL Open Font License, from Google Fonts).
+
+## Forms
+
+Contact and Get a Quote pages carry a real form (validation, consent, honeypot) that posts to [Web3Forms](https://web3forms.com).
+Set the access key as the `WEB3FORMS_KEY` environment variable on each Vercel project (or `web3formsKey` in the site config) and redeploy.
+Until a key is set, the form validates and then tells the visitor that online sending is not switched on yet.

@@ -11,6 +11,7 @@ const { marked } = require("marked");
 
 const ROOT = path.resolve(__dirname, "..");
 const shared = require("./layouts/shared");
+const brandLayer = require("./brand");
 const LAYOUTS = {
   introx: require("./layouts/introx"),
   fundoro: require("./layouts/fundoro"),
@@ -24,18 +25,21 @@ const SITES = {
     family: "kovra",
     domain: "greylabelbroker.com",
     origin: "https://www.greylabelbroker.com",
+    publicOrigin: "https://glbroker.vercel.app",
   },
   "greylabelforex-org": {
     template: path.join(ROOT, "sites", "greylabelforex-org", "template", "sinora"),
     family: "sinora",
     domain: "greylabelforex.org",
     origin: "https://www.greylabelforex.org",
+    publicOrigin: "https://glforex.vercel.app",
   },
   "forexbrokertech-net": {
     template: path.join(ROOT, "sites", "forexbrokertech-net", "template", "introx1"),
     family: "introx",
     domain: "forexbrokertech.net",
     origin: "https://www.forexbrokertech.net",
+    publicOrigin: "https://fxbtech.vercel.app",
     blogSection: "22-blog-topics",
     blogIndex: "/blog/",
     nav: [
@@ -58,6 +62,7 @@ const SITES = {
     family: "fundoro",
     domain: "forexbrokertechnology.com",
     origin: "https://www.forexbrokertechnology.com",
+    publicOrigin: "https://fbtechnology.vercel.app",
     nav: [
       { label: "Company", sections: ["01-main"] },
       { label: "Integrations", sections: ["02-integrations"] },
@@ -988,7 +993,7 @@ function panelLinks(g) {
 }
 
 function templatePage(L, opts) {
-  const { cfg, page, pages, groups, quote, links, renameMap } = opts;
+  const { cfg, page, pages, groups, quote, links, renameMap, brand } = opts;
   const parsed = parseBody(page.body);
   const home = pages.find((p) => p.href === "/") || pages[0];
   const homeParsed = parseBody(home.body);
@@ -998,7 +1003,8 @@ function templatePage(L, opts) {
   if (quote) heroLinks.push({ href: quote.href, label: quote.navLabel });
   if (firstHub) heroLinks.push({ href: firstHub.href, label: firstHub.navLabel });
   const ctx = {
-    domain: cfg.domain,
+    domain: brand ? brand.name : cfg.domain,
+    brand,
     page,
     pages,
     navGroups: groups,
@@ -1022,6 +1028,11 @@ function templatePage(L, opts) {
   };
   const intro = shared.splitIntro(parsed.intro);
   let main = L.hero(ctx, parsed.h1, intro.lead);
+  const LEGAL = ["/privacy-policy/", "/terms-and-conditions/", "/risk-disclosure/", "/sitemap/"];
+  const privacy = pages.find((p) => p.href === "/privacy-policy/");
+  if (brand && page.href === "/get-quote/") main += brand.form("quote", privacy && privacy.href);
+  if (brand && page.href === "/contact/") main += brand.form("contact", privacy && privacy.href);
+  const legal = pages.filter((p) => LEGAL.includes(p.href)).map((p) => ({ href: p.href, label: p.navLabel.replace(/\s*\(HTML\)\s*$/i, "") }));
   if (intro.rest.length) main += L.introRest(ctx, intro.rest);
   parsed.sections.forEach((sec, n) => {
     main += L.section(ctx, sec, shared.classify(sec, ctx), n);
@@ -1043,7 +1054,7 @@ function templatePage(L, opts) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(page.url)}">
 <meta property="og:type" content="website">
-${cfg.family !== "kovra" ? '<link rel="stylesheet" href="/css/google-fonts.css">\n' : ""}${headLinks}
+${brand ? brand.head(page, cfg.publicOrigin || cfg.origin) + "\n" : cfg.family !== "kovra" ? '<link rel="stylesheet" href="/css/google-fonts.css">\n' : ""}${headLinks}
 <link rel="stylesheet" href="/css/custom.css">
 </head>
 <body class="tpl-page">
@@ -1055,11 +1066,14 @@ ${main}
 ${after}
 ${L.cta(ctx)}
 ${L.footer(ctx)}
+${brand ? brand.legalBar(legal) : ""}
 </div>
 ${SITE_SCRIPT}
+${brand ? brand.script : ""}
 </body>
 </html>
 `;
+  if (brand) html = brand.postProcess(html);
   for (const [from, to] of renameMap) html = html.split(from).join(to);
   return html;
 }
@@ -1080,8 +1094,10 @@ function main() {
   }
   const renameMap = neutralizeBuild(buildDir);
   if (cfg.family === "sinora") installSinoraFonts(buildDir);
-  const L = LAYOUTS[cfg.family] ? LAYOUTS[cfg.family](cfg.template) : null;
-  if (L) fs.writeFileSync(path.join(buildDir, "css", "custom.css"), `${cfg.family === "sinora" ? SINORA_FONT_FACES : ""}/* Layout fixes and extra styles for the generated pages. */\n${L.css}`);
+  const brand = brandLayer.load(site, cfg);
+  const L = LAYOUTS[cfg.family] ? LAYOUTS[cfg.family](cfg.template, brand) : null;
+  if (L) fs.writeFileSync(path.join(buildDir, "css", "custom.css"), `${cfg.family === "sinora" ? SINORA_FONT_FACES : ""}/* Layout fixes and extra styles for the generated pages. */\n${L.css}${brand ? brand.css : ""}`);
+  if (brand) brand.writeAssets(buildDir);
   else writeCustomCss(buildDir, cfg.family);
 
   const mapRows = parseCsv(fs.readFileSync(path.join(siteDir, "mapping", "page-map.csv"), "utf8"));
@@ -1134,7 +1150,7 @@ function main() {
     if (L) {
       const outFile = urlToFile(buildDir, page.url);
       fs.mkdirSync(path.dirname(outFile), { recursive: true });
-      fs.writeFileSync(outFile, templatePage(L, { cfg, page, pages, groups: navGroupsFor(pages, cfg.nav), quote, links: assets.links, renameMap }));
+      fs.writeFileSync(outFile, templatePage(L, { cfg, page, pages, groups: navGroupsFor(pages, cfg.nav), quote, links: assets.links, renameMap, brand }));
       continue;
     }
     const parsed = parseBody(page.body);
