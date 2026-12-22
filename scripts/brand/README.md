@@ -12,7 +12,8 @@ Approved on 2026-12-22. Each site keeps its own template layout; this folder add
 Files:
 
 - `brands.js`: names, logo symbols, art palettes, template-image remaps and each brand's CSS layer (it re-themes the template through its own CSS variables).
-- `art.js`: original SVG illustrations (terminal, CRM, liquidity flow, payments, risk, servers, launch track, sessions ring, architecture, stack, blog covers). Every mock-up is tagged "Illustrative" and holds no names, prices or market data.
+- `photos.js`: picks a real photo for each section from `shared/photos/` by topic (liquidity, payments, risk, CRM, servers, launch, licensing, platform...), offset per brand and never repeated on a page. Same approach and library as ForexGreyLabel.io.
+- `art.js`: original SVG diagrams (used as the floating card on each homepage hero, blog covers fallback) (terminal, CRM, liquidity flow, payments, risk, servers, launch track, sessions ring, architecture, stack, blog covers). Every mock-up is tagged "Illustrative" and holds no names, prices or market data.
 - `index.js`: writes the art into `build/brand/`, swaps template logos, favicons and demo images, adds the quote and contact forms, the legal footer row and the head tags (favicons, Open Graph image, Twitter card, Organization JSON-LD).
 - `render-assets.js`: renders favicons, touch icons and the 1200 x 630 social image into `sites/<site>/brand/` (committed). Run it after changing a logo: `NODE_PATH=<dir with playwright-core> node scripts/brand/render-assets.js`.
 - `sites/<site>/brand/fonts/`: self-hosted latin `woff2` files (SIL Open Font License, from Google Fonts).

@@ -1,0 +1,73 @@
+/**
+ * Real photography for the four sites, following the ForexGreyLabel.io build
+ * (omarreact/ForexGreyLabel.io). Files live in shared/photos/ as <id>-<w>x<h>.webp;
+ * catalog.json holds each photo's alt text and sizes. File names are Unsplash photo IDs.
+ *
+ * pick(topic, brandKey, used) returns the photo whose subject matches the section's topic,
+ * offset per brand so the four sites do not show the same picture for the same topic,
+ * and avoiding photos already used on the page.
+ */
+const path = require("path");
+const CAT = require(path.join(__dirname, "..", "..", "shared", "photos", "catalog.json"));
+
+const P = {
+  platform: ["1768055104895-e6185762f2a9", "1611974789855-9c2a0a7236a3", "1767424412548-1a1ac7f4b9bc", "1689732888407-310424e3a372", "1563986768711-b3bde3dc821e", "1590283603385-17ffb3a7f29f", "1649003515353-c58a239cf662", "1768055104929-cf2317674a80", "1629339942248-45d4b10c8c2f"],
+  mobile: ["1642052502780-8ee67e3bf930", "1645226880663-81561dcab0ae", "1612178991541-b48cc8e92a4d"],
+  crm: ["1551288049-bebda4e38f71", "1460925895917-afdab827c52f", "1526628953301-3e589a6a8b74", "1504868584819-f8e8b4b6d7e3", "1579226905180-636b76d96082"],
+  liquidity: ["1451187580459-43490279c0fa", "1612178991541-b48cc8e92a4d", "1590283603385-17ffb3a7f29f", "1645226880663-81561dcab0ae"],
+  payments: ["1556740714-a8395b3bf30f", "1559526324-593bc073d938", "1563013544-824ae1b704d3"],
+  risk: ["1614064641938-3bbee52942c7", "1550751827-4bd374c3f58b", "1526628953301-3e589a6a8b74"],
+  servers: ["1762163516269-3c143e04175c", "1584169417032-d34e8d805e8b", "1564457461758-8ff96e439e83", "1558494949-ef010cbdcc31"],
+  launch: ["1522071820081-009f0129c71c", "1517048676732-d65bc937f952", "1542744173-8e7e53415bb0", "1600880292203-757bb62b4baf"],
+  legal: ["1450101499163-c8848c66ca85", "1758518731462-d091b0b4ed0d", "1521791055366-0d553872125f", "1449157291145-7efd050a4d0e"],
+  support: ["1626863905121-3b0c0ed7b94c", "1553775282-20af80779df7"],
+  brand: ["1467232004584-a241de8bcf5d", "1572044162444-ad60f128bdea", "1499951360447-b19be8fe80f5", "1555949963-ff9fe0c870eb"],
+  partner: ["1521791136064-7986c2920216", "1600880292203-757bb62b4baf", "1517048676732-d65bc937f952", "1542744173-8e7e53415bb0"],
+  code: ["1555949963-ff9fe0c870eb", "1550751827-4bd374c3f58b", "1499951360447-b19be8fe80f5"],
+};
+
+const TOPICS = [
+  [/liquidit|bridge|a-book|b-book|hybrid|prime of prime|\bpop\b|execution|aggregat|spread/i, "liquidity"],
+  [/payment|deposit|withdraw|\bpsp|gateway|merchant|wallet|card/i, "payments"],
+  [/risk|exposure|margin|security|secure|fraud|protect/i, "risk"],
+  [/licen[cs]e|regulat|jurisdiction|company formation|offshore|incorporat|legal|terms|privacy|disclosure|saint lucia|comoros|mauritius|compliance|kyc/i, "legal"],
+  [/crm|client|portal|back.?office|admin|\bib\b|affiliate|report|analytic|dashboard|account/i, "crm"],
+  [/server|hosting|infrastructure|uptime|data.?feed|latency|cloud|scal|datacent|redundan/i, "servers"],
+  [/plugin|\bapi\b|integration|manager api|code|developer|copy trading|pamm|mam/i, "code"],
+  [/mobile|ios|android|\bapp\b|phone/i, "mobile"],
+  [/brand|logo|website|web design|seo|marketing|design/i, "brand"],
+  [/support|contact|help|team|talk|quote|consult/i, "support"],
+  [/launch|day|week|step|process|setup|start|timeline|onboard|how it works|get started|turnkey/i, "launch"],
+  [/partner|about|why choose|who we|testimonial|review|trust/i, "partner"],
+  [/platform|mt4|mt5|metatrader|ctrader|terminal|trader|trading|white label|grey label|forex/i, "platform"],
+];
+
+const OFFSET = { glb: 0, glf: 1, fbt: 2, fbtc: 3 };
+
+function topicOf(text) {
+  for (const [re, k] of TOPICS) if (re.test(text || "")) return k;
+  return "platform";
+}
+
+function pick(text, brandKey, used, n) {
+  const pool = P[topicOf(text)];
+  const off = (OFFSET[brandKey] || 0) + (n || 0);
+  for (let i = 0; i < pool.length; i++) {
+    const id = pool[(off + i) % pool.length];
+    if (!used.has(id)) return id;
+  }
+  // Every photo of that topic is on the page already: borrow from the platform pool.
+  for (const id of P.platform) if (!used.has(id)) return id;
+  return pool[off % pool.length];
+}
+
+function alt(id) {
+  return (CAT[id] && CAT[id].alt) || "";
+}
+
+/** <img> with 4:3 sizes for section visuals. */
+function img(id, cls, eager) {
+  return `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w" sizes="(max-width: 767px) 92vw, 560px" width="1000" height="750" alt="${alt(id).replace(/"/g, "&quot;")}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+}
+
+module.exports = { P, pick, img, alt, topicOf };

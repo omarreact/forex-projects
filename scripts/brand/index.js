@@ -6,6 +6,8 @@
 const fs = require("fs");
 const path = require("path");
 const art = require("./art");
+const photos = require("./photos");
+const HERO_PHOTO = { glb: "1768055104895-e6185762f2a9", glf: "1629339942248-45d4b10c8c2f", fbt: "1558494949-ef010cbdcc31", fbtc: "1449157291145-7efd050a4d0e" };
 const { BRANDS, SYMBOL } = require("./brands");
 
 const ROOT = path.resolve(__dirname, "..", "..");
@@ -44,6 +46,10 @@ function load(site, cfg) {
     fs.mkdirSync(artDir, { recursive: true });
     // Committed assets: fonts and raster icons.
     if (fs.existsSync(brandDir)) copyDir(brandDir, out);
+    // Shared photo library (unreferenced files are pruned after the build).
+    const lib = path.join(ROOT, "shared", "photos");
+    fs.mkdirSync(path.join(out, "photos"), { recursive: true });
+    for (const f of fs.readdirSync(lib)) if (f.endsWith(".webp")) fs.copyFileSync(path.join(lib, f), path.join(out, "photos", f));
     const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);
     fs.writeFileSync(path.join(artDir, "hero.svg"), heroSvg);
     VISUAL_ORDER.forEach((name, i) => fs.writeFileSync(path.join(artDir, `v${i}.svg`), art[name]({ ...p, motion: false })));
@@ -59,18 +65,41 @@ function load(site, cfg) {
   }
 
   function heroArt() {
-    if (b.hero === "architecture") {
-      // Inline so the reduced-motion script can pause the packets.
-      return `<div class="bf-hero-art bf-hero-inline">${art.architecture(p)}</div>`;
-    }
-    const size = { launch: [800, 600], sessions: [800, 600], stack: [800, 600] }[b.hero];
-    return `<div class="bf-hero-art"><img src="/brand/art/hero.svg" width="${size[0]}" height="${size[1]}" alt="" fetchpriority="high"></div>`;
+    // A real photo, with the brand's own diagram as a floating card (the ForexGreyLabel.io approach).
+    const id = HERO_PHOTO[b.key];
+    const card = b.hero === "architecture"
+      ? `<div class="bf-hero-card bf-hero-card-wide bf-hero-inline">${art.architecture(p)}</div>`
+      : `<div class="bf-hero-card"><img src="/brand/art/hero.svg" width="800" height="600" alt=""></div>`;
+    return `<div class="bf-hero-art bf-hero-photo" data-bf-used="${id}"><img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-1000x750.webp 1000w, /brand/photos/${id}-1920x1080.webp 1920w" sizes="(max-width: 991px) 92vw, 640px" width="1000" height="750" alt="${esc(photos.alt(id))}" class="bf-hero-img" fetchpriority="high">${card}</div>`;
   }
 
   function visual(n, topic) {
-    let k = n % 6;
-    if (topic) for (const [re, idx] of TOPICS) if (re.test(topic)) { k = idx; break; }
-    return `<img src="/brand/art/v${k}.svg" width="800" height="600" loading="lazy" alt="" class="bf-visual">`;
+    // Placeholder resolved to a topic-matched photo in postProcess.
+    return `<img src="/brand/art/v0.svg" data-bf-topic="${esc(String(topic || "").replace(/<[^>]+>/g, " ").slice(0, 240))}" data-bf-n="${n}" alt="" class="bf-visual">`;
+  }
+
+  function placePhotos(html) {
+    const used = new Set();
+    html.replace(/data-bf-used="([^"]+)"/g, (m, id) => used.add(id));
+    let lastHeading = "";
+    let n = 0;
+    return html.replace(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>|<img\b[^>]*src="\/brand\/art\/(?:v\d|cover\d)\.svg"[^>]*>/g, (tag, heading, offset) => {
+      if (heading !== undefined) { lastHeading = heading.replace(/<[^>]+>/g, " "); return tag; }
+      const cls = (tag.match(/class="([^"]*)"/) || [, ""])[1];
+      const t = (tag.match(/data-bf-topic="([^"]*)"/) || [])[1];
+      const after = /cover\d/.test(tag) ? html.slice(offset, offset + 600).replace(/<[^>]+>/g, " ") : "";
+      const id = photos.pick(t || after || lastHeading, b.key, used, n++);
+      used.add(id);
+      return photos.img(id, `${cls} bf-photo`.trim());
+    });
+  }
+
+  function headerPhoto(html) {
+    if (!["glb", "fbt"].includes(b.key)) return html;
+    const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ""])[1].replace(/<[^>]+>/g, " ");
+    const id = photos.pick(h1, b.key, new Set(), 0);
+    const file = ["1920x1080", "960x540", "1000x750"].map((sz) => `${id}-${sz}.webp`).find((f) => fs.existsSync(path.join(ROOT, "shared", "photos", f)));
+    return html.replace(/<section class="([^"]*(?:tpl-page-header|tpl-inner-hero)[^"]*)"/, (m, cls) => `<section class="${cls} bf-photo-header" style="--bf-hdr:url('/brand/photos/${file}')"`);
   }
 
   function form(kind, privacyHref) {
@@ -143,6 +172,7 @@ function load(site, cfg) {
 
   function postProcess(html) {
     for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);
+    html = placePhotos(headerPhoto(html));
     // Template favicons and web-clips give way to the brand set.
     html = html.replace(/<link\b[^>]*rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*href="\/images\/[^"]*"[^>]*>\n?/g, "");
     // Logo anchors in header and footer: keep the anchor and its classes, swap its content.
@@ -161,6 +191,13 @@ footer .bf-soft,.footer .bf-soft,.footer-section .bf-soft{color:#B8C0CC}
 .bf-visual{display:block;width:100%;height:auto;border-radius:16px}
 .bf-hero-art{width:100%}
 .bf-hero-inline svg{display:block;width:100%;height:auto}
+.bf-hero-photo{position:relative;padding:0 0 2.5rem 2.5rem;box-sizing:border-box}
+.bf-hero-photo .bf-hero-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.bf-hero-card{position:absolute;left:0;bottom:0;width:52%;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(10,16,30,.28);background:#fff}
+.bf-hero-card img{display:block;width:100%;height:auto}
+.bf-hero-card-wide{width:68%}
+.bf-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+@media (max-width:767px){.bf-hero-photo{padding:0 0 1.5rem 1rem}.bf-hero-card{width:62%}.bf-hero-card-wide{width:86%}}
 :focus-visible{outline:3px solid var(--bf-focus);outline-offset:2px}
 .nav-drop-toggle{min-width:24px;min-height:24px}
 .bf-form-section{background:var(--bf-bg);padding:4rem 1.25rem}
