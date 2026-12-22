@@ -100,7 +100,8 @@ const BRANDS = {
     css: `
 :root{--psychedelic-blue:#1438F5;--brand-light:#C9D3FF;--text-dark:#0A1033;--text-body:#2F3757;--text-muted:#4B5578;--off-white:#EEF1FF;--bf-primary:#1438F5;--bf-primary-text:#fff;--bf-ink:#0A1033;--bf-muted:#4B5578;--bf-line:#D9DEF5;--bf-surface:#fff;--bf-bg:#EEF1FF;--bf-radius:4px;--bf-focus:#FFB547}
 body,body *{font-family:Inter,Arial,sans-serif}
-h1,h2,.hero-heading,.features-hero-heading,.section-heading,.cta-heading-block h2{font-family:Newsreader,Georgia,serif!important;font-weight:600!important;letter-spacing:-.01em}
+/* Same font on the heading and its split lines: a different one here made lines wrap twice. */
+h1,h2,.hero-heading,.features-hero-heading,.section-heading,.cta-heading-block h2{font-family:Inter,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.01em}
 h3,.feature-title,.benefit-title,.faq-question-title,.nav-link-text,.secondary-button-text,.tpl-brand-text{font-family:Inter,Arial,sans-serif!important}
 body{background:#fff;color:#2F3757}
 .bf-italic{font-family:Newsreader,Georgia,serif!important;font-style:italic;font-weight:600}
@@ -138,7 +139,12 @@ body{background:#fff;color:#2F3757}
 .hero-btn-wrap{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:.75rem}
 .benefit-icon-wrap{background:#1438F5!important;border-radius:6px!important}
 .benefit-icon{filter:brightness(0) invert(1)}
-.features-row-image,.tpl-split-photo{object-fit:contain!important;background:#EEF1FF;padding:12px;box-sizing:border-box}
+.features-row-image,.tpl-split-photo{object-fit:cover!important;aspect-ratio:4/3;padding:0}
+.tpl-split-photo{height:auto!important}
+.features-row-image{min-height:0!important;height:auto!important}
+.feature-under-card{height:100%;justify-content:center;box-sizing:border-box}
+.feature-title{font-size:1.5rem!important}
+.tpl-inner-hero{padding-bottom:4.5rem!important}
 `,
   },
 
@@ -212,8 +218,6 @@ td,.bf-num{font-variant-numeric:tabular-nums}
 .tpl-top-bar .top-bar-text{color:#fff!important}
 .features-card,.tpl-card{border:1px solid #E3E7EE!important;border-radius:10px!important;box-shadow:none!important}
 .tpl-light-table th{background:#0E1A3A!important}
-.tpl-light-table td{font-family:'IBM Plex Mono','IBM Plex Sans',monospace}
-.tpl-light-table td:first-child{font-family:'IBM Plex Sans',Arial,sans-serif}
 .cta-line-shape{display:none!important}
 .bf-hero-art img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #E3E7EE}
 .hero-button.tpl-btn-light{background-color:#fff!important;border:1px solid #0E1A3A!important}

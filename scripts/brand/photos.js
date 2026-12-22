@@ -49,6 +49,13 @@ function topicOf(text) {
   return "platform";
 }
 
+/** Small stable number from a page address, so each page starts at a different photo. */
+function seed(href) {
+  let h = 0;
+  for (const c of String(href || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h % 97;
+}
+
 function pick(text, brandKey, used, n) {
   const pool = P[topicOf(text)];
   const off = (OFFSET[brandKey] || 0) + (n || 0);
@@ -56,8 +63,14 @@ function pick(text, brandKey, used, n) {
     const id = pool[(off + i) % pool.length];
     if (!used.has(id)) return id;
   }
-  // Every photo of that topic is on the page already: borrow from the platform pool.
-  for (const id of P.platform) if (!used.has(id)) return id;
+  // Every photo of that topic is on the page already: borrow from the general pools.
+  for (const key of ["platform", "crm", "launch", "servers", "partner", "brand"]) {
+    const other = P[key];
+    for (let i = 0; i < other.length; i++) {
+      const id = other[(off + i) % other.length];
+      if (!used.has(id)) return id;
+    }
+  }
   return pool[off % pool.length];
 }
 
@@ -67,7 +80,7 @@ function alt(id) {
 
 /** <img> with 4:3 sizes for section visuals. */
 function img(id, cls, eager) {
-  return `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w" sizes="(max-width: 767px) 92vw, 560px" width="1000" height="750" alt="${alt(id).replace(/"/g, "&quot;")}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  return `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w" sizes="(max-width: 767px) 92vw, ${eager ? "(max-width: 1100px) 92vw, 1000px" : "560px"}" width="1000" height="750" alt="${alt(id).replace(/"/g, "&quot;")}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
-module.exports = { P, pick, img, alt, topicOf };
+module.exports = { P, pick, seed, img, alt, topicOf };

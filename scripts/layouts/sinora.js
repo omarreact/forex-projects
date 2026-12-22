@@ -3,7 +3,7 @@
  * gradient "feature cards" next to photos, benefit cards with the template icons, numbered work cards,
  * two-column FAQ, CTA card with arc and orbit logos, dark footer with a white footer card.
  */
-const { esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
+const { around, cols, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
 
 const SPARK =
   '<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 16 16" fill="none" class="section-title-icon"><path d="M9.9987 1.33594L10.3578 2.93032C10.6625 4.2827 11.7186 5.33881 13.071 5.64345L14.6654 6.00261L13.071 6.36176C11.7186 6.6664 10.6625 7.72247 10.3578 9.07487L9.9987 10.6693L9.63957 9.07487C9.3349 7.72247 8.27883 6.6664 6.92643 6.36176L5.33203 6.00261L6.92643 5.64345C8.27877 5.33881 9.3349 4.2827 9.63957 2.93032L9.9987 1.33594Z" stroke="currentColor" stroke-linejoin="round"></path><path d="M4.66536 8L4.9219 9.13887C5.1395 10.1048 5.89386 10.8592 6.85983 11.0768L7.9987 11.3333L6.85983 11.5899C5.89386 11.8075 5.1395 12.5618 4.9219 13.5278L4.66536 14.6667L4.40882 13.5278C4.19122 12.5618 3.43686 11.8075 2.47088 11.5899L1.33203 11.3333L2.47088 11.0768C3.43686 10.8592 4.19122 10.1049 4.40882 9.13887L4.66536 8Z" stroke="currentColor" stroke-linejoin="round"></path></svg>';
@@ -81,7 +81,7 @@ module.exports = function sinora(tplDir, brand) {
     return `<div class="features-list tpl-rows">${items
       .map((it, n) => {
         const k = n0 + n;
-        const main = `<div class="features-row-main"><p class="features-index">${deco(`00-${n + 1}`)}</p><div class="feature-big-card features-card"><div class="feature-under-card"><div class="feature-content-box"><h3 class="feature-title">${esc(it.title)}</h3><div class="feature-description tpl-copy">${itemBody(it)}</div></div>${img(IMG.cards[k % IMG.cards.length], "feature-card-image tpl-card-img")}</div></div></div>`;
+        const main = `<div class="features-row-main"><p class="features-index">${deco(`00-${n + 1}`)}</p><div class="feature-big-card features-card"><div class="feature-under-card"><div class="feature-content-box"><h3 class="feature-title">${esc(it.title)}</h3><div class="feature-description tpl-copy">${itemBody(it)}</div></div>${brand ? "" : img(IMG.cards[k % IMG.cards.length], "feature-card-image tpl-card-img")}</div></div></div>`;
         const photo = img(IMG.photos[k % IMG.photos.length], "features-row-image");
         return `<div class="features-row${n % 2 ? " tpl-row-rev" : ""}">${main}${photo}</div>`;
       })
@@ -89,7 +89,7 @@ module.exports = function sinora(tplDir, brand) {
   }
 
   function benefitGrid(items, n0) {
-    return `<div class="benefits-grid tpl-grid">${items
+    return `<div class="tpl-grid ${cols(items.length)}">${items
       .map(
         (it, n) =>
           `<div class="benefit-card"><div class="benefit-icon-wrap">${img(IMG.icons[(n0 + n) % IMG.icons.length], "benefit-icon", 32)}</div><div class="benefit-content"><h3 class="benefit-title">${esc(it.title)}</h3><div class="benefit-description tpl-copy">${itemBody(it)}</div></div></div>`
@@ -98,7 +98,7 @@ module.exports = function sinora(tplDir, brand) {
   }
 
   function split(sec, c, n, inner) {
-    const photo = `<div class="tpl-split-media">${img(IMG.photos[n % IMG.photos.length], "tpl-split-photo")}<div class="tpl-split-chip">${img(IMG.cards[n % IMG.cards.length], "tpl-chip-img")}</div></div>`;
+    const photo = `<div class="tpl-split-media">${img(IMG.photos[n % IMG.photos.length], "tpl-split-photo")}${brand ? `<div class="benefit-icon-wrap tpl-split-icon">${img(IMG.icons[n % IMG.icons.length], "benefit-icon", 32)}</div>` : `<div class="tpl-split-chip">${img(IMG.cards[n % IMG.cards.length], "tpl-chip-img")}</div>`}</div>`;
     const copy = `<div class="tpl-split-copy">${label(num(n))}${sec.title ? `<h2 class="section-heading tpl-left">${esc(sec.title)}</h2>` : ""}<div class="tpl-copy">${inner}</div></div>`;
     return `<div class="tpl-split${(n >> 1) % 2 ? " tpl-row-rev" : ""}">${photo}${copy}</div>`;
   }
@@ -142,34 +142,59 @@ module.exports = function sinora(tplDir, brand) {
             `<div class="faq-item tpl-faq-item"><div class="faq-question" data-faq-q role="button" tabindex="0" aria-expanded="false"><h3 class="faq-question-title">${esc(it.title)}</h3><div class="faq-icon"><div class="faq-icon-line"></div><div class="faq-icon-line is-vertical"></div></div></div><div class="faq-answer tpl-faq-a"><div class="faq-answer-inner tpl-copy">${itemBody(it)}</div></div></div>`
         );
         const half = Math.ceil(items.length / 2);
-        return open("faq tpl-band-off") + `<div class="faq-wrapper">` + head({ title: sec.title }, c.blocks, n) +
+        return open("faq tpl-band-off") + `<div class="faq-wrapper">` + (sec.title ? head({ title: sec.title }, c.blocks, n) : `<div class="section-heading-block tpl-head">${label("FAQ")}${deco(`<h2 class="section-heading">Frequently asked questions</h2>`)}</div>`) +
           `<div class="faq-grid tpl-faq-grid"><div class="faq-column">${items.slice(0, half).join("")}</div><div class="faq-column">${items.slice(half).join("")}</div></div></div>` + close;
+      }
+      if (c.kind === "packages") {
+        // The template's plan card: tinted top with name and summary, features below.
+        const cards = sec.tiers
+          .map((t) => {
+            const intro = parseBlocks(t.blocks.join("\n"));
+            return `<div class="pricing-card tpl-plan"><div class="pricing-card-top"><h2 class="tpl-plan-name">${esc(t.title)}</h2><div class="tpl-copy">${blocks(intro)}</div>${ctx.quote ? deco(button(ctx.quote.href, ctx.quote.navLabel)) : ""}</div>` +
+              `<div class="pricing-card-body">${t.items.map((it) => `<div class="pricing-features"><h3 class="pricing-features-title">${esc(it.title)}</h3><div class="tpl-copy">${itemBody(it)}</div></div>`).join("")}</div></div>`;
+          })
+          .join("");
+        return open("tpl-band-off tpl-packages") + `<div class="tpl-plans">${cards}</div>` + close;
       }
       if (c.kind === "cards" || c.kind === "pricing") {
         const long = sec.items.length <= 3 && sec.items.every((it) => it.body.split(/\s+/).length > 30);
         return open(long ? "tpl-band-white" : "benefits tpl-band-grad") + `<div class="tpl-stack">` + head(sec, c.blocks, n) + (long ? featureRows(sec.items, n) : benefitGrid(sec.items, n)) + `</div>` + close;
       }
       if (c.kind === "steps") {
-        const lead = c.blocks.filter((b) => b.t !== "ol");
-        const ol = c.blocks.find((b) => b.t === "ol");
+        const { lead, list: ol, tail } = around(c.blocks, "ol");
+        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
         const cards = ol.items
           .map(
             (it, k) =>
               `<div class="work-card"><div class="work-icon-wrap">${img(IMG.work[k % IMG.work.length], "work-icon", 120)}</div><div class="work-card-content"><div class="work-number">${k + 1}</div><div class="work-bottom-content"><div class="work-bottom-paragraph tpl-copy">${it}</div></div></div></div>`
           )
           .join("");
-        return open(band(n)) + `<div class="work-wrapper">${head(sec, lead, n)}<div class="work-block tpl-work">${cards}</div></div>` + close;
+        return open(band(n)) + `<div class="work-wrapper">${head(sec, lead, n)}<div class="work-block tpl-work">${cards}</div>${end}</div>` + close;
       }
       if (c.kind === "list") {
-        const lead = c.blocks.filter((b) => b.t !== "ul");
-        const ul = c.blocks.find((b) => b.t === "ul");
-        return open(band(n)) + split(sec, c, n, blocks(lead) + `<ul class="tpl-checks tpl-check-cards">${ul.items.map((i) => `<li>${i}</li>`).join("")}</ul>`) + close;
+        const { lead, list: ul, tail } = around(c.blocks, "ul");
+        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
+        return open(band(n)) + split(sec, c, n, blocks(lead) + `<ul class="tpl-checks tpl-check-cards">${ul.items.map((i) => `<li>${i}</li>`).join("")}</ul>${end}`) + close;
       }
       const words = wordCount(c.blocks) + sec.items.reduce((a, it) => a + it.body.split(/\s+/).length, 0);
       const itemsHtml = sec.items.map((it) => `<h3 class="tpl-h3">${esc(it.title)}</h3>${itemBody(it)}`).join("");
       const hasTable = c.blocks.some((b) => b.t === "table");
-      if (n % 2 === 1 && words <= 160 && !hasTable) return open(band(n)) + split(sec, c, n, blocks(c.blocks) + itemsHtml) + close;
+      if (n % 2 === 1 && words > 0 && words <= 160 && !hasTable) return open(band(n)) + split(sec, c, n, blocks(c.blocks) + itemsHtml) + close;
       return open(band(n)) + `<div class="tpl-stack">${head(sec, [], n)}<div class="tpl-prose">${blocks(c.blocks)}${itemsHtml}</div></div>` + close;
+    },
+
+    // Legal pages use the template's single-column document.
+    legal(ctx, rest, sections) {
+      const doc = {
+        p: (html) => `<p class="legal-text">${html}</p>`,
+        ul: (items) => `<ul class="legal-list">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`,
+        ol: (items) => `<ol class="legal-list">${items.map((i) => `<li>${i}</li>`).join("")}</ol>`,
+        table: (h, rows) => plainTable(h, rows, "tpl-light-table"),
+      };
+      const body = (md) => renderBlocks(parseBlocks(md), doc);
+      return `<section class="section legal-section tpl-legal"><div class="container"><div class="legal-content">${renderBlocks(rest, doc)}` +
+        sections.map((s) => `${s.title ? `<h2 class="legal-heading">${esc(s.title)}</h2>` : ""}${body(s.blocks.join("\n"))}${s.items.map((it) => `<h3 class="legal-subheading tpl-legal-sub">${esc(it.title)}</h3>${body(it.body)}`).join("")}`).join("") +
+        `</div></div></section>`;
     },
 
     blogList() {
@@ -290,6 +315,19 @@ body{background:#f8f7f5;color:#444}
 .tpl-split-chip{position:absolute;right:-1.5rem;bottom:-1.5rem;width:55%;background:#fff;border-radius:18px;padding:.4rem;box-shadow:0 20px 40px rgba(17,17,17,.14)}
 .tpl-row-rev .tpl-split-chip{right:auto;left:-1.5rem}
 .tpl-split-copy{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1.1rem}
+.tpl-split-icon{position:absolute;right:-1rem;bottom:-1rem;width:4.25rem;height:4.25rem;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(10,16,51,.18)}
+.tpl-row-rev .tpl-split-icon{right:auto;left:-1rem}
+@media (max-width:767px){.tpl-split-icon{right:.75rem}.tpl-row-rev .tpl-split-icon{left:.75rem}}
+.tpl-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+.tpl-plan{border:1px solid #D9DEF5}
+.tpl-plan .pricing-card-top{flex:0 0 auto}
+.tpl-plan .pricing-card-top .secondary-button{align-self:flex-start}
+.tpl-plan-name{margin:0;font-size:1.6rem;line-height:1.2}
+.tpl-plan .pricing-features-title{color:#0A1033;font-weight:600}
+@media (max-width:991px){.tpl-plans{grid-template-columns:1fr}}
+.tpl-legal .legal-content{margin:0 auto;max-width:52rem}
+.tpl-legal .legal-heading{font-size:1.75rem}
+.tpl-legal-sub{font-size:1.1rem;font-weight:600;margin:.6rem 0 0}
 .tpl-faq-grid{margin-top:3rem}
 .faq-column{display:flex;flex-direction:column;gap:1rem}
 .tpl-faq-item{background:#fff}

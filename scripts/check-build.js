@@ -97,7 +97,7 @@ function main() {
   });
 
   let failures = 0;
-  const htmlFiles = walk(buildDir).filter((f) => f.endsWith(".html"));
+  const htmlFiles = walk(buildDir).filter((f) => f.endsWith(".html") && path.basename(f) !== "404.html");
   let produced = 0;
   const missing = [];
   for (const page of pages) {
@@ -174,7 +174,8 @@ function main() {
       // Badges and button labels are marked as decoration by the layouts; they are not page copy.
       .replace(/<!--d-->[\s\S]*?<!--\/d-->/g, " ");
     const visibleWords = words(main);
-    const sourceWords = words(page.body);
+    // "Q1:" is a list label in the copy; the FAQ component does not print it.
+    const sourceWords = words(page.body.replace(/^(\*\*)Q\d+:/gm, "$1"));
     const base = Math.max(sourceWords.length, 1);
     const delta = Math.abs(visibleWords.length - sourceWords.length) / base;
     if (delta > 0.01) {

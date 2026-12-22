@@ -2,7 +2,7 @@
  * forexbrokertech.net on the Introx template: dark glass header, centred badge + title heads,
  * glass solution cards with the template's screenshots, step cards, FAQ accordion, CTA and footer.
  */
-const { esc, deco, parseBlocks, renderBlocks, plainTable, readTemplate, svgsAfter, wordCount } = require("./shared");
+const { around, cols, esc, deco, parseBlocks, renderBlocks, plainTable, readTemplate, svgsAfter, wordCount } = require("./shared");
 
 const IMG = {
   dashboard: "69fa00f7e3fb5a9776e88ede_Dashboard_Image.webp",
@@ -78,7 +78,7 @@ module.exports = function introx(tplDir, brand) {
   }
 
   function cardGrid(items) {
-    return `<div class="tpl-card-grid">${items
+    return `<div class="tpl-card-grid ${cols(items.length)}">${items
       .map(
         (it, n) =>
           `<div class="feature-solution-card tpl-card"><div class="tpl-card-icon">${stepSvgs[n % stepSvgs.length] || ""}</div><div class="solutions-left-wrapper"><div class="heading-wrapper"><h3 class="solutions-main-title tpl-card-title">${esc(it.title)}</h3></div><div class="solutions-description-wrapper tpl-copy">${itemBody(it)}</div></div></div>`
@@ -115,9 +115,9 @@ module.exports = function introx(tplDir, brand) {
           deco(`<div class="tpl-hero-buttons">${ctx.heroLinks.map((l, n) => (n === 0 ? primaryBtn(l.href, l.label) : `<a href="${l.href}" class="tpl-ghost-btn">${esc(l.label)}</a>`)).join("")}</div>`) +
           `</div><div class="hero-image-wrapper">${brand ? deco(brand.heroArt()) : img(IMG.dashboard, "hero-dashboard-image")}</div></div></div></div></section>`;
       }
-      const ticker = ctx.isHub
+      const ticker = ctx.isHub && !ctx.isLegal
         ? `<div class="tpl-ticker-clip"><div class="features-ticker-wrapper" aria-hidden="true">${[0, 1]
-            .map(() => `<div class="features-ticker-wrap">${IMG.ticker.map((t) => img(t, "features-tiecler-card")).join("")}</div>`)
+            .map((k) => `<div class="features-ticker-wrap"${k ? " data-bf-clone" : ""}>${IMG.ticker.map((t) => img(t, "features-tiecler-card")).join("")}</div>`)
             .join("")}</div></div>`
         : "";
       return `<section class="feature-section tpl-inner-hero"><div class="w-layout-blockcontainer container w-container"><div class="feature-top-wrapper">` +
@@ -142,8 +142,17 @@ module.exports = function introx(tplDir, brand) {
           )
           .join("");
         return open("faq-section tpl-faq") +
-          `<div class="faq-top-wrapper">${badge("FAQ")}${sec.title ? `<div class="faq-top-title"><h2 class="tpl-h2">${esc(sec.title)}</h2></div>` : ""}${c.blocks.length ? `<div class="faq-top-description tpl-lead">${blocks(c.blocks)}</div>` : ""}</div>` +
+          `<div class="faq-top-wrapper">${badge("FAQ")}${sec.title ? `<div class="faq-top-title"><h2 class="tpl-h2">${esc(sec.title)}</h2></div>` : deco(`<div class="faq-top-title"><h2 class="tpl-h2">Frequently asked questions</h2></div>`)}${c.blocks.length ? `<div class="faq-top-description tpl-lead">${blocks(c.blocks)}</div>` : ""}</div>` +
           `<div class="faq-tab-wrapper"><div class="faq-tab-wrap"><div class="faq-content-wrapper">${faqs}</div></div></div>` + close;
+      }
+      if (c.kind === "packages") {
+        const cards = sec.tiers
+          .map(
+            (t, k) =>
+              `<div class="pricing-card _0${k + 1}"><div class="pricing-card-top"><h2 class="pricing-card-title">${esc(t.title)}</h2><div class="pricing-description tpl-copy">${blocks(parseBlocks(t.blocks.join("\n")))}${t.items.map((it) => `<h3>${esc(it.title)}</h3>${itemBody(it)}`).join("")}</div>${ctx.quote ? deco(`<a href="${ctx.quote.href}" class="pricing-button-wrapper w-inline-block"><div class="pricing-button-text"><div>${esc(ctx.quote.navLabel)}</div><div aria-hidden="true">${esc(ctx.quote.navLabel)}</div></div></a>`) : ""}</div></div>`
+          )
+          .join("");
+        return open("pricing-section tpl-pricing") + `<div class="pricing-content-wrapper tpl-pricing-grid">${cards}</div>` + close;
       }
       if (c.kind === "pricing") {
         const cards = sec.items
@@ -159,25 +168,59 @@ module.exports = function introx(tplDir, brand) {
         return open("solutions-section tpl-cards") + head(sec, c.blocks, n) + (long ? solutionRows(sec.items, n) : cardGrid(sec.items)) + close;
       }
       if (c.kind === "steps") {
-        const lead = c.blocks.filter((b) => b.t !== "ol");
-        const ol = c.blocks.find((b) => b.t === "ol");
-        return open("work-section tpl-steps") + head(sec, lead, n) + blockR.ol(ol.items) + close;
+        const { lead, list: ol, tail } = around(c.blocks, "ol");
+        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
+        return open("work-section tpl-steps") + head(sec, lead, n) + blockR.ol(ol.items) + end + close;
       }
       if (c.kind === "list") {
-        const lead = c.blocks.filter((b) => b.t !== "ul");
-        const ul = c.blocks.find((b) => b.t === "ul");
-        return open("solutions-section tpl-checks") + head(sec, lead, n) + `<ul class="tpl-list tpl-list-grid">${ul.items.map((i) => `<li>${img(IMG.check, "pricing-feature-icon")}<span>${i}</span></li>`).join("")}</ul>` + close;
+        const { lead, list: ul, tail } = around(c.blocks, "ul");
+        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
+        return open("solutions-section tpl-checks") + head(sec, lead, n) + `<ul class="tpl-list tpl-list-grid">${ul.items.map((i) => `<li>${img(IMG.check, "pricing-feature-icon")}<span>${i}</span></li>`).join("")}</ul>` + end + close;
       }
       // Prose: alternate a centred text section with a glass card that carries a template screenshot.
       const words = wordCount(c.blocks) + sec.items.reduce((a, it) => a + it.body.split(/\s+/).length, 0);
       const itemsHtml = sec.items.map((it) => `<h3 class="tpl-h3">${esc(it.title)}</h3>${itemBody(it)}`).join("");
       const hasTable = c.blocks.some((b) => b.t === "table");
-      if (n % 2 === 1 && words <= 220 && !hasTable) {
+      if (n % 2 === 1 && words > 0 && words <= 220 && !hasTable) {
         return open("solutions-section tpl-split") +
           `<div class="solutions-card-wrapper upper-shade tpl-split-card"><div class="solutions-left-wrapper">${badge(String(n + 1).padStart(2, "0"))}${sec.title ? `<h2 class="solutions-main-title tpl-split-title">${esc(sec.title)}</h2>` : ""}<div class="solutions-description-wrapper tpl-copy">${blocks(c.blocks)}${itemsHtml}</div></div>` +
           `<div class="solution-right-wrapper">${img(IMG.solutions[n % 3], "solution-right-image")}</div></div>` + close;
       }
       return open("solutions-section tpl-prose-section") + head(sec, [], n) + `<div class="tpl-prose${words <= 90 && !hasTable ? " tpl-center" : ""}">${blocks(c.blocks)}${itemsHtml}</div>` + close;
+    },
+
+    // Legal pages: one readable column, no photos.
+    legal(ctx, rest, sections) {
+      const body = sections.map((s) => `${s.title ? `<h2>${esc(s.title)}</h2>` : ""}${blocks(parseBlocks(s.blocks.join("\n")))}${s.items.map((it) => `<h3>${esc(it.title)}</h3>${itemBody(it)}`).join("")}`).join("");
+      return `<section class="tpl-legal"><div class="w-layout-blockcontainer container w-container"><div class="tpl-doc">${blocks(rest)}${body}</div></div></section>`;
+    },
+
+    // Blog posts use the template's article page: centred title, wide image, one text column, more posts.
+    article(ctx, h1, lead, rest, sections) {
+      const doc = { ...blockR, ol: (items) => `<ol class="tpl-ol">${items.map((i) => `<li>${i}</li>`).join("")}</ol>`, ul: (items) => `<ul class="tpl-ul">${items.map((i) => `<li>${i}</li>`).join("")}</ul>` };
+      const md = (t) => renderBlocks(parseBlocks(t), doc);
+      const faqItem = (it) =>
+        `<div class="faq-tab-link"><div class="faq-tab-top" data-faq-q role="button" tabindex="0" aria-expanded="false"><h3 class="faq-title">${esc(it.title)}</h3><div class="faq-icon"><div class="horizontal-plus-line"></div><div class="vertical-plus-line"></div></div></div><div class="faq-description-wrapper tpl-copy">${itemBody(it)}</div></div>`;
+      const body = sections
+        .map((s) => {
+          const c = ctx.classify(s);
+          const title = s.title ? `<h2>${esc(s.title)}</h2>` : "";
+          if (c.kind === "faq") return `${title}${renderBlocks(c.blocks, doc)}<div class="tpl-doc-faq">${s.items.map(faqItem).join("")}</div>`;
+          return `${title}${renderBlocks(c.blocks, doc)}${s.items.map((it) => `<h3>${esc(it.title)}</h3>${md(it.body)}`).join("")}`;
+        })
+        .join("");
+      return `<section class="blog-single-section tpl-article"><div class="w-layout-blockcontainer container w-container"><div class="blog-single-top">` +
+        deco(`<div class="hero-badge"><a href="${ctx.blogHref}" class="subtitle-wrapper tpl-badge-link">${starSvg}<div class="subtitle-text">Blog</div></a></div>`) +
+        `<div class="blog-single-title"><h1 class="tpl-inner-h1">${esc(h1)}</h1></div>${lead ? `<div class="blog-single-description tpl-article-lead"><p>${lead}</p></div>` : ""}` +
+        deco(`<div class="blog-time-wrapper tpl-read">${ctx.readMinutes} min read</div>`) +
+        `</div><div class="blog-single-wrapper">${deco(img(IMG.blog[0], "blog-single-image", ` data-bf-lead="1"`))}<div class="blog-single-wrap"><div class="tpl-doc">${renderBlocks(rest, doc)}${body}</div></div></div></div></section>`;
+    },
+
+    moreArticles(ctx, posts) {
+      const cards = posts
+        .map((p, n) => `<div class="blog-item-wrapper tpl-blog-card"><a href="${p.href}" class="blog-image-link w-inline-block" tabindex="-1" aria-hidden="true">${img(IMG.blog[n % IMG.blog.length], "blog-main-image")}</a><a href="${p.href}" class="blog-main-title">${esc(p.navLabel)}</a></div>`)
+        .join("");
+      return `<section class="solutions-section tpl-blog-list"><div class="w-layout-blockcontainer container w-container"><div class="solutions-top-wrapper"><h2 class="tpl-h2">More articles</h2></div><div class="tpl-blog-grid">${cards}</div></div></section>`;
     },
 
     blogList(ctx, posts) {
@@ -203,7 +246,7 @@ module.exports = function introx(tplDir, brand) {
       const cols = ctx.footerGroups
         .map((g) => `<div class="footer-col-wrapper"><div class="footer-col-title">${esc(g.title)}</div>${g.links.map((l) => `<a href="${l.href}" class="footer-item">${esc(l.label)}</a>`).join("")}</div>`)
         .join("");
-      return `<section class="footer-section"><div class="w-layout-blockcontainer container w-container"><div class="footer-content-wrapper"><div class="footer-content-top tpl-footer-top">` +
+      return `<section class="footer-section" role="contentinfo"><div class="w-layout-blockcontainer container w-container"><div class="footer-content-wrapper"><div class="footer-content-top tpl-footer-top">` +
         `<div class="footer-left-wrapper"><div class="footer-first-col"><a href="/" class="footer-logo-wrapper w-inline-block tpl-brand"><span class="tpl-brand-mark">${starSvg}</span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a><div class="footer-description-wrapper"><p class="footer-description">${esc(ctx.homeSummary)}</p></div></div></div>` +
         `<div class="footer-right-col tpl-footer-cols">${cols}</div></div>` +
         `<div class="footer-copyright-wrapper"><div class="footer-copywrite-left"><div class="footer-copyright-text">© ${new Date().getFullYear()} ${esc(ctx.domain)}</div></div></div>` +
@@ -280,10 +323,36 @@ body{background-color:var(--_color---black);color:var(--_color---white)}
 .tpl-list li img{flex:0 0 auto;margin-top:.15rem}
 .tpl-list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem 2rem;max-width:62rem;margin:0 auto;padding:2.2rem;border:1px solid #ffffff26;border-radius:1.5rem;background-image:linear-gradient(#fff0,#ffffff0d)}
 .tpl-pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
-.tpl-pricing-grid .pricing-card-top{display:flex;flex-direction:column;gap:1rem}
+.tpl-pricing-grid .pricing-card-top{display:flex;flex-direction:column;gap:1rem;height:100%}
+.tpl-pricing-grid .pricing-card-title{margin:0}
+.tpl-pricing-grid .pricing-button-wrapper{margin-top:auto!important;margin-bottom:0!important}
+.faq-tab-link{padding-bottom:24px!important}
 .faq-description-wrapper{display:none;padding-top:1rem}
 .faq-tab-link.is-open .faq-description-wrapper{display:block}
-.faq-tab-link.is-open .vertical-plus-line{transform:rotate(90deg)}
+.vertical-plus-line{transition:transform .25s}
+.faq-tab-link.is-open .vertical-plus-line{transform:rotate(0deg)!important}
+.tpl-legal{padding:1rem 0 5.5rem}
+.tpl-doc{max-width:50rem;margin:0 auto}
+.tpl-doc h2{color:#fff;font-size:clamp(1.55rem,2.2vw,2rem);line-height:1.25;margin:2.8rem 0 1rem;font-weight:500}
+.tpl-doc>h2:first-child{margin-top:0}
+.tpl-doc h3{color:#fff;font-size:1.25rem;line-height:1.35;margin:1.8rem 0 .6rem;font-weight:500}
+.tpl-doc p,.tpl-doc li{color:#B4BFCC!important;font-size:1.0625rem!important;line-height:1.7!important}
+.tpl-doc p{margin:0 0 1.1rem}
+.tpl-doc strong{color:#fff;font-weight:600}
+.tpl-ul,.tpl-ol{margin:0 0 1.4rem;padding-left:1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.tpl-ul li::marker{color:#22D3EE}
+.tpl-article{margin-top:0;padding-top:4.5rem;padding-bottom:3rem;background-image:none}
+.tpl-article .blog-single-title{margin-bottom:1.4rem}
+.tpl-article-lead{max-width:46rem}
+.tpl-article-lead p{color:#B4BFCC;font-size:1.0625rem;line-height:1.65}
+.tpl-read{margin-top:1.2rem;color:#8A97A8;font-size:.95rem}
+.tpl-badge-link{text-decoration:none;color:#fff}
+.tpl-article .blog-single-wrapper{margin-top:2.8rem}
+.tpl-article .blog-single-image{display:block;width:100%;max-width:62.5rem;margin-left:auto;margin-right:auto;aspect-ratio:21/9;object-fit:cover;border-radius:16px}
+.tpl-article .blog-single-wrap{width:100%;margin-top:3rem}
+.tpl-doc-faq{display:flex;flex-direction:column;gap:.8rem;margin-top:1.2rem}
+.tpl-doc-faq .faq-title{margin:0;font-size:1.1rem}
+@media (max-width:767px){.tpl-article .blog-single-image{aspect-ratio:4/3}}
 .faq-tab-top{cursor:pointer}
 .faq-title{margin:0;font-size:1.15rem;line-height:1.4;color:#fff;font-weight:500}
 .tpl-faq .faq-tab-wrapper{max-width:56rem;margin:0 auto}

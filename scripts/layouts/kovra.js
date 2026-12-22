@@ -3,7 +3,7 @@
  * aurora panels with dot grids, detail cards with the template icons, feature rows,
  * sticky FAQ split, aurora CTA panel and dark footer with wordmark.
  */
-const { esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
+const { around, cols, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
 
 const IMG = {
   mark: "6aee995a24767a5255e0f574_kovra-logo-mark.svg",
@@ -78,7 +78,7 @@ module.exports = function kovra(tplDir, brand) {
   }
 
   function cardGrid(items, n0, dark) {
-    return `<div class="grid-3 tpl-grid">${items
+    return `<div class="tpl-grid ${cols(items.length)}">${items
       .map(
         (it, n) =>
           `<div class="detail-card${dark ? " tpl-card-dark" : ""}"><div class="feature-icon">${img(IMG.icons[(n0 + n) % IMG.icons.length], "icon-22", 22)}</div><h3 class="heading-h5">${esc(it.title)}</h3><div class="text-medium is-soft tpl-copy">${itemBody(it)}</div></div>`
@@ -125,8 +125,23 @@ module.exports = function kovra(tplDir, brand) {
           )
           .join("");
         return open(`${tone(n)} tpl-faq`) +
-          `<div class="split-sticky"><div class="sticky-column is-faq">${eyebrow("FAQ")}${sec.title ? `<h2 class="heading-h2">${esc(sec.title)}</h2>` : ""}${c.blocks.length ? `<div class="tpl-lead">${blocks(c.blocks)}</div>` : ""}</div><div class="faq-list">${faqs}</div></div>` +
+          `<div class="split-sticky"><div class="sticky-column is-faq">${eyebrow("FAQ")}${sec.title ? `<h2 class="heading-h2">${esc(sec.title)}</h2>` : deco(`<h2 class="heading-h2">Frequently asked questions</h2>`)}${c.blocks.length ? `<div class="tpl-lead">${blocks(c.blocks)}</div>` : ""}</div><div class="faq-list">${faqs}</div></div>` +
           close;
+      }
+      if (c.kind === "packages") {
+        const cards = sec.tiers
+          .map((t, k) => {
+            const on = k === 1;
+            return `<div class="plan-card tpl-plan${on ? " is-featured" : ""}"><h2 class="plan-name${on ? " is-white" : ""}">${esc(t.title)}</h2><div class="plan-divider${on ? " is-dark" : ""}"></div><div class="tpl-copy">${blocks(parseBlocks(t.blocks.join("\n")))}${t.items.map((it) => `<h3 class="heading-h5">${esc(it.title)}</h3>${itemBody(it)}`).join("")}</div>${ctx.quote ? deco(`<div class="tpl-plan-btn">${button(ctx.quote.href, ctx.quote.navLabel, on ? "tpl-btn-accent" : "")}</div>`) : ""}</div>`;
+          })
+          .join("");
+        return open(`${tone(n)} tpl-packages`) + `<div class="grid-3">${cards}</div>` + close;
+      }
+      if (c.kind === "notes") {
+        const cards = sec.notes
+          .map((s, k) => `<div class="detail-card"><div class="feature-icon">${img(IMG.icons[(n * 3 + k) % IMG.icons.length], "icon-22", 22)}</div><h2 class="heading-h5">${esc(s.title)}</h2><div class="text-medium is-soft tpl-copy">${blocks(parseBlocks(s.blocks.join("\n")))}</div></div>`)
+          .join("");
+        return open(tone(n)) + `<div class="tpl-notes is-${sec.notes.length}">${cards}</div>` + close;
       }
       if (c.kind === "cards" || c.kind === "pricing") {
         const long = sec.items.length <= 3 && sec.items.every((it) => it.body.split(/\s+/).length > 30);
@@ -134,14 +149,14 @@ module.exports = function kovra(tplDir, brand) {
         return open(`${dark ? "is-dark" : tone(n)}`) + `<div class="section-stack">` + head(sec, c.blocks, n, dark) + (long ? featureRows(sec.items, n) : cardGrid(sec.items, n, dark)) + `</div>` + close;
       }
       if (c.kind === "steps") {
-        const lead = c.blocks.filter((b) => b.t !== "ol");
-        const ol = c.blocks.find((b) => b.t === "ol");
-        return open(tone(n)) + `<div class="feature-row tpl-steps-row"><div class="feature-copy tpl-copy-col">${head(sec, lead, n)}</div><div class="tpl-steps-col">${blockR.ol(ol.items)}</div></div>` + close;
+        const { lead, list: ol, tail } = around(c.blocks, "ol");
+        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
+        return open(tone(n)) + `<div class="feature-row tpl-steps-row"><div class="feature-copy tpl-copy-col">${head(sec, lead, n)}</div><div class="tpl-steps-col">${blockR.ol(ol.items)}${end}</div></div>` + close;
       }
       if (c.kind === "list") {
-        const lead = c.blocks.filter((b) => b.t !== "ul");
-        const ul = c.blocks.find((b) => b.t === "ul");
-        return open(tone(n)) + `<div class="feature-row"><div class="feature-copy tpl-copy-col">${head(sec, lead, n)}${checkList(ul.items)}</div>${visual(n, sec.title)}</div>` + close;
+        const { lead, list: ul, tail } = around(c.blocks, "ul");
+        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
+        return open(tone(n)) + `<div class="feature-row"><div class="feature-copy tpl-copy-col">${head(sec, lead, n)}${checkList(ul.items)}${end}</div>${visual(n, sec.title)}</div>` + close;
       }
       const words = wordCount(c.blocks) + sec.items.reduce((a, it) => a + it.body.split(/\s+/).length, 0);
       const itemsHtml = sec.items.map((it) => `<h3 class="heading-h4 tpl-h3">${esc(it.title)}</h3>${itemBody(it)}`).join("");
@@ -151,6 +166,13 @@ module.exports = function kovra(tplDir, brand) {
         return open(tone(n)) + `<div class="feature-row">${(n >> 1) % 2 === 0 ? visual(n, sec.title + " " + c.blocks.map((b) => b.html || "").join(" ").slice(0, 200)) + copy : copy + visual(n, sec.title + " " + c.blocks.map((b) => b.html || "").join(" ").slice(0, 200))}</div>` + close;
       }
       return open(tone(n)) + `<div class="section-stack">${head(sec, [], n)}<div class="tpl-prose">${blocks(c.blocks)}${itemsHtml}</div></div>` + close;
+    },
+
+    // Legal pages use the template's document rows: heading on the left, text on the right.
+    legal(ctx, rest, sections) {
+      const row = (title, inner) => `<div class="license-row"><div class="license-head">${title ? `<h2 class="heading-h3">${esc(title)}</h2>` : ""}</div><div class="license-body">${inner}</div></div>`;
+      const rows = sections.map((s) => row(s.title, blocks(parseBlocks(s.blocks.join("\n"))) + s.items.map((it) => `<h3 class="heading-h5">${esc(it.title)}</h3>${itemBody(it)}`).join("")));
+      return `<section class="section-band tpl-legal"><div class="container"><div class="license-stack">${rest.length ? row("", blocks(rest)) : ""}${rows.join("")}</div></div></section>`;
     },
 
     blogList() {
@@ -167,7 +189,7 @@ module.exports = function kovra(tplDir, brand) {
 
     footer(ctx) {
       const cols = ctx.footerGroups
-        .map((g) => `<div class="footer-col"><div class="footer-col-title">${esc(g.title) || "&nbsp;"}</div>${g.links.map((l) => `<a href="${l.href}" class="footer-link">${esc(l.label)}</a>`).join("")}</div>`)
+        .map((g) => `<div class="footer-col"><div class="footer-col-title${g.title ? "" : " tpl-col-cont"}">${esc(g.title) || "&nbsp;"}</div>${g.links.map((l) => `<a href="${l.href}" class="footer-link">${esc(l.label)}</a>`).join("")}</div>`)
         .join("");
       return `<footer class="footer"><div class="container"><div class="footer-top tpl-footer-top"><div class="footer-brand"><a href="/" class="nav-logo w-inline-block">${img(IMG.markLight, "logo-mark", 34)}<div class="logo-text is-white tpl-logo-text">${esc(ctx.domain)}</div></a><p class="footer-text">${esc(ctx.homeSummary)}</p></div>` +
         `<div class="footer-columns tpl-footer-cols">${cols}</div></div></div>` +
@@ -250,9 +272,31 @@ module.exports = function kovra(tplDir, brand) {
 .tpl-light-table th,.tpl-light-table td{padding:.8rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--_colors---line);line-height:1.5}
 .tpl-light-table th{background:var(--_colors---night-950);color:#fff;font-weight:500}
 .tpl-footer-top{gap:3rem}
-.tpl-footer-cols{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem;flex:1 1 auto}
+@media (max-width:479px){.tpl-col-cont{display:none!important}.footer-col:has(.tpl-col-cont){margin-top:-2rem}}
+.tpl-footer-cols{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2.5rem 1.75rem;flex:1 1 0;min-width:0}
 .footer-col{display:flex;flex-direction:column;gap:.5rem}
-.footer-link{text-decoration:none}
+.footer-link{text-decoration:none;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.footer-col{min-width:0;flex:none;width:auto}
+.tpl-notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem}
+.tpl-notes>*{grid-column:span 2}
+.tpl-notes.is-2>*,.tpl-notes.is-4>*,.tpl-notes.is-5>:nth-child(n+4){grid-column:span 3}
+.tpl-notes .heading-h5{margin:0}
+.tpl-notes .detail-card{height:100%}
+@media (max-width:991px){.tpl-notes{grid-template-columns:1fr 1fr}.tpl-notes>*{grid-column:auto!important}.tpl-notes.is-3>:last-child,.tpl-notes.is-5>:last-child{grid-column:1/-1!important}}
+@media (max-width:640px){.tpl-notes{grid-template-columns:1fr}}
+.tpl-plan{justify-content:flex-start;min-height:0}
+.tpl-plan .plan-name{margin:0;line-height:1.25}
+.tpl-plan .tpl-p{font-size:1rem;line-height:1.6}
+.tpl-plan.is-featured .tpl-p{color:rgba(255,255,255,.86)}
+.tpl-plan-btn{margin-top:auto;padding-top:1rem}
+@media (max-width:991px){.tpl-packages .grid-3{grid-template-columns:1fr}}
+.tpl-legal .license-head{width:min(20rem,32%)}
+.tpl-legal .license-head h2,.tpl-legal .heading-h5{margin:0}
+.tpl-legal .license-body{max-width:46rem}
+.tpl-legal .license-body .tpl-p{margin:0}
+.tpl-legal .license-stack{row-gap:2.5rem}
+.tpl-legal .license-row:first-child{border-top:0;padding-top:0}
+@media (max-width:767px){.tpl-legal .license-head{width:100%}}
 .tpl-wordmark{white-space:nowrap;overflow:hidden}
 @media (max-width:1279px){
   .nav-menu-button{display:flex}

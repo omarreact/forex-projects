@@ -3,7 +3,7 @@
  * centred tag + headline hero with the template's card images, white rounded feature cards,
  * image-and-text feature cards, dark CTA band and dark footer.
  */
-const { esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
+const { around, cols, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
 
 const IMG = {
   tagIcon: "6ac33def6b8b36deaab5fb1d_Vector_21_2_.svg",
@@ -14,14 +14,11 @@ const IMG = {
   benefit: ["6acf219b8321406f9444d4df_Frame_2147262030_1_.svg", "6acf1c02e255e9e1b62fccf1_Group_2147258214.svg", "6ac5b43ad062bfb3c6da3fda_ba658b681cc4e55ffb89f0e74d76479f_Group_2147258149.webp"],
   tools: ["6ac462d2b7927112b55f434d_Frame_2147261774.svg", "6ac462d291f7bfcbd43ccf66_Frame_2147262022.svg"],
   control: ["6ac5e4169f05248e646250cb_Card_01.svg", "6ac5e416bf838e94440dac95_Card_02.svg", "6ac5e41705540dc2e8a94b01_Card_03.svg"],
+  // Blue icons only: the template's white ones vanish on a white card.
   icons: [
     "6ac4ae68324b9bb68fef4110_lock-01.svg",
     "6ac4ae680b934c62b94e3f50_link-03.svg",
     "6ac4ae68a75e997676fe96d6_cpu-chip-01_1_.svg",
-    "6ac49efb098bd9eef9742a72_zap.svg",
-    "6ac49efb15d30f39461dc10a_credit-card-01.svg",
-    "6ac49efb1acddd33448fe98a_line-chart-up-02.svg",
-    "6ac49efb7643b977358ee1ad_bar-chart-10.svg",
     "6ac5b5e5098f85fba6b93054_star-04.svg",
     "6ac5b5e50d699c2e4c8d6f05_target-03.svg",
     "6ac5b5e53ff166802513f70e_rows-03.svg",
@@ -74,7 +71,7 @@ module.exports = function fundoro(tplDir, brand) {
   }
 
   function cardGrid(items, n0) {
-    return `<div class="features-card-list tpl-card-grid">${items
+    return `<div class="tpl-card-grid ${cols(items.length)}">${items
       .map(
         (it, n) =>
           `<div class="features-card tpl-card"><div class="features-icon-wrap style-one">${img(IMG.icons[(n0 + n) % IMG.icons.length], "features-icon")}</div><div class="features-title-wrap style-one"><h3 class="features-title tpl-card-title">${esc(it.title)}</h3><div class="features-paragraph style-one tpl-copy">${itemBody(it)}</div></div></div>`
@@ -92,7 +89,6 @@ module.exports = function fundoro(tplDir, brand) {
         .join("");
       const first = ctx.heroLinks[0];
       return `<section class="header-main tpl-header-main">` +
-        /* announcement bar removed: it repeated the home headline */ 
         `<div class="header section tpl-header" role="banner"><div class="w-layout-blockcontainer navbar-container w-container"><div class="navbar tpl-navbar"><div class="nav-content-wrapper"><div class="header-content">` +
         `<a href="/" class="original-logo tpl-brand"><span class="tpl-brand-mark"></span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
         `<nav class="nav-menu tpl-menu">${groups}</nav>` +
@@ -135,19 +131,19 @@ module.exports = function fundoro(tplDir, brand) {
         return open("features-section tpl-section") + head(sec, c.blocks, n) + (long ? imageRows(sec.items, n) : cardGrid(sec.items, n)) + close;
       }
       if (c.kind === "steps") {
-        const lead = c.blocks.filter((b) => b.t !== "ol");
-        const ol = c.blocks.find((b) => b.t === "ol");
-        return open("features-section tpl-section") + head(sec, lead, n) + `<div class="tpl-step-panel">${blockR.ol(ol.items)}</div>` + close;
+        const { lead, list: ol, tail } = around(c.blocks, "ol");
+        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
+        return open("features-section tpl-section") + head(sec, lead, n) + `<div class="tpl-step-panel">${blockR.ol(ol.items)}</div>` + end + close;
       }
       if (c.kind === "list") {
-        const lead = c.blocks.filter((b) => b.t !== "ul");
-        const ul = c.blocks.find((b) => b.t === "ul");
-        return open("features-section tpl-section") + head(sec, lead, n) + `<div class="tpl-list-panel">${checkList(ul.items, true)}</div>` + close;
+        const { lead, list: ul, tail } = around(c.blocks, "ul");
+        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
+        return open("features-section tpl-section") + head(sec, lead, n) + `<div class="tpl-list-panel">${checkList(ul.items, true)}</div>` + end + close;
       }
       const words = wordCount(c.blocks) + sec.items.reduce((a, it) => a + it.body.split(/\s+/).length, 0);
       const itemsHtml = sec.items.map((it) => `<h3 class="heading-3 tpl-h3">${esc(it.title)}</h3>${itemBody(it)}`).join("");
       const hasTable = c.blocks.some((b) => b.t === "table");
-      if (n % 2 === 1 && words <= 130 && !hasTable) {
+      if (n % 2 === 1 && words > 0 && words <= 130 && !hasTable) {
         const pic = `<div class="financial-tools-image-wrap tpl-split-pic">${brand ? brand.visual(n, sec.title) : img(IMG.tools[(n >> 1) % 2], "financial-tools-image-one")}</div>`;
         return open("features-section tpl-section") +
           `<div class="feature-card-one tpl-row tpl-split">${pic}<div class="benefits-content-wrapper-lp-one feature"><div class="features-title-wrapper">${tag(String(n + 1).padStart(2, "0"))}${sec.title ? `<h2 class="heading-3 tpl-split-title">${esc(sec.title)}</h2>` : ""}<div class="feature-text tpl-copy">${blocks(c.blocks)}${itemsHtml}</div></div></div></div>` +
@@ -173,7 +169,7 @@ module.exports = function fundoro(tplDir, brand) {
       const cols = ctx.footerGroups
         .map((g) => `<div class="naviten-wrap"><p class="navitem-top-text">${esc(g.title) || "&nbsp;"}</p><div class="navitem-list">${g.links.map((l) => `<a href="${l.href}" class="navitem">${esc(l.label)}</a>`).join("")}</div></div>`)
         .join("");
-      return `<section class="footer"><div class="w-layout-blockcontainer container w-container"><div class="content-wrapper"><div class="footer-content-wrapper">` +
+      return `<section class="footer" role="contentinfo"><div class="w-layout-blockcontainer container w-container"><div class="content-wrapper"><div class="footer-content-wrapper">` +
         `<div class="footer-text-wrapper tpl-footer-top"><div class="footer-content-left"><a href="/" class="footer-logo tpl-brand tpl-brand-light"><span class="tpl-brand-mark"></span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a><p class="footer-form-text tpl-footer-text">${esc(ctx.homeSummary)}</p></div>` +
         `<div class="navigation-container tpl-footer-cols">${cols}</div></div>` +
         `<div class="footer-bottom-text-wrap"><p class="bottom-text">© ${new Date().getFullYear()} ${esc(ctx.domain)}</p></div>` +

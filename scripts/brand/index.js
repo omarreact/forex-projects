@@ -96,26 +96,34 @@ function load(site, cfg) {
     return `<img src="/brand/art/v0.svg" data-bf-topic="${esc(String(topic || "").replace(/<[^>]+>/g, " ").slice(0, 240))}" data-bf-n="${n}" alt="" class="bf-visual">`;
   }
 
-  function placePhotos(html) {
+  function placePhotos(html, href) {
     const used = new Set();
+    const start = photos.seed(href);
     html.replace(/data-bf-used="([^"]+)"/g, (m, id) => used.add(id));
     let lastHeading = "";
-    let n = 0;
+    let n = start;
+    // The photo strip is shown twice so it can loop; the second half must match the first.
+    const strip = [];
+    let clone = 0;
+    const cloneAt = html.indexOf("data-bf-clone");
     return html.replace(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>|<img\b[^>]*src="\/brand\/art\/(?:v\d|cover\d)\.svg"[^>]*>/g, (tag, heading, offset) => {
       if (heading !== undefined) { lastHeading = heading.replace(/<[^>]+>/g, " "); return tag; }
       const cls = (tag.match(/class="([^"]*)"/) || [, ""])[1];
+      const inStrip = cloneAt >= 0 && /features-tiecler-card/.test(tag);
+      if (inStrip && offset > cloneAt) return photos.img(strip[clone++ % strip.length], `${cls} bf-photo`.trim());
       const t = (tag.match(/data-bf-topic="([^"]*)"/) || [])[1];
       const after = /cover\d/.test(tag) ? html.slice(offset, offset + 600).replace(/<[^>]+>/g, " ") : "";
       const id = photos.pick(t || after || lastHeading, b.key, used, n++);
       used.add(id);
-      return photos.img(id, `${cls} bf-photo`.trim());
+      if (inStrip) strip.push(id);
+      return photos.img(id, `${cls} bf-photo`.trim(), /data-bf-lead/.test(tag));
     });
   }
 
-  function headerPhoto(html) {
-    if (!["glb", "fbt"].includes(b.key)) return html;
+  function headerPhoto(html, href) {
+    if (!["glb", "fbt"].includes(b.key) || /tpl-legal/.test(html)) return html;
     const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ""])[1].replace(/<[^>]+>/g, " ");
-    const id = photos.pick(h1, b.key, new Set(), 0);
+    const id = photos.pick(h1, b.key, new Set(), photos.seed(href));
     const file = ["1920x1080", "960x540", "1000x750"].map((sz) => `${id}-${sz}.webp`).find((f) => fs.existsSync(path.join(ROOT, "shared", "photos", f)));
     return html.replace(/<section class="([^"]*(?:tpl-page-header|tpl-inner-hero)[^"]*)"/, (m, cls) => `<section class="${cls} bf-photo-header" style="--bf-hdr:url('/brand/photos/${file}')"`);
   }
@@ -161,7 +169,7 @@ function load(site, cfg) {
 
   function legalBar(legal) {
     if (!legal.length) return "";
-    return `<div class="bf-legal"><div class="bf-legal-in"><span>Legal</span><nav aria-label="Legal">${legal.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join("")}</nav></div></div>`;
+    return `<div class="bf-legal" role="region" aria-label="Legal links"><div class="bf-legal-in"><span>Legal</span><nav aria-label="Legal">${legal.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join("")}</nav></div></div>`;
   }
 
   function head(page, origin) {
@@ -188,7 +196,6 @@ function load(site, cfg) {
     return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith(".woff2")).sort()[0] : "";
   }
 
-  // Looping background video behind the home banner (sites with brand/hero-video.mp4).
   // Looping background video behind the home banner, with an interactive canvas
   // layer on top (scripts/brand/hero-motion.js). Sites opt in by having
   // brand/hero-video.mp4 and brand/hero-motion.json (made by render-hero-video.py).
@@ -211,9 +218,11 @@ function load(site, cfg) {
     return html.replace("</body>", `<script type="application/json" id="bf-motion-data">${motion}</script>\n<script src="/brand/hero-motion.js" defer></script>\n</body>`);
   }
 
-  function postProcess(html) {
+  function postProcess(html, href) {
     for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);
-    html = placePhotos(headerPhoto(html));
+    html = placePhotos(headerPhoto(html, href), href);
+    // Menus with many links open in two columns.
+    html = html.replace(/<div class="nav-drop-panel">((?:<a [^>]*class="nav-dropdown-link[^>]*>[^<]*<\/a>)+)<\/div>/g, (m, links) => (links.split("<a ").length - 1 > 12 ? `<div class="nav-drop-panel bf-wide-panel">${links}</div>` : m));
     html = heroVideo(html);
     // Template favicons and web-clips give way to the brand set.
     html = html.replace(/<link\b[^>]*rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*href="\/images\/[^"]*"[^>]*>\n?/g, "");
@@ -242,6 +251,13 @@ footer .bf-soft,.footer .bf-soft,.footer-section .bf-soft{color:#B8C0CC}
 @media (max-width:767px){.bf-hero-photo{padding:0 0 1.5rem 1rem}.bf-hero-card{width:62%}.bf-hero-card-wide{width:86%}}
 :focus-visible{outline:3px solid var(--bf-focus);outline-offset:2px}
 .nav-drop-toggle{min-width:24px;min-height:24px}
+.tpl-tail{margin-top:1.5rem}
+.tpl-steps .tpl-tail,.tpl-checks .tpl-tail,.features-content-wrapper .tpl-tail{max-width:50rem;margin-left:auto;margin-right:auto;text-align:center}
+.bf-g{display:flex!important;flex-wrap:wrap;gap:var(--bf-gap,1.25rem)!important}
+.bf-g>*{flex:1 1 max(250px,calc(25% - var(--bf-gap,1.25rem)));min-width:0;max-width:100%;box-sizing:border-box}
+.bf-g3>*{flex-basis:max(260px,calc(33.333% - var(--bf-gap,1.25rem)))}
+.bf-g2>*{flex-basis:max(280px,calc(50% - var(--bf-gap,1.25rem)))}
+@media (min-width:1280px){.nav-drop:hover .bf-wide-panel,.nav-drop:focus-within .bf-wide-panel,.nav-drop.is-open .bf-wide-panel{display:block;columns:2;column-gap:.5rem;width:36rem;left:auto;right:-1rem;max-height:80vh}.bf-wide-panel .nav-dropdown-link{break-inside:avoid}}
 .bf-form-section{background:var(--bf-bg);padding:4rem 1.25rem}
 .bf-form-wrap{max-width:60rem;margin:0 auto;display:grid;gap:2rem}
 .bf-form-title{margin:0 0 .4rem;color:var(--bf-ink);font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.15}
@@ -274,6 +290,7 @@ footer .bf-soft,.footer .bf-soft,.footer-section .bf-soft{color:#B8C0CC}
 .bf-legal a{color:#fff;text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
 .bf-legal a:hover{text-decoration:underline}
 @media (max-width:640px){.bf-grid{grid-template-columns:1fr}.bf-form-section{padding:2.5rem 1rem}}
+@media (prefers-reduced-motion:reduce){.page-content .content-wrapper,.cta-section .content-wrapper,.page-content [data-w-id]{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 ${hasVideo ? `.bf-video-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bf-video-bg,#071426)}
 .bf-hero-video{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bf-video-bg,#071426) url(/brand/hero-video-poster.webp) 70% 50%/cover no-repeat}
