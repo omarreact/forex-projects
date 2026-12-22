@@ -18,7 +18,17 @@ const SERVICES = {
   fbtc: ["MT4/MT5 integrations", "Data feeds", "Liquidity and bridge", "Risk management", "Forex CRM and payments", "Dedicated servers", "Web, logo and marketing", "Company formation", "Other"],
 };
 
-const VISUAL_ORDER = ["terminal", "crm", "flow", "payments", "risk", "servers"];
+const VISUAL_ORDER = ["terminal", "crm", "flow", "payments", "risk", "servers", "launch"];
+// Pick the illustration that matches a section's topic; fall back to a rotation.
+const TOPICS = [
+  [/liquidit|bridge|a-book|b-book|hybrid|prime of prime|pop\b|execution|aggregat/i, 2],
+  [/payment|deposit|withdraw|psp|gateway|bank|merchant/i, 3],
+  [/risk|exposure|margin|compliance|kyc|security|secure/i, 4],
+  [/crm|client|portal|back.?office|admin|ib\b|affiliate|report|analytic|account/i, 1],
+  [/server|hosting|infrastructure|uptime|data.?feed|latency|cloud|scal/i, 5],
+  [/launch|day|week|step|process|setup|start|timeline|onboard|how it works|get started/i, 6],
+  [/platform|mt4|mt5|terminal|trader|trading|white label|grey label|plugin|api|app\b|web trader/i, 0],
+];
 const COVER_LABELS = ["Guides", "Breakdowns", "Platforms", "CRM", "Operations", "Risk", "Portals", "Labels", "Mobile"];
 
 function load(site, cfg) {
@@ -57,8 +67,10 @@ function load(site, cfg) {
     return `<div class="bf-hero-art"><img src="/brand/art/hero.svg" width="${size[0]}" height="${size[1]}" alt="" fetchpriority="high"></div>`;
   }
 
-  function visual(n) {
-    return `<img src="/brand/art/v${n % VISUAL_ORDER.length}.svg" width="800" height="600" loading="lazy" alt="" class="bf-visual">`;
+  function visual(n, topic) {
+    let k = n % 6;
+    if (topic) for (const [re, idx] of TOPICS) if (re.test(topic)) { k = idx; break; }
+    return `<img src="/brand/art/v${k}.svg" width="800" height="600" loading="lazy" alt="" class="bf-visual">`;
   }
 
   function form(kind, privacyHref) {
@@ -102,7 +114,7 @@ function load(site, cfg) {
 
   function legalBar(legal) {
     if (!legal.length) return "";
-    return `<div class="bf-legal"><div class="bf-legal-in"><span>© ${new Date().getFullYear()} ${esc(b.name)}</span><nav aria-label="Legal">${legal.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join("")}</nav></div></div>`;
+    return `<div class="bf-legal"><div class="bf-legal-in"><span>Legal</span><nav aria-label="Legal">${legal.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join("")}</nav></div></div>`;
   }
 
   function head(page, origin) {

@@ -40,9 +40,9 @@ module.exports = function kovra(tplDir, brand) {
     `<a href="${href}" class="button-primary ${variant || ""} w-inline-block"><div>${esc(label)}</div><div class="button-icon">${img(IMG.arrowWhite, "icon-16", 16)}${img(IMG.arrowDark, "icon-16-dark", 16)}</div></a>`;
   const bars = () =>
     `<div class="mock-card stat-card tpl-bars" aria-hidden="true"><div class="chart-bars"><div class="chart-bar is-28"></div><div class="chart-bar is-44"></div><div class="chart-bar is-36"></div><div class="chart-bar is-58"></div><div class="chart-bar is-48"></div><div class="chart-bar is-accent"></div><div class="chart-bar is-64"></div></div></div>`;
-  const visual = (n) =>
+  const visual = (n, topic) =>
     brand
-      ? `<div class="feature-visual">${brand.visual(n)}</div>`
+      ? `<div class="feature-visual">${brand.visual(n, topic)}</div>`
       : `<div class="feature-visual"><div class="feature-panel tpl-panel tpl-aurora-${n % IMG.aurora.length}"><div class="dot-grid"></div>${bars()}</div></div>`;
 
   const checkList = (items) =>
@@ -72,7 +72,7 @@ module.exports = function kovra(tplDir, brand) {
     return `<div class="feature-rows tpl-rows">${items
       .map((it, n) => {
         const copy = `<div class="feature-copy tpl-copy-col"><h3 class="heading-h3 tpl-h3">${esc(it.title)}</h3><div class="tpl-copy">${itemBody(it)}</div></div>`;
-        return `<div class="feature-row">${n % 2 === 0 ? copy + visual(n0 + n) : visual(n0 + n) + copy}</div>`;
+        return `<div class="feature-row">${n % 2 === 0 ? copy + visual(n0 + n, it.title + " " + it.body.slice(0, 200)) : visual(n0 + n, it.title + " " + it.body.slice(0, 200)) + copy}</div>`;
       })
       .join("")}</div>`;
   }
@@ -141,14 +141,14 @@ module.exports = function kovra(tplDir, brand) {
       if (c.kind === "list") {
         const lead = c.blocks.filter((b) => b.t !== "ul");
         const ul = c.blocks.find((b) => b.t === "ul");
-        return open(tone(n)) + `<div class="feature-row"><div class="feature-copy tpl-copy-col">${head(sec, lead, n)}${checkList(ul.items)}</div>${visual(n)}</div>` + close;
+        return open(tone(n)) + `<div class="feature-row"><div class="feature-copy tpl-copy-col">${head(sec, lead, n)}${checkList(ul.items)}</div>${visual(n, sec.title)}</div>` + close;
       }
       const words = wordCount(c.blocks) + sec.items.reduce((a, it) => a + it.body.split(/\s+/).length, 0);
       const itemsHtml = sec.items.map((it) => `<h3 class="heading-h4 tpl-h3">${esc(it.title)}</h3>${itemBody(it)}`).join("");
       const hasTable = c.blocks.some((b) => b.t === "table");
       if (n % 2 === 1 && words <= 160 && !hasTable) {
         const copy = `<div class="feature-copy tpl-copy-col">${eyebrow(String(n + 1).padStart(2, "0"))}${sec.title ? `<h2 class="heading-h3">${esc(sec.title)}</h2>` : ""}<div class="tpl-copy">${blocks(c.blocks)}${itemsHtml}</div></div>`;
-        return open(tone(n)) + `<div class="feature-row">${(n >> 1) % 2 === 0 ? visual(n) + copy : copy + visual(n)}</div>` + close;
+        return open(tone(n)) + `<div class="feature-row">${(n >> 1) % 2 === 0 ? visual(n, sec.title + " " + c.blocks.map((b) => b.html || "").join(" ").slice(0, 200)) + copy : copy + visual(n, sec.title + " " + c.blocks.map((b) => b.html || "").join(" ").slice(0, 200))}</div>` + close;
       }
       return open(tone(n)) + `<div class="section-stack">${head(sec, [], n)}<div class="tpl-prose">${blocks(c.blocks)}${itemsHtml}</div></div>` + close;
     },

@@ -79,6 +79,8 @@ const BRANDS = {
 .tpl-navbar{background:#F5F6F4}
 .eyebrow.is-dark .mono-label{color:#C9D2DC!important}
 .eyebrow.is-dark{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important}
+.tpl-card-dark{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important}
+.tpl-card-dark .feature-icon{background:#12BFAE!important}
 `,
   },
 
@@ -137,6 +139,7 @@ body{background:#fff;color:#2F3757}
 .hero-btn-wrap{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:.75rem}
 .benefit-icon-wrap{background:#1438F5!important;border-radius:6px!important}
 .benefit-icon{filter:brightness(0) invert(1)}
+.features-row-image,.tpl-split-photo{object-fit:contain!important;background:#EEF1FF;padding:12px;box-sizing:border-box}
 `,
   },
 
@@ -178,6 +181,7 @@ p,li,.work-card-description,.faq-description,.feature-description{font-size:max(
 .tpl-brand-mark svg path{fill:currentColor}
 .primary-button-wrapper{display:inline-flex!important;align-items:center;justify-content:center;min-height:48px;padding:0 1.3rem!important;box-sizing:border-box}
 .primary-button-wrap{height:1.35em;overflow:hidden;display:flex;flex-direction:column}
+.tpl-prose-section{padding-top:4.5rem!important;padding-bottom:4.5rem!important}
 `,
   },
 
@@ -220,6 +224,12 @@ td,.bf-num{font-variant-numeric:tabular-nums}
 .tpl-home-hero .hero-buttons{justify-content:flex-start!important}
 .tpl-home-hero .tpl-h1{font-size:clamp(2.3rem,4.2vw,3.6rem)!important;line-height:1.06!important;letter-spacing:-.01em}
 @media (max-width:991px){.tpl-home-hero .hero-content-wrapper{grid-template-columns:1fr}}
+.tpl-split-pic,.tpl-row-pic{display:flex!important;align-items:center;justify-content:center;padding:1.5rem;background:#F4F6FA;border-radius:10px;box-sizing:border-box}
+.tpl-split-pic img,.tpl-row-pic img{width:100%!important;height:auto!important;max-width:560px}
+.cta-section .hero-button.tpl-btn-light{background-color:#087A50!important;border:0!important}
+.cta-section .hero-button.tpl-btn-light .hero-button-text{color:#fff!important}
+.hero-button.tpl-btn-ghost{background-color:transparent!important;border:1px solid rgba(255,255,255,.55)!important}
+.hero-button.tpl-btn-ghost .hero-button-text{color:#fff!important}
 `,
   },
 };

@@ -66,7 +66,7 @@ module.exports = function fundoro(tplDir, brand) {
   function imageRows(items, n0) {
     return `<div class="feature-card-list tpl-rows">${items
       .map((it, n) => {
-        const pic = `<div class="benefits-image-wrapper-lp-one tpl-row-pic">${img(IMG.benefit[(n0 + n) % 3], "benefits-image-01")}</div>`;
+        const pic = `<div class="benefits-image-wrapper-lp-one tpl-row-pic">${brand ? brand.visual(n0 + n, it.title) : img(IMG.benefit[(n0 + n) % 3], "benefits-image-01")}</div>`;
         const text = `<div class="benefits-content-wrapper-lp-one feature"><div class="feature-content-wrap"><div class="feature-icon-wrap">${img(IMG.icons[(n0 + n) % IMG.icons.length], "feature-icon")}</div><div class="features-title-wrapper"><h3 class="heading-3 tpl-h3">${esc(it.title)}</h3><div class="feature-text tpl-copy">${itemBody(it)}</div></div></div></div>`;
         return n % 2 === 0 ? `<div class="feature-card-one tpl-row">${pic}${text}</div>` : `<div class="feature-card-two tpl-row">${text}${pic}</div>`;
       })
@@ -149,7 +149,7 @@ module.exports = function fundoro(tplDir, brand) {
       const itemsHtml = sec.items.map((it) => `<h3 class="heading-3 tpl-h3">${esc(it.title)}</h3>${itemBody(it)}`).join("");
       const hasTable = c.blocks.some((b) => b.t === "table");
       if (n % 2 === 1 && words <= 130 && !hasTable) {
-        const pic = `<div class="financial-tools-image-wrap tpl-split-pic">${img(IMG.tools[(n >> 1) % 2], "financial-tools-image-one")}</div>`;
+        const pic = `<div class="financial-tools-image-wrap tpl-split-pic">${brand ? brand.visual(n, sec.title) : img(IMG.tools[(n >> 1) % 2], "financial-tools-image-one")}</div>`;
         return open("features-section tpl-section") +
           `<div class="feature-card-one tpl-row tpl-split">${pic}<div class="benefits-content-wrapper-lp-one feature"><div class="features-title-wrapper">${tag(String(n + 1).padStart(2, "0"))}${sec.title ? `<h2 class="heading-3 tpl-split-title">${esc(sec.title)}</h2>` : ""}<div class="feature-text tpl-copy">${blocks(c.blocks)}${itemsHtml}</div></div></div></div>` +
           close;
