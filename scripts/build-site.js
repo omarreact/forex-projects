@@ -10,6 +10,13 @@ const matter = require("gray-matter");
 const { marked } = require("marked");
 
 const ROOT = path.resolve(__dirname, "..");
+const shared = require("./layouts/shared");
+const LAYOUTS = {
+  introx: require("./layouts/introx"),
+  fundoro: require("./layouts/fundoro"),
+  kovra: require("./layouts/kovra"),
+  sinora: require("./layouts/sinora"),
+};
 
 const SITES = {
   "greylabelbroker-com": {
@@ -654,8 +661,8 @@ function decorativeFor(family, templateDir) {
 
 const SITE_SCRIPT = `<script>
 (function () {
-  var nav = document.querySelector(".navbar");
   var menuBtn = document.querySelector(".nav-menu-button");
+  var nav = menuBtn ? (menuBtn.closest("[role=banner]") || document.querySelector(".navbar")) : null;
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
@@ -671,14 +678,14 @@ const SITE_SCRIPT = `<script>
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
-  document.querySelectorAll(".faq-question").forEach(function (question) {
+  document.querySelectorAll(".faq-question,[data-faq-q]").forEach(function (question) {
     function toggle() {
       var item = question.parentElement;
       var answer = item.querySelector(".faq-answer");
       var open = !item.classList.contains("is-open");
       item.classList.toggle("is-open", open);
       question.setAttribute("aria-expanded", open ? "true" : "false");
-      if (answer) answer.style.height = open ? "auto" : "0px";
+      if (answer && !question.hasAttribute("data-faq-q")) answer.style.height = open ? "auto" : "0px";
     }
     question.addEventListener("click", toggle);
     question.addEventListener("keydown", function (event) {
@@ -799,18 +806,17 @@ body{color:var(--color--neutral-04);background:#fff}
   },
 };
 
-function writeCustomCss(buildDir, family) {
-  const fontFaces =
-    family === "sinora"
-      ? `@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+const SINORA_FONT_FACES = `@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-greek.woff2") format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-vietnamese.woff2") format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-tight-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-tight-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-`
-      : "";
+`;
+
+function writeCustomCss(buildDir, family) {
+  const fontFaces = family === "sinora" ? SINORA_FONT_FACES : "";
   const theme = FAMILY_THEME[family];
   const fonts = theme.fonts;
   const gradient = theme.gradient;
@@ -959,6 +965,105 @@ function pruneUnreferenced(buildDir) {
   return removed;
 }
 
+function navGroupsFor(pages, navDefs) {
+  const groups = (navDefs || NAV_GROUPS)
+    .map((def) => {
+      const list = headerPages(pages, def.sections);
+      const hub = list.find((p) => String(p.level).toLowerCase() === "main") || list[0];
+      return { hub, list, label: def.label, hubless: !!def.hubless, sections: def.sections };
+    })
+    .filter((g) => g.hub);
+  if (groups.length > 8) throw new Error("Header has more than 8 items");
+  return groups;
+}
+
+function panelLinks(g) {
+  const multi = new Set(g.list.map((p) => p.section)).size > 1;
+  return g.list
+    .map((p) => {
+      const hubMark = multi && String(p.level).toLowerCase() === "main" ? " is-hub" : "";
+      return `<a href="${p.href}" class="nav-dropdown-link${hubMark}">${esc(p.navLabel)}</a>`;
+    })
+    .join("");
+}
+
+function templatePage(L, opts) {
+  const { cfg, page, pages, groups, quote, links, renameMap } = opts;
+  const parsed = parseBody(page.body);
+  const home = pages.find((p) => p.href === "/") || pages[0];
+  const homeParsed = parseBody(home.body);
+  const group = groups.find((g) => g.sections.includes(page.section));
+  const firstHub = pages.find((p) => p.href !== "/" && p.href !== "/get-quote/" && String(p.level).toLowerCase() === "main");
+  const heroLinks = [];
+  if (quote) heroLinks.push({ href: quote.href, label: quote.navLabel });
+  if (firstHub) heroLinks.push({ href: firstHub.href, label: firstHub.navLabel });
+  const ctx = {
+    domain: cfg.domain,
+    page,
+    pages,
+    navGroups: groups,
+    panelLinks,
+    quote,
+    isHome: page.href === "/",
+    isHub: String(page.level).toLowerCase() === "main",
+    isFaq: /faq/i.test(page.row.content_page) || page.href.includes("/faq/"),
+    layout: page.layout,
+    parentLabel: group ? group.label : page.href === "/" ? cfg.domain : page.navLabel,
+    homeH1: homeParsed.h1,
+    homeSummary: firstSentence(home.body),
+    heroLinks,
+    // Long groups are split over several footer columns; only the first column carries the title.
+    footerGroups: groups.flatMap((g) => {
+      const links = g.list.map((p) => ({ href: p.href, label: p.navLabel }));
+      const cols = [];
+      for (let k = 0; k < links.length; k += 10) cols.push({ title: k === 0 ? g.label : "", links: links.slice(k, k + 10) });
+      return cols;
+    }),
+  };
+  const intro = shared.splitIntro(parsed.intro);
+  let main = L.hero(ctx, parsed.h1, intro.lead);
+  if (intro.rest.length) main += L.introRest(ctx, intro.rest);
+  parsed.sections.forEach((sec, n) => {
+    main += L.section(ctx, sec, shared.classify(sec, ctx), n);
+  });
+  let after = "";
+  if (cfg.blogSection && page.href === cfg.blogIndex) after += L.blogList(ctx, pages.filter((p) => p.section === cfg.blogSection));
+  const title = String(page.data.title || parsed.h1);
+  const description = firstSentence(page.body);
+  const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
+  let html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(page.url)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(page.url)}">
+<meta property="og:type" content="website">
+${cfg.family !== "kovra" ? '<link rel="stylesheet" href="/css/google-fonts.css">\n' : ""}${headLinks}
+<link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="tpl-page">
+<div class="page-wrapper">
+${L.header(ctx)}
+<main class="page-content" data-page-content>
+${main}
+</main>
+${after}
+${L.cta(ctx)}
+${L.footer(ctx)}
+</div>
+${SITE_SCRIPT}
+</body>
+</html>
+`;
+  for (const [from, to] of renameMap) html = html.split(from).join(to);
+  return html;
+}
+
 function main() {
   const site = process.argv[2];
   const cfg = SITES[site];
@@ -975,7 +1080,9 @@ function main() {
   }
   const renameMap = neutralizeBuild(buildDir);
   if (cfg.family === "sinora") installSinoraFonts(buildDir);
-  writeCustomCss(buildDir, cfg.family);
+  const L = LAYOUTS[cfg.family] ? LAYOUTS[cfg.family](cfg.template) : null;
+  if (L) fs.writeFileSync(path.join(buildDir, "css", "custom.css"), `${cfg.family === "sinora" ? SINORA_FONT_FACES : ""}/* Layout fixes and extra styles for the generated pages. */\n${L.css}`);
+  else writeCustomCss(buildDir, cfg.family);
 
   const mapRows = parseCsv(fs.readFileSync(path.join(siteDir, "mapping", "page-map.csv"), "utf8"));
   const mdFiles = walkMarkdown(path.join(siteDir, "content", "pages"));
@@ -1024,6 +1131,12 @@ function main() {
     }
     const layoutHtml = layoutCache.get(page.layout);
     const assets = extractHeadAssets(layoutHtml);
+    if (L) {
+      const outFile = urlToFile(buildDir, page.url);
+      fs.mkdirSync(path.dirname(outFile), { recursive: true });
+      fs.writeFileSync(outFile, templatePage(L, { cfg, page, pages, groups: navGroupsFor(pages, cfg.nav), quote, links: assets.links, renameMap }));
+      continue;
+    }
     const parsed = parseBody(page.body);
     const isFaq = /faq/i.test(page.row.content_page) || page.href.includes("/faq/");
     let contentHtml = renderContent(parsed, cfg.family, page.layout, isFaq, page, pages, quote);
