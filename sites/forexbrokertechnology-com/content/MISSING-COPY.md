@@ -1,5 +1,7 @@
 # MISSING-COPY - forexbrokertechnology.com
 
+> **Resolved 2026-12-20:** the copy for all 24 pages was pulled from the Google Docs and is in [`pages/`](./pages/). The notes below are kept as history. Still missing: Contact, Privacy Policy, Terms & Conditions and Risk Disclosure copy. No document for these was supplied.
+
 **Copy Status:** `structure only - copy lives in Google Docs`
 
 - **Total Google Doc links:** 24 (21 navigation/service/solution pages + 3 company formation jurisdictions)

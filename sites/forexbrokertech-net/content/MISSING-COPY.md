@@ -1,5 +1,7 @@
 # MISSING-COPY - forexbrokertech.net
 
+> **Resolved 2026-12-20:** the copy for all 73 pages was pulled from the Google Docs and is in [`pages/`](./pages/). The notes below are kept as history.
+
 **Copy Status:** `structure only - copy lives in Google Docs`
 
 > **Correction (Pass 3):** In `_archive/source-exports/forexbrokertech.net.html`, the Doc Link cell on the Home row carries **`rowspan="58"`** (`<td class="s3" rowspan="58">`). That single Google Doc link spans the **entire 58-page table** — it is most likely one master document holding copy for all 58 site pages (the URL ends in a Home heading anchor, `#heading=h.rj5bi71kaup7`). The 15 blog topics each have their own separate Google Doc link below. No Google Docs were fetched.
