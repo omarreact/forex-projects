@@ -33,6 +33,22 @@ const TOPICS = [
 ];
 const COVER_LABELS = ["Guides", "Breakdowns", "Platforms", "CRM", "Operations", "Risk", "Portals", "Labels", "Mobile"];
 
+// Reveal timings copied from each template's Webflow interactions.
+const MOTION_BASE = {
+  single: "main h2, main .tpl-h2, main .tpl-split-title, main .section-subtitle, main .subtitle-wrapper, main .eyebrow, main .bf-photo, main .tpl-prose > p:first-of-type, main .bf-form-section",
+  group: "main .tpl-cards, main .tpl-card-grid, main .tpl-list, main .grid-3, main .grid-2, main .grid-4, footer .footer-col-wrapper, footer .footer-grid",
+  panel: "main .cta-panel, main .aurora-panel, main .cta-content-wrap, main .tpl-cta",
+  skip: "header, nav, .w-nav",
+  y: 32, dur: 0.8, ease: "power2.out", stagger: 0.12, start: "top 90%",
+};
+const MOTION = {
+  default: MOTION_BASE,
+  glb: { ...MOTION_BASE, y: 24, dur: 0.8, start: "top 90%", stagger: 0.1 },
+  glf: { ...MOTION_BASE, y: 40, dur: 0.9, start: "top 88%", stagger: 0.12 },
+  fbt: { ...MOTION_BASE, y: 40, dur: 0.7, start: "top 95%", stagger: 0.08, ease: "power3.out" },
+  fbtc: { ...MOTION_BASE, y: 30, dur: 0.8, start: "top 90%", stagger: 0.1 },
+};
+
 function load(site, cfg) {
   const b = BRANDS[site];
   if (!b) return null;
@@ -265,6 +281,31 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 .catch(function(){status.className='bf-status is-bad';status.textContent='Sorry, the message could not be sent. Please try again in a few minutes.';})
 .then(function(){btn.disabled=false;btn.textContent=f.id==='bf-quote'?'Send quote request':'Send message';});});
 });
+})();
+</script>
+<script>
+/* Motion: the template's own Webflow interactions run first. This adds the same
+   scroll reveal to the sections of ours that those interactions do not reach. */
+(function(){
+var M=${JSON.stringify(MOTION[b.key] || MOTION.default)};
+function go(){
+if(!window.gsap||!window.ScrollTrigger)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+gsap.registerPlugin(ScrollTrigger);
+function busy(el){for(var x=el;x&&x!==document.body;x=x.parentElement){if(gsap.getTweensOf(x).length||(x.style&&(x.style.opacity!==''||x.style.transform!=='')))return true;}return false;}
+function low(el){return el.getBoundingClientRect().top>innerHeight*0.85;}
+document.querySelectorAll(M.single).forEach(function(el){
+if(busy(el)||!low(el)||el.closest(M.skip))return;
+gsap.from(el,{opacity:0,y:M.y,duration:M.dur,ease:M.ease,scrollTrigger:{trigger:el,start:M.start,once:true}});});
+document.querySelectorAll(M.group).forEach(function(g){
+var kids=[].slice.call(g.children).filter(function(k){return !busy(k);});
+if(!kids.length||!low(g)||g.closest(M.skip))return;
+gsap.from(kids,{opacity:0,y:M.y,duration:M.dur,ease:M.ease,stagger:M.stagger,scrollTrigger:{trigger:g,start:M.start,once:true}});});
+document.querySelectorAll(M.panel).forEach(function(el){
+if(busy(el)||!low(el))return;
+gsap.from(el,{opacity:0,scale:0.96,y:M.y,duration:M.dur+0.3,ease:M.ease,scrollTrigger:{trigger:el,start:M.start,once:true}});});
+}
+if(document.readyState==='complete')setTimeout(go,60);else addEventListener('load',function(){setTimeout(go,60);});
 })();
 </script>`;
 

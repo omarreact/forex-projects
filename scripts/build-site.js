@@ -599,10 +599,13 @@ function extractHeadAssets(layoutHtml) {
   const scriptRe = /<script\b[^>]*src="([^"]+)"[^>]*><\/script>/gi;
   while ((m = scriptRe.exec(layoutHtml))) {
     const src = m[1];
-    if (/offline-|review\.js|offline-data/.test(src)) continue;
+    if (/offline-|review\.js|offline-data|webfont\.js/.test(src)) continue;
     scripts.push(m[0]);
   }
-  return { links: kept, scripts };
+  // The template's own <html> data-wf-page / data-wf-site, which Webflow's interaction runtime reads.
+  const htmlTag = (layoutHtml.match(/<html\b[^>]*>/i) || [""])[0];
+  const wfAttrs = (htmlTag.match(/\sdata-wf-(?:page|site)="[^"]*"/g) || []).join("");
+  return { links: kept, scripts, wfAttrs };
 }
 
 function rootAsset(tag, renameMap) {
@@ -993,7 +996,7 @@ function panelLinks(g) {
 }
 
 function templatePage(L, opts) {
-  const { cfg, page, pages, groups, quote, links, renameMap, brand } = opts;
+  const { cfg, page, pages, groups, quote, links, renameMap, brand, scripts, wfAttrs } = opts;
   const parsed = parseBody(page.body);
   const home = pages.find((p) => p.href === "/") || pages[0];
   const homeParsed = parseBody(home.body);
@@ -1042,8 +1045,10 @@ function templatePage(L, opts) {
   const title = String(page.data.title || parsed.h1);
   const description = firstSentence(page.body);
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
+  // Template animation runtime (jQuery, GSAP, ScrollTrigger, SplitText, Webflow interactions).
+  const bodyScripts = (scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
   let html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${wfAttrs || ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1068,6 +1073,8 @@ ${L.cta(ctx)}
 ${L.footer(ctx)}
 ${brand ? brand.legalBar(legal) : ""}
 </div>
+${bodyScripts}
+<script>try{if(window.gsap&&matchMedia("(prefers-reduced-motion: reduce)").matches){gsap.globalTimeline.timeScale(1000);if(window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){t.animation&&t.animation.progress(1)})}}}catch(e){}</script>
 ${SITE_SCRIPT}
 ${brand ? brand.script : ""}
 </body>
@@ -1150,7 +1157,7 @@ function main() {
     if (L) {
       const outFile = urlToFile(buildDir, page.url);
       fs.mkdirSync(path.dirname(outFile), { recursive: true });
-      fs.writeFileSync(outFile, templatePage(L, { cfg, page, pages, groups: navGroupsFor(pages, cfg.nav), quote, links: assets.links, renameMap, brand }));
+      fs.writeFileSync(outFile, templatePage(L, { cfg, page, pages, groups: navGroupsFor(pages, cfg.nav), quote, links: assets.links, renameMap, brand, scripts: assets.scripts, wfAttrs: assets.wfAttrs }));
       continue;
     }
     const parsed = parseBody(page.body);
