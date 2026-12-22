@@ -136,11 +136,27 @@ function classify(section, ctx) {
   return { kind: "prose", blocks };
 }
 
-/** Intro (text before the first ##) -> lead paragraph for the hero and the rest. */
-function splitIntro(intro) {
+/**
+ * Intro (text before the first ##) -> lead paragraph for the hero and the rest.
+ * With maxWords, a long first paragraph is cut at a sentence boundary: the
+ * banner keeps the opening sentences and the remainder becomes the first
+ * paragraph of the intro section below it, so no copy is lost.
+ */
+function splitIntro(intro, opts) {
   const blocks = parseBlocks(intro);
-  if (blocks.length && blocks[0].t === "p") return { lead: blocks[0].html, rest: blocks.slice(1) };
-  return { lead: "", rest: blocks };
+  if (!blocks.length || blocks[0].t !== "p") return { lead: "", rest: blocks };
+  const lead = blocks[0].html, rest = blocks.slice(1);
+  const max = opts && opts.maxWords;
+  const words = (h) => h.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  if (!max || words(lead) <= max) return { lead, rest };
+  const sentences = lead.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);
+  let keep = 1;
+  while (keep < sentences.length && words(sentences.slice(0, keep + 1).join(" ")) <= max) keep++;
+  if (keep >= sentences.length) return { lead, rest };
+  return {
+    lead: sentences.slice(0, keep).join(" "),
+    rest: [{ t: "p", html: sentences.slice(keep).join(" ") }].concat(rest),
+  };
 }
 
 /** Read a template file once. */

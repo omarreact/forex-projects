@@ -91,9 +91,8 @@ module.exports = function fundoro(tplDir, brand) {
         })
         .join("");
       const first = ctx.heroLinks[0];
-      const topLink = ctx.heroLinks[ctx.heroLinks.length - 1];
       return `<section class="header-main tpl-header-main">` +
-        (topLink ? `<div class="top-bar tpl-top-bar"><p class="top-bar-text">${esc(ctx.homeH1)} —</p><a href="${topLink.href}" class="line-button w-inline-block"><p class="top-bar-text">${esc(topLink.label)}</p><div class="line-icon-wrap">${img(IMG.arrow, "line-icon")}</div></a></div>` : "") +
+        /* announcement bar removed: it repeated the home headline */ 
         `<div class="header section tpl-header" role="banner"><div class="w-layout-blockcontainer navbar-container w-container"><div class="navbar tpl-navbar"><div class="nav-content-wrapper"><div class="header-content">` +
         `<a href="/" class="original-logo tpl-brand"><span class="tpl-brand-mark"></span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
         `<nav class="nav-menu tpl-menu">${groups}</nav>` +

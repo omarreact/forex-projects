@@ -1029,7 +1029,8 @@ function templatePage(L, opts) {
       return cols;
     }),
   };
-  const intro = shared.splitIntro(parsed.intro);
+  // Home banners stay short: headline, a short lead and the buttons.
+  const intro = shared.splitIntro(parsed.intro, page.href === "/" ? { maxWords: 26 } : null);
   let main = L.hero(ctx, parsed.h1, intro.lead);
   const LEGAL = ["/privacy-policy/", "/terms-and-conditions/", "/risk-disclosure/", "/sitemap/"];
   const privacy = pages.find((p) => p.href === "/privacy-policy/");
