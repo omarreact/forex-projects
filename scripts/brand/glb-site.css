@@ -416,3 +416,37 @@ html body .sv-grid-1 .tpl-grid>.detail-card .ix-ring{display:none}
 .gh-slab.ix{transform:none}
 .gh-slab.ix:hover{--ty:0px}
 @media (prefers-reduced-motion:reduce){.ix,.ix *{transition:none!important}.ix{transform:none!important}}
+
+/* ===================== spacing pass 2: tighter rhythm everywhere ===================== */
+html body .section:not(#_){padding-top:clamp(2.5rem,4.6vw,4rem)!important;padding-bottom:clamp(2.5rem,4.6vw,4rem)!important}
+html body .section.is-white+.section.is-white:not(.tpl-cta):not(#_),html body .section.is-paper+.section.is-paper:not(#_){padding-top:0!important}
+html body .tpl-cta:not(#_){padding-top:clamp(1.5rem,3vw,2.5rem)!important;padding-bottom:clamp(2rem,3.5vw,3rem)!important}
+html body .tpl-page-header:not(#_){padding:clamp(2.5rem,4.5vw,3.75rem) 0!important}
+html body .tpl-page-header .breadcrumb{margin-bottom:1rem}
+html body .section-stack{row-gap:clamp(1.25rem,2.6vw,2rem)!important}
+html body .feature-rows{row-gap:clamp(1.75rem,3.5vw,2.75rem)!important}
+html body .feature-row{column-gap:clamp(1.75rem,4vw,4rem)!important;row-gap:1.5rem!important}
+html body .split-sticky{column-gap:clamp(1.75rem,4vw,4rem)!important;row-gap:1.5rem!important}
+html body .section-head{margin-bottom:0!important;row-gap:.75rem}
+html body .tpl-sub{margin-top:.55rem!important}
+html body .story-body{padding-top:0!important}
+.sv-fig{margin-top:1.25rem}
+html body .detail-card{padding:1.4rem 1.5rem!important}
+html body .tpl-grid{gap:1rem!important}
+html body .cap-card{padding:clamp(1.25rem,2.6vw,2rem)!important}
+html body .feature-visual img,html body .feature-visual .sv-fig img{aspect-ratio:16/11;object-fit:cover;height:auto}
+html body .feature-visual .sv-diagram img{aspect-ratio:auto}
+html body .case-card,html body .tpl-case{min-height:0!important;height:auto!important}
+html body .tpl-case .case-image{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+html body .tpl-case .case-content{position:relative;padding:clamp(1.75rem,4vw,3rem)!important;min-height:22rem;display:flex;flex-direction:column;justify-content:flex-end}
+.sv-intro-1 .feature-row{padding:clamp(1.25rem,3vw,2.25rem)!important}
+.sv-split-2 .tpl-story{padding:clamp(1.25rem,3vw,2.5rem)!important}
+html body .faq-item{margin-bottom:.45rem}
+html body .tpl-ilist{gap:.6rem;margin-top:.8rem}
+.ft.footer{padding-top:clamp(2rem,4vw,3rem)!important}
+.ft.is-slim .ft-main{padding-bottom:clamp(1.5rem,3vw,2.25rem)!important;gap:2rem clamp(2rem,5vw,5rem)!important}
+.ft-end{padding:.9rem 0!important}
+.ft-word{margin:clamp(.25rem,1vw,.75rem) auto clamp(.25rem,.8vw,.6rem)!important}
+html body .value-card:not(#_){padding:1.4rem 1.5rem!important;min-height:0!important;row-gap:.55rem!important;justify-content:flex-start!important}
+html body .value-card .value-num{margin-bottom:.35rem!important}
+html body .tpl-band-grid{gap:1rem!important}
