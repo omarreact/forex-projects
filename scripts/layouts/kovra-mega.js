@@ -109,12 +109,12 @@ module.exports = function mega(brand) {
     const used = new Set();
     const items = ctx.navGroups.map((g, gi) => {
       const pid = `mm-${gi}`;
-      const groupPhoto = photos.pick(`${g.label} ${g.hub.navLabel}`, key, used, gi);
+      const groupPhoto = photos.pickOnce(`mm-group-${gi}`, `${g.label} ${g.hub.navLabel}`, key, used, gi);
       used.add(groupPhoto);
       const link = (p) => {
         const s = summaryOf(p);
         const topic = TOPIC_HINT.find(([re]) => re.test(p.navLabel)) ? TOPIC_HINT.find(([re]) => re.test(p.navLabel))[1] : photos.topicOf(p.navLabel);
-        const ph = photos.pick(`${p.navLabel} ${s.h1}`, key, new Set([groupPhoto]), 0);
+        const ph = photos.pickOnce(`mm-${gi}-${p.href}`, `${p.navLabel} ${s.h1}`, key, new Set([groupPhoto]), 0);
         const cur = p.href === ctx.page.href ? ' aria-current="page"' : "";
         return `<a href="${p.href}" class="nav-dropdown-link mm-link"${cur} data-mm-img="${photoFile(ph)}" data-mm-alt="${esc(photos.alt(ph))}" data-mm-title="${esc(p.navLabel)}" data-mm-desc="${esc(s.h1)}"><i class="mm-ic">${icon(topic)}</i><span class="mm-tx"><b>${esc(p.navLabel)}</b><small>${esc(s.short)}</small></span></a>`;
       };
@@ -310,7 +310,7 @@ module.exports = function mega(brand) {
       last[slot] = k;
       const title = strip((sec.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, page.navLabel])[1]);
       let extra = "", style = "";
-      if (slot === "band" && k === 1) { style = ` style="--sv-bg:url('/brand/photos/${BG_PHOTOS[(seed + occ) % BG_PHOTOS.length]}-1920x1080.webp')"`; }
+      if (slot === "band" && k === 1) { style = ` style="--sv-bg:url('/brand/photos/${photos.isUnique(key) ? photos.pickWide(key, seed + occ) : BG_PHOTOS[(seed + occ) % BG_PHOTOS.length]}-1920x1080.webp')"`; }
       sec = sec.replace(/^<section data-slot="([^"]+)" class="section([^"]*)"/, `<section data-slot="$1" class="section$2 sv sv-${slot} sv-${slot}-${k}"${style}`);
       // Rows, third design: brand diagrams instead of photos.
       if (slot === "rows" && k === 2) sec = sec.replace(/<div class="feature-visual">\s*<img\b[^>]*data-bf-topic="([^"]*)"[^>]*>\s*<\/div>/g, (mm, t) => `<div class="feature-visual sv-dpanel">${diagram(t.replace(/&quot;/g, '"'))}</div>`);

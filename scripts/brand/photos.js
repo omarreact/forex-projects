@@ -29,6 +29,13 @@ const P = {
   code: ["1555949963-ff9fe0c870eb", "1550751827-4bd374c3f58b", "1499951360447-b19be8fe80f5"],
 };
 
+// Photos added for greylabelbroker.com so no page repeats a picture: catalog.json holds each one's topic.
+// (Only the one-photo-once sites use them; the other sites keep their original pools.)
+const PX = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, v.slice()]));
+for (const [id, v] of Object.entries(CAT)) if (v.topic && v.topic !== "wide" && PX[v.topic] && !PX[v.topic].includes(id)) PX[v.topic].push(id);
+// Wide pictures (skylines, buildings, networks) for page and section backgrounds: every photo with a 1920 file.
+const WIDE = Object.keys(CAT).filter((id) => CAT[id].topic === "wide").concat(Object.keys(CAT).filter((id) => CAT[id].topic !== "wide" && CAT_BIG(id)));
+
 const TOPICS = [
   [/liquidit|bridge|a-book|b-book|hybrid|prime of prime|\bpop\b|execution|aggregat|spread/i, "liquidity"],
   [/payment|deposit|withdraw|\bpsp|gateway|merchant|wallet|card/i, "payments"],
@@ -60,6 +67,7 @@ function seed(href) {
 }
 
 function pick(text, brandKey, used, n) {
+  if (UNIQUE[brandKey]) return pickUnique(text, brandKey, used, n);
   const pool = P[topicOf(text)];
   const off = (OFFSET[brandKey] || 0) + (n || 0);
   for (let i = 0; i < pool.length; i++) {
@@ -77,6 +85,43 @@ function pick(text, brandKey, used, n) {
   return pool[off % pool.length];
 }
 
+// greylabelbroker.com shows each photo once on the whole site: a picture claimed by one page,
+// menu or background is never picked again. The home page's own pictures are claimed up front.
+const UNIQUE = { glb: new Set(["1768055104895-e6185762f2a9", "1642052502780-8ee67e3bf930", "1758518731462-d091b0b4ed0d", "1521791136064-7986c2920216", "1542744173-8e7e53415bb0", "1449157291145-7efd050a4d0e", "1767424412548-1a1ac7f4b9bc", "1600880292203-757bb62b4baf", "1626863905121-3b0c0ed7b94c", "1522071820081-009f0129c71c", "1584169417032-d34e8d805e8b"]) };
+const ONCE = new Map();
+const ORDER = ["platform", "crm", "launch", "partner", "brand", "support", "legal", "code", "mobile", "payments", "liquidity", "servers", "risk"];
+function pickUnique(text, brandKey, used, n) {
+  const taken = UNIQUE[brandKey];
+  const ok = (id) => !taken.has(id) && !(used && used.has(id));
+  const first = topicOf(text);
+  for (const key of [first].concat(ORDER.filter((k) => k !== first))) {
+    const pool = PX[key];
+    for (let i = 0; i < pool.length; i++) {
+      const id = pool[((n || 0) + i) % pool.length];
+      if (ok(id)) { taken.add(id); return id; }
+    }
+  }
+  const spare = Object.keys(CAT).find(ok);
+  if (spare) { taken.add(spare); return spare; }
+  throw new Error("photo library exhausted: add more photos to shared/photos");
+}
+/** A background picture (has a 1920 file), never used anywhere else on the site. */
+function pickWide(brandKey, n) {
+  const taken = UNIQUE[brandKey];
+  for (let i = 0; i < WIDE.length; i++) {
+    const id = WIDE[((n || 0) + i) % WIDE.length];
+    if (!taken.has(id)) { taken.add(id); return id; }
+  }
+  return pickUnique("", brandKey, null, n);
+}
+/** The same choice every time for one fixed slot (a menu entry is rebuilt on every page). */
+function pickOnce(slot, text, brandKey, used, n) {
+  const k = brandKey + "|" + slot;
+  if (!ONCE.has(k)) ONCE.set(k, pick(text, brandKey, used, n));
+  return ONCE.get(k);
+}
+const isUnique = (brandKey) => !!UNIQUE[brandKey];
+
 function alt(id) {
   return (CAT[id] && CAT[id].alt) || "";
 }
@@ -89,4 +134,4 @@ function img(id, cls, eager) {
   return `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w${big}" sizes="(max-width: 767px) 92vw, ${wide ? "(max-width: 1300px) 92vw, 1200px" : "(max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px"}" width="1000" height="750" alt="${alt(id).replace(/"/g, "&quot;")}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
-module.exports = { P, pick, seed, img, alt, topicOf };
+module.exports = { P, pick, pickOnce, pickWide, isUnique, seed, img, alt, topicOf };

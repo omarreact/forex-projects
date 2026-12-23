@@ -135,7 +135,7 @@ function load(site, cfg) {
   function headerPhoto(html, href) {
     if (!["glb", "fbt"].includes(b.key) || /tpl-legal/.test(html)) return html;
     const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ""])[1].replace(/<[^>]+>/g, " ");
-    const id = photos.pick(h1, b.key, new Set(), photos.seed(href));
+    const id = photos.isUnique(b.key) ? photos.pickWide(b.key, photos.seed(href)) : photos.pick(h1, b.key, new Set(), photos.seed(href));
     const file = ["1920x1080", "960x540", "1000x750"].map((sz) => `${id}-${sz}.webp`).find((f) => fs.existsSync(path.join(ROOT, "shared", "photos", f)));
     return html.replace(/<section class="([^"]*(?:tpl-page-header|tpl-inner-hero)[^"]*)"/, (m, cls) => `<section class="${cls} bf-photo-header" style="--bf-hdr:url('/brand/photos/${file}')"`);
   }
