@@ -38,6 +38,8 @@ const PH = {
 };
 const photo = (id, cls, sizes, eager) => `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w" sizes="${sizes || "(max-width: 767px) 92vw, 640px"}" width="1000" height="750" alt="${esc(photos.alt(id))}" class="${cls}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
 
+const CLIPS = [{ label: "price chart on a tablet" }, { label: "trader at a desk with charts" }, { label: "market chart on a monitor" }];
+
 /** Splits the H1 into two lines of similar length, preferring a break before "and". */
 function twoLines(h1) {
   const w = h1.split(/\s+/);
@@ -121,8 +123,10 @@ module.exports = function homeGlb(ctx, h1, intro, sections) {
 <div class="gh-story-t">${deco(`<p class="gh-kicker">Why a grey label</p>`)}${renderBlocks(intro.rest, { p })}${deco(`<ul class="gh-pts" aria-hidden="true"><li><i>${ico(ICO.server)}</i>Proven MetaTrader servers</li><li><i>${ico(ICO.crm)}</i>Ready CRM and live pricing</li><li><i>${ico(ICO.brand)}</i>Your own brand on every screen</li></ul>`)}${quote ? deco(`<a href="${quote.href}" class="gh-txt-link">${esc(quote.label)} ${ico(ICO.arrow)}</a>`) : ""}</div>
 </div></section>`;
 
+  // Banner background: three trading clips (Pexels) that cross-fade; the first poster paints at once.
+  const heroBg = deco(`<div class="gh-hero-bg" aria-hidden="true"><picture class="gh-hb-poster"><source media="(max-width: 767px)" srcset="/brand/hero-bg-1-poster-m.webp"><img src="/brand/hero-bg-1-poster.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>${CLIPS.map((c, i) => `<video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" data-src="/brand/hero-bg-${i + 1}.mp4" data-src-m="/brand/hero-bg-${i + 1}-m.mp4" data-poster="/brand/hero-bg-${i + 1}-poster.webp" data-poster-m="/brand/hero-bg-${i + 1}-poster-m.webp"></video>`).join("")}<div class="gh-hb-shade"></div></div>`);
   return `<div class="gh">
-<section class="section-hero tpl-home-hero gh-hero"><div class="gh-hero-in"><div class="gh-hero-copy"><h1><span class="gh-l">${esc(l1)}</span> <span class="gh-l">${esc(l2)}</span></h1>${intro.lead ? `<p class="gh-lead">${intro.lead}</p>` : ""}</div>${btns}</div></section>
+<section class="section-hero tpl-home-hero gh-hero">${heroBg}<div class="gh-hero-in"><div class="gh-hero-copy"><h1><span class="gh-l">${esc(l1)}</span> <span class="gh-l">${esc(l2)}</span></h1>${intro.lead ? `<p class="gh-lead">${intro.lead}</p>` : ""}</div>${btns}${deco(`<div class="gh-hb-nav" role="group" aria-label="Banner video">${CLIPS.map((c, i) => `<button type="button" aria-label="Show video ${i + 1}: ${c.label}"${i ? "" : ' aria-current="true"'}><i></i></button>`).join("")}</div>`)}</div></section>
 <section class="gh-stage">${art(`<div class="gh-devices">${mac}${phone}</div>`)}${deco(`<p class="gh-note">Illustration with sample prices</p>`)}</section>
 ${story}
 <section class="gh-mean"><div class="gh-w gh-2"><div class="gh-t">${h2(mean)}${body(mean)}</div>${VIS.meaning}</div></section>
@@ -131,7 +135,7 @@ ${story}
 <section class="gh-fit"><div class="gh-w"><div class="gh-fit-g"><div class="gh-fit-t">${h2(fit)}${body(fit)}</div>${deco(`<div class="gh-fit-ph" aria-hidden="true">${photo(PH.fit, "", "(max-width: 991px) 92vw, 560px")}<span class="gh-fit-tag"><i>${ico(ICO.brand)}</i>Same core systems at every level</span></div>`)}</div>${VIS.levels}</div></section>
 <section class="gh-why"><div class="gh-w gh-2 is-rev">${VIS.why}<div class="gh-t">${h2(why)}${body(why)}</div></div></section>
 <section class="gh-who"><div class="gh-w"><div class="gh-days-t">${h2(who)}<div>${body(who)}</div></div>${VIS.who}</div></section>
-<section class="gh-after"><div class="gh-w gh-2"><div class="gh-t">${h2(after)}${body(after)}</div>${VIS.after}</div></section>
+<section class="gh-after bf-globe-host"><div class="gh-w gh-2"><div class="gh-t">${h2(after)}${body(after)}</div>${VIS.after}</div></section>
 <section class="gh-jar"><div class="gh-w">${h2(jargon)}<div class="gh-chain">${jargon.items.map((it) => `<div><h3>${esc(it.title)}</h3>${md(it.body)}</div>`).join("")}</div></div></section>
 <section class="gh-last"><div class="gh-w gh-last-g"><div class="gh-bud"><div class="gh-t">${h2(budget)}${body(budget)}</div>${VIS.budget}</div><div class="gh-go"><div class="gh-t">${h2(start)}${body(start)}</div>${deco(`<div class="gh-go-ph" aria-hidden="true">${photo(PH.go, "", "(max-width: 991px) 92vw, 640px")}<span class="gh-sign">${tile("is-l")}${name}</span></div>`)}</div></div></section>
 </div>`;

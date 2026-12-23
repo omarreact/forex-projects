@@ -209,13 +209,17 @@ function load(site, cfg) {
       mobile: ["/brand/hero-video-m.webm", "/brand/hero-video-m.mp4"],
     }).replace(/"/g, "&quot;");
     let done = false;
-    html = html.replace(/<section class="([^"]*tpl-home-hero[^"]*)">/, (m, cls) => {
+    // A layout can host the video in another section by giving it the class "bf-globe-host";
+    // otherwise it goes behind the home banner.
+    const elsewhere = /<section class="[^"]*\bbf-globe-host\b/.test(html);
+    const host = elsewhere ? /<section class="([^"]*\bbf-globe-host\b[^"]*)">/ : /<section class="([^"]*tpl-home-hero[^"]*)">/;
+    html = html.replace(host, (m, cls) => {
       done = true;
       return `<section class="${cls} bf-video-hero"><!--d--><div class="bf-hero-video" aria-hidden="true" data-sources="${sources}"><div class="bf-hv-stage"><video autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video><canvas class="bf-hv-canvas"></canvas></div><div class="bf-hv-shade"></div></div><!--/d-->`;
     });
     if (!done) return html;
-    // Fetch the poster early: it is the first thing painted in the banner.
-    html = html.replace("</head>", `<link rel="preload" as="image" href="/brand/hero-video-poster-m.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">\n<link rel="preload" as="image" href="/brand/hero-video-poster.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">\n</head>`);
+    // Fetch the poster early when it is the first thing painted in the banner.
+    if (!elsewhere) html = html.replace("</head>", `<link rel="preload" as="image" href="/brand/hero-video-poster-m.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">\n<link rel="preload" as="image" href="/brand/hero-video-poster.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">\n</head>`);
     return html.replace("</body>", `<script type="application/json" id="bf-motion-data">${motion}</script>\n<script src="/brand/hero-motion.js" defer></script>\n</body>`);
   }
 

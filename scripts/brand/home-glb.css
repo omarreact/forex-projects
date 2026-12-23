@@ -377,3 +377,29 @@
 }
 
 @media (max-width:1000px){.gh-mac-screen .gh-tabs{display:none}}
+
+/* ===== banner background: three cross-fading trading clips ===== */
+.gh-hero.tpl-home-hero{position:relative;isolation:isolate;overflow:hidden;background:#050B16}
+.gh-hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#050B16}
+.gh-hb-poster img,.gh-hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gh-hero-bg video{opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 9s linear}
+.gh-hero-bg video.is-on{opacity:1;transform:scale(1)}
+.gh-hb-shade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 48% at 50% 30%,rgba(5,11,22,.62) 0%,rgba(5,11,22,.28) 100%),linear-gradient(180deg,rgba(5,11,22,.35) 0%,rgba(5,11,22,.1) 45%,rgba(5,11,22,.75) 100%)}
+.gh-hero h1,.gh-lead{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.gh-hb-nav{display:flex;gap:.5rem;justify-content:center;margin-top:-.25rem}
+.gh-hb-nav button{width:3.25rem;height:1.6rem;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.gh-hb-nav i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.gh-hb-nav i:after{content:"";position:absolute;inset:0;background:#8CE8DA;transform:scaleX(0);transform-origin:0 50%}
+.gh-hb-nav button[aria-current=true] i:after{animation:gh-hb-run var(--gh-hb,8s) linear forwards}
+.gh-hb-nav.is-paused button[aria-current=true] i:after{animation-play-state:paused}
+.gh-hb-nav button:focus-visible{outline:2px solid #8CE8DA;outline-offset:2px;border-radius:.3rem}
+@keyframes gh-hb-run{to{transform:scaleX(1)}}
+html:not(.gh-hb-live) .gh-hb-nav{visibility:hidden}
+
+/* the globe video now sits behind "What Happens After Launch?" */
+.gh-after.bf-globe-host{position:relative;isolation:isolate;overflow:hidden;background:#071426}
+.gh-after.bf-globe-host .gh-w{position:relative;z-index:1}
+.gh-after.bf-globe-host .gh-watchroom div{background:rgba(20,36,58,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.gh-after.bf-globe-host .bf-hv-shade{background:linear-gradient(90deg,rgba(3,8,20,.9) 0%,rgba(3,8,20,.62) 45%,rgba(3,8,20,.25) 75%,rgba(3,8,20,.45) 100%)}
+@media (max-width:900px){.gh-after.bf-globe-host .bf-hv-shade{background:rgba(3,8,20,.72)}}
+@media (prefers-reduced-motion:reduce){.gh-hero-bg video{display:none}}
