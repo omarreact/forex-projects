@@ -26,6 +26,7 @@ const SITES = {
     family: "kovra",
     domain: "greylabelbroker.com",
     tidySeo: true,
+    samplePost: "/blog/sample-post/",
     origin: "https://www.greylabelbroker.com",
     publicOrigin: "https://glbroker.vercel.app",
   },
@@ -628,7 +629,10 @@ function templatePage(L, opts) {
   const posts = cfg.blogSection ? pages.filter((p) => p.section === cfg.blogSection) : [];
   let main = "";
   let after = "";
-  if (page.component === "article") {
+  if (page.component === "post" && L.post) {
+    ctx.blogHref = cfg.blogIndex || "/blog/";
+    main = L.post(ctx);
+  } else if (page.component === "article") {
     ctx.classify = (sec) => shared.classify(sec, ctx);
     ctx.blogHref = cfg.blogIndex;
     ctx.readMinutes = Math.max(1, Math.round((page.body.match(/\S+/g) || []).length / 220));
@@ -667,7 +671,7 @@ function templatePage(L, opts) {
   // Layouts with their own motion: elements start hidden only when this runs and motion is allowed.
   const motionHead = L.ownMotion ? `<script>(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("mo");setTimeout(function(){if(!window.__mo)d.classList.remove("mo")},2500)}catch(e){}})(document.documentElement)</script>\n` : "";
   let html = `<!DOCTYPE html>
-<html lang="en"${wfAttrs || ""}>
+<html lang="en"${wfAttrs || ""}${page.component === "post" ? " data-template-page" : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -722,6 +726,24 @@ function notFoundPage(pages, buildDir, template) {
     seoTitle: "Page not found",
     seoDescription: "The page you are looking for does not exist or has moved.",
     body: `# Page not found\n\nThe page you are looking for does not exist or has moved.\n\nTry one of these pages instead: ${links.map((p) => `[${p.href === "/" ? "Home" : p.navLabel}](${p.href})`).join(", ")}.\n`,
+  };
+}
+
+/** Sample single blog post: the design for the WordPress post template. Not in the menu or the sitemap. */
+function samplePostPage(pages, buildDir, cfg) {
+  const blog = pages.find((p) => p.href === (cfg.blogIndex || "/blog/")) || pages[0];
+  const href = cfg.samplePost;
+  return {
+    ...blog,
+    href,
+    url: cfg.origin + href,
+    outFile: path.join(buildDir, href.slice(1), "index.html"),
+    noindex: true,
+    component: "post",
+    navLabel: "Sample post",
+    seoTitle: "Grey Label or White Label: How to Choose | Grey Label Broker Blog",
+    seoDescription: "A practical way to choose between a grey label and a white label for your first brokerage setup, from first clients to full control.",
+    body: "# Grey Label or White Label: How to Choose Your First Brokerage Setup\n",
   };
 }
 
@@ -788,7 +810,7 @@ function main() {
   const quote = pages.find((p) => p.href === "/get-quote/");
   const layoutCache = new Map();
 
-  for (const page of [...pages, notFoundPage(pages, buildDir, cfg.template)]) {
+  for (const page of [...pages, notFoundPage(pages, buildDir, cfg.template)].concat(cfg.samplePost ? [samplePostPage(pages, buildDir, cfg)] : [])) {
     const layoutPath = path.join(cfg.template, page.layout);
     if (!layoutCache.has(page.layout)) {
       layoutCache.set(page.layout, fs.readFileSync(layoutPath, "utf8"));

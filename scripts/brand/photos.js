@@ -101,7 +101,7 @@ function pickUnique(text, brandKey, used, n) {
       if (ok(id)) { taken.add(id); return id; }
     }
   }
-  const spare = Object.keys(CAT).find(ok);
+  const spare = Object.keys(CAT).find((id) => ok(id) && (CAT[id].sizes || []).includes("1000x750"));
   if (spare) { taken.add(spare); return spare; }
   throw new Error("photo library exhausted: add more photos to shared/photos");
 }

@@ -109,6 +109,89 @@
     window.addEventListener("resize", function () { if (current) moveInd(current); });
   }
 
+  /* ---------- single blog post: reading progress, contents highlight, copy link, comment form ---------- */
+  (function () {
+    var art = document.querySelector(".ps-article");
+    if (!art) return;
+    var bar = document.querySelector(".ps-progress");
+    var links = Array.prototype.slice.call(document.querySelectorAll(".ps-toc a"));
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var tick = false;
+    var update = function () {
+      tick = false;
+      var r = art.getBoundingClientRect(), total = r.height - window.innerHeight * 0.6;
+      var p = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
+      if (bar) bar.style.setProperty("--p", p.toFixed(3));
+      var on = 0;
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 160) on = i; });
+      links.forEach(function (a, i) { a.classList.toggle("is-on", i === on); });
+    };
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+    document.querySelectorAll("[data-copy-link]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var done = function () { b.classList.add("is-done"); b.setAttribute("aria-label", "Link copied"); setTimeout(function () { b.classList.remove("is-done"); b.setAttribute("aria-label", "Copy link"); }, 1800); };
+        try { navigator.clipboard.writeText(location.href).then(done, done); } catch (e) { done(); }
+      });
+    });
+    var form = document.querySelector("[data-comment-form]");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = form.querySelector(".ps-form-msg");
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      msg.hidden = false;
+      msg.textContent = "Thanks. Comments are saved once this layout runs as the WordPress theme.";
+    });
+  })();
+
+  /* ---------- two-column sections: fill the column that ends far short of the other ---------- */
+  (function () {
+    var fills = Array.prototype.slice.call(document.querySelectorAll(".gap-fill"));
+    if (!fills.length) return;
+    var homeOf = new Map();
+    fills.forEach(function (f) { homeOf.set(f, f.parentNode); });
+    var bottom = function (col) {
+      var b = col.getBoundingClientRect().top;
+      Array.prototype.forEach.call(col.children, function (c) {
+        if (c.classList.contains("gap-fill") || getComputedStyle(c).display === "none") return;
+        b = Math.max(b, c.getBoundingClientRect().bottom);
+      });
+      return b;
+    };
+    var run = function () {
+      fills.forEach(function (f) {
+        // Start from scratch each time: park the spare back in its section, hidden.
+        if (f.parentNode !== homeOf.get(f)) { f.parentNode.classList.remove("gf-sticky"); homeOf.get(f).appendChild(f); }
+        f.hidden = true; f.style.height = "";
+        if (window.innerWidth < 992) return;
+        var sec = homeOf.get(f).closest("section") || homeOf.get(f);
+        var grid = sec.querySelector(".split-sticky");
+        if (!grid) return;
+        var cols = Array.prototype.filter.call(grid.children, function (c) { return c.offsetHeight > 0; });
+        if (cols.length !== 2) return;
+        var a = cols[0].getBoundingClientRect(), b = cols[1].getBoundingClientRect();
+        if (b.left < a.right - 4) return; // stacked, not side by side
+        var ba = bottom(cols[0]), bb = bottom(cols[1]);
+        var gap = Math.abs(ba - bb);
+        if (gap < 150) return;
+        var short = ba < bb ? cols[0] : cols[1];
+        short.appendChild(f);
+        f.hidden = false;
+        f.style.height = Math.min(gap - 28, 560) + "px";
+        // Still far shorter: the column travels with the reader instead of leaving a block of white.
+        if (gap - 28 > 560) short.classList.add("gf-sticky");
+      });
+    };
+    var t = 0, later = function () { clearTimeout(t); t = setTimeout(run, 120); };
+    run();
+    window.addEventListener("load", run);
+    window.addEventListener("resize", later);
+    // Lazy pictures change a column's height when they arrive: measure again then.
+    document.addEventListener("load", function (e) {
+      if (e.target && e.target.tagName === "IMG" && e.target.closest(".split-sticky")) later();
+    }, true);
+  })();
+
   /* ---------- interactive cards: tilt toward the pointer, spotlight, gradient ring ---------- */
   (function () {
     var CARDS = ".detail-card,.cap-card,.value-card,.plan-card,.gh-cell,.gh-slab,.gh-chain>div,.gh-bud,.gh-go,.gh-mini,.mm-feat,.sv-dpanel";
@@ -119,6 +202,13 @@
       var glow = document.createElement("i"); glow.className = "ix-glow"; glow.setAttribute("aria-hidden", "true");
       var ring = document.createElement("i"); ring.className = "ix-ring"; ring.setAttribute("aria-hidden", "true");
       card.appendChild(glow); card.appendChild(ring);
+      // The card's own icon, large and faint, as its background mark.
+      var ic = card.classList.contains("sv-dpanel") || card.classList.contains("mm-feat") ? null : card.querySelector(".value-ic svg, .tpl-h-ic svg, .gh-ic svg, .gh-c-ic svg, .gh-lv-n svg, i[class$='-ic'] svg, .feature-icon img, .card-icon img, .icon-wrap img");
+      if (ic && !card.querySelector(".card-wm")) {
+        var wm = document.createElement("i"); wm.className = "card-wm"; wm.setAttribute("aria-hidden", "true");
+        var copy = ic.cloneNode(true); if (copy.tagName === "IMG") { copy.removeAttribute("loading"); copy.removeAttribute("width"); copy.removeAttribute("height"); copy.alt = ""; wm.classList.add("is-img"); }
+        wm.appendChild(copy); card.insertBefore(wm, card.firstChild);
+      }
       if (!fine) return;
       var raf = 0, px = 0.5, py = 0.5;
       var paint = function () {

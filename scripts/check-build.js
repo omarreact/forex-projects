@@ -97,7 +97,8 @@ function main() {
   });
 
   let failures = 0;
-  const htmlFiles = walk(buildDir).filter((f) => f.endsWith(".html") && path.basename(f) !== "404.html");
+  // 404 and the sample blog post (a design template, marked data-template-page) are not content pages.
+  const htmlFiles = walk(buildDir).filter((f) => f.endsWith(".html") && path.basename(f) !== "404.html" && !/data-template-page/.test(fs.readFileSync(f, "utf8").slice(0, 4000)));
   let produced = 0;
   const missing = [];
   for (const page of pages) {

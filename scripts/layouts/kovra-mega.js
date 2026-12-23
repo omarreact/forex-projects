@@ -311,7 +311,13 @@ module.exports = function mega(brand) {
       const title = strip((sec.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, page.navLabel])[1]);
       let extra = "", style = "";
       if (slot === "band" && k === 1) { style = ` style="--sv-bg:url('/brand/photos/${photos.isUnique(key) ? photos.pickWide(key, seed + occ) : BG_PHOTOS[(seed + occ) % BG_PHOTOS.length]}-1920x1080.webp')"`; }
-      sec = sec.replace(/^<section data-slot="([^"]+)" class="section([^"]*)"/, `<section data-slot="$1" class="section$2 sv sv-${slot} sv-${slot}-${k}"${style}`);
+      // Dark and green sections get a photo under their colour (greylabelbroker.com: each photo once).
+      let phbg = "";
+      if (photos.isUnique(key) && ((slot === "band" && (k === 0 || k === 2)) || (slot === "grid" && k === 2) || (slot === "sticky" && k === 1))) {
+        style = ` style="--sv-bg:url('/brand/photos/${photos.pickWide(key, seed + occ + 7)}-1920x1080.webp')"`;
+        phbg = " sv-phbg";
+      }
+      sec = sec.replace(/^<section data-slot="([^"]+)" class="section([^"]*)"/, `<section data-slot="$1" class="section$2 sv sv-${slot} sv-${slot}-${k}${phbg}"${style}`);
       // Rows, third design: brand diagrams instead of photos.
       if (slot === "rows" && k === 2) sec = sec.replace(/<div class="feature-visual">\s*<img\b[^>]*data-bf-topic="([^"]*)"[^>]*>\s*<\/div>/g, (mm, t) => `<div class="feature-visual sv-dpanel">${diagram(t.replace(/&quot;/g, '"'))}</div>`);
       // Empty space beside long copy: a diagram or a photo under the heading.
@@ -334,6 +340,9 @@ module.exports = function mega(brand) {
         sec = sec.replace(/<div class="tpl-band-grid ([^"]*)">([\s\S]*)<\/div>(<\/div><\/div><\/section>\s*)$/, (mm, cols, cards, tail) => carousel(`tpl-band-grid ${cols}`, cards, title) + tail);
       }
       if (/^auto-(text|prose)$/.test(slot) && /tpl-prose/.test(sec)) sec = sec.replace(new RegExp(`(<div class="section-head tpl-head">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + (k === 1 ? photoFill(title) : diagram(title)));
+      // A spare diagram for two-column sections: the site script moves it into whichever column
+      // ends far short of the other, so neither side is left with an empty block.
+      if (/split-sticky/.test(sec) && !NO_FILL.test(title) && !/tpl-legal/.test(sec)) sec = sec.replace(/<\/section>\s*$/, `<!--d--><div class="gap-fill" hidden>${diagram(title, " gf-fig")}</div><!--/d--></section>`);
       return sec;
     }).join("");
     return main;

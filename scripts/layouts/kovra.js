@@ -38,6 +38,7 @@ const IMG = {
 
 module.exports = function kovra(tplDir, brand) {
   const mega = megaFor(brand);
+  const postKit = require("./kovra-post")(brand, mega);
   const tagSlot = (html, name) => html.replace('<section class="section', `<section data-slot="${name}" class="section`);
   // Inner-page banner buttons, styled like the home banner (icon, label, arrow).
   const pageButtons = (ctx) => {
@@ -171,6 +172,9 @@ module.exports = function kovra(tplDir, brand) {
     header(ctx) {
       return mega.header(ctx, img(IMG.mark, "logo-mark", 34));
     },
+
+    // Single blog post (design template for the WordPress theme).
+    post: (ctx) => postKit.post(ctx),
 
     hero(ctx, h1, lead) {
       if (ctx.isHome) {
