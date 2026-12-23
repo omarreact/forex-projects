@@ -450,3 +450,34 @@ html body .tpl-ilist{gap:.6rem;margin-top:.8rem}
 html body .value-card:not(#_){padding:1.4rem 1.5rem!important;min-height:0!important;row-gap:.55rem!important;justify-content:flex-start!important}
 html body .value-card .value-num{margin-bottom:.35rem!important}
 html body .tpl-band-grid{gap:1rem!important}
+
+/* ===================== carousels ===================== */
+.cr{position:relative;margin-top:clamp(1.25rem,2.4vw,1.85rem)}
+html body .cr-track:not(#_){display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:1rem!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.75rem .35rem 1.25rem;margin:-.75rem -.35rem 0;cursor:grab}
+.cr-track::-webkit-scrollbar{display:none}
+.cr-track.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.cr-track.is-drag *{pointer-events:none}
+html body .cr-track>*{flex:0 0 calc((100% - 2rem)/3)!important;min-width:0;scroll-snap-align:start;max-width:none!important}
+@media (max-width:991px){html body .cr-track>*{flex-basis:calc((100% - 1rem)/2)!important}}
+@media (max-width:640px){html body .cr-track>*{flex-basis:86%!important}}
+.cr-nav{display:flex;align-items:center;gap:1rem;margin-top:.5rem}
+.cr-btn{flex:none;display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;color:#fff;background:var(--g-btn);background-size:180% 100%;box-shadow:0 .6rem 1.2rem -.6rem rgba(17,122,69,.6);transition:background-position .4s,transform .2s,opacity .2s}
+.cr-btn:hover{background-position:100% 50%;transform:scale(1.06)}
+.cr-btn:disabled{opacity:.35;cursor:default;transform:none}
+.cr-btn svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cr-btn:focus-visible,.cr-dots button:focus-visible{outline:2px solid #3EBA49;outline-offset:3px}
+.cr-dots{flex:1;display:flex;justify-content:center;gap:.45rem}
+.cr-dots button{width:1.5rem;height:5px;padding:0;border:0;border-radius:5px;background:rgba(10,32,24,.15);cursor:pointer;transition:width .3s,background .3s}
+.cr-dots button[aria-selected=true]{width:3rem;background:var(--g-line)}
+:is(.is-dark,.sv-grid-2,.sv-band-1,.sv-band-2,.sv-sticky-1) .cr-dots button{background:rgba(255,255,255,.22)}
+:is(.is-dark,.sv-grid-2,.sv-band-1,.sv-band-2,.sv-sticky-1) .cr-dots button[aria-selected=true]{background:var(--g-lime)}
+:is(.is-dark,.sv-band-1,.sv-band-2) .cr-btn{background:var(--g-lime);color:#062615}
+.cr.cr-static .cr-nav{display:none}
+/* icon in place of the card number */
+.value-ic{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.8rem;background:var(--g-lime);color:#062615;box-shadow:0 .5rem 1.2rem -.5rem rgba(140,226,50,.6);margin-bottom:.4rem;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.value-ic svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ix:hover .value-ic{transform:translateZ(20px) rotate(-8deg) scale(1.12)}
+html body .value-card{height:auto!important}
+/* numbered list design: an icon instead of the counter */
+html body .sv-grid-1 .tpl-grid>.detail-card:before{content:none!important}
+html body .sv-grid-1 .tpl-grid>.detail-card .feature-icon{display:grid!important;position:absolute;left:0;top:1.4rem;width:2.6rem!important;height:2.6rem!important;place-items:center}

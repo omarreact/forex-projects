@@ -72,10 +72,10 @@ function photoFile(id) {
  * wordmark. Elements start hidden only while <html> has the "mo" class, which the head script
  * adds when motion is allowed; glb-site.js then reveals them as they scroll into view.
  */
-const STAGGER = [".tpl-grid", ".tpl-band-grid", ".tpl-duo", ".faq-list", ".license-stack", ".check-list", ".step-list", ".grid-2", ".grid-3", ".grid-4", ".feature-row", ".panel-stack", ".gh-bento", ".gh-slabs", ".gh-chain", ".gh-last-g", ".gh-pts", ".gh-who-ph", ".gh-fit-ph"];
-const SKIP = `${STAGGER.join(" *,")} *,.cta-panel *,.tpl-navbar *,.ft *,.gh-hero *`;
+const STAGGER = [".tpl-grid", ".tpl-duo", ".faq-list", ".license-stack", ".check-list", ".step-list", ".grid-2", ".grid-3", ".grid-4", ".feature-row", ".panel-stack", ".gh-bento", ".gh-chain", ".gh-last-g", ".gh-pts", ".gh-who-ph", ".gh-fit-ph"];
+const SKIP = `${STAGGER.join(" *,")} *,.cta-panel *,.tpl-navbar *,.ft *,.gh-hero *,.cr *`;
 const MOTION = {
-  fade: [".eyebrow", ".heading-h1", ".heading-h2", ".tpl-lead", ".hero-text", ".hero-buttons", ".text-large", ".tpl-table-wrap", ".bf-wide-panel", ".gh h2", ".gh-t>p", ".gh-days-t>div", ".gh-fit-t>p", ".gh-story-t>*", ".tpl-sub", ".gh-sub"].map((s) => `${s}:not(${SKIP})`),
+  fade: [".eyebrow", ".heading-h1", ".heading-h2", ".tpl-lead", ".hero-text", ".hero-buttons", ".text-large", ".tpl-table-wrap", ".bf-wide-panel", ".gh h2", ".gh-t>p", ".gh-days-t>div", ".gh-fit-t>p", ".gh-story-t>*", ".tpl-sub", ".gh-sub", ".cr"].map((s) => `${s}:not(${SKIP})`),
   stagger: STAGGER.map((s) => `${s}>*`),
   scale: [".cta-panel", ".gh-plan", ".gh-stairs", ".gh-watchroom"],
   zoom: [".gh-art:not(${SKIP})".replace("${SKIP}", SKIP), ".gh-story-img"],
@@ -255,6 +255,14 @@ module.exports = function mega(brand) {
     });
   }
 
+  // ---------- carousels: a scroll-snap track with arrows and progress dots (wired in glb-site.js) ----------
+  const chev = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6"}"/></svg>`;
+  function carousel(trackClass, slides, label, hidden) {
+    return `<div class="cr" data-cr role="region" aria-roledescription="carousel" aria-label="${esc(label || "Cards")}">` +
+      `<div class="cr-track ${trackClass}"${hidden ? ' aria-hidden="true"' : ""} tabindex="-1">${slides}</div>` +
+      `<div class="cr-nav"><button type="button" class="cr-btn cr-prev" aria-label="Previous cards">${chev(0)}</button><div class="cr-dots" role="tablist" aria-label="Choose cards"></div><button type="button" class="cr-btn cr-next" aria-label="Next cards">${chev(1)}</button></div></div>`;
+  }
+
   // ---------- variety: each page gets its own mix of section designs ----------
   const VARIANTS = { grid: 4, rows: 3, band: 3, split: 3, sticky: 2, duo: 2, photo: 2, intro: 3, "auto-cards": 3, "auto-faq": 2, "auto-steps": 2, "auto-list": 2, "auto-text": 3, "auto-prose": 3, "auto-pricing": 2, "auto-notes": 3 };
   const DIAGRAM = { platform: "terminal", mobile: "terminal", crm: "crm", liquidity: "flow", payments: "payments", risk: "risk", servers: "servers", launch: "launch", legal: "stack", partner: "architecture", support: "sessions", brand: "stack", code: "architecture" };
@@ -313,6 +321,18 @@ module.exports = function mega(brand) {
       sec = sec.replace(new RegExp(`(<div class="sticky-column is-faq">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + (occ % 2 ? diagram(title) : photoFill(title)));
       if (slot === "auto-steps") sec = sec.replace(/(<\/div>)(<div class="tpl-steps-col">)/, (mm, a, b2) => diagram(title) + a + b2);
       sec = listifySection(sec);
+      // Numbered value cards: a topic icon instead of the number, and the set becomes a carousel.
+      if (/tpl-band-grid/.test(sec)) {
+        const usedIc = new Set();
+        sec = sec.replace(/<!--d--><div class="value-num">\d+<\/div><!--\/d-->(<(h[234])[^>]*>)([\s\S]*?)(<\/\2>)/g, (mm, open, tag, inner, close) => {
+          const t = strip(inner);
+          let topic = TOPIC_HINT.find(([re]) => re.test(t)) ? TOPIC_HINT.find(([re]) => re.test(t))[1] : photos.topicOf(t);
+          if (usedIc.has(topic)) topic = FALLBACK_IC.find((x) => !usedIc.has(x)) || topic;
+          usedIc.add(topic);
+          return `<i class="value-ic" aria-hidden="true">${icon(topic)}</i>${open}${inner}${close}`;
+        });
+        sec = sec.replace(/<div class="tpl-band-grid ([^"]*)">([\s\S]*)<\/div>(<\/div><\/div><\/section>\s*)$/, (mm, cols, cards, tail) => carousel(`tpl-band-grid ${cols}`, cards, title) + tail);
+      }
       if (/^auto-(text|prose)$/.test(slot) && /tpl-prose/.test(sec)) sec = sec.replace(new RegExp(`(<div class="section-head tpl-head">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + (k === 1 ? photoFill(title) : diagram(title)));
       return sec;
     }).join("");
@@ -327,5 +347,5 @@ module.exports = function mega(brand) {
     if (g && GROUP_NOTE[g.label]) return GROUP_NOTE[g.label];
     return /privacy|terms|risk|sitemap/i.test(ctx.page.href) ? "The essentials, in plain language." : "MetaTrader grey label, white label and turnkey technology.";
   };
-  return { header, footer, css, MOTION, decorate, icon, noteFor, listify };
+  return { header, footer, css, MOTION, decorate, icon, noteFor, listify, carousel };
 };

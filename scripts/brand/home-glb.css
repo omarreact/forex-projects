@@ -593,3 +593,14 @@ html:not(.gh-hb-live) .gh-hb-nav{visibility:hidden}
 .gh-hero-in{gap:clamp(1.25rem,2.4vw,2rem)!important}
 .s1{height:8.5rem!important}.s2{height:11.5rem!important}.s3{height:14.5rem!important}.s4{height:17.5rem!important}
 .gh-ball{bottom:11.5rem}
+/* "Who typically signs up" as a carousel */
+.gh-who .cr-track.gh-slabs{height:auto!important}
+.gh-who .gh-slab{min-height:22rem;flex:0 0 calc((100% - 2rem)/3)!important}
+.gh-who .gh-slab:hover{flex:0 0 calc((100% - 2rem)/3)!important}
+@media (max-width:991px){.gh-who .gh-slab,.gh-who .gh-slab:hover{flex-basis:calc((100% - 1rem)/2)!important}}
+@media (max-width:640px){.gh-who .gh-slab,.gh-who .gh-slab:hover{flex-basis:86%!important;display:flex!important;flex-direction:column;padding:0!important}.gh-who .gh-slab-ph{height:9rem}.gh-who .gh-slab svg{display:block}}
+.gh-who .gh-slab-ph{height:12rem}
+.gh-who .gh-slab svg{top:calc(12rem - 1.9rem)}
+.gh-who .gh-slab>span:not(.gh-slab-ph){margin:.35rem 1.4rem 1.4rem!important;display:block}
+.gh-who .gh-slab b{align-self:auto!important;margin:2.6rem 1.4rem 0!important}
+@media (max-width:640px){.gh-who .gh-slab b{margin:2.4rem 1.1rem 0!important;font-size:1.25rem}.gh-who .gh-slab>span:not(.gh-slab-ph){margin:.3rem 1.1rem 1.2rem!important}.gh-who .gh-slab svg{top:calc(9rem - 1.9rem)!important;left:1.1rem!important;transform:none!important;width:3.6rem!important}}

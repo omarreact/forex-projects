@@ -141,6 +141,65 @@
     });
   })();
 
+  /* ---------- carousels ---------- */
+  (function () {
+    var calmCr = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-cr]").forEach(function (cr) {
+      var track = cr.querySelector(".cr-track"), prev = cr.querySelector(".cr-prev"), next = cr.querySelector(".cr-next"), dotsBox = cr.querySelector(".cr-dots");
+      var slides = Array.prototype.slice.call(track.children);
+      if (!slides.length) return;
+      var step = function () { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; };
+      var perView = function () { return Math.max(1, Math.round(track.clientWidth / step())); };
+      var pages = function () { return Math.max(1, slides.length - perView() + 1); };
+      var current = function () { return Math.round(track.scrollLeft / step()); };
+      var go = function (i) { var n = pages(); i = (i + n) % n; track.scrollTo({ left: i * step(), behavior: calmCr ? "auto" : "smooth" }); };
+      var dots = [];
+      var buildDots = function () {
+        dotsBox.innerHTML = ""; dots = [];
+        for (var i = 0; i < pages(); i++) {
+          var d = document.createElement("button");
+          d.type = "button"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", "Show card " + (i + 1));
+          (function (k) { d.addEventListener("click", function () { go(k); }); })(i);
+          dotsBox.appendChild(d); dots.push(d);
+        }
+        cr.classList.toggle("cr-static", pages() < 2);
+        sync();
+      };
+      var sync = function () {
+        var c = Math.min(current(), dots.length - 1);
+        dots.forEach(function (d, k) { d.setAttribute("aria-selected", k === c ? "true" : "false"); });
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+      };
+      prev.addEventListener("click", function () { go(current() - 1); restart(); });
+      next.addEventListener("click", function () { go(current() + 1); restart(); });
+      var ticking = false;
+      track.addEventListener("scroll", function () { if (ticking) return; ticking = true; requestAnimationFrame(function () { sync(); ticking = false; }); }, { passive: true });
+      cr.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+      });
+      // Drag with a mouse (touch already swipes natively).
+      var down = false, startX = 0, startLeft = 0, moved = false;
+      track.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft; track.classList.add("is-drag"); });
+      window.addEventListener("pointermove", function (e) { if (!down) return; var dx = e.clientX - startX; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = startLeft - dx; });
+      window.addEventListener("pointerup", function () { if (!down) return; down = false; track.classList.remove("is-drag"); go(current()); });
+      track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+      // Gentle autoplay while on screen; it stops on hover, focus or interaction.
+      var timer = null, hover = false, seen = false;
+      var tick = function () { if (hover || !seen || document.hidden) return; var c = current(); go(c + 1 >= pages() ? 0 : c + 1); };
+      var restart = function () { if (calmCr) return; clearInterval(timer); timer = setInterval(tick, 5500); };
+      cr.addEventListener("mouseenter", function () { hover = true; });
+      cr.addEventListener("mouseleave", function () { hover = false; });
+      cr.addEventListener("focusin", function () { hover = true; });
+      cr.addEventListener("focusout", function () { hover = false; });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (l) { seen = l[0].isIntersecting; }, { threshold: 0.4 }).observe(cr);
+      window.addEventListener("resize", buildDots);
+      buildDots();
+      restart();
+    });
+  })();
+
   /* ---------- header shadow once the page scrolls ---------- */
   var ticking = false;
   var onScroll = function () {
