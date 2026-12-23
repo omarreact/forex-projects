@@ -369,3 +369,19 @@ html body .sv-grid-1 .tpl-grid>.detail-card:before{font-family:var(--font-2)!imp
 .tpl-li-ic svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 :is(.is-dark,.tpl-on-dark,.sv-grid-2,.sv-sticky-1,.sv-band-1,.sv-band-2,.sv-auto-cards-1,.case-content,.cap-card.is-soft-card) .tpl-ilist li{color:#CCE0D5}
 .tpl-prose .tpl-ilist,.tpl-band-text .tpl-ilist{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));column-gap:1.75rem}
+
+/* ===== Josefin Sans everywhere except headings (Poppins); the ID-level :not() outranks earlier font rules ===== */
+:root,body{--_typography---font-body:'Josefin Sans','Poppins',Arial,sans-serif!important;--_typography---font-mono:'Josefin Sans','Poppins',Arial,sans-serif!important;--_typography---font-display:'Poppins',Arial,sans-serif!important}
+html body *:not(#_):not(:is(h1,h2,h3,h4,h5,h6,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.plan-name,.gh-story-h,.faq-question-text,.mm-feat-t b,.gh-ph-bal,.ft-word,.ft-word text)):not(:is(h1,h2,h3,h4,h5,h6,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.plan-name,.faq-question-text) *){font-family:'Josefin Sans','Poppins',Arial,sans-serif!important;font-size-adjust:.5}
+html body :is(h1,h2,h3,h4,h5,h6,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.plan-name,.gh-story-h,.faq-question-text),html body :is(h1,h2,h3,h4,h5,h6) *{font-family:'Poppins',Arial,sans-serif!important}
+/* Josefin sits a touch high: give running text a little more line height */
+html body :is(p,li){line-height:1.62}
+html body .mm .nav-link.mm-trigger:not(#_){font-size-adjust:none;font-size:16px;font-weight:600;letter-spacing:.01em}
+@media (max-width:1439px) and (min-width:1280px){html body .mm .nav-link.mm-trigger:not(#_){font-size:15px}}
+html body .mm-quote:not(#_){font-size-adjust:none;font-size:15.5px}
+@media (max-width:1599px) and (min-width:1440px){html body .mm .nav-link.mm-trigger:not(#_){font-size:15px}html body .mm .nav-drop{padding:0 .15rem}}
+@media (max-width:1365px) and (min-width:1280px){html body .mm .nav-link.mm-trigger:not(#_){font-size:14.5px}}
+html body .mm .nav-link.mm-trigger:not(#_){font-size:15px}
+@media (min-width:1800px){html body .mm .nav-link.mm-trigger:not(#_){font-size:16px}}
+@media (max-width:1439px) and (min-width:1280px){html body .mm .nav-link.mm-trigger:not(#_){font-size:14px}html body .mm .nav-drop{padding:0}}
+@media (min-width:1440px){html body .mm .nav-drop{padding:0 .15rem}}
