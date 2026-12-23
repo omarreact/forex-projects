@@ -277,13 +277,31 @@
   });
   var io = new IntersectionObserver(function (list) {
     list.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
+      if (!e.isIntersecting || !pending.has(e.target)) return;
+      io.unobserve(e.target); pending.delete(e.target);
       batch.push.apply(batch, watch.get(e.target) || []);
     });
     if (batch.length && !flushing) { flushing = true; requestAnimationFrame(flush); }
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
   watch.forEach(function (els, t) { io.observe(t); });
+  // A fast scroll or a jump can carry an element from below the screen to above it between two frames,
+  // and the observer then never sees it on screen: anything the reader has already passed is shown too.
+  var pending = new Set(watch.keys()), swTick = false;
+  var sweep = function () {
+    swTick = false;
+    var lim = window.innerHeight * 0.92, got = false;
+    pending.forEach(function (t) {
+      if (t.getBoundingClientRect().top < lim) {
+        pending.delete(t); io.unobserve(t);
+        batch.push.apply(batch, watch.get(t) || []); got = true;
+      }
+    });
+    if (got && !flushing) { flushing = true; requestAnimationFrame(flush); }
+    if (!pending.size) window.removeEventListener("scroll", onScroll);
+  };
+  var onScroll = function () { if (!swTick) { swTick = true; requestAnimationFrame(sweep); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("load", onScroll);
   // Anything still hidden after a jump (anchor link, print, restored scroll) is shown at once.
   window.addEventListener("beforeprint", function () { doc.classList.remove("mo"); });
 })();

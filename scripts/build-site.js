@@ -25,6 +25,7 @@ const SITES = {
     template: path.join(ROOT, "sites", "greylabelbroker-com", "template", "kovra-site"),
     family: "kovra",
     domain: "greylabelbroker.com",
+    tidySeo: true,
     origin: "https://www.greylabelbroker.com",
     publicOrigin: "https://glbroker.vercel.app",
   },
@@ -187,8 +188,9 @@ function menuLabel(title) {
 }
 
 /** <title>: the page's H1, with the brand when it fits. Never cut in the middle of a phrase. */
-function seoTitle(h1, label, brandName) {
+function seoTitle(h1, label, brandName, tidy, isHome) {
   const clean = h1.replace(/\s+/g, " ").trim();
+  if (tidy) return tidySeoTitle(clean, label, brandName, isHome);
   const withBrand = (t) => (t.toLowerCase().includes(brandName.toLowerCase()) ? t : `${t} | ${brandName}`);
   // Slogan-style H1s that never name the page's subject use the page name instead.
   const key = label.toLowerCase().match(/[a-z0-9]{3,}/g) || [];
@@ -201,8 +203,34 @@ function seoTitle(h1, label, brandName) {
   return head || clean;
 }
 
+// greylabelbroker.com: titles keep the page subject and stay inside what search results show.
+function tidySeoTitle(clean, label, brandName, isHome) {
+  const withBrand = (t) => (t.toLowerCase().includes(brandName.toLowerCase()) ? t : `${t} | ${brandName}`);
+  if (isHome) return clean.length <= 65 ? withBrand(clean) : brandName;
+  const key = label.toLowerCase().match(/[a-z0-9]{3,}/g) || [];
+  if (key.length && !key.some((w) => clean.toLowerCase().includes(w.replace(/s$/, "")))) return withBrand(label);
+  if (withBrand(clean).length <= 65) return withBrand(clean);
+  const cuts = [];
+  const head = (clean.match(/^(.{8,}?)(?:\s[–—-]\s?|:\s|\?\s)/) || [])[1];
+  if (head) cuts.push(head);
+  const re = /\s(?:That|Which|While|Without|When|So|With|for|to|on|Built|Chosen|Planned|Done|Keeps?)\s/g;
+  let m;
+  while ((m = re.exec(clean))) cuts.push(clean.slice(0, m.index));
+  if (head && withBrand(head).length <= 65) return withBrand(head);
+  const ok = cuts.map((c) => c.replace(/[\s,;:–—-]+$/, "")).filter((c) => c.length >= 14 && !c.includes(": ")).sort((a, b) => b.length - a.length);
+  for (const c of ok) if (withBrand(c).length <= 65) return withBrand(c);
+  for (const c of ok) if (c.length <= 65) return c;
+  return clean.length <= 70 ? clean : clean.slice(0, 64).replace(/\s+\S*$/, "");
+}
+
 /** Meta description: whole sentences from the start of the page, up to about 160 characters. */
-function seoDescription(body) {
+function seoDescription(body, tidy) {
+  const d = seoDescriptionRaw(body, tidy);
+  if (!tidy || d.length <= 165) return d;
+  const cut = d.slice(0, 160).match(/^(.*[.!?])\s/) || d.slice(0, 158).match(/^(.*[^,;:–—-])[,;:–—]\s/);
+  return cut && cut[1].length >= 70 ? cut[1].replace(/[^.!?]$/, "$&.") : d.slice(0, 157).replace(/[\s,;:–-]+\S*$/, "") + "…";
+}
+function seoDescriptionRaw(body, tidy) {
   const plain = body
     .split("\n")
     .filter((l) => !/^\s*(#|\||---|!\[)/.test(l) && !/ \| .* \| /.test(l))
@@ -222,6 +250,15 @@ function seoDescription(body) {
   }
   if (out.length >= 70) return out;
   if (plain.length <= 160) return plain;
+  if (tidy) {
+    // A short opening sentence plus the next one would pass 160: keep whole sentences, or end the next at a clause.
+    const first = (sentences[0] || "").trim();
+    const second = (sentences[1] || "").trim();
+    const room = 158 - first.length - 1;
+    const clause = second.slice(0, room).match(/^(.*[^,;:–—-])[,;:–—]\s/);
+    if (clause && clause[1].length >= 30) return `${first} ${clause[1]}.`.replace(/\.\.$/, ".");
+    if (first.length >= 40) return first;
+  }
   return plain.slice(0, 157).replace(/[\s,;:–-]+\S*$/, "") + "…";
 }
 
@@ -620,8 +657,8 @@ function templatePage(L, opts) {
     if (L.decorate && !ctx.homeAssets) main = L.decorate(main, ctx);
     if (posts.length && page.href === cfg.blogIndex) after = L.blogList(ctx, posts);
   }
-  const title = page.seoTitle || (page.component === "article" ? parsed.h1 : seoTitle(parsed.h1, page.navLabel, brand.name));
-  const description = page.seoDescription || seoDescription(shared.tidy(page.body));
+  const title = page.seoTitle || (page.component === "article" ? parsed.h1 : seoTitle(parsed.h1, page.navLabel, brand.name, cfg.tidySeo, page.href === "/"));
+  const description = page.seoDescription || seoDescription(shared.tidy(page.body), cfg.tidySeo);
   const ld = page.noindex ? [] : structuredData({ cfg, page, group, title, description, sections, ctx, brand, parsed });
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   // Template animation runtime (jQuery, GSAP, ScrollTrigger, SplitText, Webflow interactions).

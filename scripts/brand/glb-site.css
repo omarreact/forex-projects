@@ -138,7 +138,7 @@ html.mm-open .mm-scrim{opacity:1;visibility:visible;transition:opacity .25s}
 .cap-card.is-soft-card .tpl-sub-ic,.cap-card.is-soft-card .tpl-h-ic{background:rgba(255,255,255,.1);color:#8CE232}
 
 /* ===================== logo gradient on buttons and accents (every page) ===================== */
-:root{--g-logo:linear-gradient(135deg,#08583F 0%,#17914C 45%,#3EBA49 78%,#8CE232 100%);--g-btn:linear-gradient(120deg,#08583F 0%,#127C4D 30%,#17914C 55%,#3EBA49 85%,#62D13D 100%);--g-lime:linear-gradient(120deg,#3EBA49 0%,#62D13D 45%,#8CE232 75%,#A6E83C 100%);--g-soft:linear-gradient(135deg,#DFF3DA 0%,#ECF8D6 100%);--g-line:linear-gradient(90deg,#08583F,#17914C 35%,#3EBA49 65%,#8CE232)}
+:root{--g-logo:linear-gradient(135deg,#08583F 0%,#17914C 45%,#3EBA49 78%,#8CE232 100%);--g-btn:linear-gradient(120deg,#08583F 0%,#0F6E45 30%,#127C4D 60%,#17914C 85%,#22A04A 100%);--g-lime:linear-gradient(120deg,#3EBA49 0%,#62D13D 45%,#8CE232 75%,#A6E83C 100%);--g-soft:linear-gradient(135deg,#DFF3DA 0%,#ECF8D6 100%);--g-line:linear-gradient(90deg,#08583F,#17914C 35%,#3EBA49 65%,#8CE232)}
 /* buttons: dark-to-green with white text; lime ones with dark text; the sheen slides on hover */
 html body :is(.button-primary:not(.tpl-btn-light):not(.tpl-btn-glass):not(.tpl-btn-accent),.mm-quote,.mm-btn,.bf-submit){background-color:#127C4D!important;background-image:var(--g-btn)!important;background-size:180% 100%!important;background-position:0 50%!important;color:#fff!important;border:0!important;box-shadow:0 .6rem 1.4rem -.6rem rgba(17,122,69,.65),inset 0 1px 0 rgba(255,255,255,.18);transition:background-position .45s ease,transform .2s,box-shadow .3s!important;text-shadow:0 1px 1px rgba(0,0,0,.18)}
 html body :is(.button-primary:not(.tpl-btn-light):not(.tpl-btn-glass):not(.tpl-btn-accent),.mm-quote,.mm-btn,.bf-submit):hover{background-position:100% 50%!important;transform:translateY(-1px);box-shadow:0 .9rem 1.8rem -.6rem rgba(17,122,69,.75),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -557,3 +557,16 @@ html body .page-header-content .heading-h1.is-page.is-xlong{max-width:min(100%,6
   html body .page-header-content .heading-h1.is-page.is-xlong{font-size:1.45rem!important;line-height:1.18!important}
 }
 html body :is(.tpl-h1-note,.tpl-sub,.gh-sub,.tpl-hero-lead){text-wrap:balance}html body .tpl-h1-note{max-width:min(100%,34rem);margin-left:auto;margin-right:auto}
+html body main p.text-large.tpl-p{max-width:72ch}
+
+/* audit: dark cards always carry light text */
+html body .section:not(.sv-duo-1) .cap-card.is-soft-card :is(h2,h3,h4,.heading-h2,.heading-h3,.heading-h4){color:#fff!important}
+html body .section:not(.sv-duo-1) .cap-card.is-soft-card :is(p,li,.check-item,.text-large,.tpl-p){color:#CCE0D5!important}
+html body .section:not(.sv-duo-1) .cap-card.is-soft-card a:not(.tpl-btn-accent):not([class*="button"]){color:#8CE232!important}
+html body .plan-card.is-featured :is(p,li,.text-large,.tpl-p){color:#D8E9DF!important}
+html body .plan-card.is-featured :is(h2,h3,h4,.heading-h3,.heading-h4){color:#fff!important}
+html body .sv-band-2 .tpl-ilist li,html body .sv-band-2 .tpl-ilist li span{color:#fff!important}
+/* audit: legal pages read as a document, not a stack of banners */
+html body .tpl-legal :is(h2,.heading-h2,.heading-h3){font-size:clamp(1.3rem,1rem + .9vw,1.75rem)!important;line-height:1.2!important}
+html body .tpl-legal .tpl-sub{display:none!important}
+html body .tpl-legal h3,html body .tpl-legal .tpl-h3{font-size:1.15rem!important}

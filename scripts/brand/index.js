@@ -110,6 +110,8 @@ function load(site, cfg) {
     const used = new Set();
     const start = photos.seed(href);
     html.replace(/data-bf-used="([^"]+)"/g, (m, id) => used.add(id));
+    // A photo already used as a section background is not repeated as a picture on the same page.
+    html.replace(/--(?:sv-bg|bf-hdr):url\('\/brand\/photos\/([0-9a-z]+-[0-9a-z]+)-\d+x\d+\.webp'\)/g, (m, id) => used.add(id));
     let lastHeading = "";
     let n = start;
     // The photo strip is shown twice so it can loop; the second half must match the first.
