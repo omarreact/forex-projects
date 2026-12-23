@@ -513,3 +513,5 @@ html:not(.gh-hb-live) .gh-hb-nav{visibility:hidden}
 .gh .gh-t>*+*{margin-top:1.15rem}
 .gh-note{margin-top:2.75rem!important}
 .gh-ph-chg small{display:inline!important}.gh-iphone-in.is-dark .gh-pct.up{color:#3FD9C6}.gh-iphone-in.is-dark .gh-pct.dn{color:#FF7A86}
+
+.gh-tile img{display:block;width:100%;height:100%;object-fit:contain}

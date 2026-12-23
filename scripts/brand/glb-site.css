@@ -122,3 +122,12 @@ html.mm-open .mm-scrim{opacity:1;visibility:visible;transition:opacity .25s}
 .ft.footer{padding-top:clamp(2.75rem,5vw,4rem)}
 .ft-word{margin-top:clamp(.5rem,1.5vw,1.25rem);margin-bottom:clamp(.5rem,1.2vw,1.1rem)}
 .tpl-sub{margin-top:.75rem!important}
+/* supplied logo: icon plus wordmark images */
+.bf-logo-mark.is-art img{display:block;width:2.6rem;height:2.6rem;object-fit:contain}
+.bf-logo-word.is-art{display:inline-flex;align-items:center}
+.bf-logo-word.is-art img{display:block;height:1.45rem;width:auto}
+.bf-logo-word.is-art .bf-wm-light{display:none}
+.ft .bf-logo-word.is-art .bf-wm-dark{display:none}.ft .bf-logo-word.is-art .bf-wm-light{display:block}
+.bf-logo:has(.is-art){gap:.45rem}
+@media (max-width:600px){.bf-logo-mark.is-art img{width:2.2rem;height:2.2rem}.bf-logo-word.is-art img{height:1.2rem}}
+.ft-word text{fill:url(#ft-g)}

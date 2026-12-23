@@ -18,7 +18,7 @@ const art = (html) => deco(`<div class="gh-art" aria-hidden="true">${html}</div>
 // The product screens carry the site's own name and logo.
 const SITE = "Grey Label Broker";
 const name = `<b data-bn>${SITE}</b>`;
-const tile = (cls) => `<i class="gh-tile ${cls || ""}">${SYMBOL.glb(32)}</i>`;
+const tile = (cls) => `<i class="gh-tile ${cls || ""}"><img src="/brand/logo-icon-128.png" width="128" height="128" alt=""></i>`;
 const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICO = {
   quote: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',

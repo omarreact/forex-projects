@@ -79,7 +79,12 @@ function load(site, cfg) {
     fs.writeFileSync(path.join(artDir, "symbol.svg"), symbol(64).replace(/currentColor/g, p.text === "#E8EDF3" || p.text === "#E6EDF5" ? "#E6EDF5" : p.text));
   }
 
+  // Sites with a supplied logo (brand/logo-icon-128.png and logo-word.webp) use it as images:
+  // the dark wordmark on light backgrounds and the light one in the footer.
+  const hasLogoArt = fs.existsSync(path.join(brandDir, "logo-icon-128.png")) && fs.existsSync(path.join(brandDir, "logo-word.webp"));
   function logo() {
+    if (hasLogoArt)
+      return `<span class="bf-logo-mark is-art"><img src="/brand/logo-icon-128.png" width="40" height="40" alt=""></span><span class="bf-logo-word is-art"><img class="bf-wm-dark" src="/brand/logo-word.webp" width="836" height="96" alt=""><img class="bf-wm-light" src="/brand/logo-word-light.webp" width="836" height="96" alt=""></span>`;
     return `<span class="bf-logo-mark">${symbol(30)}</span><span class="bf-logo-word">${b.word}</span>`;
   }
 

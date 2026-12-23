@@ -172,7 +172,7 @@ module.exports = function mega(brand) {
       `<div class="ft-act">${ctx.quote ? `<a href="${ctx.quote.href}" class="ft-btn"><i class="ft-bi" aria-hidden="true">${icon("legal")}</i>${esc(ctx.quote.navLabel)}</a>` : ""}${contact ? `<a href="${contact.href}" class="ft-btn is-ghost"><i class="ft-bi" aria-hidden="true">${icon("support")}</i>${esc(contact.navLabel)}</a>` : ""}</div></div>` +
       `<nav class="ft-cols" aria-label="Footer">${cols}</nav></div>` +
       `<div class="ft-end"><span>© ${new Date().getFullYear()} ${esc(ctx.domain)}</span><nav aria-label="Legal">${(ctx.legalLinks || []).map((l) => link(l, "ft-legal")).join("")}</nav></div></div>` +
-      `<svg class="ft-word" viewBox="0 0 1000 142" aria-hidden="true"><defs><linearGradient id="ft-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CE8DA"/><stop offset=".55" stop-color="#A9C6FF"/><stop offset="1" stop-color="#DFF5A3"/></linearGradient></defs><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#ft-g)">${esc(ctx.domain)}</text></svg></footer>`;
+      `<svg class="ft-word" viewBox="0 0 1000 142" aria-hidden="true"><defs><linearGradient id="ft-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1FA46A"/><stop offset=".55" stop-color="#3DBE4E"/><stop offset="1" stop-color="#A6E83C"/></linearGradient></defs><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#ft-g)">${esc(ctx.domain)}</text></svg></footer>`;
   }
 
   /**

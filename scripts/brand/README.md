@@ -23,3 +23,10 @@ Files:
 Contact and Get a Quote pages carry a real form (validation, consent, honeypot) that posts to [Web3Forms](https://web3forms.com).
 Set the access key as the `WEB3FORMS_KEY` environment variable on each Vercel project (or `web3formsKey` in the site config) and redeploy.
 Until a key is set, the form validates and then tells the visitor that online sending is not switched on yet.
+
+## Supplied logo (greylabelbroker-com)
+
+Since 2026-12-23 greylabelbroker.com uses the client's own logo (`sites/greylabelbroker-com/brand/logo-source.png`):
+`logo-icon-128.png` (icon), `logo-word.webp` / `logo-word-light.webp` (wordmark for light and dark backgrounds),
+and favicons, touch icon, `icon-512.png` and `og.png` cut from it. `index.js` uses these images whenever
+`logo-icon-128.png` and `logo-word.webp` exist. Do not run `render-assets.js` for this site: it would replace those icons with the old symbol.
