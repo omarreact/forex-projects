@@ -538,3 +538,9 @@ html body .cta-x .cta-marq{margin:clamp(.5rem,2vw,1.25rem) 0 0;width:100%}
 @media (max-width:640px){.cta-chips{display:none}html body .cta-x{padding-top:3rem!important}}
 @media (min-width:1280px) and (max-width:1439px){.cta-logo{display:none}.cta-chip.cta-c3,.cta-chip.cta-c4{display:none}.cta-chip.cta-c1{left:50%;right:auto;top:1.3rem;bottom:auto;transform:translateX(-105%)}.cta-chip.cta-c2{left:50%;right:auto;top:1.3rem;bottom:auto;transform:translateX(5%)}}
 @media (min-width:1440px){html body .cta-x .cta-content{max-width:40rem}.cta-logo{top:1.4rem}.cta-chip.cta-c1{left:2.5%;top:24%}.cta-chip.cta-c2{right:2.5%;top:30%}.cta-chip.cta-c3{left:3.5%;bottom:30%}.cta-chip.cta-c4{right:2.5%;bottom:28%}}
+/* CTA heading sized to its content: fewer, balanced lines */
+html body .cta-x .cta-content{max-width:min(60rem,100%)!important}
+html body .cta-x .cta-content .heading-h1{font-size:clamp(1.85rem,1.1rem + 2.6vw,3.5rem)!important;line-height:1.12!important;letter-spacing:-.01em;text-wrap:balance;width:fit-content;max-width:100%;margin-bottom:clamp(1.25rem,2.5vw,1.75rem)!important}
+@media (min-width:1440px){html body .cta-x .cta-content{max-width:52rem!important}.cta-chip.cta-c1{top:16%}.cta-chip.cta-c2{top:20%}.cta-chip.cta-c3{bottom:36%}.cta-chip.cta-c4{bottom:34%}}
+@media (min-width:1280px) and (max-width:1439px){html body .cta-x .cta-content{max-width:48rem!important}}
+@media (max-width:420px){html body .cta-x .cta-content .heading-h1{font-size:1.6rem!important}}
