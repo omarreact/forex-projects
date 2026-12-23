@@ -165,6 +165,65 @@
     document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else resume(); });
   })();
 
+  /* ---- tab widgets shared by the launch journey and the level picker ---- */
+  function tabWidget(box, tabSel, onShow, hold) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll(tabSel));
+    var cur = 0, timer = null, hover = false, seen = false;
+    function show(i, focus) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === cur ? "true" : "false"); t.tabIndex = k === cur ? 0 : -1; t.classList.remove("is-run"); });
+      void tabs[cur].offsetWidth;
+      if (!calm && hold) tabs[cur].classList.add("is-run");
+      if (focus) tabs[cur].focus();
+      onShow(cur);
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener("click", function () { show(k); restart(); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(cur + 1, true); restart(); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(cur - 1, true); restart(); }
+        if (e.key === "Home") { e.preventDefault(); show(0, true); restart(); }
+        if (e.key === "End") { e.preventDefault(); show(tabs.length - 1, true); restart(); }
+      });
+      t.addEventListener("mouseenter", function () { if (box.hasAttribute("data-lv")) { show(k); } });
+    });
+    box.addEventListener("mouseenter", function () { hover = true; box.classList.add("is-paused"); });
+    box.addEventListener("mouseleave", function () { hover = false; box.classList.remove("is-paused"); });
+    box.addEventListener("focusin", function () { hover = true; box.classList.add("is-paused"); });
+    box.addEventListener("focusout", function () { hover = false; box.classList.remove("is-paused"); });
+    function restart() { clearInterval(timer); if (calm || !hold) return; timer = setInterval(function () { if (!hover && seen && !document.hidden) show(cur + 1); }, hold); }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (l) { seen = l[0].isIntersecting; if (seen && hold) show(cur); }, { threshold: 0.35 }).observe(box);
+    else seen = true;
+    box.style.setProperty("--hold", (hold || 0) + "ms");
+    show(0);
+    restart();
+  }
+
+  var jr = document.querySelector("[data-jr]");
+  if (jr) {
+    var jrPanels = Array.prototype.slice.call(jr.querySelectorAll(".gh-jr-panel"));
+    tabWidget(jr, ".gh-jr-tab", function (i) {
+      jrPanels.forEach(function (p, k) { var on = k === i; p.hidden = !on; p.classList.toggle("is-on", false); if (on) { void p.offsetWidth; p.classList.add("is-on"); } });
+      jr.style.setProperty("--step", i);
+    }, 5200);
+  }
+
+  var lv = document.querySelector("[data-lv]");
+  if (lv) {
+    var lvTabs = Array.prototype.slice.call(lv.querySelectorAll(".gh-lv-tab"));
+    var cards = Array.prototype.slice.call(lv.querySelectorAll(".gh-lv-card"));
+    var layers = Array.prototype.slice.call(lv.querySelectorAll(".gh-lv-layer"));
+    tabWidget(lv, ".gh-lv-tab", function (i) {
+      var own = lvTabs[i].getAttribute("data-own").split(",").map(Number);
+      layers.forEach(function (l, k) {
+        l.classList.toggle("is-own", own.indexOf(k) >= 0);
+        l.classList.toggle("is-opt", i === 3 && k === 1);
+      });
+      cards.forEach(function (c, k) { c.hidden = k !== i; c.classList.toggle("is-on", k === i); });
+      lv.style.setProperty("--p", i / (lvTabs.length - 1));
+    }, 4800);
+  }
+
   /* ---- run only what is on screen ---- */
   pens.forEach(function (p) { p.draw(); });
   window.addEventListener("resize", function () { pens.forEach(function (p) { p.draw(); }); });

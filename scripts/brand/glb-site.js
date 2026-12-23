@@ -200,6 +200,37 @@
     });
   })();
 
+  /* ---------- call-to-action banner: spotlight, parallax chips, magnetic buttons ---------- */
+  (function () {
+    var fineCta = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var calmCta = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-cta]").forEach(function (panel) {
+      if (!fineCta || calmCta) return;
+      var btns = Array.prototype.slice.call(panel.querySelectorAll(".hero-buttons a"));
+      var raf = 0, ev = null;
+      var paint = function () {
+        raf = 0;
+        var r = panel.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        panel.style.setProperty("--cx", (x * 100).toFixed(1) + "%");
+        panel.style.setProperty("--cy", (y * 100).toFixed(1) + "%");
+        panel.style.setProperty("--px", (x - 0.5).toFixed(3));
+        panel.style.setProperty("--py", (y - 0.5).toFixed(3));
+        btns.forEach(function (b) {
+          var br = b.getBoundingClientRect(), dx = ev.clientX - (br.left + br.width / 2), dy = ev.clientY - (br.top + br.height / 2), d = Math.hypot(dx, dy);
+          var pull = d < 160 ? (1 - d / 160) : 0;
+          b.style.setProperty("--mx", (dx * pull * 0.25).toFixed(1) + "px");
+          b.style.setProperty("--my", (dy * pull * 0.35).toFixed(1) + "px");
+        });
+      };
+      panel.addEventListener("pointermove", function (e) { ev = e; panel.classList.add("is-live"); if (!raf) raf = requestAnimationFrame(paint); });
+      panel.addEventListener("pointerleave", function () {
+        panel.classList.remove("is-live");
+        panel.style.setProperty("--px", 0); panel.style.setProperty("--py", 0);
+        btns.forEach(function (b) { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
+      });
+    });
+  })();
+
   /* ---------- header shadow once the page scrolls ---------- */
   var ticking = false;
   var onScroll = function () {

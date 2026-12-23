@@ -42,6 +42,14 @@ const PH = {
 };
 const photo = (id, cls, sizes, eager) => `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w" sizes="${sizes || "(max-width: 767px) 92vw, 640px"}" width="1000" height="750" alt="${esc(photos.alt(id))}" class="${cls}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
 
+// Levels for the "Where do I fit" picker. Lines and who-picks-it notes follow the section copy.
+const LEVELS = [
+  { name: "Grey label", line: "Costs the least, opens fastest", who: "Most founders start here", href: "/forex-grey-label/", icon: "launch", own: [3] },
+  { name: "White label", line: "Direct control of settings", who: "Brokers with steady volume", href: "/forex-white-label/", icon: "code", own: [3, 2] },
+  { name: "Admin license", line: "Own the MetaTrader server", who: "Large firms ready to own it", href: "/mt-admin-license/", icon: "servers", own: [3, 2, 1] },
+  { name: "Turnkey", line: "Company setup, banking, branding and technology together", who: "Founders who want it handled as one", href: "/forex-broker-turnkey/", icon: "legal", own: [3, 2, 0] },
+];
+const LAYERS = ["Company setup, banking and branding", "Your own MetaTrader server", "Direct control of your settings", "Shared core systems: platform, CRM, liquidity, hosting"];
 const CLIPS = [{ label: "price chart on a tablet" }, { label: "trader at a desk with charts" }, { label: "market chart on a monitor" }];
 
 /** Splits the H1 into two lines of similar length, preferring a break before "and". */
@@ -98,11 +106,21 @@ const VIS = {
     art(`<div class="gh-pay"><div class="gh-pay-h">${tile("is-s")}<span>${name} cashier</span></div><div class="gh-ways"><span>Card</span><span>Wallet</span><span>Wire</span><span>Regional</span><span>Crypto</span></div><div class="gh-pay-go"><i></i>Deposit received</div></div>`),
   ],
 
-  days: art(`<div class="gh-plan"><div class="gh-plan-h"><b>Day one</b><b>Day two</b><b>After</b></div>
-${[["Account groups", 0, 19], ["Your branding", 6, 19], ["Payments connected", 13, 20], ["Every client journey tested", 35, 22], ["Partner commissions", 42, 20], ["Staff training", 50, 18]].map(([t, l, w], i) => `<div class="gh-lane" style="--l:${l}%;--w:${w}%;--d:${i * 0.22}s"><span><i class="gh-li">${megaIcon(["crm", "brand", "payments", "risk", "partner", "support"][i])}</i>${t}</span></div>`).join("")}
-<div class="gh-lane is-long" style="--l:0%;--w:100%;--d:1.5s"><span>Regulator's review and bank onboarding run in parallel</span></div></div>`),
+  // Launch journey: three phases you can click through; tasks tick off as each phase plays.
+  days: deco(`<div class="gh-jr" data-jr>
+<div class="gh-jr-rail" role="tablist" aria-label="Launch plan">${[["Day one", "Build", "launch"], ["Day two", "Test and train", "risk"], ["In parallel", "Outside our walls", "legal"]].map(([t, s, ic], i) => `<button type="button" role="tab" class="gh-jr-tab" id="jr-t${i}" aria-controls="jr-p${i}" aria-selected="${i ? "false" : "true"}"><span class="gh-jr-node">${megaIcon(ic)}</span><span class="gh-jr-lbl"><b>${t}</b><small>${s}</small></span><i class="gh-jr-bar"><i></i></i></button>`).join("")}</div>
+<div class="gh-jr-panels">${[[["Account groups", "crm"], ["Your branding", "brand"], ["Payments connected", "payments"]], [["Every client journey tested", "risk"], ["Partner commissions", "partner"], ["Staff training", "support"]], [["Regulator's review", "legal"], ["Bank onboarding", "payments"]]].map((tasks, i) => `<div role="tabpanel" class="gh-jr-panel${i ? "" : " is-on"}" id="jr-p${i}" aria-labelledby="jr-t${i}"${i ? " hidden" : ""}><ol class="gh-jr-tasks${i === 2 ? " is-parallel" : ""}">${tasks.map(([t, ic], k) => `<li style="--k:${k}"><i class="gh-jr-ic">${megaIcon(ic)}</i><span>${t}</span><em class="gh-jr-ok" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5.5 10.5 3 3 6-7"/></svg></em></li>`).join("")}</ol>${i === 2 ? `<p class="gh-jr-note">Started early, so they run in parallel with day one and day two.</p>` : ""}</div>`).join("")}</div>
+</div>`),
 
-  levels: art(`<div class="gh-stairs"><div class="gh-stair s1"><b>Grey label</b><span>Costs the least, opens fastest</span></div><div class="gh-stair s2"><b>White label</b><span>Direct control of settings</span></div><div class="gh-stair s3"><b>Admin license</b><span>Own the MetaTrader server</span></div><div class="gh-stair s4"><b>Turnkey</b><span>Company setup, banking, branding and technology together</span></div><div class="gh-core">The same core systems under every level</div><i class="gh-ball"></i></div>`),
+  // Level picker: what you own at each level, on top of the same core systems.
+  levels: deco(`<div class="gh-lv" data-lv>
+<div class="gh-lv-tabs" role="tablist" aria-label="Brokerage levels"><i class="gh-lv-fill" aria-hidden="true"></i>${LEVELS.map((l, i) => `<button type="button" role="tab" class="gh-lv-tab" id="lv-t${i}" aria-controls="lv-p" aria-selected="${i ? "false" : "true"}" data-i="${i}" data-own="${l.own.join(",")}"><span class="gh-lv-n">${megaIcon(l.icon)}</span><b>${l.name}</b><small>${l.line}</small></button>`).join("")}</div>
+<div class="gh-lv-body" id="lv-p" role="tabpanel" aria-live="polite">
+<div class="gh-lv-stack" aria-hidden="true">${LAYERS.map((t, k) => `<div class="gh-lv-layer" data-k="${k}"><i>${megaIcon(["brand", "servers", "code", "platform"][k])}</i><span>${t}</span><em></em></div>`).join("")}</div>
+<div class="gh-lv-info">${LEVELS.map((l, i) => `<div class="gh-lv-card${i ? "" : " is-on"}" data-i="${i}"${i ? " hidden" : ""}><small>${l.who}</small><b>${l.name}</b><p>${l.line}</p><a href="${l.href}" class="gh-lv-go">Explore ${l.name.toLowerCase()} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`).join("")}</div>
+</div>
+<div class="gh-core">The same core systems under every level</div>
+</div>`),
 
   why: art(`<div class="gh-talk"><div class="gh-msg">My stop was filled two pips lower. Why?</div><div class="gh-msg is-us">News spike. Here is the tick log and the fill from the bridge.</div><div class="gh-quote"><div class="gh-pay-h"><b>Your quote</b></div><p><span>Setup</span><i></i></p><p><span>Monthly hosting</span><i></i></p><p><span>CRM and portal</span><i></i></p><p><span>Optional modules</span><i></i></p><em>Every fee listed</em></div></div>`),
 

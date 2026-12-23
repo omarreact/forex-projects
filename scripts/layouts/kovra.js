@@ -257,10 +257,18 @@ module.exports = function kovra(tplDir, brand) {
 
     cta(ctx) {
       if (!ctx.quote) return "";
-      return `<section class="section is-white tpl-cta"><div class="container"><div class="cta-panel"><div class="dot-grid is-light"></div><div class="cta-content">` +
+      // Interactive banner: cursor spotlight, floating chips, magnetic buttons and a service strip.
+      const chips = [["Launch in days", "launch"], ["Every fee listed", "payments"], ["MT4 and MT5", "platform"], ["Your brand on every screen", "brand"]];
+      const hubs = ctx.navGroups.filter((g) => !g.hubless).map((g) => ({ href: g.hub.href, label: g.label, icon: mega.icon(["partner", "code", "launch", "servers", "legal", "liquidity", "crm"][ctx.navGroups.indexOf(g) % 7]) }));
+      const strip = (hidden) => hubs.map((h) => `<a href="${h.href}" class="cta-pill"${hidden ? ' tabindex="-1"' : ""}><i>${h.icon}</i>${esc(h.label)}</a>`).join("");
+      return `<section class="section is-white tpl-cta"><div class="container"><div class="cta-panel cta-x" data-cta><div class="dot-grid is-light"></div><i class="cta-spot" aria-hidden="true"></i>` +
+        deco(`<div class="cta-chips" aria-hidden="true">${chips.map(([t, ic], k) => `<span class="cta-chip cta-c${k + 1}"><i>${mega.icon(ic)}</i>${t}</span>`).join("")}<img class="cta-logo" src="/brand/logo-icon-128.png" width="128" height="128" alt=""></div>`) +
+        `<div class="cta-content">` +
         `<h2 class="heading-h1 is-white is-cta-width">${esc(ctx.homeH1)}</h2>` +
         `<div class="hero-buttons">${ctx.heroLinks.map((l, n) => button(l.href, l.label, n === 0 ? "tpl-btn-accent" : "tpl-btn-glass")).join("")}</div>` +
-        `</div></div></div></section>`;
+        `</div>` +
+        deco(`<nav class="cta-marq" aria-label="Our services"><div class="cta-marq-in"><div class="cta-marq-set">${strip(false)}</div><div class="cta-marq-set" aria-hidden="true">${strip(true)}</div></div></nav>`) +
+        `</div></div></section>`;
     },
 
     // The footer carries the legal links itself, so the shared legal bar is not added below it.
