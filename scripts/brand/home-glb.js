@@ -53,7 +53,7 @@
       g.strokeStyle = "rgba(255,255,255,.06)"; g.lineWidth = 1;
       for (var k = 1; k < 6; k++) { var gy = Math.round(h * k / 6) + 0.5; g.beginPath(); g.moveTo(0, gy); g.lineTo(w - axis, gy); g.stroke(); }
       for (var c = 1; c < 6; c++) { var gx = Math.round((w - axis) * c / 6) + 0.5; g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, h); g.stroke(); }
-      g.font = "500 10px 'Funnel Sans',Arial,sans-serif"; g.fillStyle = "rgba(204,224,213,.55)"; g.textAlign = "left";
+      g.font = "500 10px 'Poppins',Arial,sans-serif"; g.fillStyle = "rgba(204,224,213,.55)"; g.textAlign = "left";
       for (var t = 0; t < 5; t++) { var v = hi - (hi - lo) * t / 4; g.fillText((1.0843 + (v - 100) / 2000).toFixed(4), w - axis + 8, y(v) + 3); }
       var vmax = 0; view.forEach(function (b) { b.v = b.v || 0.3 + Math.abs(b.c - b.o) + (b.h - b.l) * 0.4; vmax = Math.max(vmax, b.v); });
       view.forEach(function (b, i) {
@@ -65,7 +65,7 @@
       });
       var ly = y(price); g.setLineDash([3, 4]); g.strokeStyle = "#8CE232"; g.beginPath(); g.moveTo(0, ly); g.lineTo(w - axis, ly); g.stroke(); g.setLineDash([]);
       g.fillStyle = "#8CE232"; g.fillRect(w - axis + 2, ly - 9, axis - 4, 18);
-      g.fillStyle = "#0A2018"; g.font = "600 10px 'Funnel Sans',Arial,sans-serif"; g.fillText((1.0843 + (price - 100) / 2000).toFixed(4), w - axis + 8, ly + 3.5);
+      g.fillStyle = "#0A2018"; g.font = "600 10px 'Poppins',Arial,sans-serif"; g.fillText((1.0843 + (price - 100) / 2000).toFixed(4), w - axis + 8, ly + 3.5);
     }
     pen(cv, function (g, w, h) {
       if (dark) return darkChart(g, w, h);

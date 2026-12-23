@@ -44,12 +44,12 @@ const BRANDS = {
     word: `Grey Label Broker`,
     theme: "#0A2018",
     hero: "launch",
-    fonts: { display: "'Funnel Display'", body: "'Funnel Sans'" },
-    palette: { bg: "#0E2A20", panel: "#173B2E", panel2: "#1F4637", line: "#2B5141", text: "#E7F0EA", muted: "#99ADA2", a1: "#3EBA49", a2: "#3EBA49", a3: "#99ADA2", onA1: "#FFFFFF", onA2: "#0A2018", onA3: "#0A2018", chip: "#173B2E", grid: "#21473A", r: 14, font: "Funnel Sans, Arial, sans-serif" },
+    fonts: { display: "'Poppins'", body: "'Poppins'" },
+    palette: { bg: "#0E2A20", panel: "#173B2E", panel2: "#1F4637", line: "#2B5141", text: "#E7F0EA", muted: "#99ADA2", a1: "#3EBA49", a2: "#3EBA49", a3: "#99ADA2", onA1: "#FFFFFF", onA2: "#0A2018", onA3: "#0A2018", chip: "#173B2E", grid: "#21473A", r: 14, font: "Poppins, Arial, sans-serif" },
     imageMap: {},
     css: `
-:root{--_colors---night-950:#0A2018;--_colors---night-900:#0E2A20;--_colors---night-800:#232B33;--_colors---night-700:#2B5141;--_colors---ink-900:#0A2018;--_colors---ink-600:#4A5560;--_colors---ink-400:#5C6873;--_colors---accent-500:#3EBA49;--_colors---accent-300:#A6E83C;--_colors---paper-50:#F5F6F4;--_colors---paper-100:#ECEEEA;--_colors---line:#DADFE3;--_typography---font-display:'Funnel Display',Arial,sans-serif;--_typography---font-body:'Funnel Sans',Arial,sans-serif;--_typography---font-mono:'Funnel Sans',Arial,sans-serif;--bf-primary:#117A45;--bf-primary-text:#fff;--bf-ink:#0A2018;--bf-muted:#4A5560;--bf-line:#DADFE3;--bf-surface:#fff;--bf-bg:#F5F6F4;--bf-radius:8px;--bf-focus:#3EBA49}
-.mono-label{font-family:'Funnel Sans',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+:root{--_colors---night-950:#0A2018;--_colors---night-900:#0E2A20;--_colors---night-800:#232B33;--_colors---night-700:#2B5141;--_colors---ink-900:#0A2018;--_colors---ink-600:#4A5560;--_colors---ink-400:#5C6873;--_colors---accent-500:#3EBA49;--_colors---accent-300:#A6E83C;--_colors---paper-50:#F5F6F4;--_colors---paper-100:#ECEEEA;--_colors---line:#DADFE3;--_typography---font-display:'Poppins',Arial,sans-serif;--_typography---font-body:'Poppins',Arial,sans-serif;--_typography---font-mono:'Poppins',Arial,sans-serif;--bf-primary:#117A45;--bf-primary-text:#fff;--bf-ink:#0A2018;--bf-muted:#4A5560;--bf-line:#DADFE3;--bf-surface:#fff;--bf-bg:#F5F6F4;--bf-radius:8px;--bf-focus:#3EBA49}
+.mono-label{font-family:'Poppins',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .button-primary{border-radius:8px!important;background-color:#117A45!important;color:#fff!important;min-height:48px}
 .button-primary .button-icon{background-color:rgba(255,255,255,.16)!important;border-radius:6px!important}
 .tpl-btn-light{background-color:#fff!important;color:#0A2018!important;border:1px solid #DADFE3!important}

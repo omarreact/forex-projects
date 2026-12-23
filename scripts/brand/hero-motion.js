@@ -241,7 +241,7 @@
       });
 
       // Hubs: rings and names when active
-      ctx.font = (small ? 11 : 12) + "px Funnel Sans, system-ui, sans-serif";
+      ctx.font = (small ? 11 : 12) + "px " + (getComputedStyle(document.body).fontFamily || "system-ui, sans-serif");
       ctx.textBaseline = "middle";
       var placed = []; // label boxes already drawn this frame, so names never overlap
       hubs.slice().sort(function (a, b) { return b.act - a.act; }).forEach(function (h) {

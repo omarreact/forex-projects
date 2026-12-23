@@ -5,7 +5,7 @@ body{overflow-x:clip}
 html.mm-scrolled .mm.tpl-navbar:before{background:rgba(245,246,244,.92);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 #DADFE3,0 .5rem 1.5rem -1rem rgba(10,32,24,.25)}
 .mm .tpl-menu{position:static;align-self:stretch;align-items:stretch;column-gap:.25rem}
 .mm .nav-drop{position:static;display:flex;align-items:center;gap:0;padding:0 .35rem}
-.mm .nav-link.mm-trigger{display:inline-flex;align-items:center;height:100%;padding:0 .2rem;font:500 15px/1 'Funnel Sans',Arial,sans-serif;color:#0A2018;background:none;border:0;cursor:pointer;transition:color .2s}
+.mm .nav-link.mm-trigger{display:inline-flex;align-items:center;height:100%;padding:0 .2rem;font:500 15px/1 'Poppins',Arial,sans-serif;color:#0A2018;background:none;border:0;cursor:pointer;transition:color .2s}
 .mm .nav-drop:hover .mm-trigger,.mm .nav-drop.is-open .mm-trigger,.mm .nav-drop.is-current .mm-trigger{color:#117A45}
 .mm .nav-drop-toggle{width:1.4rem;height:1.4rem;border-radius:.35rem;color:#5C6873;transition:transform .25s,color .2s}
 .mm .nav-drop.is-open .nav-drop-toggle{transform:rotate(180deg);color:#117A45}
@@ -29,7 +29,7 @@ html.mm-scrolled .mm.tpl-navbar:before{background:rgba(245,246,244,.92);-webkit-
 .mm-feat:hover .mm-photo img{transform:scale(1.05)}
 .mm-feat-t{display:flex;flex-direction:column;gap:.35rem;padding:1rem 1.1rem 1.15rem;flex:1}
 .mm-feat-t small{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#8CE232}
-.mm-feat-t b{font:600 1.15rem/1.2 'Funnel Display',Arial,sans-serif}
+.mm-feat-t b{font:600 1.15rem/1.2 'Poppins',Arial,sans-serif}
 .mm-feat-t span{font-size:.88rem;line-height:1.45;color:#CBDCD2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .mm-feat-t em{margin-top:auto;padding-top:.5rem;font-style:normal;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:.4rem;color:#fff}
 .mm-feat:hover em svg{transform:translateX(4px)}
@@ -92,7 +92,7 @@ html.mm-open .mm-scrim{opacity:1;visibility:visible;transition:opacity .25s}
 .ft-word text{transform-box:fill-box}
 .tpl-cta .is-cta-width{max-width:22ch!important;margin-left:auto;margin-right:auto}
 /* gradient subheadings and heading icons */
-.tpl-sub{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 0!important;font:600 clamp(1rem,1.25vw,1.15rem)/1.35 'Funnel Sans',Arial,sans-serif;letter-spacing:-.005em}
+.tpl-sub{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 0!important;font:600 clamp(1rem,1.25vw,1.15rem)/1.35 'Poppins',Arial,sans-serif;letter-spacing:-.005em}
 .tpl-sub span{background:linear-gradient(90deg,#08583F 0%,#17914C 50%,#3EBA49 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tpl-sub-ic{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:.6rem;background:linear-gradient(135deg,#E8F6E4,#E2F5DD);color:#117A45}
 .tpl-sub-ic svg,.tpl-h-ic svg,.ft-ic svg,.ft-bi svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -179,3 +179,9 @@ html.mm-scrolled .mm.tpl-navbar:after{background:var(--g-line);height:2px;opacit
 .detail-card,.cap-card.is-soft-card{transition:transform .25s,box-shadow .25s,border-color .25s}
 .detail-card:hover{transform:translateY(-3px);box-shadow:0 1.2rem 2.4rem -1.2rem rgba(17,122,69,.45);border-color:#9FD99A!important}
 ::selection{background:#8CE232;color:#062615}
+:root,body{--_typography---font-display:'Poppins',Arial,sans-serif!important;--_typography---font-body:'Poppins',Arial,sans-serif!important;--_typography---font-mono:'Poppins',Arial,sans-serif!important}
+body{font-family:'Poppins',Arial,sans-serif}
+/* Poppins is wider: keep the menu bar on one line from 1280px */
+.mm .nav-link.mm-trigger{font-size:14.5px;font-weight:500;letter-spacing:-.005em}
+@media (max-width:1439px) and (min-width:1280px){.mm .nav-link.mm-trigger{font-size:13.5px}.mm .nav-drop{padding:0 .05rem}.mm .nav-drop-toggle{width:1.05rem}.mm .tpl-menu{column-gap:.1rem}.mm-quote{padding:0 .9rem;font-size:14px}.tpl-navbar .bf-logo-word.is-art img{height:1.25rem}.tpl-navbar .bf-logo-mark.is-art img{width:2.3rem;height:2.3rem}.tpl-navbar .nav-logo{margin-right:.5rem}}
+.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.faq-question-text,.plan-name{font-weight:500!important;letter-spacing:-.02em}

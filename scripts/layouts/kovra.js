@@ -401,7 +401,7 @@ module.exports = function kovra(tplDir, brand) {
 .ft-btn.is-ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1px #4A6E5D}
 .ft-btn:hover{background:#fff;color:#0A2018}
 .ft-cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2.5rem 1.75rem;padding:clamp(2rem,4vw,3.25rem) 0}
-.ft-col summary{list-style:none;font:600 1.0625rem/1.3 'Funnel Display',Arial,sans-serif;color:#8CE232;margin-bottom:.65rem}
+.ft-col summary{list-style:none;font:600 1.0625rem/1.3 'Poppins',Arial,sans-serif;color:#8CE232;margin-bottom:.65rem}
 .ft-col summary::-webkit-details-marker{display:none}
 .ft-link{display:block;padding:.36rem 0;color:#D2E2D8;text-decoration:none;font-size:.97rem;line-height:1.35}
 .ft-link:hover,.ft-legal:hover{color:#fff;text-decoration:underline;text-underline-offset:.2em}
@@ -413,7 +413,7 @@ module.exports = function kovra(tplDir, brand) {
 .breadcrumb-link{display:inline-block;padding:.5rem 0;margin:-.5rem 0}
 @media (max-width:1099px){.tpl-checks .check-item>div>a:only-child{display:inline-block;padding:.35rem 0;margin:-.2rem 0}}
 .ft-word{display:block;width:min(var(--wide),100% - 2*var(--gut));margin:clamp(.75rem,2vw,1.75rem) auto clamp(.75rem,1.5vw,1.5rem);height:auto}
-.ft-word text{font:600 122px 'Funnel Display',Arial,sans-serif}
+.ft-word text{font:600 122px 'Poppins',Arial,sans-serif}
 @media (min-width:768px){.ft-col summary{pointer-events:none}}
 @media (max-width:1199px){.ft-cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:768px) and (max-width:1099px){.ft-link{padding:.5rem 0}}
