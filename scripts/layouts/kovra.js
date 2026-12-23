@@ -4,6 +4,9 @@
  * sticky FAQ split, aurora CTA panel and dark footer with wordmark.
  */
 const { around, cols, pointsOf, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
+const fs = require("fs");
+const path = require("path");
+const megaFor = require("./kovra-mega");
 
 const IMG = {
   mark: "6aee995a24767a5255e0f574_kovra-logo-mark.svg",
@@ -34,6 +37,7 @@ const IMG = {
 };
 
 module.exports = function kovra(tplDir, brand) {
+  const mega = megaFor(brand);
   const img = (name, cls, w) => `<img src="/images/${name}" loading="lazy" alt="" class="${cls}"${w ? ` width="${w}" height="${w}"` : ""}>`;
   const eyebrow = (text, dark) => deco(`<div class="eyebrow${dark ? " is-dark" : ""}"><div class="eyebrow-dot"></div><div class="mono-label is-tracked">${esc(text)}</div></div>`);
   const button = (href, label, variant) =>
@@ -155,16 +159,7 @@ module.exports = function kovra(tplDir, brand) {
     slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
 
     header(ctx) {
-      const groups = ctx.navGroups
-        .map((g) => {
-          const label = g.hubless ? `<span class="nav-link tpl-nav-static">${esc(g.label)}</span>` : `<a href="${g.hub.href}" class="nav-link">${esc(g.label)}</a>`;
-          return `<div class="nav-drop">${label}<button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.label)}"></button><div class="nav-drop-panel">${ctx.panelLinks(g)}</div></div>`;
-        })
-        .join("");
-      return `<div class="navbar tpl-navbar" role="banner"><a href="/" class="nav-logo w-inline-block">${img(IMG.mark, "logo-mark", 34)}<div class="logo-text tpl-logo-text">${esc(ctx.domain)}</div></a>` +
-        `<nav class="nav-menu tpl-menu">${groups}</nav>` +
-        `<div class="nav-actions">${ctx.quote ? button(ctx.quote.href, ctx.quote.navLabel, "tpl-nav-quote") : ""}` +
-        `<button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div></div>`;
+      return mega.header(ctx, img(IMG.mark, "logo-mark", 34));
     },
 
     hero(ctx, h1, lead) {
@@ -258,24 +253,12 @@ module.exports = function kovra(tplDir, brand) {
     ownsLegal: true,
 
     footer(ctx) {
-      const GROUPS = [
-        ["About", "01-core"], ["White label", "02-forex-white-label"], ["Grey label", "03-forex-grey-label"], ["Admin license", "04-mt-admin-license"],
-        ["Turnkey", "05-forex-broker-turnkey"], ["Liquidity", "06-forex-liquidity"], ["CRM", "07-forex-crm"], ["Platforms", "08-trading-platforms"],
-        ["Company and license", "09-forex-company-license"], ["Branding", "10-branding-marketing"], ["Broker tools", "11-tools-for-brokers"], ["Resources", "12-blog-and-resources"],
-      ];
-      const link = (l, cls) => `<a href="${l.href}" class="${cls}"${l.href === ctx.page.href ? ' aria-current="page"' : ""}>${esc(l.navLabel || l.label)}</a>`;
-      const cols = GROUPS.map(([title, section]) => [title, ctx.pages.filter((x) => x.section === section && x.href !== "/")])
-        .filter(([, list]) => list.length)
-        .map(([title, list]) => `<details class="ft-col" open><summary>${title}</summary><div>${list.map((l) => link(l, "ft-link")).join("")}</div></details>`)
-        .join("");
-      const contact = ctx.pages.find((x) => x.href === "/contact/");
-      return `<footer class="footer ft"><div class="ft-in">` +
-        `<div class="ft-top"><a href="/" class="nav-logo w-inline-block">${img(IMG.markLight, "logo-mark", 34)}<div class="logo-text is-white tpl-logo-text">${esc(ctx.domain)}</div></a>` +
-        `<div class="ft-act">${ctx.quote ? `<a href="${ctx.quote.href}" class="ft-btn">${esc(ctx.quote.navLabel)}</a>` : ""}${contact ? `<a href="${contact.href}" class="ft-btn is-ghost">${esc(contact.navLabel)}</a>` : ""}</div></div>` +
-        `<nav class="ft-cols" aria-label="Footer">${cols}</nav>` +
-        `<div class="ft-end"><span>© ${new Date().getFullYear()} ${esc(ctx.domain)}</span><nav aria-label="Legal">${(ctx.legalLinks || []).map((l) => link(l, "ft-legal")).join("")}</nav></div></div>` +
-        `<svg class="ft-word" viewBox="0 0 1000 142" aria-hidden="true"><defs><linearGradient id="ft-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CE8DA"/><stop offset=".55" stop-color="#A9C6FF"/><stop offset="1" stop-color="#DFF5A3"/></linearGradient></defs><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#ft-g)">${esc(ctx.domain)}</text></svg></footer>`;
+      return mega.footer(ctx, img(IMG.markLight, "logo-mark", 34));
     },
+
+    // Own scroll animations and menu script instead of the template's Webflow runtime.
+    ownMotion: true,
+    siteJs: fs.readFileSync(path.join(__dirname, "..", "brand", "glb-site.js"), "utf8").replace("__MOTION__", JSON.stringify(mega.MOTION)),
 
     css:
       IMG.aurora.map((a, k) => `.tpl-aurora-${k}{background-image:url("../images/${a}")}`).join("\n") +
@@ -475,6 +458,6 @@ module.exports = function kovra(tplDir, brand) {
   .tpl-nav-quote{display:none!important}
   .tpl-logo-text{font-size:.95rem}
 }
-`,
+`+ mega.css,
   };
 };

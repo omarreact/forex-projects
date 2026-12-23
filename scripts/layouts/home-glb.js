@@ -7,13 +7,48 @@
  * illustrations with sample data, so they sit in deco() and are hidden from screen readers.
  */
 const { esc, deco, parseBlocks, renderBlocks } = require("./shared");
+const photos = require("../brand/photos");
+const { SYMBOL } = require("../brand/brands");
 
 const p = (html) => `<p>${html}</p>`;
 const md = (t) => renderBlocks(parseBlocks(t), { p, ul: (i) => `<ul>${i.map((x) => `<li>${x}</li>`).join("")}</ul>`, ol: (i) => `<ol>${i.map((x) => `<li>${x}</li>`).join("")}</ol>`, table: () => "" });
 const body = (s) => md(s.blocks.join("\n"));
 const art = (html) => deco(`<div class="gh-art" aria-hidden="true">${html}</div>`);
-const name = `<b data-bn>Your Brand</b>`;
-const tile = (cls) => `<i class="gh-tile ${cls || ""}" data-bl>Y</i>`;
+// The product screens carry the site's own name and logo.
+const SITE = "Grey Label Broker";
+const name = `<b data-bn>${SITE}</b>`;
+const tile = (cls) => `<i class="gh-tile ${cls || ""}">${SYMBOL.glb(32)}</i>`;
+const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  quote: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
+  about: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 6.5a3 3 0 0 1 0 5.6M18 14.5c1.4.7 2.3 2.2 2.5 4.5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  server: '<rect x="3.5" y="3.5" width="17" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="17" height="7" rx="1.8"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>',
+  crm: '<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>',
+  brand: '<path d="M4 8a4 4 0 0 1 4-4h8l4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><circle cx="15" cy="10" r="1.6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+};
+// Real photos from the shared library (shared/photos, Unsplash), chosen for each spot.
+const PH = {
+  story: "1768055104895-e6185762f2a9",
+  storyInset: "1642052502780-8ee67e3bf930",
+  fit: "1758518731462-d091b0b4ed0d",
+  who: ["1521791136064-7986c2920216", "1542744173-8e7e53415bb0", "1449157291145-7efd050a4d0e", "1767424412548-1a1ac7f4b9bc", "1600880292203-757bb62b4baf"],
+  go: "1626863905121-3b0c0ed7b94c",
+};
+const photo = (id, cls, sizes, eager) => `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w" sizes="${sizes || "(max-width: 767px) 92vw, 640px"}" width="1000" height="750" alt="${esc(photos.alt(id))}" class="${cls}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
+
+/** Splits the H1 into two lines of similar length, preferring a break before "and". */
+function twoLines(h1) {
+  const w = h1.split(/\s+/);
+  let best = 1, score = Infinity;
+  for (let i = 2; i < w.length - 1; i++) {
+    const a = w.slice(0, i).join(" ").length, b = w.slice(i).join(" ").length;
+    const s = Math.abs(a - b) + (/^and$/i.test(w[i]) ? -10 : 0);
+    if (s < score) { score = s; best = i; }
+  }
+  return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
+}
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
 
 const SYMBOLS = [["EURUSD", 1.0842, 4], ["GBPUSD", 1.2715, 4], ["USDJPY", 151.32, 2], ["XAUUSD", 2384.6, 1], ["US500", 5468.2, 1], ["BTCUSD", 67240, 0]];
@@ -24,7 +59,10 @@ const terminal = `<div class="gh-term">
 <div class="gh-term-in"><ul class="gh-watch">${quotes(6)}</ul>
 <div class="gh-chart"><div class="gh-chart-top"><b>EURUSD</b><span>M5</span><span>H1</span><span>D1</span><span class="gh-buy">Buy</span><span class="gh-sell">Sell</span></div><canvas data-candles></canvas></div></div></div>`;
 
-const phone = `<div class="gh-phone"><div class="gh-phone-in"><div class="gh-ph-top">${tile("is-s")}<span>${name}</span></div><small>Wallet</small><canvas data-spark></canvas><div class="gh-ph-btns"><span>Deposit</span><span>Withdraw</span></div><ul><li class="on">Email confirmed</li><li class="on">ID uploaded</li><li>First deposit</li></ul></div></div>`;
+const mac = `<div class="gh-mac"><div class="gh-mac-lid"><div class="gh-mac-screen"><i class="gh-mac-cam"></i>${terminal}</div></div><div class="gh-mac-base"><i></i></div></div>`;
+
+const status = `<div class="gh-ios-bar"><span>9:41</span><i class="gh-island"></i><span class="gh-ios-ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.6"/><rect x="23.8" y="4" width="1.7" height="4" rx=".8"/></svg></span></div>`;
+const phone = `<div class="gh-iphone"><i class="gh-btn-a"></i><i class="gh-btn-b"></i><div class="gh-iphone-in">${status}<div class="gh-ph-top">${tile("is-s")}<span>${name}</span></div><small>Wallet balance</small><p class="gh-ph-bal">$12,480.<span>50</span></p><canvas data-spark></canvas><div class="gh-ph-btns"><span>Deposit</span><span>Withdraw</span></div><ul><li class="on">Email confirmed</li><li class="on">ID uploaded</li><li>First deposit</li></ul><i class="gh-home-ind"></i></div></div>`;
 
 // One drawing per audience: a referral network, a broadcast, a second flag, a passed test, a position growing.
 const PICS = [
@@ -59,7 +97,7 @@ ${[["Account groups", 0, 19], ["Your branding", 6, 19], ["Payments connected", 1
 
   why: art(`<div class="gh-talk"><div class="gh-msg">My stop was filled two pips lower. Why?</div><div class="gh-msg is-us">News spike. Here is the tick log and the fill from the bridge.</div><div class="gh-quote"><div class="gh-pay-h"><b>Your quote</b></div><p><span>Setup</span><i></i></p><p><span>Monthly hosting</span><i></i></p><p><span>CRM and portal</span><i></i></p><p><span>Optional modules</span><i></i></p><em>Every fee listed</em></div></div>`),
 
-  who: deco(`<div class="gh-slabs" aria-hidden="true">${[["Introducing brokers", "Keep the full margin, not a rebate"], ["Educators and signal providers", "Bring a loyal audience"], ["Regional brokers", "Add a second brand"], ["Prop trading firms", "Run evaluations"], ["Investors", "Enter with a clear market thesis"]].map(([a, b], i) => `<div class="gh-slab"><svg viewBox="0 0 120 100">${PICS[i]}</svg><b>${a}</b><span>${b}</span></div>`).join("")}</div>`),
+  who: deco(`<div class="gh-slabs" aria-hidden="true">${[["Introducing brokers", "Keep the full margin, not a rebate"], ["Educators and signal providers", "Bring a loyal audience"], ["Regional brokers", "Add a second brand"], ["Prop trading firms", "Run evaluations"], ["Investors", "Enter with a clear market thesis"]].map(([a, b], i) => `<div class="gh-slab"><span class="gh-slab-ph">${photo(PH.who[i], "", "(max-width: 767px) 92vw, 320px")}</span><svg viewBox="0 0 120 100">${PICS[i]}</svg><b>${a}</b><span>${b}</span></div>`).join("")}</div>`),
 
   after: art(`<div class="gh-watchroom">${["Servers", "Tested updates", "Liquidity connections", "Your team's questions"].map((t, i) => `<div><span>${t}</span><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path pathLength="100" style="--d:${i * -0.9}s" d="${["M0 20h60l8-14 10 28 8-14h70l8-14 10 28 8-14h118", "M0 30h70v-8h70v-8h70v-6h90", "M0 20q18-16 37 0t37 0 37 0 37 0 37 0 37 0 38 0 40 0", "M0 24h40v-10h36v10h50v-10h50v10h36v-10h40v10h48"][i]}"/></svg><em>${["Watched", "Applied", "Connected", "Answered"][i]}</em></div>`).join("")}</div>`),
 
@@ -72,20 +110,29 @@ module.exports = function homeGlb(ctx, h1, intro, sections) {
   if (sections.length !== want.length || !want.every((re, i) => re.test(sections[i].title)) || sections[1].items.length !== 5) return null;
   const [mean, inc, days, fit, why, who, after, jargon, budget, start] = sections;
   const h2 = (s) => `<h2>${esc(s.title)}</h2>`;
-  const btns = deco(`<div class="gh-btns">${ctx.heroLinks.map((l, i) => `<a href="${l.href}" class="gh-btn${i ? " is-ghost" : ""}">${esc(l.label)}</a>`).join("")}</div>`);
-  const kit = deco(`<div class="gh-kit"><label for="gh-name">Put your name on it</label><input id="gh-name" type="text" maxlength="20" placeholder="Your brokerage name" autocomplete="off" spellcheck="false"><div class="gh-dots" role="group" aria-label="Brand colour">${[["Blue", "#2F62D9"], ["Mint", "#0B8F82"], ["Coral", "#D9502F"], ["Violet", "#6B3FD4"], ["Night", "#0A1628"]].map(([n, c], i) => `<button type="button" data-c="${c}" style="--c:${c}" aria-label="${n}" aria-pressed="${i ? "false" : "true"}"></button>`).join("")}</div></div>`);
+  const btnIcon = [ICO.quote, ICO.about];
+  const btns = deco(`<div class="gh-btns">${ctx.heroLinks.map((l, i) => `<a href="${l.href}" class="gh-btn${i ? " is-ghost" : ""}"><i class="gh-btn-ic">${ico(btnIcon[i] || ICO.arrow)}</i><span>${esc(l.label)}</span><i class="gh-btn-go">${ico(ICO.arrow)}</i></a>`).join("")}</div>`);
+  const [l1, l2] = twoLines(h1);
+  const quote = ctx.heroLinks[0];
+
+  // "Perhaps you have spent years..." gets its own section: photo collage beside the copy.
+  const story = `<section class="gh-story"><div class="gh-w gh-story-g">
+<div class="gh-story-img">${photo(PH.story, "gh-story-main", "(max-width: 991px) 92vw, 620px")}${deco(`<div class="gh-story-inset" aria-hidden="true">${photo(PH.storyInset, "", "220px")}</div><div class="gh-story-chip" aria-hidden="true"><i>${ico(ICO.clock)}</i><span><b>Days, not months</b><small>From signed plan to first client</small></span></div>`)}</div>
+<div class="gh-story-t">${deco(`<p class="gh-kicker">Why a grey label</p>`)}${renderBlocks(intro.rest, { p })}${deco(`<ul class="gh-pts" aria-hidden="true"><li><i>${ico(ICO.server)}</i>Proven MetaTrader servers</li><li><i>${ico(ICO.crm)}</i>Ready CRM and live pricing</li><li><i>${ico(ICO.brand)}</i>Your own brand on every screen</li></ul>`)}${quote ? deco(`<a href="${quote.href}" class="gh-txt-link">${esc(quote.label)} ${ico(ICO.arrow)}</a>`) : ""}</div>
+</div></section>`;
 
   return `<div class="gh">
-<section class="section-hero tpl-home-hero gh-hero"><div class="gh-hero-in"><div class="gh-hero-copy"><h1>${esc(h1)}</h1>${intro.lead ? `<p class="gh-lead">${intro.lead}</p>` : ""}</div><div class="gh-act">${btns}${kit}</div></div></section>
-<section class="gh-stage">${art(terminal + phone)}${deco(`<p class="gh-note">Illustration with sample prices</p>`)}<div class="gh-w gh-intro">${renderBlocks(intro.rest, { p })}</div></section>
+<section class="section-hero tpl-home-hero gh-hero"><div class="gh-hero-in"><div class="gh-hero-copy"><h1><span class="gh-l">${esc(l1)}</span> <span class="gh-l">${esc(l2)}</span></h1>${intro.lead ? `<p class="gh-lead">${intro.lead}</p>` : ""}</div>${btns}</div></section>
+<section class="gh-stage">${art(`<div class="gh-devices">${mac}${phone}</div>`)}${deco(`<p class="gh-note">Illustration with sample prices</p>`)}</section>
+${story}
 <section class="gh-mean"><div class="gh-w gh-2"><div class="gh-t">${h2(mean)}${body(mean)}</div>${VIS.meaning}</div></section>
 <section class="gh-inc"><div class="gh-w">${h2(inc)}<div class="gh-bento">${inc.items.map((it, i) => `<div class="gh-cell c${i + 1}"><div class="gh-cell-t"><h3>${esc(it.title)}</h3>${md(it.body)}</div>${VIS.included[i]}</div>`).join("")}</div></div></section>
 <section class="gh-days"><div class="gh-w"><div class="gh-days-t">${h2(days)}<div>${body(days)}</div></div>${VIS.days}</div></section>
-<section class="gh-fit"><div class="gh-w"><div class="gh-fit-t">${h2(fit)}${body(fit)}</div>${VIS.levels}</div></section>
+<section class="gh-fit"><div class="gh-w"><div class="gh-fit-g"><div class="gh-fit-t">${h2(fit)}${body(fit)}</div>${deco(`<div class="gh-fit-ph" aria-hidden="true">${photo(PH.fit, "", "(max-width: 991px) 92vw, 560px")}<span class="gh-fit-tag"><i>${ico(ICO.brand)}</i>Same core systems at every level</span></div>`)}</div>${VIS.levels}</div></section>
 <section class="gh-why"><div class="gh-w gh-2 is-rev">${VIS.why}<div class="gh-t">${h2(why)}${body(why)}</div></div></section>
 <section class="gh-who"><div class="gh-w"><div class="gh-days-t">${h2(who)}<div>${body(who)}</div></div>${VIS.who}</div></section>
 <section class="gh-after"><div class="gh-w gh-2"><div class="gh-t">${h2(after)}${body(after)}</div>${VIS.after}</div></section>
 <section class="gh-jar"><div class="gh-w">${h2(jargon)}<div class="gh-chain">${jargon.items.map((it) => `<div><h3>${esc(it.title)}</h3>${md(it.body)}</div>`).join("")}</div></div></section>
-<section class="gh-last"><div class="gh-w gh-last-g"><div class="gh-bud"><div class="gh-t">${h2(budget)}${body(budget)}</div>${VIS.budget}</div><div class="gh-go"><div class="gh-t">${h2(start)}${body(start)}</div>${art(`<div class="gh-sign">${tile("is-l")}${name}</div>`)}</div></div></section>
+<section class="gh-last"><div class="gh-w gh-last-g"><div class="gh-bud"><div class="gh-t">${h2(budget)}${body(budget)}</div>${VIS.budget}</div><div class="gh-go"><div class="gh-t">${h2(start)}${body(start)}</div>${deco(`<div class="gh-go-ph" aria-hidden="true">${photo(PH.go, "", "(max-width: 991px) 92vw, 640px")}<span class="gh-sign">${tile("is-l")}${name}</span></div>`)}</div></div></section>
 </div>`;
 };

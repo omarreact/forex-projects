@@ -1,0 +1,167 @@
+/* greylabelbroker.com on every page: megamenu, header state on scroll, and the scroll animations. */
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  var MOTION = __MOTION__;
+
+  /* ---------- megamenu ---------- */
+  var bar = document.querySelector(".mm.tpl-navbar");
+  var wide = window.matchMedia ? matchMedia("(min-width: 1280px)") : { matches: true };
+  if (bar) {
+    doc.classList.add("mm-js");
+    var drops = Array.prototype.slice.call(bar.querySelectorAll(".mm-item"));
+    var menu = bar.querySelector(".tpl-menu");
+    var ind = bar.querySelector(".mm-ind");
+    var openTimer, closeTimer, current = null;
+
+    var moveInd = function (drop) {
+      if (!ind) return;
+      if (!drop || !wide.matches) { ind.style.opacity = "0"; return; }
+      var t = drop.querySelector(".mm-trigger"), r = t.getBoundingClientRect(), m = bar.getBoundingClientRect();
+      ind.style.width = r.width + "px";
+      ind.style.transform = "translateX(" + (r.left - m.left) + "px)";
+      ind.style.opacity = "1";
+    };
+    var setOpen = function (drop, open) {
+      drop.classList.toggle("is-open", open);
+      drop.querySelectorAll("[aria-expanded]").forEach(function (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); });
+    };
+    var show = function (drop) {
+      clearTimeout(closeTimer);
+      if (current && current !== drop) setOpen(current, false);
+      current = drop;
+      setOpen(drop, true);
+      if (wide.matches) doc.classList.add("mm-open");
+      moveInd(drop);
+    };
+    var hide = function () {
+      if (current) setOpen(current, false);
+      current = null;
+      doc.classList.remove("mm-open");
+      moveInd(null);
+    };
+
+    drops.forEach(function (drop) {
+      var toggle = drop.querySelector(".nav-drop-toggle");
+      var trigger = drop.querySelector(".mm-trigger");
+      // Pointer: open after a short pause, so moving across the bar does not flash every panel.
+      drop.addEventListener("mouseenter", function () {
+        if (!wide.matches) return;
+        clearTimeout(closeTimer); clearTimeout(openTimer);
+        openTimer = setTimeout(function () { show(drop); }, current ? 0 : 90);
+      });
+      drop.addEventListener("mouseleave", function () {
+        if (!wide.matches) return;
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(hide, 180);
+      });
+      var flip = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (drop.classList.contains("is-open")) { if (wide.matches) hide(); else setOpen(drop, false); }
+        else if (wide.matches) show(drop);
+        else setOpen(drop, true);
+      };
+      if (toggle) toggle.addEventListener("click", flip, true);
+      if (trigger && trigger.tagName === "BUTTON") trigger.addEventListener("click", flip);
+
+      // The photo card previews whichever link is under the pointer or keyboard focus.
+      var photo = drop.querySelector("[data-mm-photo]");
+      var ft = drop.querySelector("[data-mm-ft]"), fd = drop.querySelector("[data-mm-fd]");
+      if (!photo) return;
+      var base = { src: photo.getAttribute("src"), alt: photo.getAttribute("alt"), t: ft.textContent, d: fd.textContent };
+      var swapTo = function (src, alt, t, d) {
+        ft.textContent = t; fd.textContent = d;
+        if (photo.getAttribute("src") === src) return;
+        photo.classList.add("is-swap");
+        var im = new Image();
+        im.onload = im.onerror = function () { photo.setAttribute("src", src); photo.setAttribute("alt", alt); photo.classList.remove("is-swap"); };
+        im.src = src;
+      };
+      drop.querySelectorAll(".mm-link").forEach(function (a) {
+        var on = function () {
+          drop.querySelectorAll(".mm-link.is-hot").forEach(function (x) { x.classList.remove("is-hot"); });
+          a.classList.add("is-hot");
+          swapTo(a.getAttribute("data-mm-img"), a.getAttribute("data-mm-alt"), a.getAttribute("data-mm-title"), a.getAttribute("data-mm-desc"));
+        };
+        a.addEventListener("mouseenter", on);
+        a.addEventListener("focus", on);
+      });
+      drop.querySelector(".mm-links").addEventListener("mouseleave", function () {
+        drop.querySelectorAll(".mm-link.is-hot").forEach(function (x) { x.classList.remove("is-hot"); });
+        swapTo(base.src, base.alt, base.t, base.d);
+      });
+    });
+
+    // Keyboard: Escape closes; leaving the menu with Tab closes.
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && current) {
+        var t = current.querySelector(".nav-drop-toggle");
+        hide();
+        if (t && wide.matches) t.focus();
+      }
+    });
+    bar.addEventListener("focusout", function (e) {
+      if (wide.matches && current && !bar.contains(e.relatedTarget)) hide();
+    });
+    var scrim = document.querySelector(".mm-scrim");
+    if (scrim) scrim.addEventListener("click", hide);
+    if (wide.addEventListener) wide.addEventListener("change", hide);
+    window.addEventListener("resize", function () { if (current) moveInd(current); });
+  }
+
+  /* ---------- header shadow once the page scrolls ---------- */
+  var ticking = false;
+  var onScroll = function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { doc.classList.toggle("mm-scrolled", window.scrollY > 8); ticking = false; });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- scroll animations ---------- */
+  window.__mo = true;
+  if (!doc.classList.contains("mo")) return;
+  if (!("IntersectionObserver" in window)) { doc.classList.remove("mo"); return; }
+  var dur = { fade: 800, stagger: 800, scale: 1000, zoom: 1200, rise: 1200, hero: 800 };
+  var kindOf = new Map();
+  Object.keys(MOTION).forEach(function (kind) {
+    MOTION[kind].forEach(function (sel) {
+      try { document.querySelectorAll(sel).forEach(function (el) { if (!kindOf.has(el)) kindOf.set(el, kind); }); } catch (e) {}
+    });
+  });
+  var finish = function (el, wait) { setTimeout(function () { el.classList.add("mo-done"); el.style.removeProperty("--mo-d"); }, wait); };
+  var batch = [], flushing = false;
+  var flush = function () {
+    flushing = false;
+    // Items that enter together are staggered 0.12s apart, in page order.
+    batch.sort(function (a, b) { return a.compareDocumentPosition(b) & 2 ? 1 : -1; });
+    var n = 0;
+    batch.forEach(function (el) {
+      var kind = kindOf.get(el);
+      var delay = kind === "stagger" || kind === "hero" ? Math.min(n++ * 120, 600) : 0;
+      if (delay) el.style.setProperty("--mo-d", delay / 1000 + "s");
+      el.classList.add("mo-in");
+      finish(el, delay + dur[kind] + 80);
+    });
+    batch = [];
+  };
+  // A moved SVG child (the footer wordmark) is watched through its <svg>, which does not move.
+  var watch = new Map();
+  kindOf.forEach(function (kind, el) {
+    var t = el.ownerSVGElement || el;
+    if (!watch.has(t)) watch.set(t, []);
+    watch.get(t).push(el);
+  });
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      batch.push.apply(batch, watch.get(e.target) || []);
+    });
+    if (batch.length && !flushing) { flushing = true; requestAnimationFrame(flush); }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+  watch.forEach(function (els, t) { io.observe(t); });
+  // Anything still hidden after a jump (anchor link, print, restored scroll) is shown at once.
+  window.addEventListener("beforeprint", function () { doc.classList.remove("mo"); });
+})();

@@ -381,6 +381,7 @@ const SITE_SCRIPT = `<script>
   }
   document.querySelectorAll(".nav-drop-toggle").forEach(function (btn) {
     btn.addEventListener("click", function (event) {
+      if (document.documentElement.classList.contains("mm-js")) return;
       event.preventDefault();
       event.stopPropagation();
       var drop = btn.closest(".nav-drop");
@@ -620,7 +621,9 @@ function templatePage(L, opts) {
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   // Template animation runtime (jQuery, GSAP, ScrollTrigger, SplitText, Webflow interactions).
   // The home page with its own script does not use it.
-  const bodyScripts = (ctx.homeAssets ? [] : scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
+  const bodyScripts = (ctx.homeAssets || L.ownMotion ? [] : scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
+  // Layouts with their own motion: elements start hidden only when this runs and motion is allowed.
+  const motionHead = L.ownMotion ? `<script>(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("mo");setTimeout(function(){if(!window.__mo)d.classList.remove("mo")},2500)}catch(e){}})(document.documentElement)</script>\n` : "";
   let html = `<!DOCTYPE html>
 <html lang="en"${wfAttrs || ""}>
 <head>
@@ -635,7 +638,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <meta property="og:type" content="${page.component === "article" ? "article" : "website"}">
 ${brand.head(page, cfg.publicOrigin || cfg.origin)}
 ${ld.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>\n`).join("")}${headLinks}
-<link rel="stylesheet" href="/css/custom.css">${ctx.homeAssets ? '\n<link rel="stylesheet" href="/brand/home-glb.css">' : ""}
+${motionHead}<link rel="stylesheet" href="/css/custom.css">${ctx.homeAssets ? '\n<link rel="stylesheet" href="/brand/home-glb.css">' : ""}
 </head>
 <body class="tpl-page">
 <div class="page-wrapper">
@@ -651,7 +654,7 @@ ${L.ownsLegal ? "" : brand.legalBar(legal)}
 ${bodyScripts}
 <script>try{if(window.gsap&&matchMedia("(prefers-reduced-motion: reduce)").matches){gsap.globalTimeline.timeScale(1000);if(window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){t.animation&&t.animation.progress(1)})}}}catch(e){}</script>
 ${SITE_SCRIPT}
-${brand.script}${ctx.homeAssets ? '\n<script src="/brand/home-glb.js" defer></script>' : ""}
+${brand.script}${L.siteJs ? '\n<script src="/brand/glb-site.js" defer></script>' : ""}${ctx.homeAssets ? '\n<script src="/brand/home-glb.js" defer></script>' : ""}
 </body>
 </html>
 `;
@@ -700,6 +703,7 @@ function main() {
   const L = LAYOUTS[cfg.family](cfg.template, brand);
   fs.writeFileSync(path.join(buildDir, "css", "custom.css"), `${cfg.family === "sinora" ? SINORA_FONT_FACES : ""}/* Layout fixes and extra styles for the generated pages. */\n${L.css}${brand.css}`);
   brand.writeAssets(buildDir);
+  if (L.siteJs) fs.writeFileSync(path.join(buildDir, "brand", "glb-site.js"), L.siteJs);
 
   const mapRows = parseCsv(fs.readFileSync(path.join(siteDir, "mapping", "page-map.csv"), "utf8"));
   const mdFiles = walkMarkdown(path.join(siteDir, "content", "pages"));
