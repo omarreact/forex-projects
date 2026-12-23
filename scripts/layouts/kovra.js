@@ -38,6 +38,7 @@ const IMG = {
 
 module.exports = function kovra(tplDir, brand) {
   const mega = megaFor(brand);
+  const tagSlot = (html, name) => html.replace('<section class="section', `<section data-slot="${name}" class="section`);
   // Inner-page banner buttons, styled like the home banner (icon, label, arrow).
   const pageButtons = (ctx) => {
     const contact = ctx.pages.find((x) => x.href === "/contact/");
@@ -164,7 +165,8 @@ module.exports = function kovra(tplDir, brand) {
   };
 
   return {
-    slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
+    // Each section carries its layout name, so the site layer can vary the design per page.
+    slot: (ctx, name, secs, n) => tagSlot(SLOTS[name](secs, n), name),
 
     header(ctx) {
       return mega.header(ctx, img(IMG.mark, "logo-mark", 34));
@@ -183,10 +185,14 @@ module.exports = function kovra(tplDir, brand) {
     },
 
     introRest(ctx, list) {
-      return open("is-white tpl-intro") + `<div class="feature-row"><div class="feature-copy tpl-copy-col tpl-intro-text">${blocks(list)}</div>${visual(0, list.map((b) => b.html || "").join(" "))}</div>` + close;
+      return tagSlot(open("is-white tpl-intro") + `<div class="feature-row"><div class="feature-copy tpl-copy-col tpl-intro-text">${blocks(list)}</div>${visual(0, list.map((b) => b.html || "").join(" "))}</div>` + close, "intro");
     },
 
     section(ctx, sec, c, n) {
+      return tagSlot(this.sectionHtml(ctx, sec, c, n), "auto-" + c.kind);
+    },
+
+    sectionHtml(ctx, sec, c, n) {
       if (c.kind === "faq") {
         const faqs = sec.items
           .map(

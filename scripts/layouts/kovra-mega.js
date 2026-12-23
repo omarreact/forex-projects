@@ -212,19 +212,67 @@ module.exports = function mega(brand) {
     return `<!--d--><p class="tpl-sub"><i class="tpl-sub-ic">${icon(s.topic)}</i><span>${esc(s.text)}</span></p><!--/d-->`;
   };
   const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  // ---------- variety: each page gets its own mix of section designs ----------
+  const VARIANTS = { grid: 4, rows: 3, band: 3, split: 3, sticky: 2, duo: 2, photo: 2, intro: 3, "auto-cards": 3, "auto-faq": 2, "auto-steps": 2, "auto-list": 2, "auto-text": 3, "auto-prose": 3, "auto-pricing": 2, "auto-notes": 3 };
+  const DIAGRAM = { platform: "terminal", mobile: "terminal", crm: "crm", liquidity: "flow", payments: "payments", risk: "risk", servers: "servers", launch: "launch", legal: "stack", partner: "architecture", support: "sessions", brand: "stack", code: "architecture" };
+  const DIAGRAM_ALT = { terminal: "trading terminal", crm: "client accounts in a CRM", flow: "a liquidity bridge routing orders to providers", payments: "payment methods flowing through a gateway", risk: "exposure and margin monitor", servers: "servers in several regions", launch: "launch timeline", sessions: "24-hour forex market sessions", architecture: "how the platform, CRM, bridge and payments connect", stack: "the technology stack" };
+  const BG_PHOTOS = ["1584169417032-d34e8d805e8b", "1522071820081-009f0129c71c", "1768055104895-e6185762f2a9", "1451187580459-43490279c0fa", "1767424412548-1a1ac7f4b9bc", "1564457461758-8ff96e439e83", "1517048676732-d65bc937f952"].filter((id) => fs.existsSync(path.join(__dirname, "..", "..", "shared", "photos", `${id}-1920x1080.webp`)));
+  const hashOf = (str) => { let h = 7; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+
   function decorate(main, ctx) {
-    // Section headings (h2 in the page body, not pricing-card names or the small card titles).
-    main = main.replace(/(<h2 class="(heading-h2|heading-h3)[^"]*">)([\s\S]*?)(<\/h2>)/g, (m, open, cls, inner, close) => open + inner + close + subHtml(strip(inner), ctx.page));
-    // "Title: the rest" H1 on inner pages: the rest becomes a gradient line.
+    const page = ctx.page, seed = hashOf(page.href);
+    const usedDiagrams = new Set();
+    let phN = 0;
+    const diagramFor = (text) => {
+      const want = DIAGRAM[TOPIC_HINT.find(([re]) => re.test(text)) ? TOPIC_HINT.find(([re]) => re.test(text))[1] : photos.topicOf(text)] || "architecture";
+      const all = Object.values(DIAGRAM_ALT).length ? Object.keys(DIAGRAM_ALT) : [];
+      let name = want;
+      if (usedDiagrams.has(name)) name = all.find((x) => !usedDiagrams.has(x)) || want;
+      usedDiagrams.add(name);
+      return name;
+    };
+    const diagram = (text, extra) => { const d = diagramFor(text); return `<figure class="sv-fig sv-diagram${extra || ""}"><img src="/brand/art/d-${d}.svg" width="800" height="600" alt="Illustration: ${esc(DIAGRAM_ALT[d])}" loading="lazy" decoding="async"></figure>`; };
+    const photoFill = (text, extra) => `<figure class="sv-fig sv-ph${extra || ""}"><img src="/brand/art/v0.svg" data-bf-topic="${esc(text.slice(0, 200))}" data-bf-n="${phN++}" alt="" class="sv-photo"></figure>`;
+    const subRe = '(?:<!--d--><p class="tpl-sub">[\\s\\S]*?<\\/p><!--\\/d-->)?';
+
+    // 1. Section headings: gradient subheading (with the one icon of the pair).
+    main = main.replace(/(<h2 class="(heading-h2|heading-h3)[^"]*">)([\s\S]*?)(<\/h2>)/g, (m, open, cls, inner, close) => open + inner + close + subHtml(strip(inner), page));
+    // 2. "Title: the rest" H1: the rest becomes a gradient line.
     main = main.replace(/(<h1 class="heading-h1 is-page">)([^<]*?):\s+([^<]+)(<\/h1>)/, (m, open, a, b, close) => `${open}${a}<span class="tpl-colon">:</span> <span class="tpl-h1-grad">${b}</span>${close}`);
-    // Row, card and question headings get a topic icon.
-    main = main.replace(/<(h3|h2) class="((?:heading-h3 tpl-h3|heading-h4 tpl-h3|heading-h5|faq-question-text|step-title[^"]*))">([\s\S]*?)<\/\1>/g, (m, tag, cls, inner) => {
+    // 3. Icons only on headings that have no subheading of their own (h3 cards, rows, questions).
+    main = main.replace(/<(h3) class="((?:heading-h3 tpl-h3|heading-h4 tpl-h3|heading-h5|faq-question-text|step-title[^"]*))">([\s\S]*?)<\/h3>/g, (m, tag, cls, inner) => {
       const t = strip(inner);
       const topic = /faq-question/.test(cls) ? "support" : TOPIC_HINT.find(([re]) => re.test(t)) ? TOPIC_HINT.find(([re]) => re.test(t))[1] : photos.topicOf(t);
       return `<${tag} class="${cls} tpl-ic-h"><i class="tpl-h-ic" aria-hidden="true">${icon(topic)}</i><span>${inner}</span></${tag}>`;
     });
+
+    // 4. Per-section design variant, and pictures in otherwise empty columns.
+    const count = {}, last = {};
+    main = main.split(/(?=<section )/).map((sec) => {
+      const m = sec.match(/^<section data-slot="([^"]+)" class="section([^"]*)"/);
+      if (!m) return sec;
+      const slot = m[1], n = VARIANTS[slot] || 1, occ = (count[slot] = (count[slot] || 0) + 1) - 1;
+      let k = hashOf(`${page.href}|${slot}|${occ}`) % n;
+      if (n > 1 && last[slot] === k) k = (k + 1) % n;
+      last[slot] = k;
+      const title = strip((sec.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, page.navLabel])[1]);
+      let extra = "", style = "";
+      if (slot === "band" && k === 1) { style = ` style="--sv-bg:url('/brand/photos/${BG_PHOTOS[(seed + occ) % BG_PHOTOS.length]}-1920x1080.webp')"`; }
+      sec = sec.replace(/^<section data-slot="([^"]+)" class="section([^"]*)"/, `<section data-slot="$1" class="section$2 sv sv-${slot} sv-${slot}-${k}"${style}`);
+      // Rows, third design: brand diagrams instead of photos.
+      if (slot === "rows" && k === 2) sec = sec.replace(/<div class="feature-visual">\s*<img\b[^>]*data-bf-topic="([^"]*)"[^>]*>\s*<\/div>/g, (mm, t) => `<div class="feature-visual sv-dpanel">${diagram(t.replace(/&quot;/g, '"'))}</div>`);
+      // Empty space beside long copy: a diagram or a photo under the heading.
+      const fill = (k + occ) % 2 ? photoFill(title) : diagram(title);
+      sec = sec.replace(new RegExp(`(<div class="story-head">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + fill);
+      sec = sec.replace(new RegExp(`(<div class="head-left">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + diagram(title, " is-dark"));
+      sec = sec.replace(new RegExp(`(<div class="sticky-column is-faq">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + (occ % 2 ? diagram(title) : photoFill(title)));
+      if (slot === "auto-steps") sec = sec.replace(/(<\/div>)(<div class="tpl-steps-col">)/, (mm, a, b2) => diagram(title) + a + b2);
+      if (/^auto-(text|prose)$/.test(slot) && /tpl-prose/.test(sec)) sec = sec.replace(new RegExp(`(<div class="section-head tpl-head">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + (k === 1 ? photoFill(title) : diagram(title)));
+      return sec;
+    }).join("");
     return main;
   }
+
 
   const css = fs.readFileSync(path.join(__dirname, "..", "brand", "glb-site.css"), "utf8") + motionCss();
     // Short banner subheading for titles without a "Title: subtitle" split: the menu group's note.

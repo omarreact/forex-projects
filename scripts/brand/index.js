@@ -78,6 +78,8 @@ function load(site, cfg) {
     COVER_LABELS.forEach((l, i) => fs.writeFileSync(path.join(artDir, `cover${i}.svg`), art.cover(p, i, l)));
     if (b.key === "fbtc") fs.writeFileSync(path.join(artDir, "jurisdictions.svg"), art.jurisdictions(p));
     fs.writeFileSync(path.join(artDir, "blank.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>`);
+    // Named diagrams that fill empty columns on greylabelbroker.com pages.
+    if (b.key === "glb") for (const n of ["terminal", "crm", "flow", "payments", "risk", "servers", "launch", "sessions", "architecture", "stack"]) fs.writeFileSync(path.join(artDir, `d-${n}.svg`), art[n]({ ...p, motion: false }));
     fs.writeFileSync(path.join(artDir, "symbol.svg"), symbol(64).replace(/currentColor/g, p.text === "#E8EDF3" || p.text === "#E6EDF5" ? "#E6EDF5" : p.text));
   }
 
@@ -202,7 +204,10 @@ function load(site, cfg) {
 
   function firstFont() {
     const d = path.join(brandDir, "fonts");
-    return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith(".woff2")).sort()[0] : "";
+    if (!fs.existsSync(d)) return "";
+    // Preload the body text face (a regular 400 file when there is one).
+    const list = fs.readdirSync(d).filter((f) => f.endsWith(".woff2")).sort();
+    return list.find((f) => /-400\.woff2$/.test(f)) || list[0];
   }
 
   // Looping background video behind the home banner, with an interactive canvas

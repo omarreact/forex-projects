@@ -255,3 +255,109 @@ html body .tpl-page-header .heading-h1{font-size:clamp(2.1rem,4vw,3.6rem)!import
 html body .tpl-page-header .tpl-h1-grad{font-size:clamp(1.05rem,1.7vw,1.4rem);font-weight:500;line-height:1.4;letter-spacing:0;margin-top:.9rem;text-shadow:none}
 .tpl-h1-note{margin:.9rem auto 0!important;max-width:40rem;font-size:clamp(1.05rem,1.7vw,1.4rem);font-weight:500;line-height:1.4;background:linear-gradient(90deg,#3EBA49 0%,#62D13D 50%,#A6E83C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tpl-colon{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===================== per-page section designs (sv-<layout>-<n>) ===================== */
+/* fills: diagrams and photos in otherwise empty columns */
+.sv-fig{margin:1.75rem 0 0;border-radius:1.4rem;overflow:hidden;box-shadow:0 1.4rem 2.8rem -1.6rem rgba(10,32,24,.45);max-width:34rem}
+.sv-fig img{display:block;width:100%;height:auto}
+.sv-ph img{aspect-ratio:4/3;object-fit:cover;border-radius:0!important;box-shadow:none!important}
+.sv-diagram{background:#0E2A20}
+.sv-diagram.is-dark{box-shadow:0 0 0 1px rgba(140,226,50,.18),0 1.4rem 2.8rem -1.6rem rgba(0,0,0,.6)}
+.story-head .sv-fig,.sticky-column .sv-fig,.section-head .sv-fig{max-width:30rem}
+.tpl-steps-row .feature-copy .sv-fig{max-width:28rem}
+@media (max-width:767px){.sv-fig{max-width:none}}
+
+/* intro row: three looks */
+.sv-intro-1 .feature-row{background:radial-gradient(55% 70% at 0% 0%,rgba(98,209,61,.18),transparent 60%),#F0F7EC;border-radius:2rem;padding:clamp(1.5rem,4vw,3rem)}
+.sv-intro-1 .tpl-intro-text p{font-size:1.2rem!important;line-height:1.6!important;color:#0A2018!important}
+.sv-intro-2 .tpl-intro-text{border-left:4px solid transparent;border-image:var(--g-line) 1;padding-left:1.5rem}
+.sv-intro-2 .tpl-intro-text p{font-size:1.15rem!important;color:#24342C!important}
+
+/* card grids */
+/* 1: numbered rows on white, two columns */
+.sv-grid-1 .tpl-grid{counter-reset:svn;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 2.5rem!important}
+html body .sv-grid-1 .tpl-grid>.detail-card{background:none!important;border-radius:0!important;border-top:1px solid #DADFE3!important;padding:1.5rem 0 1.5rem 4.25rem!important;position:relative;counter-increment:svn}
+html body .sv-grid-1 .tpl-grid>.detail-card:before{content:counter(svn,decimal-leading-zero);position:absolute;left:0;top:1.5rem;font:700 1.6rem/1 'Poppins',Arial,sans-serif;background:var(--g-line);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .sv-grid-1 .tpl-grid>.detail-card .feature-icon{display:none}
+html body .sv-grid-1 .tpl-grid>.detail-card :is(h2,h3,.heading-h5){color:#0A2018!important}
+html body .sv-grid-1 .tpl-grid>.detail-card :is(p,.text-medium,.tpl-copy){color:#46535F!important}
+html body .sv-grid-1 .tpl-grid>.detail-card:hover{transform:none;box-shadow:none}
+/* 2: glass cards on deep green */
+html body .section.sv-grid-2{background:radial-gradient(50% 70% at 0% 0%,rgba(62,186,73,.25),transparent 60%),radial-gradient(45% 60% at 100% 100%,rgba(140,226,50,.16),transparent 60%),#0A2018!important}
+.sv-grid-2 .heading-h2,.sv-grid-2 h2{color:#fff!important}
+.sv-grid-2 .tpl-sub span{background-image:linear-gradient(90deg,#3EBA49,#62D13D 50%,#A6E83C)!important}
+html body .sv-grid-2 .tpl-grid>.detail-card{background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(140,226,50,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html body .sv-grid-2 .tpl-grid>.detail-card :is(h2,h3,.heading-h5){color:#fff!important}
+html body .sv-grid-2 .tpl-grid>.detail-card :is(p,.text-medium,.tpl-copy,li){color:#CCE0D5!important}
+.sv-grid-2 .tpl-lead p,.sv-grid-2 .section-head p{color:#CCE0D5!important}
+/* 3: white outlined cards with a gradient top edge, on paper */
+html body .section.sv-grid-3{background:#F5F6F4!important}
+html body .sv-grid-3 .tpl-grid>.detail-card{background:#fff!important;border-top:4px solid transparent!important;border-image:var(--g-line) 1!important;border-radius:0 0 1.2rem 1.2rem!important;box-shadow:0 1rem 2rem -1.4rem rgba(10,32,24,.35)!important}
+html body .sv-grid-3 .tpl-grid>.detail-card :is(h2,h3,.heading-h5){color:#0A2018!important}
+html body .sv-grid-3 .tpl-grid>.detail-card :is(p,.text-medium,.tpl-copy,li){color:#46535F!important}
+.sv-grid-3 .section-head{text-align:center;align-items:center;margin-left:auto;margin-right:auto}
+.sv-grid-3 .section-head .tpl-sub{justify-content:center}
+@media (max-width:767px){.sv-grid-1 .tpl-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* feature rows */
+/* 1: the copy sits in a white card that overlaps the photo */
+.sv-rows-1 .feature-row{position:relative}
+.sv-rows-1 .feature-copy{background:#fff;border-radius:1.6rem;padding:clamp(1.5rem,3vw,2.5rem);box-shadow:0 1.6rem 3.2rem -1.6rem rgba(10,32,24,.4);position:relative;z-index:2}
+.sv-rows-1.is-white .feature-copy,.sv-rows-1:not(.is-paper) .feature-copy{background:#F5F6F4}
+@media (min-width:992px){.sv-rows-1 .feature-row>.feature-copy:first-child{margin-right:-6rem}.sv-rows-1 .feature-row>.feature-visual:first-child+.feature-copy{margin-left:-6rem}.sv-rows-1 .feature-visual img{aspect-ratio:16/11}}
+/* 2: diagrams on a green aurora panel instead of photos */
+.sv-dpanel{border-radius:1.75rem;padding:clamp(1rem,2.5vw,2rem);background:radial-gradient(60% 70% at 15% 15%,rgba(98,209,61,.35),transparent 60%),radial-gradient(60% 70% at 85% 100%,rgba(166,232,60,.35),transparent 60%),#EAF6E6}
+.sv-dpanel .sv-fig{margin:0;max-width:none}
+
+/* dark bands */
+/* 1: photo behind a deep-green veil */
+html body .section.sv-band-1{background:linear-gradient(100deg,rgba(4,18,13,.95) 0%,rgba(4,18,13,.82) 45%,rgba(8,88,63,.6) 100%),var(--sv-bg) 50%/cover no-repeat!important}
+/* 2: full logo-green gradient with lime accents */
+html body .section.sv-band-2{background:radial-gradient(50% 80% at 100% 0%,rgba(140,226,50,.35),transparent 60%),linear-gradient(120deg,#08583F 0%,#127C4D 55%,#17914C 100%)!important}
+.sv-band-2 .value-card{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.18)!important}
+.sv-band-2 .value-num{color:#DFF5A3!important}
+.section.is-dark .value-card{border-radius:1.4rem!important}
+
+/* text splits (heading left, copy right) */
+html body .section.sv-split-1{background:radial-gradient(45% 60% at 100% 0%,rgba(98,209,61,.16),transparent 60%),#F5F6F4!important}
+.sv-split-2 .tpl-story{background:#fff;border-radius:2rem;padding:clamp(1.5rem,4vw,3.25rem);box-shadow:0 0 0 1px rgba(62,186,73,.18),0 1.6rem 3.2rem -2rem rgba(10,32,24,.35)}
+html body .section.sv-split-2.is-white{background:#F5F6F4!important}
+.sv-split-2 .story-body{border-left:3px solid transparent;border-image:var(--g-line) 1;padding-left:clamp(1.25rem,3vw,2.5rem)}
+
+/* steps beside photos */
+html body .section.sv-sticky-1{background:radial-gradient(55% 80% at 100% 0%,rgba(62,186,73,.22),transparent 62%),#0A2018!important}
+.sv-sticky-1 .heading-h2,.sv-sticky-1 .step-title,.sv-sticky-1 h3{color:#fff!important}
+.sv-sticky-1 .tpl-copy p,.sv-sticky-1 .text-medium{color:#CCE0D5!important}
+.sv-sticky-1 .tpl-sub span{background-image:linear-gradient(90deg,#3EBA49,#62D13D 50%,#A6E83C)!important}
+
+/* side-by-side cards */
+html body .sv-duo-1 .cap-card{background:#fff!important;box-shadow:0 1.2rem 2.6rem -1.6rem rgba(10,32,24,.4)!important;border-top:5px solid transparent!important;border-image:var(--g-line) 1!important;border-radius:0 0 1.6rem 1.6rem!important}
+html body .sv-duo-1 .cap-card :is(h2,h3,.heading-h3){color:#0A2018!important}
+html body .sv-duo-1 .cap-card :is(p,li,.check-item){color:#46535F!important}
+html body .sv-duo-1 .cap-card .tpl-sub span{background-image:linear-gradient(90deg,#08583F,#17914C 50%,#3EBA49)!important}
+
+/* full-width photo panels */
+@media (min-width:992px){
+html body .sv-photo-1 .case-overlay{background:linear-gradient(270deg,rgba(4,18,13,.94) 0%,rgba(4,18,13,.75) 48%,rgba(4,18,13,.1) 100%)!important}
+html body .sv-photo-1 .case-content{margin-left:auto;max-width:34rem}}
+
+/* FAQ, prose, notes and pricing: alternate backgrounds */
+html body .section.sv-auto-faq-1{background:radial-gradient(50% 70% at 0% 100%,rgba(98,209,61,.16),transparent 60%),#F5F6F4!important}
+html body .sv-auto-faq-1 .faq-item{border-left:4px solid transparent!important;border-image:var(--g-line) 1!important;border-radius:0 1rem 1rem 0!important}
+html body .section.sv-auto-prose-1,html body .section.sv-auto-text-1{background:#F5F6F4!important}
+.sv-auto-prose-2 .tpl-prose,.sv-auto-text-2 .tpl-prose{background:#fff;border-radius:1.6rem;padding:clamp(1.25rem,3vw,2.25rem);box-shadow:0 0 0 1px rgba(62,186,73,.18)}
+html body .section.sv-auto-cards-1{background:radial-gradient(50% 70% at 0% 0%,rgba(62,186,73,.22),transparent 60%),#0A2018!important}
+.sv-auto-cards-1 .heading-h2{color:#fff!important}
+html body .section.sv-auto-notes-1{background:#F0F7EC!important}
+html body .section.sv-auto-steps-1{background:radial-gradient(50% 70% at 100% 0%,rgba(98,209,61,.18),transparent 60%),#F5F6F4!important}
+.sv-auto-list-1 .check-list{background:#fff;border-radius:1.4rem;padding:1.5rem;box-shadow:0 0 0 1px rgba(62,186,73,.18)}
+
+/* ===== secondary typeface: Josefin Sans for subheadings, labels, routes and numbers (Poppins stays primary) ===== */
+:root{--font-2:'Josefin Sans','Poppins',Arial,sans-serif}
+html body :is(.tpl-sub,.tpl-h1-grad,.tpl-h1-note){font-family:var(--font-2)!important;font-weight:600;letter-spacing:.005em}
+html body .tpl-sub{font-size:clamp(1.08rem,1.35vw,1.25rem)}
+html body :is(.tpl-h1-grad,.tpl-h1-note){font-size:clamp(1.15rem,1.85vw,1.55rem)!important}
+html body :is(.mono-label,.breadcrumb,.mm-h,.mm-feat-t small,.ft-col summary,.ft-end,.eyebrow){font-family:var(--font-2)!important;letter-spacing:.06em}
+html body .ft-col summary{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
+html body :is(.step-number,.value-num){font-family:var(--font-2)!important;font-weight:700}
+html body .sv-grid-1 .tpl-grid>.detail-card:before{font-family:var(--font-2)!important;font-size:1.9rem}
