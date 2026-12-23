@@ -9,6 +9,7 @@ const { execFileSync } = require("child_process");
 const matter = require("gray-matter");
 
 const ROOT = path.resolve(__dirname, "..");
+const homeGlb = require("./layouts/home-glb");
 const { plan } = require("./layouts/plan");
 const shared = require("./layouts/shared");
 const brandLayer = require("./brand");
@@ -585,10 +586,12 @@ function templatePage(L, opts) {
     main = L.article(ctx, parsed.h1, intro.lead, intro.rest, sections);
     after = L.moreArticles(ctx, [1, 2, 3].map((k) => posts[(at + k) % posts.length]));
   } else {
-    main = L.hero(ctx, parsed.h1, intro.lead);
+    const special = page.href === "/" && cfg.family === "kovra" ? homeGlb(ctx, parsed.h1, intro, sections) : null;
+    main = special || L.hero(ctx, parsed.h1, intro.lead);
     if (page.href === "/get-quote/") main += brand.form("quote", privacy && privacy.href);
     if (page.href === "/contact/") main += brand.form("contact", privacy && privacy.href);
-    if (page.component === "legal") main += L.legal(ctx, intro.rest, sections);
+    if (special) ctx.homeAssets = true;
+    else if (page.component === "legal") main += L.legal(ctx, intro.rest, sections);
     else {
       if (intro.rest.length) main += L.introRest(ctx, intro.rest);
       if (page.href === "/sitemap/") sections.forEach((sec, n) => { main += L.section(ctx, sec, shared.classify(sec, ctx), n); });
@@ -607,7 +610,8 @@ function templatePage(L, opts) {
   const ld = page.noindex ? [] : structuredData({ cfg, page, group, title, description, sections, ctx, brand, parsed });
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   // Template animation runtime (jQuery, GSAP, ScrollTrigger, SplitText, Webflow interactions).
-  const bodyScripts = (scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
+  // The home page with its own script does not use it.
+  const bodyScripts = (ctx.homeAssets ? [] : scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
   let html = `<!DOCTYPE html>
 <html lang="en"${wfAttrs || ""}>
 <head>
@@ -622,7 +626,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <meta property="og:type" content="${page.component === "article" ? "article" : "website"}">
 ${brand.head(page, cfg.publicOrigin || cfg.origin)}
 ${ld.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>\n`).join("")}${headLinks}
-<link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/custom.css">${ctx.homeAssets ? '\n<link rel="stylesheet" href="/brand/home-glb.css">' : ""}
 </head>
 <body class="tpl-page">
 <div class="page-wrapper">
@@ -638,7 +642,7 @@ ${brand.legalBar(legal)}
 ${bodyScripts}
 <script>try{if(window.gsap&&matchMedia("(prefers-reduced-motion: reduce)").matches){gsap.globalTimeline.timeScale(1000);if(window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){t.animation&&t.animation.progress(1)})}}}catch(e){}</script>
 ${SITE_SCRIPT}
-${brand.script}
+${brand.script}${ctx.homeAssets ? '\n<script src="/brand/home-glb.js" defer></script>' : ""}
 </body>
 </html>
 `;

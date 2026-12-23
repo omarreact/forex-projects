@@ -394,7 +394,7 @@ module.exports = function kovra(tplDir, brand) {
 .tpl-legal .license-stack{row-gap:2.5rem}
 .tpl-legal .license-row:first-child{border-top:0;padding-top:0}
 @media (max-width:767px){.tpl-legal .license-head{width:100%}}
-.tpl-wordmark{white-space:nowrap;overflow:hidden;font-size:min(10.4vw,15rem)}
+.tpl-wordmark{white-space:nowrap;overflow:hidden;font-size:min(10.4vw,15rem);padding-bottom:.14em}
 @media (max-width:1279px){
   .nav-menu-button{display:flex}
   .tpl-menu{display:none;position:absolute;top:100%;left:1rem;right:1rem;flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--_colors---line);border-radius:18px;padding:1rem;box-shadow:0 22px 44px rgba(14,20,22,.12);max-height:calc(100vh - 6rem);overflow:auto}
