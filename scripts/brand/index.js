@@ -62,6 +62,8 @@ function load(site, cfg) {
     fs.mkdirSync(artDir, { recursive: true });
     // Committed assets: fonts and raster icons.
     if (fs.existsSync(brandDir)) copyDir(brandDir, out);
+    // A site icon at the root, where browsers and search engines ask for it first.
+    if (fs.existsSync(path.join(brandDir, "favicon.ico"))) fs.copyFileSync(path.join(brandDir, "favicon.ico"), path.join(buildDir, "favicon.ico"));
     // Shared photo library (unreferenced files are pruned after the build).
     const lib = path.join(ROOT, "shared", "photos");
     fs.mkdirSync(path.join(out, "photos"), { recursive: true });
@@ -185,6 +187,7 @@ function load(site, cfg) {
       `<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">`,
       `<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">`,
       `<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">`,
+      ...(fs.existsSync(path.join(brandDir, "favicon.ico")) ? [`<link rel="icon" href="/favicon.ico" sizes="any">`, `<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">`] : []),
       `<meta name="theme-color" content="${b.theme}">`,
       `<meta property="og:site_name" content="${esc(b.name)}">`,
       `<meta property="og:image" content="${img}">`,
@@ -235,7 +238,8 @@ function load(site, cfg) {
     html = html.replace(/<div class="nav-drop-panel">((?:<a [^>]*class="nav-dropdown-link[^>]*>[^<]*<\/a>)+)<\/div>/g, (m, links) => (links.split("<a ").length - 1 > 12 ? `<div class="nav-drop-panel bf-wide-panel">${links}</div>` : m));
     html = heroVideo(html);
     // Template favicons and web-clips give way to the brand set.
-    html = html.replace(/<link\b[^>]*rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*href="\/images\/[^"]*"[^>]*>\n?/g, "");
+    // Attributes can come in any order (Webflow writes href first).
+    html = html.replace(/<link\b(?=[^>]*\brel="(?:shortcut icon|icon|apple-touch-icon)")(?=[^>]*\bhref="\/images\/)[^>]*>\n?/g, "");
     // Logo anchors in header and footer: keep the anchor and its classes, swap its content.
     html = html.replace(/<a href="\/" class="([^"]*(?:tpl-brand|nav-logo)[^"]*)">[\s\S]*?<\/a>/g, (m, cls) => `<a href="/" class="${cls} bf-logo" aria-label="${esc(b.name)} home">${logo()}</a>`);
     return html;
