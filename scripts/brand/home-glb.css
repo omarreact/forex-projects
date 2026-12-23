@@ -565,7 +565,7 @@ html:not(.gh-hb-live) .gh-hb-nav{visibility:hidden}
 .gh .gh-story-t>p:not(.gh-sub){font:400 1.0625rem/1.7 'Poppins',Arial,sans-serif!important;letter-spacing:0!important;color:var(--soft)!important;max-width:36rem}
 .gh-story-g{align-items:center}
 /* secondary typeface on the home page */
-.gh-sub,.gh-lead,.gh-note,.gh-kicker,.gh-wl-h,.gh-plan-h,.gh-story-chip small,.gh-receipt b{font-family:var(--font-2,'Josefin Sans'),'Poppins',Arial,sans-serif!important}
+.gh-sub,.gh-lead,.gh-note,.gh-kicker,.gh-wl-h,.gh-plan-h,.gh-story-chip small,.gh-receipt b{font-family:var(--font-2,'Roboto'),'Poppins',Arial,sans-serif!important}
 .gh-sub{font-weight:600!important;font-size:clamp(1.1rem,1.45vw,1.3rem)!important;letter-spacing:.005em}
 .gh-lead{font-size:clamp(1.2rem,1.75vw,1.5rem)!important;font-weight:500}
 .gh-plan-h{font-weight:700!important}

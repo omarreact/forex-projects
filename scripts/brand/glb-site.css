@@ -177,7 +177,7 @@ html.mm-scrolled .mm.tpl-navbar:after{background:var(--g-line);height:2px;opacit
 .plan-card:not(.is-featured){border-top:4px solid transparent!important;border-image:var(--g-line) 1!important}
 .tpl-page-header .mono-label:before,.breadcrumb-dot{background:var(--g-logo)!important}
 .detail-card,.cap-card.is-soft-card{transition:transform .25s,box-shadow .25s,border-color .25s}
-.detail-card:hover{transform:translateY(-3px);box-shadow:0 1.2rem 2.4rem -1.2rem rgba(17,122,69,.45);border-color:#9FD99A!important}
+
 ::selection{background:#8CE232;color:#062615}
 :root,body{--_typography---font-display:'Poppins',Arial,sans-serif!important;--_typography---font-body:'Poppins',Arial,sans-serif!important;--_typography---font-mono:'Poppins',Arial,sans-serif!important}
 body{font-family:'Poppins',Arial,sans-serif}
@@ -352,8 +352,8 @@ html body .section.sv-auto-notes-1{background:#F0F7EC!important}
 html body .section.sv-auto-steps-1{background:radial-gradient(50% 70% at 100% 0%,rgba(98,209,61,.18),transparent 60%),#F5F6F4!important}
 .sv-auto-list-1 .check-list{background:#fff;border-radius:1.4rem;padding:1.5rem;box-shadow:0 0 0 1px rgba(62,186,73,.18)}
 
-/* ===== secondary typeface: Josefin Sans for subheadings, labels, routes and numbers (Poppins stays primary) ===== */
-:root{--font-2:'Josefin Sans','Poppins',Arial,sans-serif}
+/* ===== secondary typeface: Roboto for subheadings, labels, routes and numbers (Poppins stays primary) ===== */
+:root{--font-2:'Roboto','Poppins',Arial,sans-serif}
 html body :is(.tpl-sub,.tpl-h1-grad,.tpl-h1-note){font-family:var(--font-2)!important;font-weight:600;letter-spacing:.005em}
 html body .tpl-sub{font-size:clamp(1.08rem,1.35vw,1.25rem)}
 html body :is(.tpl-h1-grad,.tpl-h1-note){font-size:clamp(1.15rem,1.85vw,1.55rem)!important}
@@ -370,18 +370,49 @@ html body .sv-grid-1 .tpl-grid>.detail-card:before{font-family:var(--font-2)!imp
 :is(.is-dark,.tpl-on-dark,.sv-grid-2,.sv-sticky-1,.sv-band-1,.sv-band-2,.sv-auto-cards-1,.case-content,.cap-card.is-soft-card) .tpl-ilist li{color:#CCE0D5}
 .tpl-prose .tpl-ilist,.tpl-band-text .tpl-ilist{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));column-gap:1.75rem}
 
-/* ===== Josefin Sans everywhere except headings (Poppins); the ID-level :not() outranks earlier font rules ===== */
-:root,body{--_typography---font-body:'Josefin Sans','Poppins',Arial,sans-serif!important;--_typography---font-mono:'Josefin Sans','Poppins',Arial,sans-serif!important;--_typography---font-display:'Poppins',Arial,sans-serif!important}
-html body *:not(#_):not(:is(h1,h2,h3,h4,h5,h6,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.plan-name,.gh-story-h,.faq-question-text,.mm-feat-t b,.gh-ph-bal,.ft-word,.ft-word text)):not(:is(h1,h2,h3,h4,h5,h6,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.plan-name,.faq-question-text) *){font-family:'Josefin Sans','Poppins',Arial,sans-serif!important;font-size-adjust:.5}
+/* ===== Roboto everywhere except headings (Poppins); the ID-level :not() outranks earlier font rules ===== */
+:root,body{--_typography---font-body:'Roboto','Poppins',Arial,sans-serif!important;--_typography---font-mono:'Roboto','Poppins',Arial,sans-serif!important;--_typography---font-display:'Poppins',Arial,sans-serif!important}
+html body *:not(#_):not(:is(h1,h2,h3,h4,h5,h6,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.plan-name,.gh-story-h,.faq-question-text,.mm-feat-t b,.gh-ph-bal,.ft-word,.ft-word text)):not(:is(h1,h2,h3,h4,h5,h6,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.plan-name,.faq-question-text) *){font-family:'Roboto','Poppins',Arial,sans-serif!important}
 html body :is(h1,h2,h3,h4,h5,h6,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5,.plan-name,.gh-story-h,.faq-question-text),html body :is(h1,h2,h3,h4,h5,h6) *{font-family:'Poppins',Arial,sans-serif!important}
-/* Josefin sits a touch high: give running text a little more line height */
+/* Running text: a little more line height */
 html body :is(p,li){line-height:1.62}
-html body .mm .nav-link.mm-trigger:not(#_){font-size-adjust:none;font-size:16px;font-weight:600;letter-spacing:.01em}
+html body .mm .nav-link.mm-trigger:not(#_){font-size:16px;font-weight:600;letter-spacing:.01em}
 @media (max-width:1439px) and (min-width:1280px){html body .mm .nav-link.mm-trigger:not(#_){font-size:15px}}
-html body .mm-quote:not(#_){font-size-adjust:none;font-size:15.5px}
+html body .mm-quote:not(#_){font-size:15.5px}
 @media (max-width:1599px) and (min-width:1440px){html body .mm .nav-link.mm-trigger:not(#_){font-size:15px}html body .mm .nav-drop{padding:0 .15rem}}
 @media (max-width:1365px) and (min-width:1280px){html body .mm .nav-link.mm-trigger:not(#_){font-size:14.5px}}
 html body .mm .nav-link.mm-trigger:not(#_){font-size:15px}
 @media (min-width:1800px){html body .mm .nav-link.mm-trigger:not(#_){font-size:16px}}
 @media (max-width:1439px) and (min-width:1280px){html body .mm .nav-link.mm-trigger:not(#_){font-size:14px}html body .mm .nav-drop{padding:0}}
 @media (min-width:1440px){html body .mm .nav-drop{padding:0 .15rem}}
+
+/* ===================== interactive cards (glb-site.js adds .ix, a glow and a ring) ===================== */
+html body .ix.ix{position:relative;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background-position .5s;transform-style:preserve-3d}
+.ix:hover{--ty:-6px;box-shadow:0 1.8rem 3.2rem -1.6rem rgba(10,32,24,.45),0 0 0 1px rgba(62,186,73,.12)!important;z-index:2}
+.ix:active{--ty:-2px;transition-duration:.15s}
+.ix-glow,.ix-ring{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:3}
+.ix-glow{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(140,226,50,.20),rgba(62,186,73,.06) 40%,transparent 65%)}
+.ix-ring{padding:1.5px;background:conic-gradient(from 140deg at var(--mx,50%) var(--my,50%),#08583F,#17914C,#3EBA49,#8CE232,#3EBA49,#08583F);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.ix:hover .ix-glow,.ix:hover .ix-ring,.ix:focus-within .ix-ring{opacity:1}
+/* dark cards: a brighter spotlight */
+:is(.is-dark,.sv-grid-2,.sv-band-1,.sv-band-2,.sv-sticky-1) .ix .ix-glow,.cap-card.is-soft-card .ix-glow,.gh-cell.c4 .ix-glow,.gh-slab:nth-child(2) .ix-glow,.gh-slab:nth-child(4) .ix-glow{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(140,226,50,.26),transparent 60%)}
+/* the icon on a card reacts too */
+.ix :is(.feature-icon,.tpl-h-ic,.gh-h3-ic,.tpl-sub-ic,.value-num,.tpl-li-ic){transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ix:hover :is(.feature-icon,.tpl-h-ic,.gh-h3-ic){transform:translateZ(20px) rotate(-8deg) scale(1.12)}
+.ix:hover .value-num{transform:translateX(4px)}
+.ix:hover :is(h2,h3,.heading-h5,.heading-h4){color:inherit}
+.detail-card.ix:hover :is(h2,h3,.heading-h5){background:var(--g-line);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:is(.sv-grid-2,.is-dark) .detail-card.ix:hover :is(h2,h3,.heading-h5),.tpl-grid>.detail-card:nth-child(4n+4).ix:hover :is(h2,h3,.heading-h5){background:linear-gradient(90deg,#fff,#DFF5A3);-webkit-background-clip:text;background-clip:text}
+.detail-card.ix:hover .tpl-ic-h .tpl-h-ic{-webkit-text-fill-color:initial}
+/* list rows in the numbered design stay flat (no tilt), but still light up */
+html body .sv-grid-1 .tpl-grid>.detail-card.ix{transform:none}
+html body .sv-grid-1 .tpl-grid>.detail-card.ix:hover{box-shadow:none!important;background:linear-gradient(90deg,rgba(140,226,50,.10),transparent 70%)!important}
+html body .sv-grid-1 .tpl-grid>.detail-card .ix-ring{display:none}
+/* photos zoom gently on hover */
+.feature-visual,.tpl-panel-photo,.sv-ph{overflow:hidden;border-radius:1.75rem}
+.feature-visual img,.tpl-panel-photo img,.sv-ph img{transition:transform .8s cubic-bezier(.2,.8,.2,1)!important}
+.feature-visual:hover img,.tpl-panel-photo:hover img,.sv-ph:hover img{transform:scale(1.05)}
+/* the home slabs keep their own widen effect */
+.gh-slab.ix{transform:none}
+.gh-slab.ix:hover{--ty:0px}
+@media (prefers-reduced-motion:reduce){.ix,.ix *{transition:none!important}.ix{transform:none!important}}

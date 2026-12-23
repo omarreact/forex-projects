@@ -109,6 +109,38 @@
     window.addEventListener("resize", function () { if (current) moveInd(current); });
   }
 
+  /* ---------- interactive cards: tilt toward the pointer, spotlight, gradient ring ---------- */
+  (function () {
+    var CARDS = ".detail-card,.cap-card,.value-card,.plan-card,.gh-cell,.gh-slab,.gh-chain>div,.gh-bud,.gh-go,.gh-mini,.mm-feat,.sv-dpanel";
+    var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var calmCards = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(CARDS).forEach(function (card) {
+      card.classList.add("ix");
+      var glow = document.createElement("i"); glow.className = "ix-glow"; glow.setAttribute("aria-hidden", "true");
+      var ring = document.createElement("i"); ring.className = "ix-ring"; ring.setAttribute("aria-hidden", "true");
+      card.appendChild(glow); card.appendChild(ring);
+      if (!fine) return;
+      var raf = 0, px = 0.5, py = 0.5;
+      var paint = function () {
+        raf = 0;
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        if (!calmCards && !card.classList.contains("ix-flat")) {
+          card.style.setProperty("--rx", ((0.5 - py) * 5).toFixed(2) + "deg");
+          card.style.setProperty("--ry", ((px - 0.5) * 6).toFixed(2) + "deg");
+        }
+      };
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
+        if (!raf) raf = requestAnimationFrame(paint);
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+      });
+    });
+  })();
+
   /* ---------- header shadow once the page scrolls ---------- */
   var ticking = false;
   var onScroll = function () {

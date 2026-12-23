@@ -4,7 +4,7 @@ Approved on 2026-12-22. Each site keeps its own template layout; this folder add
 
 | Site | Brand | Direction | Display / body type | Key colours | Live URL |
 | --- | --- | --- | --- | --- | --- |
-| greylabelbroker-com | Grey Label Broker | Logo greens (since 2026-12-23) | Poppins for headings, Josefin Sans for everything else; both self-hosted | Deep green #08583F, green #17914C, #3EBA49, lime #8CE232 | https://glbroker.vercel.app |
+| greylabelbroker-com | Grey Label Broker | Logo greens (since 2026-12-23) | Poppins for headings, Roboto for everything else; both self-hosted | Deep green #08583F, green #17914C, #3EBA49, lime #8CE232 | https://glbroker.vercel.app |
 | greylabelforex-org | Grey Label Forex | Editorial cobalt | Newsreader / Inter | Cobalt #1438F5, midnight #0A1033, amber #FFB547 | https://glforex.vercel.app |
 | forexbrokertech-net | ForexBrokerTech | Engineering dark | Space Grotesk / Inter | Slate #0B1016, electric #2E7BFF, cyan #22D3EE | https://fxbtech.vercel.app |
 | forexbrokertechnology-com | Forex Broker Technology | Enterprise ledger | IBM Plex Sans / IBM Plex Mono | Navy #0E1A3A, emerald #087A50, royal #2456E8 | https://fbtechnology.vercel.app |
