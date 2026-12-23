@@ -254,14 +254,27 @@ module.exports = function kovra(tplDir, brand) {
         `</div></div></div></section>`;
     },
 
+    // The footer carries the legal links itself, so the shared legal bar is not added below it.
+    ownsLegal: true,
+
     footer(ctx) {
-      const cols = ctx.footerGroups
-        .map((g) => `<div class="footer-col"><div class="footer-col-title${g.title ? "" : " tpl-col-cont"}">${esc(g.title) || "&nbsp;"}</div>${g.links.map((l) => `<a href="${l.href}" class="footer-link">${esc(l.label)}</a>`).join("")}</div>`)
+      const GROUPS = [
+        ["About", "01-core"], ["White label", "02-forex-white-label"], ["Grey label", "03-forex-grey-label"], ["Admin license", "04-mt-admin-license"],
+        ["Turnkey", "05-forex-broker-turnkey"], ["Liquidity", "06-forex-liquidity"], ["CRM", "07-forex-crm"], ["Platforms", "08-trading-platforms"],
+        ["Company and license", "09-forex-company-license"], ["Branding", "10-branding-marketing"], ["Broker tools", "11-tools-for-brokers"], ["Resources", "12-blog-and-resources"],
+      ];
+      const link = (l, cls) => `<a href="${l.href}" class="${cls}"${l.href === ctx.page.href ? ' aria-current="page"' : ""}>${esc(l.navLabel || l.label)}</a>`;
+      const cols = GROUPS.map(([title, section]) => [title, ctx.pages.filter((x) => x.section === section && x.href !== "/")])
+        .filter(([, list]) => list.length)
+        .map(([title, list]) => `<details class="ft-col" open><summary>${title}</summary><div>${list.map((l) => link(l, "ft-link")).join("")}</div></details>`)
         .join("");
-      return `<footer class="footer"><div class="container"><div class="footer-top tpl-footer-top"><div class="footer-brand"><a href="/" class="nav-logo w-inline-block">${img(IMG.markLight, "logo-mark", 34)}<div class="logo-text is-white tpl-logo-text">${esc(ctx.domain)}</div></a><p class="footer-text">${esc(ctx.homeSummary)}</p></div>` +
-        `<div class="footer-columns tpl-footer-cols">${cols}</div></div></div>` +
-        `<div class="footer-wordmark tpl-wordmark" aria-hidden="true">${esc(ctx.domain.split(".")[0])}</div>` +
-        `<div class="container"><div class="footer-bottom"><div>© ${new Date().getFullYear()} ${esc(ctx.domain)}</div></div></div></footer>`;
+      const contact = ctx.pages.find((x) => x.href === "/contact/");
+      return `<footer class="footer ft"><div class="ft-in">` +
+        `<div class="ft-top"><a href="/" class="nav-logo w-inline-block">${img(IMG.markLight, "logo-mark", 34)}<div class="logo-text is-white tpl-logo-text">${esc(ctx.domain)}</div></a>` +
+        `<div class="ft-act">${ctx.quote ? `<a href="${ctx.quote.href}" class="ft-btn">${esc(ctx.quote.navLabel)}</a>` : ""}${contact ? `<a href="${contact.href}" class="ft-btn is-ghost">${esc(contact.navLabel)}</a>` : ""}</div></div>` +
+        `<nav class="ft-cols" aria-label="Footer">${cols}</nav>` +
+        `<div class="ft-end"><span>© ${new Date().getFullYear()} ${esc(ctx.domain)}</span><nav aria-label="Legal">${(ctx.legalLinks || []).map((l) => link(l, "ft-legal")).join("")}</nav></div></div>` +
+        `<svg class="ft-word" viewBox="0 0 1000 142" aria-hidden="true"><defs><linearGradient id="ft-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CE8DA"/><stop offset=".55" stop-color="#A9C6FF"/><stop offset="1" stop-color="#DFF5A3"/></linearGradient></defs><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#ft-g)">${esc(ctx.domain)}</text></svg></footer>`;
     },
 
     css:
@@ -394,6 +407,54 @@ module.exports = function kovra(tplDir, brand) {
 .tpl-legal .license-stack{row-gap:2.5rem}
 .tpl-legal .license-row:first-child{border-top:0;padding-top:0}
 @media (max-width:767px){.tpl-legal .license-head{width:100%}}
+.ft.footer{background:#0A1628;color:#fff;padding:clamp(2.5rem,5vw,4.5rem) 0 0;overflow:hidden}
+.ft-in{width:min(var(--wide),100% - 2*var(--gut));margin:0 auto}
+.ft-top{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;align-items:center;justify-content:space-between;padding-bottom:clamp(1.75rem,3vw,2.5rem);border-bottom:1px solid #26384F}
+.ft-top .nav-logo{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;margin:0}
+.ft-top .tpl-logo-text{font-size:1.35rem;color:#fff}
+.ft-act{display:flex;flex-wrap:wrap;gap:.7rem}
+.ft-btn{display:inline-flex;align-items:center;min-height:2.9rem;padding:0 1.35rem;border-radius:.6rem;background:#8CE8DA;color:#0A1628;font-weight:600;text-decoration:none}
+.ft-btn.is-ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1px #4A6079}
+.ft-btn:hover{background:#fff;color:#0A1628}
+.ft-cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2.5rem 1.75rem;padding:clamp(2rem,4vw,3.25rem) 0}
+.ft-col summary{list-style:none;font:600 1.0625rem/1.3 'Funnel Display',Arial,sans-serif;color:#8CE8DA;margin-bottom:.65rem}
+.ft-col summary::-webkit-details-marker{display:none}
+.ft-link{display:block;padding:.36rem 0;color:#D3DDE8;text-decoration:none;font-size:.97rem;line-height:1.35}
+.ft-link:hover,.ft-legal:hover{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+.ft a[aria-current=page]{color:#fff;font-weight:600}
+.ft a:focus-visible,.ft summary:focus-visible{outline:2px solid #8CE8DA;outline-offset:3px;border-radius:.3rem}
+.ft-end{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:center;padding:1.1rem 0;border-top:1px solid #26384F;color:#A9B7C6;font-size:.95rem}
+.ft-end nav{display:flex;flex-wrap:wrap;gap:0 1.6rem}
+.ft-legal{display:inline-flex;align-items:center;min-height:2.4rem;color:#D3DDE8;text-decoration:none}
+.breadcrumb-link{display:inline-block;padding:.5rem 0;margin:-.5rem 0}
+@media (max-width:1099px){.tpl-checks .check-item>div>a:only-child{display:inline-block;padding:.35rem 0;margin:-.2rem 0}}
+.ft-word{display:block;width:min(var(--wide),100% - 2*var(--gut));margin:clamp(.75rem,2vw,1.75rem) auto clamp(.75rem,1.5vw,1.5rem);height:auto}
+.ft-word text{font:600 122px 'Funnel Display',Arial,sans-serif}
+@media (min-width:768px){.ft-col summary{pointer-events:none}}
+@media (max-width:1199px){.ft-cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:768px) and (max-width:1099px){.ft-link{padding:.5rem 0}}
+@media (max-width:899px){.ft-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){
+.ft-cols{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+.ft-col{border-bottom:1px solid #26384F}
+.ft-col summary{margin:0;min-height:3.4rem;display:flex;align-items:center;justify-content:space-between;color:#fff;cursor:pointer}
+.ft-col summary:after{content:"";width:.6rem;height:.6rem;border-right:2px solid #8CE8DA;border-bottom:2px solid #8CE8DA;transform:translateY(-.15rem) rotate(45deg);transition:transform .2s;margin-right:.3rem;flex:none}
+.ft-col[open] summary:after{transform:translateY(.15rem) rotate(225deg)}
+.ft-col[open] summary{color:#8CE8DA}
+.ft-col>div{padding-bottom:.8rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));column-gap:1.5rem}
+.ft-link{padding:0;min-height:2.75rem;display:flex;align-items:center;font-size:1rem}
+.ft-end{border-top:0;padding-top:1.4rem;flex-direction:column-reverse;align-items:flex-start}
+.ft-legal{min-height:2.75rem}}
+@media (max-width:479px){.ft-act{width:100%}.ft-btn{flex:1;justify-content:center}}
+/* large monitors: everything grows a little instead of floating in the middle */
+@media (min-width:1800px){html{font-size:17.5px}}
+@media (min-width:2300px){html{font-size:21px}}
+:root{--_size---container:82.5rem;--gut:20px;--wide:82.5rem}
+@media (min-width:768px){:root{--gut:40px}}
+@media (min-width:992px){:root{--gut:60px}}
+.tpl-navbar{max-width:calc(var(--wide) + 2*var(--gut));padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+.tpl-navbar .nav-logo,.ft-top .nav-logo{min-height:44px;display:inline-flex;align-items:center}
+@media (min-width:768px) and (max-width:1099px){.ft-col summary{min-height:2.2rem;display:flex;align-items:center;margin-bottom:.25rem}}
 .tpl-wordmark{white-space:nowrap;overflow:hidden;font-size:min(10.4vw,15rem);padding-bottom:.14em}
 @media (max-width:1279px){
   .nav-menu-button{display:flex}

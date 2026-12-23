@@ -245,6 +245,7 @@ module.exports = function fundoro(tplDir, brand) {
     },
 
     css: `
+@media (max-width:360px){.tpl-prose,.tpl-table-wrap{max-width:100%;min-width:0;width:100%}.features-content-wrapper{min-width:0;max-width:100%}.tpl-light-table th,.tpl-light-table td{padding-left:.5rem;padding-right:.5rem}}
 .tpl-two{display:grid;grid-template-columns:1fr 1.25fr;gap:1.5rem 4.5rem;align-items:start;width:100%}
 .tpl-two .tpl-h2,.tpl-panel .tpl-h2,.tpl-open .tpl-h2{text-align:left;margin:0;max-width:none}
 .tpl-two-head,.tpl-panel-text,.tpl-open-text{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}

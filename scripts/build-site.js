@@ -371,6 +371,14 @@ const SITE_SCRIPT = `<script>
       menuBtn.focus();
     });
   }
+  // Footer groups fold up on phones and stay open on wider screens.
+  var folds = document.querySelectorAll(".ft-col");
+  if (folds.length && window.matchMedia) {
+    var narrow = matchMedia("(max-width: 767px)");
+    var fold = function () { folds.forEach(function (d) { d.open = !narrow.matches; }); };
+    fold();
+    if (narrow.addEventListener) narrow.addEventListener("change", fold);
+  }
   document.querySelectorAll(".nav-drop-toggle").forEach(function (btn) {
     btn.addEventListener("click", function (event) {
       event.preventDefault();
@@ -575,6 +583,7 @@ function templatePage(L, opts) {
   const LEGAL = ["/privacy-policy/", "/terms-and-conditions/", "/risk-disclosure/", "/sitemap/"];
   const privacy = pages.find((p) => p.href === "/privacy-policy/");
   const legal = pages.filter((p) => LEGAL.includes(p.href)).map((p) => ({ href: p.href, label: p.navLabel }));
+  ctx.legalLinks = legal;
   const posts = cfg.blogSection ? pages.filter((p) => p.section === cfg.blogSection) : [];
   let main = "";
   let after = "";
@@ -637,7 +646,7 @@ ${main}
 ${after.replace(/<section /, `<section aria-label="Articles" `)}
 ${L.cta(ctx).replace(/^<section /, '<section aria-label="Get started" ')}
 ${L.footer(ctx)}
-${brand.legalBar(legal)}
+${L.ownsLegal ? "" : brand.legalBar(legal)}
 </div>
 ${bodyScripts}
 <script>try{if(window.gsap&&matchMedia("(prefers-reduced-motion: reduce)").matches){gsap.globalTimeline.timeScale(1000);if(window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){t.animation&&t.animation.progress(1)})}}}catch(e){}</script>

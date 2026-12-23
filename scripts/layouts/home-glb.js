@@ -52,8 +52,8 @@ const VIS = {
   ],
 
   days: art(`<div class="gh-plan"><div class="gh-plan-h"><b>Day one</b><b>Day two</b><b>After</b></div>
-${[["Account groups", 0, 17], ["Your branding", 9, 17], ["Payments connected", 18, 16], ["Every client journey tested", 35, 20], ["Partner commissions", 44, 16], ["Staff training", 52, 15]].map(([t, l, w], i) => `<div class="gh-lane" style="--l:${l}%;--w:${w}%;--d:${i * 0.22}s"><i></i><span>${t}</span></div>`).join("")}
-<div class="gh-lane is-long" style="--l:0%;--w:100%;--d:1.5s"><i></i><span>Regulator's review and bank onboarding run in parallel</span></div></div>`),
+${[["Account groups", 0, 19], ["Your branding", 6, 19], ["Payments connected", 13, 20], ["Every client journey tested", 35, 22], ["Partner commissions", 42, 20], ["Staff training", 50, 18]].map(([t, l, w], i) => `<div class="gh-lane" style="--l:${l}%;--w:${w}%;--d:${i * 0.22}s"><span>${t}</span></div>`).join("")}
+<div class="gh-lane is-long" style="--l:0%;--w:100%;--d:1.5s"><span>Regulator's review and bank onboarding run in parallel</span></div></div>`),
 
   levels: art(`<div class="gh-stairs"><div class="gh-stair s1"><b>Grey label</b><span>Costs the least, opens fastest</span></div><div class="gh-stair s2"><b>White label</b><span>Direct control of settings</span></div><div class="gh-stair s3"><b>Admin license</b><span>Own the MetaTrader server</span></div><div class="gh-stair s4"><b>Turnkey</b><span>Company setup, banking, branding and technology together</span></div><div class="gh-core">The same core systems under every level</div><i class="gh-ball"></i></div>`),
 
