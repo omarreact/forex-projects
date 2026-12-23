@@ -312,7 +312,7 @@ ${hasVideo ? `.bf-video-hero{position:relative;isolation:isolate;overflow:hidden
 @media (max-width:900px){.bf-hero-video{background-image:url(/brand/hero-video-poster-m.webp);background-position:50% 100%}.bf-hero-video video{object-position:50% 100%}
 .bf-hv-shade{background:linear-gradient(180deg,rgba(3,8,20,.84) 0%,rgba(3,8,20,.66) 48%,rgba(3,8,20,.18) 78%,rgba(3,8,20,.30) 100%)}}
 .bf-video-hero h1,.bf-video-hero .heading-h1,.bf-video-hero .hero-heading{text-shadow:0 2px 28px rgba(0,0,0,.45)}
-.bf-video-hero{--bf-video-bg:${b.key === "glf" ? "#080D24" : "#071426"};--bf-cta-glow:${b.key === "glf" ? "rgba(40,107,255,.55)" : "rgba(47,98,217,.55)"}}
+.bf-video-hero{--bf-video-bg:${b.key === "glf" ? "#080D24" : "#061A13"};--bf-cta-glow:${b.key === "glf" ? "rgba(40,107,255,.55)" : "rgba(17,122,69,.55)"}}
 .bf-video-hero a.button-primary:not(.tpl-btn-light),.bf-video-hero a.secondary-button:not(.tpl-btn-light){box-shadow:0 12px 36px var(--bf-cta-glow)}
 .bf-video-hero a.tpl-btn-light{box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .bf-video-hero h1,.bf-video-hero .heading-h1,.bf-video-hero p,.bf-video-hero .hero-text,.bf-video-hero .section-short-title,.bf-video-hero .mono-label{color:#fff!important}
