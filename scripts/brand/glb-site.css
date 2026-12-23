@@ -109,3 +109,16 @@ html.mm-open .mm-scrim{opacity:1;visibility:visible;transition:opacity .25s}
 .ft-col summary{display:flex;align-items:center;gap:.5rem}
 .ft-ic{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:.5rem;background:rgba(140,232,218,.12);color:#8CE8DA}
 .ft-btn{gap:.55rem}.ft-bi{display:grid;place-items:center}
+/* spacing: tighter, consistent section rhythm on every page */
+.section{padding-top:clamp(3.5rem,6.5vw,6rem)!important;padding-bottom:clamp(3.5rem,6.5vw,6rem)!important}
+.section.is-white+.section.is-white:not(.tpl-cta),.section.is-paper+.section.is-paper{padding-top:0!important}
+.section-stack{row-gap:clamp(2rem,4vw,3rem)!important}
+.feature-rows{row-gap:clamp(2.75rem,5vw,4.5rem)!important}
+.feature-row{column-gap:clamp(2rem,5vw,5rem)!important}
+.split-sticky{column-gap:clamp(2rem,5vw,5rem)!important}
+.tpl-page-header{padding-bottom:clamp(3.5rem,6vw,5.5rem)!important}
+.tpl-cta{padding-top:clamp(2.5rem,5vw,4rem)!important;padding-bottom:clamp(3rem,5.5vw,5rem)!important}
+.gh+.section.tpl-cta{padding-top:clamp(2.5rem,4.5vw,4rem)!important}
+.ft.footer{padding-top:clamp(2.75rem,5vw,4rem)}
+.ft-word{margin-top:clamp(.5rem,1.5vw,1.25rem);margin-bottom:clamp(.5rem,1.2vw,1.1rem)}
+.tpl-sub{margin-top:.75rem!important}

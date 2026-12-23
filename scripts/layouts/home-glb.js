@@ -54,18 +54,21 @@ function twoLines(h1) {
 }
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
 
-const SYMBOLS = [["EURUSD", 1.0842, 4], ["GBPUSD", 1.2715, 4], ["USDJPY", 151.32, 2], ["XAUUSD", 2384.6, 1], ["US500", 5468.2, 1], ["BTCUSD", 67240, 0]];
-const quotes = (n) => SYMBOLS.slice(0, n).map(([s, v, d]) => `<li data-q="${v}" data-d="${d}"><span>${s}</span><span class="gh-px">${v.toFixed(d)}</span></li>`).join("");
+const SYMBOLS = [["EURUSD", 1.0842, 4, 0.42], ["GBPUSD", 1.2715, 4, -0.18], ["USDJPY", 151.32, 2, 0.27], ["XAUUSD", 2384.6, 1, 1.12], ["US500", 5468.2, 1, -0.35], ["BTCUSD", 67240, 0, 2.41], ["ETHUSD", 3512.4, 1, 1.86]];
+const pct = (c) => `<small class="gh-pct ${c >= 0 ? "up" : "dn"}">${c >= 0 ? "+" : "−"}${Math.abs(c).toFixed(2)}%</small>`;
+const quotes = (n) => SYMBOLS.slice(0, n).map(([s, v, d, c]) => `<li data-q="${v}" data-d="${d}"><span class="gh-sym"><b>${s}</b>${pct(c)}</span><span class="gh-px">${v.toFixed(d)}</span></li>`).join("");
 
-const terminal = `<div class="gh-term">
-<div class="gh-bar">${tile()}<span class="gh-bn">${name}</span><span class="gh-tabs"><em>Trade</em><span>Portfolio</span><span>Wallet</span><span>Partners</span></span><span class="gh-live"><i></i>Demo</span></div>
-<div class="gh-term-in"><ul class="gh-watch">${quotes(6)}</ul>
-<div class="gh-chart"><div class="gh-chart-top"><b>EURUSD</b><span>M5</span><span>H1</span><span>D1</span><span class="gh-buy">Buy</span><span class="gh-sell">Sell</span></div><canvas data-candles></canvas></div></div></div>`;
+// Dark trading terminal in the site's own colours (navy, mint, steel blue), shown on the MacBook.
+const terminal = `<div class="gh-term is-dark">
+<div class="gh-bar">${tile()}<span class="gh-bn">${name}</span><span class="gh-tabs"><em>Trade</em><span>Portfolio</span><span>Wallet</span><span>Partners</span></span><span class="gh-acct"><small>Equity</small><b>$48,210.75</b></span><span class="gh-live"><i></i>Demo</span></div>
+<div class="gh-term-in"><div class="gh-watch-w"><p class="gh-wl-h"><span>Market watch</span><span>Bid</span></p><ul class="gh-watch">${quotes(7)}</ul></div>
+<div class="gh-chart"><div class="gh-chart-top"><b>EURUSD</b>${pct(0.42)}<span class="gh-tf">M5</span><span class="gh-tf is-on">H1</span><span class="gh-tf">D1</span><span class="gh-sell"><small>Sell</small>1.0841</span><span class="gh-buy"><small>Buy</small>1.0843</span></div><canvas data-candles="dark"></canvas>
+<div class="gh-pos"><p><span>Open positions</span><span>P/L</span></p><div><span><i class="up">Buy</i>EURUSD · 1.00 lot</span><em class="up">+$214.30</em></div><div><span><i class="dn">Sell</i>XAUUSD · 0.50 lot</span><em class="dn">−$38.10</em></div></div></div></div></div>`;
 
 const mac = `<div class="gh-mac"><div class="gh-mac-lid"><div class="gh-mac-screen"><i class="gh-mac-cam"></i>${terminal}</div></div><div class="gh-mac-base"><i></i></div></div>`;
 
 const status = `<div class="gh-ios-bar"><span>9:41</span><i class="gh-island"></i><span class="gh-ios-ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.6"/><rect x="23.8" y="4" width="1.7" height="4" rx=".8"/></svg></span></div>`;
-const phone = `<div class="gh-iphone"><i class="gh-btn-a"></i><i class="gh-btn-b"></i><div class="gh-iphone-in">${status}<div class="gh-ph-top">${tile("is-s")}<span>${name}</span></div><small>Wallet balance</small><p class="gh-ph-bal">$12,480.<span>50</span></p><canvas data-spark></canvas><div class="gh-ph-btns"><span>Deposit</span><span>Withdraw</span></div><ul><li class="on">Email confirmed</li><li class="on">ID uploaded</li><li>First deposit</li></ul><i class="gh-home-ind"></i></div></div>`;
+const phone = `<div class="gh-iphone"><i class="gh-btn-a"></i><i class="gh-btn-b"></i><div class="gh-iphone-in is-dark">${status}<div class="gh-ph-top">${tile("is-s")}<span>${name}</span></div><small>Wallet balance</small><p class="gh-ph-bal">$12,480.<span>50</span></p><p class="gh-ph-chg">${pct(2.4)} this week</p><canvas data-spark="dark"></canvas><div class="gh-ph-btns"><span>Deposit</span><span>Withdraw</span></div><div class="gh-ph-q"><span><b>EURUSD</b><small>1.0843</small></span><i class="dn">Sell</i><i class="up">Buy</i></div><ul><li class="on">Email confirmed</li><li class="on">ID uploaded</li><li>First deposit</li></ul><i class="gh-home-ind"></i></div></div>`;
 
 // One drawing per audience: a referral network, a broadcast, a second flag, a passed test, a position growing.
 const PICS = [
