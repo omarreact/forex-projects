@@ -38,6 +38,14 @@ const IMG = {
 
 module.exports = function kovra(tplDir, brand) {
   const mega = megaFor(brand);
+  // Inner-page banner buttons, styled like the home banner (icon, label, arrow).
+  const pageButtons = (ctx) => {
+    const contact = ctx.pages.find((x) => x.href === "/contact/");
+    const links = [ctx.quote && [ctx.quote, "legal", ""], contact && ctx.page.href !== "/contact/" && [contact, "support", " is-ghost"]].filter(Boolean).filter(([l]) => l.href !== ctx.page.href);
+    if (!links.length) return "";
+    const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    return deco(`<div class="ph-btns">${links.map(([l, ic, cls]) => `<a href="${l.href}" class="ph-btn${cls}"><i class="ph-btn-ic">${mega.icon(ic)}</i><span>${esc(l.navLabel)}</span><i class="ph-btn-go">${arrow}</i></a>`).join("")}</div>`);
+  };
   const img = (name, cls, w) => `<img src="/images/${name}" loading="lazy" alt="" class="${cls}"${w ? ` width="${w}" height="${w}"` : ""}>`;
   const eyebrow = (text, dark) => deco(`<div class="eyebrow${dark ? " is-dark" : ""}"><div class="eyebrow-dot"></div><div class="mono-label is-tracked">${esc(text)}</div></div>`);
   const button = (href, label, variant) =>
@@ -171,7 +179,7 @@ module.exports = function kovra(tplDir, brand) {
       }
       const crumb = deco(`<div class="breadcrumb"><div class="eyebrow-dot"></div><div class="mono-label is-tracked"><a href="/" class="breadcrumb-link">${esc(ctx.domain)}</a> / ${esc(ctx.parentLabel)}</div></div>`);
       return `<section class="page-header tpl-page-header"><div class="container"><div class="page-header-content">${crumb}<h1 class="heading-h1 is-page">${esc(h1)}</h1>` +
-        (lead ? `<p class="text-large is-header tpl-hero-lead">${lead}</p>` : "") + `</div></div></section>`;
+        (lead ? `<p class="text-large is-header tpl-hero-lead">${lead}</p>` : "") + pageButtons(ctx) + `</div></div></section>`;
     },
 
     introRest(ctx, list) {

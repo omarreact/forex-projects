@@ -578,7 +578,8 @@ function templatePage(L, opts) {
     }),
   };
   // Home banners stay short: headline, a short lead and the buttons.
-  const intro = shared.splitIntro(parsed.intro, page.href === "/" ? { maxWords: 26 } : null);
+  // Inner-page banners on greylabelbroker.com stay short too: the rest of the intro opens the page body.
+  const intro = shared.splitIntro(parsed.intro, page.href === "/" ? { maxWords: 26 } : cfg.family === "kovra" && page.component !== "legal" && page.component !== "article" ? { maxWords: 32 } : null);
   if (page.href === "/sitemap/") linkSitemap(parsed, pages);
   const sections = shared.restructure(parsed.sections, ctx);
   const LEGAL = ["/privacy-policy/", "/terms-and-conditions/", "/risk-disclosure/", "/sitemap/"];

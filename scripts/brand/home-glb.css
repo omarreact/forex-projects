@@ -558,3 +558,9 @@ html:not(.gh-hb-live) .gh-hb-nav{visibility:hidden}
 .gh-story-main{box-shadow:0 0 0 1px rgba(62,186,73,.25)}
 .gh-sign{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--g-line) border-box!important}
 .gh-ph-q{font-size:.66rem;gap:.25rem;padding:.5rem}.gh-ph-q i{padding:.28rem .45rem}
+
+/* "Why a grey label": heading, gradient subheading, then the copy as a normal paragraph */
+.gh-story-t .gh-story-h{margin:0}
+.gh-story-t .gh-sub{margin:1rem 0 1.4rem!important}
+.gh .gh-story-t>p:not(.gh-sub){font:400 1.0625rem/1.7 'Poppins',Arial,sans-serif!important;letter-spacing:0!important;color:var(--soft)!important;max-width:36rem}
+.gh-story-g{align-items:center}
