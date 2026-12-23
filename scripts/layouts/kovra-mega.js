@@ -260,6 +260,8 @@ module.exports = function mega(brand) {
   const DIAGRAM = { platform: "terminal", mobile: "terminal", crm: "crm", liquidity: "flow", payments: "payments", risk: "risk", servers: "servers", launch: "launch", legal: "stack", partner: "architecture", support: "sessions", brand: "stack", code: "architecture" };
   const DIAGRAM_ALT = { terminal: "trading terminal", crm: "client accounts in a CRM", flow: "a liquidity bridge routing orders to providers", payments: "payment methods flowing through a gateway", risk: "exposure and margin monitor", servers: "servers in several regions", launch: "launch timeline", sessions: "24-hour forex market sessions", architecture: "how the platform, CRM, bridge and payments connect", stack: "the technology stack" };
   const BG_PHOTOS = ["1584169417032-d34e8d805e8b", "1522071820081-009f0129c71c", "1768055104895-e6185762f2a9", "1451187580459-43490279c0fa", "1767424412548-1a1ac7f4b9bc", "1564457461758-8ff96e439e83", "1517048676732-d65bc937f952"].filter((id) => fs.existsSync(path.join(__dirname, "..", "..", "shared", "photos", `${id}-1920x1080.webp`)));
+  // Sections that should keep their empty column (asked for by the client).
+  const NO_FILL = /^How Do We Like to Work\?$/i;
   const hashOf = (str) => { let h = 7; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 
   function decorate(main, ctx) {
@@ -307,7 +309,7 @@ module.exports = function mega(brand) {
       // Empty space beside long copy: a diagram or a photo under the heading.
       const fill = (k + occ) % 2 ? photoFill(title) : diagram(title);
       sec = sec.replace(new RegExp(`(<div class="story-head">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + fill);
-      sec = sec.replace(new RegExp(`(<div class="head-left">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + diagram(title, " is-dark"));
+      if (!NO_FILL.test(title)) sec = sec.replace(new RegExp(`(<div class="head-left">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + diagram(title, " is-dark"));
       sec = sec.replace(new RegExp(`(<div class="sticky-column is-faq">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + (occ % 2 ? diagram(title) : photoFill(title)));
       if (slot === "auto-steps") sec = sec.replace(/(<\/div>)(<div class="tpl-steps-col">)/, (mm, a, b2) => diagram(title) + a + b2);
       sec = listifySection(sec);
