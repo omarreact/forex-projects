@@ -613,6 +613,8 @@ function templatePage(L, opts) {
         });
       }
     }
+    // Layout extras on generated pages: gradient subheadings and icons.
+    if (L.decorate && !ctx.homeAssets) main = L.decorate(main, ctx);
     if (posts.length && page.href === cfg.blogIndex) after = L.blogList(ctx, posts);
   }
   const title = page.seoTitle || (page.component === "article" ? parsed.h1 : seoTitle(parsed.h1, page.navLabel, brand.name));

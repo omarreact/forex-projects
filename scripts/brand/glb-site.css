@@ -91,3 +91,21 @@ html.mm-open .mm-scrim{opacity:1;visibility:visible;transition:opacity .25s}
 @media (max-width:767px){.ft.is-slim .ft-cols{grid-template-columns:minmax(0,1fr)}}
 .ft-word text{transform-box:fill-box}
 .tpl-cta .is-cta-width{max-width:22ch!important;margin-left:auto;margin-right:auto}
+/* gradient subheadings and heading icons */
+.tpl-sub{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 0!important;font:600 clamp(1rem,1.25vw,1.15rem)/1.35 'Funnel Sans',Arial,sans-serif;letter-spacing:-.005em}
+.tpl-sub span{background:linear-gradient(90deg,#2F62D9 0%,#1A8F9E 55%,#0B8F82 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tpl-sub-ic{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:.6rem;background:linear-gradient(135deg,#E6EEFD,#DDF6F2);color:#2F62D9}
+.tpl-sub-ic svg,.tpl-h-ic svg,.ft-ic svg,.ft-bi svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:is(.is-dark,.tpl-case,.tpl-page-header,.tpl-on-dark,.tpl-card-dark,.case-content) .tpl-sub span{background-image:linear-gradient(90deg,#8CE8DA,#A9C6FF 55%,#DFF5A3)}
+:is(.is-dark,.tpl-case,.tpl-page-header,.case-content) .tpl-sub-ic{background:rgba(255,255,255,.1);color:#8CE8DA}
+.section-head .tpl-sub,.head-left .tpl-sub{justify-content:inherit}
+.tpl-h1-grad{display:block;background:linear-gradient(90deg,#8CE8DA,#A9C6FF 55%,#DFF5A3);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.72em;line-height:1.12;margin-top:.25em}
+.tpl-ic-h{display:flex!important;align-items:flex-start;gap:.65rem}
+.tpl-ic-h>span{min-width:0}
+.tpl-h-ic{flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-top:.05em;border-radius:.55rem;background:#EEF3FC;color:#2F62D9}
+.faq-question-text.tpl-ic-h{align-items:center}
+:is(.is-dark,.tpl-case,.tpl-card-dark,.case-content,.plan-card.is-featured) .tpl-h-ic{background:rgba(255,255,255,.1);color:#8CE8DA}
+.detail-card .tpl-ic-h .tpl-h-ic,.feature-icon+.tpl-ic-h .tpl-h-ic{display:none}
+.ft-col summary{display:flex;align-items:center;gap:.5rem}
+.ft-ic{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:.5rem;background:rgba(140,232,218,.12);color:#8CE8DA}
+.ft-btn{gap:.55rem}.ft-bi{display:grid;place-items:center}

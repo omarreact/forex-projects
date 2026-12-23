@@ -403,3 +403,39 @@ html:not(.gh-hb-live) .gh-hb-nav{visibility:hidden}
 .gh-after.bf-globe-host .bf-hv-shade{background:linear-gradient(90deg,rgba(3,8,20,.9) 0%,rgba(3,8,20,.62) 45%,rgba(3,8,20,.25) 75%,rgba(3,8,20,.45) 100%)}
 @media (max-width:900px){.gh-after.bf-globe-host .bf-hv-shade{background:rgba(3,8,20,.72)}}
 @media (prefers-reduced-motion:reduce){.gh-hero-bg video{display:none}}
+
+/* ===== gradient subheadings, icons, section photos ===== */
+.gh-sub{display:flex;align-items:center;gap:.65rem;margin-top:1rem!important;font:600 clamp(1.02rem,1.35vw,1.2rem)/1.35 'Funnel Sans',Arial,sans-serif;max-width:none!important}
+.gh .gh-t>.gh-sub{margin-top:1rem!important}
+.gh-sub span{background:linear-gradient(90deg,#2F62D9 0%,#1A8F9E 55%,#0B8F82 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gh-sub i{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:.65rem;background:linear-gradient(135deg,#E6EEFD,#DDF6F2);color:#2F62D9}
+.gh-sub svg,.gh-h3-ic svg,.gh-li svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gh-sub.is-top{margin:0 0 1.1rem!important}
+:is(.gh-days,.gh-after) .gh-sub span{background-image:linear-gradient(90deg,#8CE8DA,#A9C6FF 55%,#DFF5A3)}
+:is(.gh-days,.gh-after) .gh-sub i{background:rgba(255,255,255,.14);color:#8CE8DA}
+.gh-days-t>h2+.gh-sub{grid-column:1;grid-row:2;align-self:start;margin-top:0!important}
+.gh-days-t>div{grid-row:1/3;grid-column:2;align-self:end}
+.gh h3{display:flex;align-items:center;gap:.6rem}
+.gh-h3-ic{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:.6rem;background:rgba(255,255,255,.75);color:#2F62D9}
+.c4 .gh-h3-ic{background:rgba(255,255,255,.12);color:#8CE8DA}
+.gh-chain .gh-h3-ic{background:#fff}
+.gh-li{display:inline-grid;place-items:center;flex:none;width:1.6rem;height:1.6rem;border-radius:.45rem;margin-right:.55rem;vertical-align:middle;background:rgba(10,22,40,.08);color:var(--navy)}
+.gh-li svg{width:.95rem;height:.95rem}
+.gh-watchroom span{display:flex;align-items:center}.gh-watchroom .gh-li{background:rgba(140,232,218,.14);color:var(--mint)}
+.gh-receipt p{display:flex;align-items:center}.gh-receipt .gh-li{background:#FFE6D8;color:#B4532A}
+.gh-lane.is-long .gh-li{display:none}
+
+/* Can I really launch in 2 days: team photo under the blue */
+.gh-days{position:relative;isolation:isolate;background:#2F62D9 url("photos/1522071820081-009f0129c71c-1920x1080.webp") 50% 40%/cover no-repeat}
+.gh-days:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(24,62,168,.94) 0%,rgba(47,98,217,.86) 45%,rgba(47,98,217,.72) 100%)}
+/* What happens after launch: server room photo, the globe video blended on top */
+.gh-after.bf-globe-host{background:#071426 url("photos/1584169417032-d34e8d805e8b-1920x1080.webp") 50% 50%/cover no-repeat}
+.gh-after.bf-globe-host .bf-hero-video{background:none;opacity:.9;mix-blend-mode:screen}
+.gh-after.bf-globe-host:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(4,10,24,.93) 0%,rgba(4,10,24,.8) 45%,rgba(4,10,24,.6) 100%)}
+.gh-after.bf-globe-host .bf-hv-shade{display:none}
+@media (max-width:767px){
+.gh-days{background-image:url("photos/1522071820081-009f0129c71c-960x540.webp")}
+.gh-after.bf-globe-host{background-image:url("photos/1584169417032-d34e8d805e8b-960x540.webp")}
+.gh-after.bf-globe-host:before{background:rgba(4,10,24,.82)}}
+@media (max-width:991px){.gh-days-t>h2+.gh-sub,.gh-days-t>div{grid-column:auto;grid-row:auto}}
+.gh-watchroom div{grid-template-columns:14rem minmax(0,1fr) 6.2rem}@media (max-width:640px){.gh-watchroom div{grid-template-columns:minmax(0,1fr) auto}}

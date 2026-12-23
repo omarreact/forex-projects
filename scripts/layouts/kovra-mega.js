@@ -75,7 +75,7 @@ function photoFile(id) {
 const STAGGER = [".tpl-grid", ".tpl-band-grid", ".tpl-duo", ".faq-list", ".license-stack", ".check-list", ".step-list", ".grid-2", ".grid-3", ".grid-4", ".feature-row", ".panel-stack", ".gh-bento", ".gh-slabs", ".gh-chain", ".gh-last-g", ".gh-pts", ".gh-who-ph", ".gh-fit-ph"];
 const SKIP = `${STAGGER.join(" *,")} *,.cta-panel *,.tpl-navbar *,.ft *,.gh-hero *`;
 const MOTION = {
-  fade: [".eyebrow", ".heading-h1", ".heading-h2", ".tpl-lead", ".hero-text", ".hero-buttons", ".text-large", ".tpl-table-wrap", ".bf-wide-panel", ".gh h2", ".gh-t>p", ".gh-days-t>div", ".gh-fit-t>p", ".gh-story-t>*"].map((s) => `${s}:not(${SKIP})`),
+  fade: [".eyebrow", ".heading-h1", ".heading-h2", ".tpl-lead", ".hero-text", ".hero-buttons", ".text-large", ".tpl-table-wrap", ".bf-wide-panel", ".gh h2", ".gh-t>p", ".gh-days-t>div", ".gh-fit-t>p", ".gh-story-t>*", ".tpl-sub", ".gh-sub"].map((s) => `${s}:not(${SKIP})`),
   stagger: STAGGER.map((s) => `${s}>*`),
   scale: [".cta-panel", ".gh-plan", ".gh-stairs", ".gh-watchroom"],
   zoom: [".gh-art:not(${SKIP})".replace("${SKIP}", SKIP), ".gh-story-img"],
@@ -149,6 +149,7 @@ module.exports = function mega(brand) {
   }
 
   // Four short columns; every page stays reachable from the menu and the HTML sitemap.
+  const FOOT_IC = { Solutions: "platform", Technology: "servers", Company: "partner", "Get started": "launch" };
   const FOOT = [
     ["Solutions", ["/forex-grey-label/", "/forex-white-label/", "/mt-admin-license/", "/forex-broker-turnkey/", "/forex-white-label/vs-grey-label/"]],
     ["Technology", ["/forex-liquidity/", "/forex-crm/", "/trading-platforms/", "/tools-for-brokers/", "/branding-marketing/"]],
@@ -162,18 +163,69 @@ module.exports = function mega(brand) {
     const link = (l, cls) => `<a href="${l.href}" class="${cls}"${l.href === ctx.page.href ? ' aria-current="page"' : ""}>${esc(l.navLabel || l.label)}</a>`;
     const cols = FOOT.map(([title, hrefs]) => {
       const list = hrefs.map(find).filter(Boolean);
-      return list.length ? `<details class="ft-col" open><summary>${title}</summary><div>${list.map((l) => link(l, "ft-link")).join("")}</div></details>` : "";
+      return list.length ? `<details class="ft-col" open><summary><i class="ft-ic" aria-hidden="true">${icon(FOOT_IC[title])}</i>${title}</summary><div>${list.map((l) => link(l, "ft-link")).join("")}</div></details>` : "";
     }).join("");
     const contact = ctx.pages.find((x) => x.href === "/contact/");
     return `<footer class="footer ft is-slim"><div class="ft-in">` +
       `<div class="ft-main"><div class="ft-brand"><a href="/" class="nav-logo w-inline-block">${mark}<div class="logo-text is-white tpl-logo-text">${esc(ctx.domain)}</div></a>` +
       `<p>MetaTrader grey label, white label and turnkey brokerage technology, with the CRM, liquidity and payments already connected.</p>` +
-      `<div class="ft-act">${ctx.quote ? `<a href="${ctx.quote.href}" class="ft-btn">${esc(ctx.quote.navLabel)}</a>` : ""}${contact ? `<a href="${contact.href}" class="ft-btn is-ghost">${esc(contact.navLabel)}</a>` : ""}</div></div>` +
+      `<div class="ft-act">${ctx.quote ? `<a href="${ctx.quote.href}" class="ft-btn"><i class="ft-bi" aria-hidden="true">${icon("legal")}</i>${esc(ctx.quote.navLabel)}</a>` : ""}${contact ? `<a href="${contact.href}" class="ft-btn is-ghost"><i class="ft-bi" aria-hidden="true">${icon("support")}</i>${esc(contact.navLabel)}</a>` : ""}</div></div>` +
       `<nav class="ft-cols" aria-label="Footer">${cols}</nav></div>` +
       `<div class="ft-end"><span>© ${new Date().getFullYear()} ${esc(ctx.domain)}</span><nav aria-label="Legal">${(ctx.legalLinks || []).map((l) => link(l, "ft-legal")).join("")}</nav></div></div>` +
       `<svg class="ft-word" viewBox="0 0 1000 142" aria-hidden="true"><defs><linearGradient id="ft-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CE8DA"/><stop offset=".55" stop-color="#A9C6FF"/><stop offset="1" stop-color="#DFF5A3"/></linearGradient></defs><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#ft-g)">${esc(ctx.domain)}</text></svg></footer>`;
   }
 
+  /**
+   * Every section heading gets a short gradient subheading with a topic icon, written from
+   * the heading itself and the page name (so it never repeats or changes the page copy).
+   * Card and row headings get an icon; "Title: rest" H1s show the rest as a gradient line.
+   */
+  const SUBS = [
+    [/\bvs\b|versus|compar|difference|different|choose between|which (?:one|platform|level)/i, "Side by side", "liquidity"],
+    [/\bcost|price|pricing|\bfees?\b|budget|how much|\bpay\b|package/i, "Costs, plainly", "payments"],
+    [/getting started|how long|timeline|\bdays?\b|\bweeks?\b|go live|launch/i, "Timeline and launch", "launch"],
+    [/myth|mistake|wrong|avoid|pitfall|problem/i, "Common pitfalls", "risk"],
+    [/secur|kyc|complian|regulat|licen|jurisdiction|legal/i, "Compliance first", "legal"],
+    [/checklist|ready|prepare|before you|right moment|when (?:should|to|is)/i, "Before you decide", "risk"],
+    [/faq|questions?\b|ask/i, "Straight answers", "support"],
+    [/step|process|how does|how do|how to|how (?:is|are)|works?\??$|setup|set up|upgrade/i, "How it works", "launch"],
+    [/^why|\bwhy\b/i, "The reasoning", "partner"],
+    [/^who|\bwho\b/i, "Who it suits", "crm"],
+    [/includ|in the box|feature|module|tools?\b|what you get|offer/i, "What you get", "servers"],
+    [/client|trader|partner|\bib\b|affiliate|introducer/i, "Clients and partners", "crm"],
+    [/support|help|team|people|contact|talk/i, "People behind it", "support"],
+    [/story|come from|history|about|review|testimonial|say/i, "Our story", "partner"],
+    [/mobile|app\b|phone/i, "On every screen", "mobile"],
+    [/liquidit|bridge|execution|book|pricing feed|spread/i, "Pricing and execution", "liquidity"],
+    [/brand|logo|website|design|seo|marketing/i, "Your brand", "brand"],
+    [/what (?:is|are|does)|mean/i, "The essentials", "platform"],
+  ];
+  function subFor(title, page) {
+    const hit = SUBS.find(([re]) => re.test(title));
+    const pageName = page.href === "/" ? "" : page.navLabel;
+    const topic = hit ? hit[2] : photos.topicOf(pageName || title);
+    const label = hit ? hit[1] : "In brief";
+    return { text: pageName ? `${label} · ${pageName}` : label, topic };
+  }
+  const subHtml = (title, page) => {
+    const s = subFor(title, page);
+    return `<!--d--><p class="tpl-sub"><i class="tpl-sub-ic">${icon(s.topic)}</i><span>${esc(s.text)}</span></p><!--/d-->`;
+  };
+  const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  function decorate(main, ctx) {
+    // Section headings (h2 in the page body, not pricing-card names or the small card titles).
+    main = main.replace(/(<h2 class="(heading-h2|heading-h3)[^"]*">)([\s\S]*?)(<\/h2>)/g, (m, open, cls, inner, close) => open + inner + close + subHtml(strip(inner), ctx.page));
+    // "Title: the rest" H1 on inner pages: the rest becomes a gradient line.
+    main = main.replace(/(<h1 class="heading-h1 is-page">)([^<]*?):\s+([^<]+)(<\/h1>)/, (m, open, a, b, close) => `${open}${a}: <span class="tpl-h1-grad">${b}</span>${close}`);
+    // Row, card and question headings get a topic icon.
+    main = main.replace(/<(h3|h2) class="((?:heading-h3 tpl-h3|heading-h4 tpl-h3|heading-h5|faq-question-text|step-title[^"]*))">([\s\S]*?)<\/\1>/g, (m, tag, cls, inner) => {
+      const t = strip(inner);
+      const topic = /faq-question/.test(cls) ? "support" : TOPIC_HINT.find(([re]) => re.test(t)) ? TOPIC_HINT.find(([re]) => re.test(t))[1] : photos.topicOf(t);
+      return `<${tag} class="${cls} tpl-ic-h"><i class="tpl-h-ic" aria-hidden="true">${icon(topic)}</i><span>${inner}</span></${tag}>`;
+    });
+    return main;
+  }
+
   const css = fs.readFileSync(path.join(__dirname, "..", "brand", "glb-site.css"), "utf8") + motionCss();
-  return { header, footer, css, MOTION };
+  return { header, footer, css, MOTION, decorate, icon };
 };

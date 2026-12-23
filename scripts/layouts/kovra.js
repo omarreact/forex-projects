@@ -258,6 +258,7 @@ module.exports = function kovra(tplDir, brand) {
 
     // Own scroll animations and menu script instead of the template's Webflow runtime.
     ownMotion: true,
+    decorate: (main, ctx) => mega.decorate(main, ctx),
     siteJs: fs.readFileSync(path.join(__dirname, "..", "brand", "glb-site.js"), "utf8").replace("__MOTION__", JSON.stringify(mega.MOTION)),
 
     css:

@@ -9,6 +9,7 @@
 const { esc, deco, parseBlocks, renderBlocks } = require("./shared");
 const photos = require("../brand/photos");
 const { SYMBOL } = require("../brand/brands");
+const megaIcon = require("./kovra-mega")({ key: "glb" }).icon;
 
 const p = (html) => `<p>${html}</p>`;
 const md = (t) => renderBlocks(parseBlocks(t), { p, ul: (i) => `<ul>${i.map((x) => `<li>${x}</li>`).join("")}</ul>`, ol: (i) => `<ol>${i.map((x) => `<li>${x}</li>`).join("")}</ol>`, table: () => "" });
@@ -92,7 +93,7 @@ const VIS = {
   ],
 
   days: art(`<div class="gh-plan"><div class="gh-plan-h"><b>Day one</b><b>Day two</b><b>After</b></div>
-${[["Account groups", 0, 19], ["Your branding", 6, 19], ["Payments connected", 13, 20], ["Every client journey tested", 35, 22], ["Partner commissions", 42, 20], ["Staff training", 50, 18]].map(([t, l, w], i) => `<div class="gh-lane" style="--l:${l}%;--w:${w}%;--d:${i * 0.22}s"><span>${t}</span></div>`).join("")}
+${[["Account groups", 0, 19], ["Your branding", 6, 19], ["Payments connected", 13, 20], ["Every client journey tested", 35, 22], ["Partner commissions", 42, 20], ["Staff training", 50, 18]].map(([t, l, w], i) => `<div class="gh-lane" style="--l:${l}%;--w:${w}%;--d:${i * 0.22}s"><span><i class="gh-li">${megaIcon(["crm", "brand", "payments", "risk", "partner", "support"][i])}</i>${t}</span></div>`).join("")}
 <div class="gh-lane is-long" style="--l:0%;--w:100%;--d:1.5s"><span>Regulator's review and bank onboarding run in parallel</span></div></div>`),
 
   levels: art(`<div class="gh-stairs"><div class="gh-stair s1"><b>Grey label</b><span>Costs the least, opens fastest</span></div><div class="gh-stair s2"><b>White label</b><span>Direct control of settings</span></div><div class="gh-stair s3"><b>Admin license</b><span>Own the MetaTrader server</span></div><div class="gh-stair s4"><b>Turnkey</b><span>Company setup, banking, branding and technology together</span></div><div class="gh-core">The same core systems under every level</div><i class="gh-ball"></i></div>`),
@@ -101,9 +102,9 @@ ${[["Account groups", 0, 19], ["Your branding", 6, 19], ["Payments connected", 1
 
   who: deco(`<div class="gh-slabs" aria-hidden="true">${[["Introducing brokers", "Keep the full margin, not a rebate"], ["Educators and signal providers", "Bring a loyal audience"], ["Regional brokers", "Add a second brand"], ["Prop trading firms", "Run evaluations"], ["Investors", "Enter with a clear market thesis"]].map(([a, b], i) => `<div class="gh-slab"><span class="gh-slab-ph">${photo(PH.who[i], "", "(max-width: 767px) 92vw, 320px")}</span><svg viewBox="0 0 120 100">${PICS[i]}</svg><b>${a}</b><span>${b}</span></div>`).join("")}</div>`),
 
-  after: art(`<div class="gh-watchroom">${["Servers", "Tested updates", "Liquidity connections", "Your team's questions"].map((t, i) => `<div><span>${t}</span><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path pathLength="100" style="--d:${i * -0.9}s" d="${["M0 20h60l8-14 10 28 8-14h70l8-14 10 28 8-14h118", "M0 30h70v-8h70v-8h70v-6h90", "M0 20q18-16 37 0t37 0 37 0 37 0 37 0 37 0 38 0 40 0", "M0 24h40v-10h36v10h50v-10h50v10h36v-10h40v10h48"][i]}"/></svg><em>${["Watched", "Applied", "Connected", "Answered"][i]}</em></div>`).join("")}</div>`),
+  after: art(`<div class="gh-watchroom">${["Servers", "Tested updates", "Liquidity connections", "Your team's questions"].map((t, i) => `<div><span><i class="gh-li">${megaIcon(["servers", "code", "liquidity", "support"][i])}</i>${t}</span><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path pathLength="100" style="--d:${i * -0.9}s" d="${["M0 20h60l8-14 10 28 8-14h70l8-14 10 28 8-14h118", "M0 30h70v-8h70v-8h70v-6h90", "M0 20q18-16 37 0t37 0 37 0 37 0 37 0 37 0 38 0 40 0", "M0 24h40v-10h36v10h50v-10h50v10h36v-10h40v10h48"][i]}"/></svg><em>${["Watched", "Applied", "Connected", "Answered"][i]}</em></div>`).join("")}</div>`),
 
-  budget: art(`<div class="gh-receipt"><b>Set aside early</b><p>Payment provider reserves</p><p>Regulator renewal fees</p><p>Partner commissions, first months</p></div>`),
+  budget: art(`<div class="gh-receipt"><b>Set aside early</b><p><i class="gh-li">${megaIcon("payments")}</i>Payment provider reserves</p><p><i class="gh-li">${megaIcon("legal")}</i>Regulator renewal fees</p><p><i class="gh-li">${megaIcon("partner")}</i>Partner commissions, first months</p></div>`),
 };
 
 /** Returns the page's <main> content, or null when the copy no longer has the expected sections. */
@@ -111,7 +112,22 @@ module.exports = function homeGlb(ctx, h1, intro, sections) {
   const want = [/Actually Mean/, /Included From Day One/, /in 2 Days/, /Where Do I Fit/, /Why Work With/, /Signs Up/, /After Launch/, /Jargon/, /Budget/, /Get Started/];
   if (sections.length !== want.length || !want.every((re, i) => re.test(sections[i].title)) || sections[1].items.length !== 5) return null;
   const [mean, inc, days, fit, why, who, after, jargon, budget, start] = sections;
-  const h2 = (s) => `<h2>${esc(s.title)}</h2>`;
+  // Each heading gets a gradient subheading with an icon (decoration, not page copy).
+  const SUB = {
+    mean: ["Your name on the front, our engineers behind it", "brand"],
+    inc: ["Platforms, client area, staff tools, market access and payments", "servers"],
+    days: ["From signed paperwork to your first client", "launch"],
+    fit: ["Four levels, one core system underneath", "platform"],
+    why: ["Dealing-desk experience and every fee in writing", "partner"],
+    who: ["Five kinds of founders, one shared goal", "crm"],
+    after: ["We keep watching, so you can keep selling", "servers"],
+    jargon: ["Three terms you will hear in your first week", "support"],
+    budget: ["The costs that surprise first-time founders", "payments"],
+    start: ["One short call, then a written plan", "launch"],
+  };
+  const keyOf = new Map([[mean, "mean"], [inc, "inc"], [days, "days"], [fit, "fit"], [why, "why"], [who, "who"], [after, "after"], [jargon, "jargon"], [budget, "budget"], [start, "start"]]);
+  const sub = (k) => deco(`<p class="gh-sub"><i>${megaIcon(SUB[k][1])}</i><span>${esc(SUB[k][0])}</span></p>`);
+  const h2 = (s) => `<h2>${esc(s.title)}</h2>${sub(keyOf.get(s))}`;
   const btnIcon = [ICO.quote, ICO.about];
   const btns = deco(`<div class="gh-btns">${ctx.heroLinks.map((l, i) => `<a href="${l.href}" class="gh-btn${i ? " is-ghost" : ""}"><i class="gh-btn-ic">${ico(btnIcon[i] || ICO.arrow)}</i><span>${esc(l.label)}</span><i class="gh-btn-go">${ico(ICO.arrow)}</i></a>`).join("")}</div>`);
   const [l1, l2] = twoLines(h1);
@@ -120,7 +136,7 @@ module.exports = function homeGlb(ctx, h1, intro, sections) {
   // "Perhaps you have spent years..." gets its own section: photo collage beside the copy.
   const story = `<section class="gh-story"><div class="gh-w gh-story-g">
 <div class="gh-story-img">${photo(PH.story, "gh-story-main", "(max-width: 991px) 92vw, 620px")}${deco(`<div class="gh-story-inset" aria-hidden="true">${photo(PH.storyInset, "", "220px")}</div><div class="gh-story-chip" aria-hidden="true"><i>${ico(ICO.clock)}</i><span><b>Days, not months</b><small>From signed plan to first client</small></span></div>`)}</div>
-<div class="gh-story-t">${deco(`<p class="gh-kicker">Why a grey label</p>`)}${renderBlocks(intro.rest, { p })}${deco(`<ul class="gh-pts" aria-hidden="true"><li><i>${ico(ICO.server)}</i>Proven MetaTrader servers</li><li><i>${ico(ICO.crm)}</i>Ready CRM and live pricing</li><li><i>${ico(ICO.brand)}</i>Your own brand on every screen</li></ul>`)}${quote ? deco(`<a href="${quote.href}" class="gh-txt-link">${esc(quote.label)} ${ico(ICO.arrow)}</a>`) : ""}</div>
+<div class="gh-story-t">${deco(`<p class="gh-sub is-top"><i>${megaIcon("platform")}</i><span>Why a grey label</span></p>`)}${renderBlocks(intro.rest, { p })}${deco(`<ul class="gh-pts" aria-hidden="true"><li><i>${ico(ICO.server)}</i>Proven MetaTrader servers</li><li><i>${ico(ICO.crm)}</i>Ready CRM and live pricing</li><li><i>${ico(ICO.brand)}</i>Your own brand on every screen</li></ul>`)}${quote ? deco(`<a href="${quote.href}" class="gh-txt-link">${esc(quote.label)} ${ico(ICO.arrow)}</a>`) : ""}</div>
 </div></section>`;
 
   // Banner background: three trading clips (Pexels) that cross-fade; the first poster paints at once.
@@ -130,13 +146,13 @@ module.exports = function homeGlb(ctx, h1, intro, sections) {
 <section class="gh-stage">${art(`<div class="gh-devices">${mac}${phone}</div>`)}${deco(`<p class="gh-note">Illustration with sample prices</p>`)}</section>
 ${story}
 <section class="gh-mean"><div class="gh-w gh-2"><div class="gh-t">${h2(mean)}${body(mean)}</div>${VIS.meaning}</div></section>
-<section class="gh-inc"><div class="gh-w">${h2(inc)}<div class="gh-bento">${inc.items.map((it, i) => `<div class="gh-cell c${i + 1}"><div class="gh-cell-t"><h3>${esc(it.title)}</h3>${md(it.body)}</div>${VIS.included[i]}</div>`).join("")}</div></div></section>
+<section class="gh-inc"><div class="gh-w">${h2(inc)}<div class="gh-bento">${inc.items.map((it, i) => `<div class="gh-cell c${i + 1}"><div class="gh-cell-t"><h3><i class="gh-h3-ic" aria-hidden="true">${megaIcon(["platform", "crm", "support", "liquidity", "payments"][i])}</i>${esc(it.title)}</h3>${md(it.body)}</div>${VIS.included[i]}</div>`).join("")}</div></div></section>
 <section class="gh-days"><div class="gh-w"><div class="gh-days-t">${h2(days)}<div>${body(days)}</div></div>${VIS.days}</div></section>
 <section class="gh-fit"><div class="gh-w"><div class="gh-fit-g"><div class="gh-fit-t">${h2(fit)}${body(fit)}</div>${deco(`<div class="gh-fit-ph" aria-hidden="true">${photo(PH.fit, "", "(max-width: 991px) 92vw, 560px")}<span class="gh-fit-tag"><i>${ico(ICO.brand)}</i>Same core systems at every level</span></div>`)}</div>${VIS.levels}</div></section>
 <section class="gh-why"><div class="gh-w gh-2 is-rev">${VIS.why}<div class="gh-t">${h2(why)}${body(why)}</div></div></section>
 <section class="gh-who"><div class="gh-w"><div class="gh-days-t">${h2(who)}<div>${body(who)}</div></div>${VIS.who}</div></section>
 <section class="gh-after bf-globe-host"><div class="gh-w gh-2"><div class="gh-t">${h2(after)}${body(after)}</div>${VIS.after}</div></section>
-<section class="gh-jar"><div class="gh-w">${h2(jargon)}<div class="gh-chain">${jargon.items.map((it) => `<div><h3>${esc(it.title)}</h3>${md(it.body)}</div>`).join("")}</div></div></section>
+<section class="gh-jar"><div class="gh-w">${h2(jargon)}<div class="gh-chain">${jargon.items.map((it, i) => `<div><h3><i class="gh-h3-ic" aria-hidden="true">${megaIcon(["liquidity", "crm", "partner"][i] || "legal")}</i>${esc(it.title)}</h3>${md(it.body)}</div>`).join("")}</div></div></section>
 <section class="gh-last"><div class="gh-w gh-last-g"><div class="gh-bud"><div class="gh-t">${h2(budget)}${body(budget)}</div>${VIS.budget}</div><div class="gh-go"><div class="gh-t">${h2(start)}${body(start)}</div>${deco(`<div class="gh-go-ph" aria-hidden="true">${photo(PH.go, "", "(max-width: 991px) 92vw, 640px")}<span class="gh-sign">${tile("is-l")}${name}</span></div>`)}</div></div></section>
 </div>`;
 };
