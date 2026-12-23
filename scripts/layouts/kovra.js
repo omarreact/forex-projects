@@ -3,7 +3,7 @@
  * aurora panels with dot grids, detail cards with the template icons, feature rows,
  * sticky FAQ split, aurora CTA panel and dark footer with wordmark.
  */
-const { around, cols, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
+const { around, cols, pointsOf, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
 
 const IMG = {
   mark: "6aee995a24767a5255e0f574_kovra-logo-mark.svg",
@@ -59,6 +59,7 @@ module.exports = function kovra(tplDir, brand) {
   const blocks = (list) => renderBlocks(list, blockR);
   const itemBody = (item) => blocks(parseBlocks(item.body));
 
+  const num = (n) => String(n + 1).padStart(2, "0");
   const tone = (n) => (n % 2 === 0 ? "is-white" : "is-paper");
   const open = (cls) => `<section class="section ${cls}"><div class="container">`;
   const close = `</div></section>`;
@@ -86,7 +87,73 @@ module.exports = function kovra(tplDir, brand) {
       .join("")}</div>`;
   }
 
+  const text = (sec) => blocks(parseBlocks(sec.blocks.join("\n")));
+  const topic = (sec) => `${sec.title || ""} ${sec.blocks.join(" ")} ${sec.items.map((i) => i.title).join(" ")}`.slice(0, 220);
+  // Slots hold either several short sections or the ### items of one section.
+  const parts = (secs) => (secs.length > 1 ? secs.map((s) => ({ title: s.title, html: text(s), tag: "h2", topic: topic(s) })) : secs[0].items.map((i) => ({ title: i.title, html: itemBody(i), tag: "h3", topic: `${i.title} ${i.body}`.slice(0, 220) })));
+  const under = (sec) => sec.items.map((i) => `<h3 class="heading-h4 tpl-h3">${esc(i.title)}</h3>${itemBody(i)}`).join("");
+  const photo = (n, t, cls) => (brand ? brand.visual(n, t, cls) : "");
+
+  // One function per template section. `n` is the section's place on the page.
+  const SLOTS = {
+    split: ([a], n) => open(tone(n)) + `<div class="split-sticky tpl-story"><div class="story-head">${eyebrow(num(n))}<h2 class="heading-h2">${esc(a.title)}</h2></div><div class="story-body">${text(a)}${under(a)}</div></div>` + close,
+
+    rows(secs, n) {
+      const single = secs.length === 1 && secs[0].items.length < 2;
+      const list = single ? [{ title: secs[0].title, html: text(secs[0]), tag: "h2", topic: topic(secs[0]) }, ...parts(secs)] : parts(secs);
+      const top = secs.length === 1 && !single ? head(secs[0], parseBlocks(secs[0].blocks.join("\n")), n) : "";
+      return open(tone(n)) + `<div class="section-stack">${top}<div class="feature-rows tpl-rows">${list
+        .map((it, k) => {
+          const copy = `<div class="feature-copy tpl-copy-col">${top || k ? "" : eyebrow(num(n))}<${it.tag} class="heading-h3 tpl-h3">${esc(it.title)}</${it.tag}><div class="tpl-copy">${it.html}</div></div>`;
+          const pic = `<div class="feature-visual">${photo(n + k, it.topic)}</div>`;
+          return `<div class="feature-row">${(n + k) % 2 ? pic + copy : copy + pic}</div>`;
+        })
+        .join("")}</div></div>` + close;
+    },
+
+    grid(secs, n) {
+      const top = secs.length === 1 ? head(secs[0], parseBlocks(secs[0].blocks.join("\n")), n) : "";
+      const list = parts(secs);
+      return open(tone(n)) + `<div class="section-stack">${top}<div class="tpl-grid ${cols(list.length)}">${list
+        .map((it, k) => `<div class="detail-card"><div class="feature-icon">${img(IMG.icons[(n * 3 + k) % IMG.icons.length], "icon-22", 22)}</div><${it.tag} class="heading-h5">${esc(it.title)}</${it.tag}><div class="text-medium is-soft tpl-copy">${it.html}</div></div>`)
+        .join("")}</div></div>` + close;
+    },
+
+    band(secs, n) {
+      if (secs.length === 1 && !secs[0].items.length)
+        return open("is-dark") + `<div class="split-sticky tpl-story"><div class="story-head">${eyebrow(num(n), true)}<h2 class="heading-h2 is-white">${esc(secs[0].title)}</h2></div><div class="story-body tpl-on-dark">${text(secs[0])}</div></div>` + close;
+      const top = secs.length === 1 ? `<div class="head-split"><div class="head-left">${eyebrow(num(n), true)}<h2 class="heading-h2 is-white is-w-medium">${esc(secs[0].title)}</h2></div><div class="tpl-on-dark tpl-band-text">${text(secs[0])}</div></div>` : "";
+      const list = parts(secs);
+      return open("is-dark") + `<div class="section-stack is-left">${top}<div class="tpl-band-grid ${cols(list.length)}">${list
+        .map((it, k) => `<div class="value-card">${deco(`<div class="value-num">${num(k)}</div>`)}<${it.tag} class="heading-h4 is-white">${esc(it.title)}</${it.tag}><div class="tpl-on-dark tpl-copy">${it.html}</div></div>`)
+        .join("")}</div></div>` + close;
+    },
+
+    // "How it works": heading and steps stay beside a stack of photo panels.
+    sticky([a], n) {
+      const step = (title, html, k) => `<div class="step-item">${deco(`<div class="step-number is-step-on">${num(k)}</div>`)}<div class="step-body">${title ? `<h3 class="step-title is-title-on">${esc(title)}</h3>` : ""}<div class="text-medium tpl-copy">${html}</div></div></div>`;
+      const { lead, points, tail } = pointsOf(a);
+      const count = points.length > 3 || a.items.length > 2 ? 2 : 1;
+      return open(tone(n)) + `<div class="split-sticky"><div class="sticky-column">${eyebrow(num(n))}<h2 class="heading-h2">${esc(a.title)}</h2>${lead.length ? `<div class="tpl-copy">${blocks(lead)}</div>` : ""}<div class="step-list">${points.map((x, k) => step(x.title, x.html || blocks(parseBlocks(x.md)), k)).join("")}</div>${tail.length ? `<div class="tpl-copy">${blocks(tail)}</div>` : ""}</div>` +
+        `<div class="panel-stack">${Array.from({ length: count }, (_, k) => `<div class="tpl-panel-photo">${photo(n + k, topic(a), "tpl-fill")}</div>`).join("")}</div></div>` + close;
+    },
+
+    photo: ([a], n) => open(tone(n)) + `<div class="case-card tpl-case">${photo(n, topic(a), "case-image")}<div class="case-overlay"></div><div class="case-content"><h2 class="heading-h2 is-white">${esc(a.title)}</h2><div class="tpl-on-dark tpl-copy">${text(a)}${under(a)}</div></div></div>` + close,
+
+    duo(secs, n) {
+      const card = (it, soft) => `<div class="cap-card${soft ? " is-soft-card" : ""}"><${it.tag} class="heading-h3">${esc(it.title)}</${it.tag}><div class="tpl-copy">${it.html}</div></div>`;
+      if (secs.length === 1 && secs[0].items.length === 1) {
+        const a = secs[0];
+        return open(tone(n)) + `<div class="tpl-duo">${card({ title: a.title, html: text(a), tag: "h2" })}${card(parts(secs)[0], true)}</div>` + close;
+      }
+      const top = secs.length === 1 ? head(secs[0], parseBlocks(secs[0].blocks.join("\n")), n) : "";
+      return open(tone(n)) + `<div class="section-stack">${top}<div class="tpl-duo">${parts(secs).map((it, k) => card(it, k === 1)).join("")}</div></div>` + close;
+    },
+  };
+
   return {
+    slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
+
     header(ctx) {
       const groups = ctx.navGroups
         .map((g) => {
@@ -113,7 +180,7 @@ module.exports = function kovra(tplDir, brand) {
     },
 
     introRest(ctx, list) {
-      return `<section class="section is-white tpl-intro"><div class="container"><div class="tpl-prose">${blocks(list)}</div></div></section>`;
+      return open("is-white tpl-intro") + `<div class="feature-row"><div class="feature-copy tpl-copy-col tpl-intro-text">${blocks(list)}</div>${visual(0, list.map((b) => b.html || "").join(" "))}</div>` + close;
     },
 
     section(ctx, sec, c, n) {
@@ -200,6 +267,36 @@ module.exports = function kovra(tplDir, brand) {
     css:
       IMG.aurora.map((a, k) => `.tpl-aurora-${k}{background-image:url("../images/${a}")}`).join("\n") +
       `
+.tpl-story .story-head{width:min(33rem,42%)}
+.tpl-story .story-body .tpl-p{margin:0}
+.story-body .tpl-h3{margin:.75rem 0 -.5rem}
+.tpl-case .tpl-h3{color:#fff;margin:1rem 0 .4rem}
+.tpl-on-dark,.tpl-on-dark .tpl-p,.tpl-on-dark .check-item,.tpl-on-dark strong{color:rgba(255,255,255,.78)!important}
+.tpl-band-text{max-width:26rem}
+.tpl-band-grid{width:100%}
+.value-card .tpl-p{font-size:1rem;line-height:1.55;margin:.6rem 0 0}
+.tpl-panel-photo{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.tpl-fill{width:100%;height:100%;object-fit:cover;display:block}
+.sticky-column .step-list{padding-top:.25rem}
+.step-list .step-number{color:#0a6f65}
+.step-body .tpl-p{font-size:1rem;margin:0}
+.sticky-column .tpl-p{margin:0}
+@media (min-width:768px) and (max-width:1279px){.feature-row{column-gap:2.5rem}.feature-row>.feature-copy,.feature-row>.feature-visual{flex:1 1 0;width:auto;min-width:0;max-width:none}.sticky-column{width:42%}.split-sticky{column-gap:2.5rem}}
+.tpl-case .case-image{height:100%!important;aspect-ratio:auto!important}
+@media (max-width:991px){.tpl-rows .feature-visual{order:2}}
+@media (max-width:767px){.tpl-case{min-height:22rem}}
+.tpl-case .case-content{max-width:38rem;row-gap:1rem}
+.tpl-case .tpl-on-dark .tpl-p{color:rgba(255,255,255,.9)!important;margin:0}
+.tpl-duo{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;width:100%}
+.tpl-duo .cap-card{border:1px solid var(--_colors---line);padding:2.5rem}
+.tpl-duo .is-soft-card{background:var(--_colors---paper-100);border-color:transparent}
+.is-paper .tpl-duo .is-soft-card{background:var(--_colors---night-950)}
+.is-paper .tpl-duo .is-soft-card,.is-paper .tpl-duo .is-soft-card .heading-h3,.is-paper .tpl-duo .is-soft-card .tpl-p,.is-paper .tpl-duo .is-soft-card .check-item{color:#fff}
+.tpl-duo .heading-h3{margin:0}
+.tpl-duo .tpl-p{font-size:1.0625rem}
+.tpl-intro-text .tpl-p{font-size:1.25rem;line-height:1.55;color:var(--_colors---ink-900)}
+@media (max-width:991px){.tpl-story,.split-sticky{flex-direction:column}.tpl-story .story-head,.sticky-column{width:100%;position:static}.tpl-duo{grid-template-columns:1fr}.panel-stack{width:100%}}
+@media (max-width:767px){.tpl-duo .cap-card{padding:1.5rem}.head-split{flex-direction:column;align-items:flex-start}}
 .tpl-navbar{max-width:calc(var(--_size---container) + 4rem);margin:0 auto;gap:1rem;z-index:100}
 .tpl-navbar .nav-logo{flex:0 0 auto;margin-right:1rem}
 .tpl-menu{column-gap:1.1rem}
@@ -297,7 +394,7 @@ module.exports = function kovra(tplDir, brand) {
 .tpl-legal .license-stack{row-gap:2.5rem}
 .tpl-legal .license-row:first-child{border-top:0;padding-top:0}
 @media (max-width:767px){.tpl-legal .license-head{width:100%}}
-.tpl-wordmark{white-space:nowrap;overflow:hidden}
+.tpl-wordmark{white-space:nowrap;overflow:hidden;font-size:min(10.4vw,15rem)}
 @media (max-width:1279px){
   .nav-menu-button{display:flex}
   .tpl-menu{display:none;position:absolute;top:100%;left:1rem;right:1rem;flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--_colors---line);border-radius:18px;padding:1rem;box-shadow:0 22px 44px rgba(14,20,22,.12);max-height:calc(100vh - 6rem);overflow:auto}

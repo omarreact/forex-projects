@@ -97,6 +97,14 @@ function around(blocks, type) {
   return { lead: blocks.slice(0, at), list: blocks[at], tail: blocks.slice(at + 1) };
 }
 
+/** The points of a section: its ### items, or its one list, with the text before and after. */
+function pointsOf(sec) {
+  const all = parseBlocks(sec.blocks.join("\n"));
+  const at = all.findIndex((b) => b.t === "ul" || b.t === "ol");
+  if (sec.items.length || at < 0) return { lead: all, points: sec.items.map((i) => ({ title: i.title, md: i.body })), tail: [] };
+  return { lead: all.slice(0, at), points: all[at].items.map((html) => ({ title: "", html })), tail: all.slice(at + 1) };
+}
+
 /** Card grid class: three across for 3, 5, 6 or 9 cards, otherwise four; a short last row stretches. */
 function cols(n) {
   return n === 2 ? "bf-g bf-g2" : [3, 5, 6, 9].includes(n) ? "bf-g bf-g3" : "bf-g bf-g4";
@@ -285,6 +293,13 @@ function restructure(input, ctx) {
     return [{ ...s, items: s.items.slice(0, cut), kind: "faq" }].concat(s.items.slice(cut).map((i) => ({ title: i.title, blocks: i.body.split("\n"), items: [] })));
   });
 
+  // "1. ... 2. ... 3. ..." followed by an unnumbered heading: that heading starts its own section.
+  secs = secs.flatMap((s) => {
+    const cut = s.items.findIndex((i) => !NUMBERED.test(i.title));
+    if (s.kind === "faq" || cut < 3) return [s];
+    return [{ ...s, items: s.items.slice(0, cut) }].concat(s.items.slice(cut).map((i) => ({ title: i.title, blocks: i.body.split("\n"), items: [] })));
+  });
+
   // Package tiers sit side by side, like the template's plans.
   if (/packages/.test(ctx.page.href)) {
     const at = secs.findIndex((s, i) => i + 2 < secs.length && [0, 1, 2].every((k) => TIER.test(secs[i + k].title) && !hasTable(secs[i + k])));
@@ -343,4 +358,4 @@ function svgsAfter(html, marker, limit) {
   return out;
 }
 
-module.exports = { around, cols, esc, inline, deco, parseBlocks, renderBlocks, plainTable, classify, restructure, tidy, splitIntro, readTemplate, svgsAfter, wordCount };
+module.exports = { around, cols, pointsOf, esc, inline, deco, parseBlocks, renderBlocks, plainTable, classify, restructure, tidy, splitIntro, readTemplate, svgsAfter, wordCount };

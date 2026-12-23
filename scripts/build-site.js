@@ -9,6 +9,7 @@ const { execFileSync } = require("child_process");
 const matter = require("gray-matter");
 
 const ROOT = path.resolve(__dirname, "..");
+const { plan } = require("./layouts/plan");
 const shared = require("./layouts/shared");
 const brandLayer = require("./brand");
 const LAYOUTS = {
@@ -556,7 +557,7 @@ function templatePage(L, opts) {
     homeH1: homeParsed.h1,
     homeSummary: seoDescription(home.body),
     isLegal: page.component === "legal",
-    groupShort: cfg.family === "kovra" && page.component === "sections" && page.href !== "/sitemap/",
+    groupShort: false,
     heroLinks,
     // Long groups are split over several footer columns; only the first column carries the title.
     footerGroups: groups.flatMap((g) => {
@@ -590,9 +591,14 @@ function templatePage(L, opts) {
     if (page.component === "legal") main += L.legal(ctx, intro.rest, sections);
     else {
       if (intro.rest.length) main += L.introRest(ctx, intro.rest);
-      sections.forEach((sec, n) => {
-        main += L.section(ctx, sec, shared.classify(sec, ctx), n);
-      });
+      if (page.href === "/sitemap/") sections.forEach((sec, n) => { main += L.section(ctx, sec, shared.classify(sec, ctx), n); });
+      else {
+        const planned = plan(cfg.family, sections, ctx);
+        if (process.env.SHOW_PLAN) console.log(page.href, planned.map((x) => `${x.slot}${x.secs.length > 1 ? "×" + x.secs.length : ""}`).join(" "));
+        planned.forEach((x, n) => {
+          main += x.slot === "auto" ? L.section(ctx, x.secs[0], shared.classify(x.secs[0], ctx), n) : L.slot(ctx, x.slot, x.secs, n);
+        });
+      }
     }
     if (posts.length && page.href === cfg.blogIndex) after = L.blogList(ctx, posts);
   }

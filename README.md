@@ -62,6 +62,7 @@ forex-projects/
   ```
 - Live sites (Vercel, built from `main`): <https://glbroker.vercel.app>, <https://glforex.vercel.app>, <https://fxbtech.vercel.app>, <https://fbtechnology.vercel.app>
 - How a page is put together: `scripts/build-site.js` reads the Markdown in `content/pages/`, `scripts/layouts/<template>.js` places each section in a component of that Webflow template, and `scripts/brand/` adds the brand (colours, logo, photos, hero video).
+- Page layout comes first: `scripts/layouts/plan.js` holds the section order of each template page (home, about, pricing, integration, platform) and places the copy into those sections in its own order. `SHOW_PLAN=1 node scripts/build-site.js <site>` prints the sections chosen for every page.
 - `mapping/page-map.csv` has a `component` column: empty = normal page sections, `legal` = legal text page, `article` = blog article. Change it there to move a page to another layout.
 - `vercel.json` (root) sets the security headers for all four projects. A new outside service (analytics, chat, form) must be added to its `Content-Security-Policy`, or the browser will block it.
 

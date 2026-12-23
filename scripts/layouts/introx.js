@@ -2,7 +2,7 @@
  * forexbrokertech.net on the Introx template: dark glass header, centred badge + title heads,
  * glass solution cards with the template's screenshots, step cards, FAQ accordion, CTA and footer.
  */
-const { around, cols, esc, deco, parseBlocks, renderBlocks, plainTable, readTemplate, svgsAfter, wordCount } = require("./shared");
+const { around, cols, pointsOf, esc, deco, parseBlocks, renderBlocks, plainTable, readTemplate, svgsAfter, wordCount } = require("./shared");
 
 const IMG = {
   dashboard: "69fa00f7e3fb5a9776e88ede_Dashboard_Image.webp",
@@ -86,8 +86,81 @@ module.exports = function introx(tplDir, brand) {
       .join("")}</div>`;
   }
 
+  const text = (sec) => blocks(parseBlocks(sec.blocks.join("\n")));
+  const lead = (sec) => parseBlocks(sec.blocks.join("\n"));
+  const topic = (sec) => `${sec.title || ""} ${sec.blocks.join(" ")} ${sec.items.map((i) => i.title).join(" ")}`.slice(0, 220);
+  // Slots hold either several short sections or the ### items of one section.
+  const parts = (secs) => (secs.length > 1 ? secs.map((s) => ({ title: s.title, html: text(s), tag: "h2", topic: topic(s) })) : secs[0].items.map((i) => ({ title: i.title, html: itemBody(i), tag: "h3", topic: `${i.title} ${i.body}`.slice(0, 220) })));
+  const whole = (sec) => ({ title: sec.title, html: text(sec), tag: "h2", topic: topic(sec) });
+  const plain = (secs) => secs.length === 1 && !secs[0].items.length;
+  const photo = (n, t, cls) => (brand ? brand.visual(n, t, cls) : "");
+  const num = (n) => String(n + 1).padStart(2, "0");
+  const under = (sec) => sec.items.map((i) => `<h3 class="tpl-h3">${esc(i.title)}</h3>${itemBody(i)}`).join("");
+  const open = (cls) => `<section class="${cls}"><div class="w-layout-blockcontainer container w-container">`;
+  const close = `</div></section>`;
+  const icon = (k) => `<div class="tpl-card-icon">${stepSvgs[k % stepSvgs.length] || ""}</div>`;
+
+  // One function per template section. `n` is the section's place on the page.
+  const reveal = (html) => (/<(?:ul|ol|table)/.test(html) ? "tpl-row-text" : "solutions-left-wrapper");
+  const SLOTS = {
+    // About page, "where we're headed": large statement, divider, text.
+    split: ([a], n) => open("our-vision tpl-vision") + `<div class="our-vision-wrapper"><div class="vision-left">${badge(num(n))}<h2 class="tpl-h2">${esc(a.title)}</h2></div><div class="vision-right tpl-copy">${text(a)}${under(a)}</div></div>` + close,
+
+    // Home page, "everything in your control": glass rows with a photo.
+    rows(secs, n) {
+      const single = secs.length === 1 && secs[0].items.length < 2;
+      const list = single ? [whole(secs[0]), ...parts(secs)] : parts(secs);
+      const top = secs.length === 1 && !single ? head(secs[0], lead(secs[0]), n) : "";
+      return open("solutions-section tpl-cards") + top + `<div class="solutions-content-wrapper tpl-rows">${list
+        .map((it, k) => {
+          const copy = `<div class="${reveal(it.html)}"><${it.tag} class="solutions-main-title">${esc(it.title)}</${it.tag}><div class="solutions-description-wrapper tpl-copy">${it.html}</div></div>`;
+          const pic = `<div class="solution-right-wrapper">${photo(n + k, it.topic, "solution-right-image")}</div>`;
+          return `<div class="solutions-card-wrapper ${k % 2 ? "bottom-shade" : "upper-shade"} tpl-split-card">${(n + k) % 2 ? pic + copy : copy + pic}</div>`;
+        })
+        .join("")}</div>` + close;
+    },
+
+    grid(secs, n) {
+      const list = parts(secs);
+      return open("solutions-section tpl-cards") + (secs.length === 1 ? head(secs[0], lead(secs[0]), n) : "") + `<div class="tpl-card-grid ${cols(list.length)}">${list
+        .map((it, k) => `<div class="feature-solution-card tpl-card">${icon(k)}<div class="${reveal(it.html)}"><div class="heading-wrapper"><${it.tag} class="solutions-main-title tpl-card-title">${esc(it.title)}</${it.tag}></div><div class="solutions-description-wrapper tpl-copy">${it.html}</div></div></div>`)
+        .join("")}</div>` + close;
+    },
+
+    // About page, "core value": left heading over columns with dividers. One short section becomes the logo statement.
+    band(secs, n) {
+      if (plain(secs)) return open("counter-section tpl-statement") + `<div class="counter-top-wrapper"><div class="tpl-orbit" aria-hidden="true">${starSvg}</div><h2 class="tpl-h2">${esc(secs[0].title)}</h2><div class="tpl-statement-text">${text(secs[0])}</div></div>` + close;
+      const list = parts(secs);
+      const top = secs.length === 1 ? `<div class="value-section-top tpl-value-top">${badge(num(n))}<h2 class="tpl-h2">${esc(secs[0].title)}</h2><div class="tpl-copy">${text(secs[0])}</div></div>` : "";
+      return open("value-section tpl-values") + top + `<div class="value-content-wrapper is-${list.length}">${list
+        .map((it, k) => `<div class="value-content-card">${icon(k)}<${it.tag} class="value-content-title">${esc(it.title)}</${it.tag}><div class="value-description tpl-copy">${it.html}</div></div>`)
+        .join("")}</div>` + close;
+    },
+
+    // Features page: heading stays on the left while the cards pass on the right.
+    sticky([a], n) {
+      const { lead: before, points, tail } = pointsOf(a);
+      const left = `<div class="feature-solution-left">${badge(num(n))}<h2 class="tpl-h2">${esc(a.title)}</h2><div class="tpl-copy">${blocks(before)}</div></div>`;
+      const right = a.items.length
+        ? points.map((x, k) => `<div class="feature-solution-card tpl-stack-card">${points.length <= 3 ? `<div class="feature-solutions-image">${photo(n + k, x.title + " " + x.md, "feature-solution-image")}</div>` : ""}<div class="${reveal(blocks(parseBlocks(x.md)))}"><h3 class="solutions-main-title">${esc(x.title)}</h3><div class="solutions-description-wrapper tpl-copy">${blocks(parseBlocks(x.md))}</div></div></div>`).join("")
+        : `<div class="feature-solution-card tpl-stack-card"><div class="feature-solutions-image">${photo(n, topic(a), "feature-solution-image")}</div><ul class="tpl-list tpl-point-list">${points.map((x) => `<li>${img(IMG.check, "pricing-feature-icon")}<span>${x.html}</span></li>`).join("")}</ul>${tail.length ? `<div class="tpl-copy">${blocks(tail)}</div>` : ""}</div>`;
+      return open("feature-solution tpl-sticky") + `<div class="feature-solution-wrapper">${left}<div class="feature-solution-right">${right}</div></div>` + close;
+    },
+
+    photo: ([a], n) => open("solutions-section tpl-split") + `<div class="solutions-card-wrapper upper-shade tpl-split-card tpl-wide-photo">${photo(n, topic(a), "tpl-wide-img")}<div class="${reveal(text(a) + under(a))}">${badge(num(n))}<h2 class="solutions-main-title tpl-split-title">${esc(a.title)}</h2><div class="solutions-description-wrapper tpl-copy">${text(a)}${under(a)}</div></div></div>` + close,
+
+    duo(secs, n) {
+      const one = secs.length === 1 && secs[0].items.length === 1;
+      const list = one ? [whole(secs[0]), parts(secs)[0]] : parts(secs);
+      return open("problem-section tpl-duo-section") + (secs.length === 1 && !one ? head(secs[0], lead(secs[0]), n) : "") + `<div class="problem-content-wrapper tpl-duo">${list
+        .map((it, k) => `<div class="problem-card">${icon(n + k)}<div class="problem-bottom-wrapper"><${it.tag} class="problem-bottom-title">${esc(it.title)}</${it.tag}><div class="problem-description tpl-copy">${it.html}</div></div></div>`)
+        .join("")}</div>` + close;
+    },
+  };
+
   return {
     family: "introx",
+    slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
 
     header(ctx) {
       const groups = ctx.navGroups
@@ -128,12 +201,10 @@ module.exports = function introx(tplDir, brand) {
     },
 
     introRest(ctx, list) {
-      return `<section class="solutions-section tpl-intro"><div class="w-layout-blockcontainer container w-container"><div class="tpl-prose tpl-center">${blocks(list)}</div></div></section>`;
+      return open("counter-section tpl-statement tpl-intro") + `<div class="counter-top-wrapper"><div class="tpl-orbit" aria-hidden="true">${starSvg}</div><div class="tpl-statement-text">${blocks(list)}</div></div>` + close;
     },
 
     section(ctx, sec, c, n) {
-      const open = (cls) => `<section class="${cls}"><div class="w-layout-blockcontainer container w-container">`;
-      const close = `</div></section>`;
       if (c.kind === "faq") {
         const faqs = sec.items
           .map(
@@ -254,6 +325,48 @@ module.exports = function introx(tplDir, brand) {
     },
 
     css: `
+.tpl-vision{margin-top:0!important}
+.tpl-vision .our-vision-wrapper{grid-template-columns:1fr 1fr!important;column-gap:0!important}
+.tpl-vision .vision-left{row-gap:1.25rem!important;padding-left:0;align-items:flex-start}
+.tpl-vision .tpl-h2{margin:0;text-align:left}
+.tpl-vision,.tpl-values,.tpl-statement,.tpl-sticky,.tpl-duo-section{background-image:radial-gradient(42rem 13rem at 50% 0,rgba(34,150,190,.13),transparent)!important}
+.tpl-rows .solutions-main-title{font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.3;margin:0 0 .75rem}
+.tpl-vision .vision-right{padding-left:clamp(1.5rem,4vw,4rem);justify-content:center!important}
+.tpl-vision .vision-right p{font-size:1.125rem;line-height:1.7}
+.tpl-values .value-content-wrapper.is-3{grid-template-columns:repeat(3,1fr)}
+.tpl-value-top{max-width:40rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.tpl-value-top .tpl-h2{margin:0;text-align:left}
+.tpl-values .value-content-card:last-child{border-right:0}
+.tpl-values .value-content-card:first-child{padding-left:0}
+.tpl-values .value-content-card{row-gap:1rem!important}
+.tpl-values .value-content-title{margin:0;font-size:1.25rem;line-height:1.4;color:#fff}
+.tpl-values .value-content-wrapper:first-child{margin-top:0}
+.tpl-statement .counter-top-wrapper{gap:1.25rem;text-align:center}
+.tpl-orbit{width:5.5rem;height:5.5rem;border-radius:1.5rem;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff26;background:linear-gradient(#ffffff1f,#ffffff05);box-shadow:0 0 0 1.1rem #ffffff08,0 0 0 2.4rem #ffffff05;margin:2.4rem 0}
+.tpl-orbit svg{width:2rem;height:2rem}
+.tpl-statement-text{max-width:54rem}
+.tpl-statement-text p{font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.5;color:#dfe7f0}
+.tpl-sticky .feature-solution-wrapper{column-gap:clamp(2rem,6vw,6rem)!important;grid-template-columns:minmax(200px,26rem) 1fr}
+.tpl-sticky .feature-solution-left{top:7rem!important;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.tpl-sticky .feature-solution-left .tpl-h2{margin:0;text-align:left}
+.tpl-sticky .feature-solution-right{row-gap:1.25rem!important}
+.tpl-stack-card{padding:1.75rem!important;row-gap:1.5rem!important}
+.tpl-stack-card .feature-solutions-image{border-radius:14px;overflow:hidden}
+.tpl-stack-card .feature-solution-image{width:100%;max-width:none;aspect-ratio:16/8;object-fit:cover;display:block}
+.tpl-point-list{margin:0;display:grid;gap:.85rem}
+.tpl-wide-photo{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1.75rem!important}
+.solutions-card-wrapper .tpl-wide-img.tpl-wide-img{width:100%!important;max-height:24rem!important;max-width:none!important;height:auto!important;aspect-ratio:24/8!important;object-fit:cover;border-radius:16px;display:block}
+.tpl-wide-photo .solutions-left-wrapper,.tpl-wide-photo .tpl-row-text{max-width:52rem!important;width:100%!important}
+.tpl-row-text{display:flex;flex-direction:column;flex:1 1 0;min-width:0}
+.tpl-duo .problem-card{min-height:0!important;height:auto!important}
+@media (max-width:767px){.tpl-rows .solution-right-wrapper{order:2}}
+.tpl-duo{grid-template-columns:1fr 1fr!important}
+.tpl-duo:first-child{margin-top:0}
+.tpl-duo .problem-bottom-wrapper{margin-top:1.25rem}
+.tpl-duo .problem-bottom-title{margin:0;font-size:1.6rem;line-height:1.35}
+@media (max-width:991px){.tpl-vision .our-vision-wrapper,.tpl-sticky .feature-solution-wrapper{grid-template-columns:1fr!important;row-gap:1.5rem!important}.tpl-vision .vision-left{border-right:0;padding-right:0}.tpl-vision .vision-right{padding-left:0}.tpl-sticky .feature-solution-left{position:static}.tpl-values .value-content-wrapper,.tpl-values .value-content-wrapper.is-3{grid-template-columns:1fr 1fr;row-gap:2rem!important}.tpl-values .value-content-card{border-right:0;padding-left:0}}
+@media (max-width:640px){.tpl-duo,.tpl-values .value-content-wrapper,.tpl-values .value-content-wrapper.is-3{grid-template-columns:1fr!important}.tpl-wide-img{aspect-ratio:4/3!important}}
+
 body{background-color:var(--_color---black);color:var(--_color---white)}
 .tpl-navbar{position:relative;z-index:100}
 .tpl-navbar .navbar{display:block}

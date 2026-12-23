@@ -91,9 +91,9 @@ function load(site, cfg) {
     return `<div class="bf-hero-art bf-hero-photo" data-bf-used="${id}"><img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-1000x750.webp 1000w, /brand/photos/${id}-1920x1080.webp 1920w" sizes="(max-width: 991px) 92vw, 640px" width="1000" height="750" alt="${esc(photos.alt(id))}" class="bf-hero-img" fetchpriority="high">${card}</div>`;
   }
 
-  function visual(n, topic) {
+  function visual(n, topic, cls) {
     // Placeholder resolved to a topic-matched photo in postProcess.
-    return `<img src="/brand/art/v0.svg" data-bf-topic="${esc(String(topic || "").replace(/<[^>]+>/g, " ").slice(0, 240))}" data-bf-n="${n}" alt="" class="bf-visual">`;
+    return `<img src="/brand/art/v0.svg" data-bf-topic="${esc(String(topic || "").replace(/<[^>]+>/g, " ").slice(0, 240))}" data-bf-n="${n}" alt="" class="${cls || "bf-visual"}">`;
   }
 
   function placePhotos(html, href) {

@@ -7,8 +7,11 @@
  * offset per brand so the four sites do not show the same picture for the same topic,
  * and avoiding photos already used on the page.
  */
+const fs = require("fs");
 const path = require("path");
 const CAT = require(path.join(__dirname, "..", "..", "shared", "photos", "catalog.json"));
+
+const CAT_BIG = (id) => fs.existsSync(path.join(__dirname, "..", "..", "shared", "photos", `${id}-1920x1080.webp`));
 
 const P = {
   platform: ["1768055104895-e6185762f2a9", "1611974789855-9c2a0a7236a3", "1767424412548-1a1ac7f4b9bc", "1689732888407-310424e3a372", "1563986768711-b3bde3dc821e", "1590283603385-17ffb3a7f29f", "1649003515353-c58a239cf662", "1768055104929-cf2317674a80", "1629339942248-45d4b10c8c2f"],
@@ -80,7 +83,10 @@ function alt(id) {
 
 /** <img> with 4:3 sizes for section visuals. */
 function img(id, cls, eager) {
-  return `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w" sizes="(max-width: 767px) 92vw, ${eager ? "(max-width: 1100px) 92vw, 1000px" : "560px"}" width="1000" height="750" alt="${alt(id).replace(/"/g, "&quot;")}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  // Pictures that span the page need the larger file; the rest sit in half a row at most.
+  const wide = eager || /tpl-hero-shot|case-image|tpl-wide-img|tpl-core-photo/.test(cls);
+  const big = wide && CAT_BIG(id) ? `, /brand/photos/${id}-1920x1080.webp 1920w` : "";
+  return `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w${big}" sizes="(max-width: 767px) 92vw, ${wide ? "(max-width: 1300px) 92vw, 1200px" : "(max-width: 1100px) 50vw, 640px"}" width="1000" height="750" alt="${alt(id).replace(/"/g, "&quot;")}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
 module.exports = { P, pick, seed, img, alt, topicOf };
