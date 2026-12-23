@@ -179,7 +179,7 @@ module.exports = function kovra(tplDir, brand) {
       }
       const crumb = deco(`<div class="breadcrumb"><div class="eyebrow-dot"></div><div class="mono-label is-tracked"><a href="/" class="breadcrumb-link">${esc(ctx.domain)}</a> / ${esc(ctx.parentLabel)}</div></div>`);
       return `<section class="page-header tpl-page-header"><div class="container"><div class="page-header-content">${crumb}<h1 class="heading-h1 is-page">${esc(h1)}</h1>` +
-        (lead ? `<p class="text-large is-header tpl-hero-lead">${lead}</p>` : "") + pageButtons(ctx) + `</div></div></section>`;
+        (lead ? `<p class="text-large is-header tpl-hero-lead">${lead}</p>` : "") + (h1.includes(": ") ? "" : deco(`<p class="tpl-h1-note">${esc(mega.noteFor(ctx))}</p>`)) + `</div></div></section>`;
     },
 
     introRest(ctx, list) {

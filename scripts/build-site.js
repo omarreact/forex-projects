@@ -578,8 +578,10 @@ function templatePage(L, opts) {
     }),
   };
   // Home banners stay short: headline, a short lead and the buttons.
-  // Inner-page banners on greylabelbroker.com stay short too: the rest of the intro opens the page body.
-  const intro = shared.splitIntro(parsed.intro, page.href === "/" ? { maxWords: 26 } : cfg.family === "kovra" && page.component !== "legal" && page.component !== "article" ? { maxWords: 32 } : null);
+    let intro = shared.splitIntro(parsed.intro, page.href === "/" ? { maxWords: 26 } : null);
+  // greylabelbroker.com inner banners show only the route, the title and a short subheading:
+  // the whole intro opens the page body instead.
+  if (cfg.family === "kovra" && page.href !== "/" && page.component !== "article" && intro.lead) intro = { lead: "", rest: [{ t: "p", html: intro.lead }].concat(intro.rest) };
   if (page.href === "/sitemap/") linkSitemap(parsed, pages);
   const sections = shared.restructure(parsed.sections, ctx);
   const LEGAL = ["/privacy-policy/", "/terms-and-conditions/", "/risk-disclosure/", "/sitemap/"];

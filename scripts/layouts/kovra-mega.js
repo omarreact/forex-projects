@@ -216,7 +216,7 @@ module.exports = function mega(brand) {
     // Section headings (h2 in the page body, not pricing-card names or the small card titles).
     main = main.replace(/(<h2 class="(heading-h2|heading-h3)[^"]*">)([\s\S]*?)(<\/h2>)/g, (m, open, cls, inner, close) => open + inner + close + subHtml(strip(inner), ctx.page));
     // "Title: the rest" H1 on inner pages: the rest becomes a gradient line.
-    main = main.replace(/(<h1 class="heading-h1 is-page">)([^<]*?):\s+([^<]+)(<\/h1>)/, (m, open, a, b, close) => `${open}${a}: <span class="tpl-h1-grad">${b}</span>${close}`);
+    main = main.replace(/(<h1 class="heading-h1 is-page">)([^<]*?):\s+([^<]+)(<\/h1>)/, (m, open, a, b, close) => `${open}${a}<span class="tpl-colon">:</span> <span class="tpl-h1-grad">${b}</span>${close}`);
     // Row, card and question headings get a topic icon.
     main = main.replace(/<(h3|h2) class="((?:heading-h3 tpl-h3|heading-h4 tpl-h3|heading-h5|faq-question-text|step-title[^"]*))">([\s\S]*?)<\/\1>/g, (m, tag, cls, inner) => {
       const t = strip(inner);
@@ -227,5 +227,11 @@ module.exports = function mega(brand) {
   }
 
   const css = fs.readFileSync(path.join(__dirname, "..", "brand", "glb-site.css"), "utf8") + motionCss();
-  return { header, footer, css, MOTION, decorate, icon };
+    // Short banner subheading for titles without a "Title: subtitle" split: the menu group's note.
+  const noteFor = (ctx) => {
+    const g = ctx.navGroups.find((x) => x.sections.includes(ctx.page.section));
+    if (g && GROUP_NOTE[g.label]) return GROUP_NOTE[g.label];
+    return /privacy|terms|risk|sitemap/i.test(ctx.page.href) ? "The essentials, in plain language." : "MetaTrader grey label, white label and turnkey technology.";
+  };
+  return { header, footer, css, MOTION, decorate, icon, noteFor };
 };
