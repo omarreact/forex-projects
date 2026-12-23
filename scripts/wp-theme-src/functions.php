@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 define( 'GL_THEME_VERSION', '1.0.0' );
 require_once __DIR__ . '/inc/setup.php';
+if ( file_exists( __DIR__ . '/inc/posts.php' ) ) { require_once __DIR__ . '/inc/posts.php'; } // blog templates (sites with a sample post)
 
 /* ---------------------------------------------------------------- block */
 add_action( 'init', function () {
@@ -37,7 +38,9 @@ function gl_allowed_html() {
 	$svg = array( 'viewbox' => true, 'xmlns' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true,
 		'd' => true, 'cx' => true, 'cy' => true, 'r' => true, 'rx' => true, 'ry' => true, 'x' => true, 'y' => true, 'x1' => true, 'x2' => true, 'y1' => true, 'y2' => true,
 		'width' => true, 'height' => true, 'points' => true, 'transform' => true, 'opacity' => true, 'fill-rule' => true, 'clip-rule' => true, 'focusable' => true,
-		'text-anchor' => true, 'stroke-opacity' => true, 'fill-opacity' => true, 'offset' => true, 'stop-color' => true, 'stop-opacity' => true, 'x1' => true, 'gradientunits' => true, 'preserveaspectratio' => true );
+		'text-anchor' => true, 'stroke-opacity' => true, 'fill-opacity' => true, 'offset' => true, 'stop-color' => true, 'stop-opacity' => true, 'x1' => true, 'gradientunits' => true, 'preserveaspectratio' => true,
+		'textlength' => true, 'lengthadjust' => true, 'pathlength' => true, 'vector-effect' => true, 'stroke-dasharray' => true, 'stroke-dashoffset' => true, 'dominant-baseline' => true, 'font-size' => true, 'font-weight' => true, 'font-family' => true, 'letter-spacing' => true,
+		'dx' => true, 'dy' => true, 'gradienttransform' => true, 'fx' => true, 'fy' => true, 'clip-path' => true, 'mask' => true, 'filter' => true, 'xmlns' => true, 'focusable' => true );
 	foreach ( array( 'svg', 'path', 'g', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'defs', 'title', 'text', 'tspan', 'lineargradient', 'radialgradient', 'stop' ) as $t ) {
 		$a[ $t ] = array_merge( isset( $a[ $t ] ) ? $a[ $t ] : array(), $g, $svg );
 	}
@@ -46,15 +49,82 @@ function gl_allowed_html() {
 	$a['textarea'] = array_merge( $g, array( 'name' => true, 'rows' => true, 'cols' => true, 'required' => true, 'placeholder' => true ) );
 	$a['input']    = array_merge( $g, array( 'name' => true, 'type' => true, 'value' => true, 'required' => true, 'placeholder' => true, 'maxlength' => true, 'autocomplete' => true ) );
 	$a['label']    = array_merge( $g, array( 'for' => true ) );
+	$media = array( 'src' => true, 'srcset' => true, 'sizes' => true, 'media' => true, 'type' => true, 'width' => true, 'height' => true, 'poster' => true, 'preload' => true,
+		'autoplay' => true, 'muted' => true, 'loop' => true, 'playsinline' => true, 'controls' => true, 'disablepictureinpicture' => true, 'disableremoteplayback' => true );
+	foreach ( array( 'picture', 'source', 'video', 'audio' ) as $t ) { $a[ $t ] = array_merge( isset( $a[ $t ] ) ? $a[ $t ] : array(), $g, $media ); }
+	$a['canvas']  = array_merge( $g, array( 'width' => true, 'height' => true ) );
+	$a['details'] = array_merge( $g, array( 'open' => true, 'name' => true ) );
+	$a['summary'] = $g;
+	$a['time']    = array_merge( $g, array( 'datetime' => true ) );
 	foreach ( $a as $t => $attrs ) {
-		if ( is_array( $attrs ) ) { $a[ $t ] = array_merge( $attrs, array( 'class' => true, 'id' => true, 'data-*' => true, 'aria-*' => true, 'aria-hidden' => true, 'aria-label' => true, 'role' => true ) ); }
+		if ( is_array( $attrs ) ) { $a[ $t ] = array_merge( $attrs, array( 'class' => true, 'id' => true, 'data-*' => true, 'aria-hidden' => true, 'aria-label' => true, 'role' => true,
+			'aria-describedby' => true, 'aria-labelledby' => true, 'aria-controls' => true, 'aria-expanded' => true, 'aria-current' => true, 'aria-live' => true, 'aria-selected' => true,
+			'aria-pressed' => true, 'aria-haspopup' => true, 'aria-valuenow' => true, 'aria-valuemin' => true, 'aria-valuemax' => true, 'aria-orientation' => true, 'aria-required' => true, 'aria-invalid' => true,
+			'aria-atomic' => true, 'aria-modal' => true, 'aria-roledescription' => true, 'tabindex' => true, 'title' => true, 'hidden' => true, 'lang' => true, 'dir' => true ) ); }
 	}
 	return $a;
 }
 
+/**
+ * Inline styles of the HTML site: CSS custom properties (--k:2, --sv-bg:url(...)) and plain declarations
+ * that WordPress's own CSS filter accepts. Anything else is dropped.
+ */
+function gl_safe_style( $css ) {
+	$out = array();
+	foreach ( explode( ';', (string) $css ) as $decl ) {
+		$decl = trim( $decl );
+		if ( '' === $decl ) { continue; }
+		if ( gl_safe_custom_prop( $decl ) ) { $out[] = $decl; continue; }
+		$ok = safecss_filter_attr( $decl );
+		if ( '' !== $ok ) { $out[] = $ok; }
+	}
+	return implode( ';', $out );
+}
+function gl_safe_custom_prop( $decl ) {
+	if ( ! preg_match( '/^--[a-zA-Z0-9_-]+\s*:\s*(.+)$/s', $decl, $m ) ) { return false; }
+	$v = $m[1];
+	if ( preg_match( '/[<>{}\\]|expression|javascript:|@import/i', $v ) ) { return false; }
+	// url() only to this site's own files
+	if ( preg_match_all( '/url\(\s*([\'"]?)([^\'")]*)\1\s*\)/i', $v, $u ) ) {
+		foreach ( $u[2] as $url ) {
+			if ( 0 !== strpos( $url, get_template_directory_uri() ) && 0 !== strpos( $url, home_url() ) && ! preg_match( '#^/[^/]#', $url ) ) { return false; }
+		}
+	}
+	return true;
+}
+/* the same custom properties inside raw HTML (kses runs every style attribute through safecss_filter_attr) */
+add_filter( 'safecss_filter_attr_allow_css', function ( $allow, $css ) {
+	return $allow ? $allow : gl_safe_custom_prop( trim( $css ) );
+}, 10, 2 );
+
+/** True when a link points at the page being viewed (the static build marks these with aria-current). */
+function gl_is_current_href( $href ) {
+	static $here = null;
+	if ( null === $here ) {
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$here = trailingslashit( (string) wp_parse_url( $uri, PHP_URL_PATH ) );
+	}
+	$h = wp_parse_url( $href );
+	if ( ! empty( $h['host'] ) && wp_parse_url( home_url(), PHP_URL_HOST ) !== $h['host'] ) { return false; }
+	if ( empty( $h['path'] ) || ! empty( $h['fragment'] ) ) { return false; }
+	return trailingslashit( $h['path'] ) === $here;
+}
+
+/** aria-current on menu and footer links written inside a text element. */
+function gl_mark_current( $html ) {
+	if ( false === strpos( $html, '<a' ) ) { return $html; }
+	return preg_replace_callback( '/<a\b[^>]*>/i', function ( $m ) {
+		$t = $m[0];
+		if ( false !== strpos( $t, 'aria-current' ) || ! preg_match( '/class="[^"]*\b(mm-link|ft-link|ft-legal)\b/', $t ) || ! preg_match( '/href="([^"]+)"/', $t, $h ) ) { return $t; }
+		return gl_is_current_href( html_entity_decode( $h[1] ) ) ? substr( $t, 0, -1 ) . ' aria-current="page">' : $t;
+	}, $html );
+}
+
 function gl_render_el( $a, $content = '' ) {
 	static $tags = array( 'div', 'section', 'header', 'footer', 'main', 'nav', 'span', 'a', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'button',
-		'form', 'label', 'input', 'select', 'textarea', 'img', 'strong', 'em', 'b', 'i', 'small', 'figure', 'figcaption', 'blockquote', 'hr', 'br', 'article', 'aside' );
+		'form', 'label', 'input', 'select', 'textarea', 'img', 'strong', 'em', 'b', 'i', 'small', 'figure', 'figcaption', 'blockquote', 'hr', 'br', 'article', 'aside',
+		'picture', 'source', 'video', 'audio', 'canvas', 'details', 'summary', 'time', 'cite', 'code', 'pre', 'mark', 'sup', 'sub', 'u', 'dl', 'dt', 'dd',
+		'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption', 'option', 'fieldset', 'legend', 'address' );
 	$tag  = isset( $a['tag'] ) ? strtolower( $a['tag'] ) : 'div';
 	$kind = isset( $a['kind'] ) ? $a['kind'] : 'box';
 	if ( 'raw' === $kind ) {
@@ -65,18 +135,41 @@ function gl_render_el( $a, $content = '' ) {
 	if ( ! empty( $a['cls'] ) ) { $attr .= ' class="' . esc_attr( $a['cls'] ) . '"'; }
 	if ( ! empty( $a['attrs'] ) && is_array( $a['attrs'] ) ) {
 		foreach ( $a['attrs'] as $k => $v ) {
-			if ( ! preg_match( '/^[a-zA-Z_:][-a-zA-Z0-9_:.]*$/', $k ) || 0 === stripos( $k, 'on' ) || 'style' === strtolower( $k ) ) { continue; }
+			if ( ! preg_match( '/^[a-zA-Z_:][-a-zA-Z0-9_:.]*$/', $k ) || 0 === stripos( $k, 'on' ) ) { continue; }
 			$v = gl_fix( $v );
+			if ( 'style' === strtolower( $k ) ) {
+				$v = gl_safe_style( $v );
+				if ( '' !== $v ) { $attr .= ' style="' . esc_attr( $v ) . '"'; }
+				continue;
+			}
 			if ( in_array( strtolower( $k ), array( 'href', 'src', 'action' ), true ) ) { $v = esc_url( $v ); } else { $v = esc_attr( $v ); }
 			$attr .= ' ' . $k . '="' . $v . '"';
 		}
 	}
+	// the HTML site marks the current page in the mega menu and footer links only
+	if ( 'a' === $tag && ! empty( $a['attrs']['href'] ) && ! empty( $a['cls'] ) && preg_match( '/(^|\s)(mm-link|ft-link|ft-legal)(\s|$)/', $a['cls'] ) && false === strpos( $attr, 'aria-current=' ) && gl_is_current_href( gl_fix( $a['attrs']['href'] ) ) ) {
+		$attr .= ' aria-current="page"';
+	}
 	if ( 'void' === $kind ) { return '<' . $tag . $attr . '/>'; }
 	if ( 'text' === $kind ) {
-		return '<' . $tag . $attr . '>' . wp_kses( gl_fix( isset( $a['content'] ) ? $a['content'] : '' ), gl_allowed_html() ) . '</' . $tag . '>';
+		return '<' . $tag . $attr . '>' . gl_mark_current( wp_kses( gl_fix( isset( $a['content'] ) ? $a['content'] : '' ), gl_allowed_html() ) ) . '</' . $tag . '>';
+	}
+	if ( ! empty( $a['cls'] ) && preg_match( '/(^|\s)nav-drop(\s|$)/', $a['cls'] ) && false !== strpos( $content, 'aria-current="page"' ) && false === strpos( $a['cls'], 'is-current' ) ) {
+		$attr = preg_replace( '/^ class="([^"]*)"/', ' class="$1 is-current"', $attr );
 	}
 	return '<' . $tag . $attr . '>' . $content . '</' . $tag . '>';
 }
+
+/* Pages: print the page blocks without core's <div class="entry-content"> wrapper, so the markup matches the HTML
+   site (the blog CSS styles .entry-content for articles only). Posts keep the wrapper. */
+add_filter( 'render_block_core/post-content', function ( $html ) {
+	if ( is_admin() || get_post_type() === 'post' ) { return $html; }
+	$html = trim( $html );
+	if ( 0 === strpos( $html, '<div' ) && '</div>' === substr( $html, -6 ) ) {
+		$html = substr( $html, strpos( $html, '>' ) + 1, -6 );
+	}
+	return $html;
+} );
 
 /* keep the text exactly as written: no curly-quote conversion */
 add_filter( 'run_wptexturize', '__return_false' );
@@ -84,6 +177,12 @@ add_filter( 'run_wptexturize', '__return_false' );
 /* ---------------------------------------------------------------- front end */
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
+	// the editors show pages and posts with the site's own stylesheets (same files and order as the front end)
+	add_theme_support( 'editor-styles' );
+	$head = get_template_directory() . '/inc/head.html';
+	if ( file_exists( $head ) && preg_match_all( '#<link[^>]+href="@@THEME@@/([^"]+\.css)"#', file_get_contents( $head ), $m ) ) {
+		add_editor_style( $m[1] );
+	}
 } );
 
 function gl_wf_file( $name ) {
@@ -94,6 +193,7 @@ function gl_wf_file( $name ) {
 /* Stylesheets, icons and fonts of the HTML site, printed in the same order as the static pages. */
 add_action( 'wp_head', function () {
 	echo gl_wf_file( 'head.html' ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	if ( is_front_page() ) { echo gl_wf_file( 'head-front.html' ) . "\n"; } // phpcs:ignore WordPress.Security.EscapeOutput
 }, 3 );
 
 /* Scripts: the static site's own list for the current page (jQuery, Webflow chunks, GSAP, page script), then the menu script. */
@@ -103,13 +203,24 @@ add_action( 'wp_footer', function () {
 		$f  = get_template_directory() . '/inc/scripts.json';
 		$db = file_exists( $f ) ? json_decode( file_get_contents( $f ), true ) : array();
 	}
-	if ( is_front_page() ) { $k = '/'; } elseif ( is_page() ) { $k = '/' . get_page_uri() . '/'; } else { $k = '/'; }
+	if ( is_front_page() ) { $k = '/'; } elseif ( is_page() ) { $k = '/' . get_page_uri() . '/'; } elseif ( isset( $db['__post__'] ) && ( is_singular( 'post' ) || is_archive() || is_search() || is_home() ) ) { $k = '__post__'; } else { $k = '/'; }
 	$list = isset( $db[ $k ] ) ? $db[ $k ] : ( isset( $db['/'] ) ? $db['/'] : array() );
 	foreach ( $list as $src ) {
 		echo '<script src="' . esc_url( get_template_directory_uri() . $src ) . '"></script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	echo gl_wf_file( 'site-script.html' ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 }, 20 );
+
+/* The design carries its own styles for core blocks: load no per-block core CSS. */
+function gl_drop_block_css() {
+	foreach ( (array) wp_styles()->queue as $h ) {
+		if ( 0 === strpos( $h, 'wp-block-' ) && 'wp-block-template-skip-link' !== $h ) { wp_dequeue_style( $h ); }
+	}
+}
+add_action( 'wp_print_styles', 'gl_drop_block_css', 1 );
+add_action( 'wp_footer', 'gl_drop_block_css', 1 );
+add_filter( 'should_load_separate_core_block_assets', '__return_false' );
+add_filter( 'styles_inline_size_limit', '__return_zero' );
 
 add_action( 'wp_enqueue_scripts', function () {
 	foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles', 'core-block-supports' ) as $h ) {
@@ -125,6 +236,29 @@ remove_action( 'wp_head', 'rel_canonical' );
 remove_action( 'wp_head', 'wp_robots', 1 );
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
+
+/* <html data-wf-page data-wf-site> and <body> classes of the HTML site (Webflow interactions and the page CSS rely on them). */
+function gl_page_attrs() {
+	static $db = null;
+	if ( null === $db ) {
+		$f  = get_template_directory() . '/inc/page-attrs.json';
+		$db = file_exists( $f ) ? json_decode( file_get_contents( $f ), true ) : array();
+	}
+	return $db;
+}
+add_filter( 'language_attributes', function ( $out, $doctype = 'html' ) {
+	if ( is_admin() || 'html' !== $doctype ) { return $out; }
+	$db = gl_page_attrs();
+	if ( empty( $db['site'] ) ) { return $out; }
+	if ( is_front_page() ) { $k = '/'; } elseif ( is_page() ) { $k = '/' . get_page_uri() . '/'; } else { $k = '__post__'; }
+	$pg = isset( $db['pages'][ $k ] ) && $db['pages'][ $k ] ? $db['pages'][ $k ] : ( isset( $db['pages']['/'] ) ? $db['pages']['/'] : '' );
+	return $out . ( $pg ? ' data-wf-page="' . esc_attr( $pg ) . '"' : '' ) . ' data-wf-site="' . esc_attr( $db['site'] ) . '"';
+}, 10, 2 );
+add_filter( 'body_class', function ( $c ) {
+	$db = gl_page_attrs();
+	if ( ! empty( $db['body'] ) ) { $c = array_merge( $c, explode( ' ', $db['body'] ) ); }
+	return $c;
+} );
 
 /* ---------------------------------------------------------------- SEO (per page head data from inc/seo.json) */
 function gl_seo() {

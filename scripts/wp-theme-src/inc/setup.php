@@ -46,9 +46,15 @@ function gl_setup( $replace = false, $first = true ) {
 	}
 	if ( $first || $replace ) {
 		gl_site_options( isset( $ids['/'] ) ? $ids['/'] : 0 );
+		if ( function_exists( 'gl_sample_post' ) ) { gl_sample_post(); } // the sample article, only if it is not there yet
 	}
 	update_option( 'gl_setup_done', time() );
 	return array( 'created' => $created, 'updated' => $updated, 'kept' => $kept );
+}
+
+/** Post name permalinks; with the blog templates, posts live under /blog/ like the HTML sample post. */
+function gl_permalink() {
+	return function_exists( 'gl_sample_post' ) ? '/blog/%postname%/' : '/%postname%/';
 }
 
 /** Front page, permalinks and (only while still default) the site title. */
@@ -68,7 +74,7 @@ function gl_site_options( $home_id = 0 ) {
 	if ( '' === (string) get_option( 'blogdescription' ) || 'Just another WordPress site' === get_option( 'blogdescription' ) ) {
 		update_option( 'blogdescription', '__TAGLINE__' );
 	}
-	update_option( 'permalink_structure', '/%postname%/' );
+	update_option( 'permalink_structure', gl_permalink() );
 	flush_rewrite_rules();
 }
 
@@ -132,7 +138,7 @@ function gl_setup_page() {
 		);
 	}
 	$front_ok = 'page' === get_option( 'show_on_front' ) && gl_find_page( '/' ) && (int) get_option( 'page_on_front' ) === gl_find_page( '/' )->ID;
-	$perma_ok = '/%postname%/' === get_option( 'permalink_structure' );
+	$perma_ok = gl_permalink() === get_option( 'permalink_structure' );
 	$php_ok   = version_compare( PHP_VERSION, '7.4', '>=' );
 	$wp_ok    = version_compare( get_bloginfo( 'version' ), '6.4', '>=' );
 	$mark     = function ( $ok ) { return $ok ? '<span style="color:#00a32a">&#10003;</span>' : '<span style="color:#d63638">&#10007;</span>'; };

@@ -2,7 +2,7 @@
 """Compare every page of a running WordPress (theme active, setup run) against the built HTML site.
     python3 scripts/wp_compare.py <site-slug> [http://127.0.0.1:8080]
 """
-import json, os, re, sys, urllib.request
+import collections, json, os, re, sys, urllib.request
 from bs4 import BeautifulSoup
 key = sys.argv[1]; BASE = sys.argv[2] if len(sys.argv) > 2 else 'http://127.0.0.1:8080'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +11,7 @@ urls = re.findall(r'<loc>https?://[^/]+(/[^<]*)</loc>', open(os.path.join(BUILD,
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
 def wrapper(soup): return soup.find('div', class_='page-wrapper')
 def sig(root):
-    return sorted((t.name, ' '.join(t.get('class', [])), tuple(sorted(k for k in t.attrs if k not in ('class', 'href', 'src', 'srcset', 'data-bg')))) for t in root.find_all(True) if not any(c.startswith('wp-block-') or c == 'entry-content' for c in t.get('class', [])))
+    return sorted((t.name, ' '.join(t.get('class', [])), tuple(sorted(k for k in t.attrs if not (t.name == 'main' and k == 'id') and k not in ('class', 'href', 'src', 'srcset', 'data-bg', 'decoding', 'loading', 'fetchpriority')))) for t in root.find_all(True) if not any(c.startswith('wp-block-') or c == 'entry-content' for c in t.get('class', [])))
 def links(root, wp):
     out = []
     for a in root.select('a[href]'):
@@ -37,7 +37,9 @@ for path in urls:
     else:
         if norm(a.get_text(' ')) != norm(b.get_text(' ')): iss.append('text differs')
         sa, sb = sig(a), sig(b)
-        if sa != sb: iss.append('elements %d vs %d' % (len(sa), len(sb)))
+        if sa != sb:
+            ca, cb = collections.Counter(sa), collections.Counter(sb)
+            iss.append('elements %d vs %d, only static %s, only wp %s' % (len(sa), len(sb), list((ca - cb).items())[:2], list((cb - ca).items())[:2]))
         if links(a, False) != links(b, True): iss.append('link targets differ')
         if imgs(a, False) != imgs(b, True): iss.append('image paths differ')
     if (st.title.string or '') != (wp.title.string or ''): iss.append('title')
