@@ -523,3 +523,37 @@ html:not(.gh-hb-live) .gh-hb-nav{visibility:hidden}
 .tpl-cta .cta-panel{background:radial-gradient(45% 70% at 10% 100%,rgba(23,145,76,.55),transparent 65%),radial-gradient(40% 60% at 90% 100%,rgba(140,226,50,.35),transparent 65%),radial-gradient(60% 50% at 50% 0%,rgba(8,88,63,.45),transparent 70%),#061A13!important}
 .gh-after.bf-globe-host .bf-hero-video video{filter:hue-rotate(-55deg) saturate(1.15)}
 .gh-after.bf-globe-host .bf-hv-canvas{filter:hue-rotate(-55deg)}
+
+/* ===== logo gradient on the home page elements ===== */
+.gh-btn{background-image:var(--g-lime)!important;background-size:180% 100%!important;color:#062615!important;transition:background-position .45s ease,transform .2s}
+.gh-btn:hover{background-position:100% 50%}
+.gh-btn.is-ghost{background:rgba(255,255,255,.08)!important;box-shadow:inset 0 0 0 1px rgba(140,226,50,.55)!important;color:#fff!important}
+.gh-btn.is-ghost:hover{background:rgba(140,226,50,.16)!important}
+.gh-btn-go{background:#062615!important;color:#8CE232!important}.gh-btn.is-ghost .gh-btn-go{background:var(--g-lime)!important;color:#062615!important}
+.gh-sub i,.gh-h3-ic,.gh-pts i,.gh-story-chip i,.gh-fit-tag i{background:var(--g-logo)!important;color:#fff!important;box-shadow:0 .35rem .9rem -.35rem rgba(17,122,69,.6)}
+.gh-li{background:var(--g-logo)!important;color:#fff!important}
+.gh-txt-link{border-bottom:0;background:var(--g-line) 0 100%/100% 2px no-repeat;color:#127C4D}
+.gh-hb-nav i:after,.gh-tabs em{background:var(--g-lime)}
+.gh-tabs em{box-shadow:none!important;background:none;border-bottom:2px solid transparent;border-image:var(--g-lime) 1}
+.gh-pill,.gh-ph-btns span:first-child,.gh-chart-top .gh-buy,.gh-ph-q i.up,.gh-term.is-dark .gh-chart-top .gh-buy{background:var(--g-lime)!important;color:#062615!important}
+.gh-pill{background:var(--g-btn)!important;color:#fff!important}
+.gh-mini .gh-pill,.gh-dev-ph .gh-pill{background:var(--g-btn)!important;color:#fff!important}
+.gh-steps li:before{animation-name:gh-tick-g}
+@keyframes gh-tick-g{0%{background:transparent;border-color:#B9C4CE;transform:none}5%{background:#3EBA49;border-color:#3EBA49;transform:scale(1.35)}10%,60%{background:#17914C;border-color:#17914C;transform:none}66%,to{background:transparent;border-color:#B9C4CE}}
+.gh-lane span{background:var(--g-lime)!important;color:#062615}
+.gh-lane:nth-child(n+5) span{background:linear-gradient(120deg,#C8EE8C,#E7F7B5)!important}
+.gh-lane.is-long span{background:repeating-linear-gradient(115deg,#fff 0 14px,#E3F4D3 14px 28px)!important}
+.gh-chain>div{border-top:.5rem solid transparent!important;border-image:var(--g-line) 1!important}
+.gh-stair.s1{background:linear-gradient(160deg,#B9EE7E,#8CE232)}.gh-stair.s2{background:linear-gradient(160deg,#8EDC7A,#62D13D)}.gh-stair.s3{background:linear-gradient(160deg,#5EC86A,#3EBA49);color:#fff}.gh-stair.s4{background:linear-gradient(160deg,#1F9A55,#127C4D);color:#fff}
+.gh-core{background:linear-gradient(90deg,#08583F,#0A2018)}
+.gh-ball{background:var(--g-logo)!important}
+.gh-slab:nth-child(1){background:linear-gradient(170deg,#B6EC7C,#8CE232)}.gh-slab:nth-child(2){background:linear-gradient(170deg,#0E2A20,#0A2018)}.gh-slab:nth-child(3){background:linear-gradient(170deg,#FFE0CC,#FFD3BB)}.gh-slab:nth-child(4){background:linear-gradient(170deg,#1F9A55,#08583F)}.gh-slab:nth-child(5){background:linear-gradient(170deg,#ECF9C6,#DFF5A3)}
+.c2{background:linear-gradient(160deg,#EEFAD0,#DFF5A3)!important}.c3{background:linear-gradient(160deg,#CDEFC4,#A8E38C)!important}.c4{background:linear-gradient(160deg,#0E2A20,#08583F)!important}.c5{background:linear-gradient(160deg,#FFE3D2,#FFD3BB)!important}
+.gh-days:before{background:linear-gradient(105deg,rgba(8,88,63,.95) 0%,rgba(23,145,76,.86) 50%,rgba(62,186,73,.72) 100%)!important}
+.gh-ph-chg .up,.gh-pct.up{background:var(--g-lime);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.gh-live i,.gh-pay-go i{background:var(--g-lime)!important}
+.gh-pay-go{background:linear-gradient(90deg,#DDF3D2,#ECF8D6)!important}
+.gh-ways span{animation-name:gh-pick-g}
+@keyframes gh-pick-g{0%,18%{background:#127C4D;color:#fff;border-color:#127C4D}22%,to{background:#fff;color:#0A2018}}
+.gh-story-main{box-shadow:0 0 0 1px rgba(62,186,73,.25)}
+.gh-sign{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--g-line) border-box!important}
