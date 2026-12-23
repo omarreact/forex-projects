@@ -361,3 +361,11 @@ html body :is(.mono-label,.breadcrumb,.mm-h,.mm-feat-t small,.ft-col summary,.ft
 html body .ft-col summary{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
 html body :is(.step-number,.value-num){font-family:var(--font-2)!important;font-weight:700}
 html body .sv-grid-1 .tpl-grid>.detail-card:before{font-family:var(--font-2)!important;font-size:1.9rem}
+
+/* paragraphs turned into icon lists */
+.tpl-ilist{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.85rem}
+.tpl-ilist li{display:flex;align-items:flex-start;gap:.85rem;margin:0;font-size:1.0625rem;line-height:1.6;color:#46535F}
+.tpl-li-ic{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;margin-top:.05rem;border-radius:.65rem;background:var(--g-logo);color:#fff;box-shadow:0 .35rem .9rem -.35rem rgba(17,122,69,.6)}
+.tpl-li-ic svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:is(.is-dark,.tpl-on-dark,.sv-grid-2,.sv-sticky-1,.sv-band-1,.sv-band-2,.sv-auto-cards-1,.case-content,.cap-card.is-soft-card) .tpl-ilist li{color:#CCE0D5}
+.tpl-prose .tpl-ilist,.tpl-band-text .tpl-ilist{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));column-gap:1.75rem}

@@ -212,6 +212,49 @@ module.exports = function mega(brand) {
     return `<!--d--><p class="tpl-sub"><i class="tpl-sub-ic">${icon(s.topic)}</i><span>${esc(s.text)}</span></p><!--/d-->`;
   };
   const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  // ---------- plain paragraphs become icon lists (same words, new shape) ----------
+  const FALLBACK_IC = ["launch", "servers", "crm", "liquidity", "payments", "risk", "brand", "support", "platform", "code", "partner", "legal"];
+  const balanced = (h) => ["a", "strong", "em", "b", "i", "span"].every((t) => (h.match(new RegExp(`<${t}\\b`, "g")) || []).length === (h.match(new RegExp(`</${t}>`, "g")) || []).length);
+  const words = (h) => h.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  function listify(html, pClass) {
+    const clauses = html.split(/;\s+/);
+    let lead = "", items = [];
+    if (clauses.length >= 3 && clauses.every((c) => words(c) >= 2 && words(c) <= 40)) {
+      items = clauses.map((c, i) => (i < clauses.length - 1 ? c + ";" : c));
+    } else {
+      const sents = html.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);
+      if (sents.length < 3 || sents.length > 7 || sents.some((x) => words(x) > 38)) return null;
+      lead = sents[0];
+      items = sents.slice(1);
+    }
+    if (!items.every(balanced) || !balanced(lead)) return null;
+    const used = new Set();
+    const li = items.map((t) => {
+      const plain = strip(t);
+      let topic = TOPIC_HINT.find(([re]) => re.test(plain)) ? TOPIC_HINT.find(([re]) => re.test(plain))[1] : photos.topicOf(plain);
+      if (used.has(topic)) topic = FALLBACK_IC.find((x) => !used.has(x)) || topic;
+      used.add(topic);
+      return `<li><i class="tpl-li-ic" aria-hidden="true">${icon(topic)}</i><span>${t}</span></li>`;
+    }).join("");
+    return (lead ? `<p class="${pClass}">${lead}</p>` : "") + `<ul class="tpl-ilist">${li}</ul>`;
+  }
+  // Containers that hold running copy (cards, answers and documents are left alone).
+  const COPY_BOX = /^(?:tpl-copy|story-body(?: tpl-on-dark)?|tpl-on-dark tpl-band-text|tpl-prose|tpl-lead|feature-copy tpl-copy-col tpl-intro-text)$/;
+  function listifySection(sec) {
+    if (/check-list|step-list|<table|tpl-ilist|faq-list|tpl-legal|<ul|<ol/.test(sec)) return sec;
+    let done = 0;
+    return sec.replace(/<p class="(text-large tpl-p)">([\s\S]*?)<\/p>/g, (m, cls, inner, off) => {
+      if (done >= 2) return m;
+      const before = sec.slice(0, off);
+      const box = (before.match(/<div class="([^"]+)">(?![\s\S]*<div class=")/) || [])[1] || "";
+      if (!COPY_BOX.test(box) || /detail-card|value-card|faq-answer|plan-card|cap-card/.test(before.slice(before.lastIndexOf("<div class=\"", before.length - box.length - 20) - 200))) return m;
+      const out = listify(inner, cls);
+      if (!out) return m;
+      done++;
+      return out;
+    });
+  }
+
   // ---------- variety: each page gets its own mix of section designs ----------
   const VARIANTS = { grid: 4, rows: 3, band: 3, split: 3, sticky: 2, duo: 2, photo: 2, intro: 3, "auto-cards": 3, "auto-faq": 2, "auto-steps": 2, "auto-list": 2, "auto-text": 3, "auto-prose": 3, "auto-pricing": 2, "auto-notes": 3 };
   const DIAGRAM = { platform: "terminal", mobile: "terminal", crm: "crm", liquidity: "flow", payments: "payments", risk: "risk", servers: "servers", launch: "launch", legal: "stack", partner: "architecture", support: "sessions", brand: "stack", code: "architecture" };
@@ -267,6 +310,7 @@ module.exports = function mega(brand) {
       sec = sec.replace(new RegExp(`(<div class="head-left">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + diagram(title, " is-dark"));
       sec = sec.replace(new RegExp(`(<div class="sticky-column is-faq">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + (occ % 2 ? diagram(title) : photoFill(title)));
       if (slot === "auto-steps") sec = sec.replace(/(<\/div>)(<div class="tpl-steps-col">)/, (mm, a, b2) => diagram(title) + a + b2);
+      sec = listifySection(sec);
       if (/^auto-(text|prose)$/.test(slot) && /tpl-prose/.test(sec)) sec = sec.replace(new RegExp(`(<div class="section-head tpl-head">[\\s\\S]*?<\\/h2>${subRe})`), (mm) => mm + (k === 1 ? photoFill(title) : diagram(title)));
       return sec;
     }).join("");
@@ -281,5 +325,5 @@ module.exports = function mega(brand) {
     if (g && GROUP_NOTE[g.label]) return GROUP_NOTE[g.label];
     return /privacy|terms|risk|sitemap/i.test(ctx.page.href) ? "The essentials, in plain language." : "MetaTrader grey label, white label and turnkey technology.";
   };
-  return { header, footer, css, MOTION, decorate, icon, noteFor };
+  return { header, footer, css, MOTION, decorate, icon, noteFor, listify };
 };

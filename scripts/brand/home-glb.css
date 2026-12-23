@@ -569,3 +569,8 @@ html:not(.gh-hb-live) .gh-hb-nav{visibility:hidden}
 .gh-sub{font-weight:600!important;font-size:clamp(1.1rem,1.45vw,1.3rem)!important;letter-spacing:.005em}
 .gh-lead{font-size:clamp(1.2rem,1.75vw,1.5rem)!important;font-weight:500}
 .gh-plan-h{font-weight:700!important}
+.gh .tpl-ilist li{color:var(--soft)}
+.gh-days .tpl-ilist li,.gh-after .tpl-ilist li{color:#E2EFE6}
+.gh-days .tpl-li-ic{background:rgba(255,255,255,.16);box-shadow:none}
+.gh .gh-lead-p{color:var(--navy)!important;font-weight:500}
+.gh-days .gh-lead-p,.gh-after .gh-lead-p{color:#fff!important}

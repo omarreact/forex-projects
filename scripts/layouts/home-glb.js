@@ -9,7 +9,10 @@
 const { esc, deco, parseBlocks, renderBlocks } = require("./shared");
 const photos = require("../brand/photos");
 const { SYMBOL } = require("../brand/brands");
-const megaIcon = require("./kovra-mega")({ key: "glb" }).icon;
+const megaKit = require("./kovra-mega")({ key: "glb" });
+const megaIcon = megaKit.icon;
+// A plain paragraph becomes a lead sentence and an icon list (same words).
+const asList = (html) => html.replace(/<p>([\s\S]*?)<\/p>/, (m, inner) => megaKit.listify(inner, "gh-lead-p") || m);
 
 const p = (html) => `<p>${html}</p>`;
 const md = (t) => renderBlocks(parseBlocks(t), { p, ul: (i) => `<ul>${i.map((x) => `<li>${x}</li>`).join("")}</ul>`, ol: (i) => `<ol>${i.map((x) => `<li>${x}</li>`).join("")}</ol>`, table: () => "" });
@@ -148,13 +151,13 @@ module.exports = function homeGlb(ctx, h1, intro, sections) {
 <section class="section-hero tpl-home-hero gh-hero">${heroBg}<div class="gh-hero-in"><div class="gh-hero-copy"><h1><span class="gh-l">${esc(l1)}</span> <span class="gh-l">${esc(l2)}</span></h1>${intro.lead ? `<p class="gh-lead">${intro.lead}</p>` : ""}</div>${btns}${deco(`<div class="gh-hb-nav" role="group" aria-label="Banner video">${CLIPS.map((c, i) => `<button type="button" aria-label="Show video ${i + 1}: ${c.label}"${i ? "" : ' aria-current="true"'}><i></i></button>`).join("")}</div>`)}</div></section>
 <section class="gh-stage">${art(`<div class="gh-devices">${mac}${phone}</div>`)}${deco(`<p class="gh-note">Illustration with sample prices</p>`)}</section>
 ${story}
-<section class="gh-mean"><div class="gh-w gh-2"><div class="gh-t">${h2(mean)}${body(mean)}</div>${VIS.meaning}</div></section>
+<section class="gh-mean"><div class="gh-w gh-2"><div class="gh-t">${h2(mean)}${asList(body(mean))}</div>${VIS.meaning}</div></section>
 <section class="gh-inc"><div class="gh-w">${h2(inc)}<div class="gh-bento">${inc.items.map((it, i) => `<div class="gh-cell c${i + 1}"><div class="gh-cell-t"><h3><i class="gh-h3-ic" aria-hidden="true">${megaIcon(["platform", "crm", "support", "liquidity", "payments"][i])}</i>${esc(it.title)}</h3>${md(it.body)}</div>${VIS.included[i]}</div>`).join("")}</div></div></section>
-<section class="gh-days"><div class="gh-w"><div class="gh-days-t">${h2(days)}<div>${body(days)}</div></div>${VIS.days}</div></section>
+<section class="gh-days"><div class="gh-w"><div class="gh-days-t">${h2(days)}<div>${asList(body(days))}</div></div>${VIS.days}</div></section>
 <section class="gh-fit"><div class="gh-w"><div class="gh-fit-g"><div class="gh-fit-t">${h2(fit)}${body(fit)}</div>${deco(`<div class="gh-fit-ph" aria-hidden="true">${photo(PH.fit, "", "(max-width: 991px) 92vw, 560px")}<span class="gh-fit-tag"><i>${ico(ICO.brand)}</i>Same core systems at every level</span></div>`)}</div>${VIS.levels}</div></section>
-<section class="gh-why"><div class="gh-w gh-2 is-rev">${VIS.why}<div class="gh-t">${h2(why)}${body(why)}</div></div></section>
+<section class="gh-why"><div class="gh-w gh-2 is-rev">${VIS.why}<div class="gh-t">${h2(why)}${asList(body(why))}</div></div></section>
 <section class="gh-who"><div class="gh-w"><div class="gh-days-t">${h2(who)}<div>${body(who)}</div></div>${VIS.who}</div></section>
-<section class="gh-after bf-globe-host"><div class="gh-w gh-2"><div class="gh-t">${h2(after)}${body(after)}</div>${VIS.after}</div></section>
+<section class="gh-after bf-globe-host"><div class="gh-w gh-2"><div class="gh-t">${h2(after)}${asList(body(after))}</div>${VIS.after}</div></section>
 <section class="gh-jar"><div class="gh-w">${h2(jargon)}<div class="gh-chain">${jargon.items.map((it, i) => `<div><h3><i class="gh-h3-ic" aria-hidden="true">${megaIcon(["liquidity", "crm", "partner"][i] || "legal")}</i>${esc(it.title)}</h3>${md(it.body)}</div>`).join("")}</div></div></section>
 <section class="gh-last"><div class="gh-w gh-last-g"><div class="gh-bud"><div class="gh-t">${h2(budget)}${body(budget)}</div>${VIS.budget}</div><div class="gh-go"><div class="gh-t">${h2(start)}${body(start)}</div>${deco(`<div class="gh-go-ph" aria-hidden="true">${photo(PH.go, "", "(max-width: 991px) 92vw, 640px")}<span class="gh-sign">${tile("is-l")}${name}</span></div>`)}</div></div></section>
 </div>`;
