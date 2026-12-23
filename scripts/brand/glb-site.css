@@ -544,3 +544,16 @@ html body .cta-x .cta-content .heading-h1{font-size:clamp(1.85rem,1.1rem + 2.6vw
 @media (min-width:1440px){html body .cta-x .cta-content{max-width:52rem!important}.cta-chip.cta-c1{top:16%}.cta-chip.cta-c2{top:20%}.cta-chip.cta-c3{bottom:36%}.cta-chip.cta-c4{bottom:34%}}
 @media (min-width:1280px) and (max-width:1439px){html body .cta-x .cta-content{max-width:48rem!important}}
 @media (max-width:420px){html body .cta-x .cta-content .heading-h1{font-size:1.6rem!important}}
+
+/* ===================== headings fit their text (all pages) ===================== */
+html body :is(h1,h2,h3,h4,.heading-h1,.heading-h2,.heading-h3,.heading-h4,.heading-h5){text-wrap:balance}
+html body .page-header-content{display:flex;flex-direction:column;align-items:center}
+html body .page-header-content .heading-h1.is-page{width:fit-content;max-width:min(100%,54rem);margin-left:auto;margin-right:auto;font-size:clamp(2rem,1.35rem + 2.3vw,3.4rem)!important;line-height:1.1!important}
+html body .page-header-content .heading-h1.is-page.is-long{max-width:min(100%,60rem);font-size:clamp(1.75rem,1.25rem + 1.8vw,2.8rem)!important}
+html body .page-header-content .heading-h1.is-page.is-xlong{max-width:min(100%,64rem);font-size:clamp(1.6rem,1.2rem + 1.5vw,2.45rem)!important;line-height:1.14!important}
+@media (max-width:479px){
+  html body .page-header-content .heading-h1.is-page{font-size:1.85rem!important}
+  html body .page-header-content .heading-h1.is-page.is-long{font-size:1.6rem!important}
+  html body .page-header-content .heading-h1.is-page.is-xlong{font-size:1.45rem!important;line-height:1.18!important}
+}
+html body :is(.tpl-h1-note,.tpl-sub,.gh-sub,.tpl-hero-lead){text-wrap:balance}html body .tpl-h1-note{max-width:min(100%,34rem);margin-left:auto;margin-right:auto}

@@ -291,7 +291,7 @@ module.exports = function mega(brand) {
     // 1. Section headings: gradient subheading (with the one icon of the pair).
     main = main.replace(/(<h2 class="(heading-h2|heading-h3)[^"]*">)([\s\S]*?)(<\/h2>)/g, (m, open, cls, inner, close) => open + inner + close + subHtml(strip(inner), page));
     // 2. "Title: the rest" H1: the rest becomes a gradient line.
-    main = main.replace(/(<h1 class="heading-h1 is-page">)([^<]*?):\s+([^<]+)(<\/h1>)/, (m, open, a, b, close) => `${open}${a}<span class="tpl-colon">:</span> <span class="tpl-h1-grad">${b}</span>${close}`);
+    main = main.replace(/(<h1 class="heading-h1 is-page[^"]*">)([^<]*?):\s+([^<]+)(<\/h1>)/, (m, open, a, b, close) => `${open}${a}<span class="tpl-colon">:</span> <span class="tpl-h1-grad">${b}</span>${close}`);
     // 3. Icons only on headings that have no subheading of their own (h3 cards, rows, questions).
     main = main.replace(/<(h3) class="((?:heading-h3 tpl-h3|heading-h4 tpl-h3|heading-h5|faq-question-text|step-title[^"]*))">([\s\S]*?)<\/h3>/g, (m, tag, cls, inner) => {
       const t = strip(inner);
