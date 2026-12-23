@@ -725,3 +725,6 @@ html body .is-calm .tpl-sub{margin-top:.55rem!important;font-size:1.02rem!import
 html body .is-calm .tpl-sub span{font-weight:500!important}
 html body .section.sv-phbg.is-calm.sv-band-0,html body .section.sv-phbg.is-calm.sv-grid-2,html body .section.sv-phbg.is-calm.sv-sticky-1{background-image:linear-gradient(105deg,rgba(6,22,16,.97) 0%,rgba(8,30,22,.94) 55%,rgba(8,60,42,.9) 100%),var(--sv-bg)!important}
 html body .section.sv-phbg.is-calm.sv-band-2{background-image:linear-gradient(120deg,rgba(8,88,63,.97) 0%,rgba(16,110,70,.95) 60%,rgba(20,130,72,.93) 100%),var(--sv-bg)!important}
+/* text moved under a heading in a dark or green section keeps the light text colour */
+html body :is(.is-dark,.sv-grid-2,.sv-band-1,.sv-band-2,.sv-sticky-1,.sv-phbg) .story-head :is(p.tpl-p,.text-large,.tpl-copy p,li,.check-item){color:#D8E9DF!important}
+html body .ps-header a.ps-cat,html body .ps-card .ps-cat{color:#062615!important}

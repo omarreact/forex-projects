@@ -295,7 +295,8 @@ module.exports = function mega(brand) {
     const subRe = '(?:<!--d--><p class="tpl-sub">[\\s\\S]*?<\\/p><!--\\/d-->)?';
 
     // 1. Section headings: gradient subheading (with the one icon of the pair).
-    const calm = CALM.has(page.href);
+    // greylabelbroker.com uses the calmer design on every page (CALM listed the pilot page).
+    const calm = key === "glb" || CALM.has(page.href);
     main = main.replace(/(<h2 class="(heading-h2|heading-h3)[^"]*">)([\s\S]*?)(<\/h2>)/g, (m, open, cls, inner, close) => open + inner + close + (!calm ? subHtml(strip(inner), page) : cls === "heading-h2" ? calmSub(strip(inner), page) : ""));
     // 2. "Title: the rest" H1: the rest becomes a gradient line.
     main = main.replace(/(<h1 class="heading-h1 is-page[^"]*">)([^<]*?):\s+([^<]+)(<\/h1>)/, (m, open, a, b, close) => `${open}${a}<span class="tpl-colon">:</span> <span class="tpl-h1-grad">${b}</span>${close}`);
@@ -317,11 +318,11 @@ module.exports = function mega(brand) {
       last[slot] = k;
       const title = strip((sec.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, page.navLabel])[1]);
       let extra = "", style = "";
-      if (slot === "band" && k === 1) { style = ` style="--sv-bg:url('/brand/photos/${photos.isUnique(key) ? photos.pickWide(key, seed + occ) : BG_PHOTOS[(seed + occ) % BG_PHOTOS.length]}-1920x1080.webp')"`; }
+      if (slot === "band" && k === 1) { style = ` style="--sv-bg:url('${photos.isUnique(key) ? photos.bgFile(photos.pickWide(key, seed + occ)) : `/brand/photos/${BG_PHOTOS[(seed + occ) % BG_PHOTOS.length]}-1920x1080.webp`}')"`; }
       // Dark and green sections get a photo under their colour (greylabelbroker.com: each photo once).
       let phbg = "";
       if (photos.isUnique(key) && ((slot === "band" && (k === 0 || k === 2)) || (slot === "grid" && k === 2) || (slot === "sticky" && k === 1))) {
-        style = ` style="--sv-bg:url('/brand/photos/${photos.pickWide(key, seed + occ + 7)}-1920x1080.webp')"`;
+        style = ` style="--sv-bg:url('${photos.bgFile(photos.pickWide(key, seed + occ + 7))}')"`;
         phbg = " sv-phbg";
       }
       sec = sec.replace(/^<section data-slot="([^"]+)" class="section([^"]*)"/, `<section data-slot="$1" class="section$2 sv sv-${slot} sv-${slot}-${k}${phbg}${calm ? " is-calm" : ""}"${style}`);

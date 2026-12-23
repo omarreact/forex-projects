@@ -121,6 +121,11 @@ function pickOnce(slot, text, brandKey, used, n) {
   return ONCE.get(k);
 }
 const isUnique = (brandKey) => !!UNIQUE[brandKey];
+/** The largest file a photo has, for full-width backgrounds. */
+function bgFile(id) {
+  const sz = ["1920x1080", "1280x720", "960x540", "1000x750"].find((z) => fs.existsSync(path.join(__dirname, "..", "..", "shared", "photos", `${id}-${z}.webp`))) || "1000x750";
+  return `/brand/photos/${id}-${sz}.webp`;
+}
 
 function alt(id) {
   return (CAT[id] && CAT[id].alt) || "";
@@ -134,4 +139,4 @@ function img(id, cls, eager) {
   return `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w${big}" sizes="(max-width: 767px) 92vw, ${wide ? "(max-width: 1300px) 92vw, 1200px" : "(max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px"}" width="1000" height="750" alt="${alt(id).replace(/"/g, "&quot;")}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
-module.exports = { P, pick, pickOnce, pickWide, isUnique, seed, img, alt, topicOf };
+module.exports = { P, pick, pickOnce, pickWide, isUnique, bgFile, seed, img, alt, topicOf };

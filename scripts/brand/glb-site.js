@@ -149,6 +149,7 @@
     var fills = Array.prototype.slice.call(document.querySelectorAll(".gap-fill"));
     if (!fills.length) return;
     var homeOf = new Map(), moved = new Map();
+    var keep = function (n) { if (!moved.has(n)) moved.set(n, { p: n.parentNode, n: n.nextSibling }); };
     fills.forEach(function (f) { homeOf.set(f, f.parentNode); });
     var bottom = function (col) {
       var b = col.getBoundingClientRect().top;
@@ -160,7 +161,9 @@
     };
     var run = function () {
       // Put back any picture moved on an earlier pass, then decide again.
-      moved.forEach(function (o, fig) { o.p.insertBefore(fig, o.n && o.n.parentNode === o.p ? o.n : null); });
+      // Put everything moved on an earlier pass back, last moved first, then decide again.
+      Array.from(moved.entries()).reverse().forEach(function (e) { e[1].p.insertBefore(e[0], e[1].n && e[1].n.parentNode === e[1].p ? e[1].n : null); });
+      moved.clear();
       fills.forEach(function (f) {
         // Start from scratch each time: park the spare back in its section, hidden.
         if (f.parentNode !== homeOf.get(f)) homeOf.get(f).appendChild(f);
@@ -180,18 +183,28 @@
         var short = ba < bb ? cols[0] : cols[1];
         // Calmer pages: a section that already shows a picture gets no second one; the short side follows the reader.
         if (sec.classList.contains("is-calm") && sec.querySelector(".sv-fig:not(.gf-fig), .bf-photo, .feature-visual")) {
-          // Move the section's own picture to the short side when that evens the two columns out.
+          // Calmer pages add no second picture. Try the section's own picture on the other side, and
+          // for a short text beside a heading-and-picture column, the text under the heading instead;
+          // keep whichever leaves the smallest gap.
           var long = short === cols[0] ? cols[1] : cols[0];
           var fig = long.querySelector(":scope > .sv-fig:not(.gf-fig)");
           if (fig) {
             var fh = fig.getBoundingClientRect().height + 24;
-            if (Math.abs(gap - 2 * fh) < gap) {
-              if (!moved.has(fig)) moved.set(fig, { p: fig.parentNode, n: fig.nextSibling });
+            var sh = bottom(short) - short.getBoundingClientRect().top;
+            var headInLong = !!long.querySelector(":scope > h2");
+            var gB = Math.abs(gap - 2 * fh);
+            var gC = headInLong ? Math.abs((bottom(long) - long.getBoundingClientRect().top - fh + sh) - fh) : 1e9;
+            if (Math.min(gB, gC) < gap) {
+              keep(fig);
+              if (gC < gB) {
+                var anchor = long.querySelector(":scope > .tpl-sub") ? long.querySelector(":scope > .tpl-sub").nextSibling : long.querySelector(":scope > h2").nextSibling;
+                Array.prototype.slice.call(short.children).forEach(function (c) { if (c !== f && !c.classList.contains("gap-fill")) { keep(c); long.insertBefore(c, anchor); } });
+              }
               short.appendChild(fig);
-              gap = Math.abs(gap - 2 * fh);
             }
           }
-          if (gap >= 150) short.classList.add("gf-sticky");
+          var ha = bottom(cols[0]) - cols[0].getBoundingClientRect().top, hb = bottom(cols[1]) - cols[1].getBoundingClientRect().top;
+          if (Math.abs(ha - hb) >= 150) (ha < hb ? cols[0] : cols[1]).classList.add("gf-sticky");
           return;
         }
         short.appendChild(f);
