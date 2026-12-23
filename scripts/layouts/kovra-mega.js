@@ -207,6 +207,12 @@ module.exports = function mega(brand) {
     const label = hit ? hit[1] : "In brief";
     return { text: pageName ? `${label} · ${pageName}` : label, topic };
   }
+  // Pages on the calmer design (one subheading per main section, plain, no repeated page name).
+  const CALM = new Set(["/forex-white-label/"]);
+  const calmSub = (title, page) => {
+    const s = subFor(title, page);
+    return `<!--d--><p class="tpl-sub"><span>${esc(String(s.text).split(" · ")[0])}</span></p><!--/d-->`;
+  };
   const subHtml = (title, page) => {
     const s = subFor(title, page);
     return `<!--d--><p class="tpl-sub"><i class="tpl-sub-ic">${icon(s.topic)}</i><span>${esc(s.text)}</span></p><!--/d-->`;
@@ -289,7 +295,8 @@ module.exports = function mega(brand) {
     const subRe = '(?:<!--d--><p class="tpl-sub">[\\s\\S]*?<\\/p><!--\\/d-->)?';
 
     // 1. Section headings: gradient subheading (with the one icon of the pair).
-    main = main.replace(/(<h2 class="(heading-h2|heading-h3)[^"]*">)([\s\S]*?)(<\/h2>)/g, (m, open, cls, inner, close) => open + inner + close + subHtml(strip(inner), page));
+    const calm = CALM.has(page.href);
+    main = main.replace(/(<h2 class="(heading-h2|heading-h3)[^"]*">)([\s\S]*?)(<\/h2>)/g, (m, open, cls, inner, close) => open + inner + close + (!calm ? subHtml(strip(inner), page) : cls === "heading-h2" ? calmSub(strip(inner), page) : ""));
     // 2. "Title: the rest" H1: the rest becomes a gradient line.
     main = main.replace(/(<h1 class="heading-h1 is-page[^"]*">)([^<]*?):\s+([^<]+)(<\/h1>)/, (m, open, a, b, close) => `${open}${a}<span class="tpl-colon">:</span> <span class="tpl-h1-grad">${b}</span>${close}`);
     // 3. Icons only on headings that have no subheading of their own (h3 cards, rows, questions).
@@ -317,7 +324,7 @@ module.exports = function mega(brand) {
         style = ` style="--sv-bg:url('/brand/photos/${photos.pickWide(key, seed + occ + 7)}-1920x1080.webp')"`;
         phbg = " sv-phbg";
       }
-      sec = sec.replace(/^<section data-slot="([^"]+)" class="section([^"]*)"/, `<section data-slot="$1" class="section$2 sv sv-${slot} sv-${slot}-${k}${phbg}"${style}`);
+      sec = sec.replace(/^<section data-slot="([^"]+)" class="section([^"]*)"/, `<section data-slot="$1" class="section$2 sv sv-${slot} sv-${slot}-${k}${phbg}${calm ? " is-calm" : ""}"${style}`);
       // Rows, third design: brand diagrams instead of photos.
       if (slot === "rows" && k === 2) sec = sec.replace(/<div class="feature-visual">\s*<img\b[^>]*data-bf-topic="([^"]*)"[^>]*>\s*<\/div>/g, (mm, t) => `<div class="feature-visual sv-dpanel">${diagram(t.replace(/&quot;/g, '"'))}</div>`);
       // Empty space beside long copy: a diagram or a photo under the heading.

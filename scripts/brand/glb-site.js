@@ -148,7 +148,7 @@
   (function () {
     var fills = Array.prototype.slice.call(document.querySelectorAll(".gap-fill"));
     if (!fills.length) return;
-    var homeOf = new Map();
+    var homeOf = new Map(), moved = new Map();
     fills.forEach(function (f) { homeOf.set(f, f.parentNode); });
     var bottom = function (col) {
       var b = col.getBoundingClientRect().top;
@@ -159,9 +159,12 @@
       return b;
     };
     var run = function () {
+      // Put back any picture moved on an earlier pass, then decide again.
+      moved.forEach(function (o, fig) { o.p.insertBefore(fig, o.n && o.n.parentNode === o.p ? o.n : null); });
       fills.forEach(function (f) {
         // Start from scratch each time: park the spare back in its section, hidden.
-        if (f.parentNode !== homeOf.get(f)) { f.parentNode.classList.remove("gf-sticky"); homeOf.get(f).appendChild(f); }
+        if (f.parentNode !== homeOf.get(f)) homeOf.get(f).appendChild(f);
+        Array.prototype.forEach.call(homeOf.get(f).querySelectorAll(".gf-sticky"), function (c) { c.classList.remove("gf-sticky"); });
         f.hidden = true; f.style.height = "";
         if (window.innerWidth < 992) return;
         var sec = homeOf.get(f).closest("section") || homeOf.get(f);
@@ -175,6 +178,22 @@
         var gap = Math.abs(ba - bb);
         if (gap < 150) return;
         var short = ba < bb ? cols[0] : cols[1];
+        // Calmer pages: a section that already shows a picture gets no second one; the short side follows the reader.
+        if (sec.classList.contains("is-calm") && sec.querySelector(".sv-fig:not(.gf-fig), .bf-photo, .feature-visual")) {
+          // Move the section's own picture to the short side when that evens the two columns out.
+          var long = short === cols[0] ? cols[1] : cols[0];
+          var fig = long.querySelector(":scope > .sv-fig:not(.gf-fig)");
+          if (fig) {
+            var fh = fig.getBoundingClientRect().height + 24;
+            if (Math.abs(gap - 2 * fh) < gap) {
+              if (!moved.has(fig)) moved.set(fig, { p: fig.parentNode, n: fig.nextSibling });
+              short.appendChild(fig);
+              gap = Math.abs(gap - 2 * fh);
+            }
+          }
+          if (gap >= 150) short.classList.add("gf-sticky");
+          return;
+        }
         short.appendChild(f);
         f.hidden = false;
         f.style.height = Math.min(gap - 28, 560) + "px";
