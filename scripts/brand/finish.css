@@ -56,3 +56,4 @@ main .tpl-copy p,main .tpl-copy li{line-height:1.65!important}
 /* the template splits these texts into lines; its row gap then opened up every line */
 .solutions-left-wrapper:has(>.gsap_split_line-mask){row-gap:0!important;gap:0!important}.solutions-left-wrapper .heading-wrapper{padding-bottom:.6rem}
 .tpl-header{padding-top:.9rem!important;padding-bottom:.9rem!important}
+.gsap_split_line .tpl-copy p{margin:0!important}.solutions-left-wrapper .tpl-copy{margin-top:0!important}
