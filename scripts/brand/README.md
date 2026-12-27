@@ -18,6 +18,14 @@ Files:
 - `render-assets.js`: renders favicons, touch icons and the 1200 x 630 social image into `sites/<site>/brand/` (committed). Run it after changing a logo: `NODE_PATH=<dir with playwright-core> node scripts/brand/render-assets.js`.
 - `sites/<site>/brand/fonts/`: self-hosted latin `woff2` files (SIL Open Font License, from Google Fonts).
 
+## Custom home pages and finishing pass (greylabelforex.org, forexbrokertech.net, forexbrokertechnology.com)
+
+- `scripts/layouts/home-glf.js`, `home-fbt.js`, `home-fbtc.js`: one custom home page per site, with its styles in `scripts/brand/home-<key>.css` and shared behaviour in `home.js`. Copy still comes from the Markdown page. If the home copy loses an expected section, the build prints a warning and uses the template layout.
+- `scripts/layouts/icons.js`: the icon set and the rule that picks an icon from a heading.
+- `finish.js` / `finish.css`: on every page, icons instead of running numbers, topic icons on cards, footer columns that fold on phones.
+- `description:` (search result text) and `summary:` (footer line) in a page's front matter override the automatic text.
+- The home page picker on greylabelforex.org opens `/get-quote/?region=&platform=&timeline=`, and the form fills itself from those values.
+
 ## Forms
 
 Contact and Get a Quote pages carry a real form (validation, consent, honeypot) that posts to [Web3Forms](https://web3forms.com).

@@ -9,6 +9,7 @@ const art = require("./art");
 const photos = require("./photos");
 const HERO_PHOTO = { glb: "1768055104895-e6185762f2a9", glf: "1629339942248-45d4b10c8c2f", fbt: "1558494949-ef010cbdcc31", fbtc: "1449157291145-7efd050a4d0e" };
 const { BRANDS, SYMBOL } = require("./brands");
+const finish = require("./finish");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -70,6 +71,7 @@ function load(site, cfg) {
     for (const f of fs.readdirSync(lib)) if (f.endsWith(".webp")) fs.copyFileSync(path.join(lib, f), path.join(out, "photos", f));
     // Interactive banner layer (shared by every site that has a hero video).
     if (b.key === "glb") for (const f of ["home-glb.css", "home-glb.js"]) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
+    else for (const [from, to] of [[`home-${b.key}.css`], ["home.js"]]) if (fs.existsSync(path.join(__dirname, from))) fs.copyFileSync(path.join(__dirname, from), path.join(out, to || from));
     if (hasVideo) fs.copyFileSync(path.join(__dirname, "hero-motion.js"), path.join(out, "hero-motion.js"));
     const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);
     fs.writeFileSync(path.join(artDir, "hero.svg"), heroSvg);
@@ -239,6 +241,7 @@ function load(site, cfg) {
   }
 
   function postProcess(html, href) {
+    if (b.key !== "glb") html = finish(html);
     for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);
     html = placePhotos(headerPhoto(html, href), href);
     // Menus with many links open in two columns.
@@ -338,7 +341,7 @@ ${hasVideo ? `.bf-video-hero{position:relative;isolation:isolate;overflow:hidden
 .bf-video-hero .bf-hero-card{position:relative;left:auto;bottom:auto;width:78%;max-width:470px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
 @media (max-width:767px){.bf-video-hero .bf-hero-card{width:100%}}
 ` : ""}:root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
-${b.css}`;
+${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8")}`;
 
   const script = `<script>
 (function(){
@@ -346,7 +349,9 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 if(reduce)document.querySelectorAll('.bf-hero-video video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});
 if(reduce)document.querySelectorAll('.bf-hero-inline svg').forEach(function(s){if(s.pauseAnimations)s.pauseAnimations();});
 document.querySelectorAll('form.bf-form').forEach(function(f){
-var status=f.querySelector('.bf-status'),btn=f.querySelector('.bf-submit');
+${b.key === "glb" ? "" : `var from=new URLSearchParams(location.search);['service','platform','timeline'].forEach(function(n){var s=f.elements[n],v=from.get(n);if(s&&v&&[].some.call(s.options,function(o){return o.value===v;}))s.value=v;});
+if(from.get('region')&&f.elements.message&&!f.elements.message.value)f.elements.message.value='Where I want to operate: '+from.get('region').slice(0,80);
+`}var status=f.querySelector('.bf-status'),btn=f.querySelector('.bf-submit');
 function setErr(el,msg){var e=document.getElementById(el.getAttribute('aria-describedby'));if(e)e.textContent=msg||'';if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}
 function check(el){var v=(el.value||'').trim();if(el.type==='checkbox'){if(el.required&&!el.checked){setErr(el,'Please tick this box to continue.');return false;}setErr(el,'');return true;}
 if(el.required&&!v){setErr(el,'This field is required.');return false;}

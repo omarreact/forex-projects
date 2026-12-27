@@ -9,7 +9,15 @@ const { execFileSync } = require("child_process");
 const matter = require("gray-matter");
 
 const ROOT = path.resolve(__dirname, "..");
-const homeGlb = require("./layouts/home-glb");
+// Custom home pages. Each returns null when its copy no longer has the expected sections;
+// the page then falls back to the template layout.
+const fsHome = (f) => (fs.existsSync(path.join(__dirname, "layouts", f + ".js")) ? require("./layouts/" + f) : null);
+const HOMES = {
+  kovra: { key: "glb", page: fsHome("home-glb") },
+  sinora: { key: "glf", page: fsHome("home-glf") },
+  introx: { key: "fbt", page: fsHome("home-fbt") },
+  fundoro: { key: "fbtc", page: fsHome("home-fbtc") },
+};
 const { plan } = require("./layouts/plan");
 const shared = require("./layouts/shared");
 const brandLayer = require("./brand");
@@ -321,6 +329,13 @@ const NAV_GROUPS = [
   },
 ];
 
+const FOOTER_TITLE = {
+  "trading-platforms": "Platforms",
+  "forex-company-license": "Company and License",
+  "branding-marketing": "Branding and Marketing",
+  "tools-for-brokers": "Broker Tools",
+};
+
 function headerPages(pages, sections) {
   return pages.filter((p) => sections.includes(p.section) && p.href !== "/" && p.href !== "/get-quote/");
 }
@@ -603,15 +618,19 @@ function templatePage(L, opts) {
     layout: page.layout,
     parentLabel: group ? group.label : page.href === "/" ? cfg.domain : page.navLabel,
     homeH1: homeParsed.h1,
-    homeSummary: seoDescription(home.body),
+    homeSummary: home.data.summary || seoDescription(home.body),
     isLegal: page.component === "legal",
     groupShort: false,
     heroLinks,
-    // Long groups are split over several footer columns; only the first column carries the title.
+    // The long "More" group is split by subject, so every footer column has its own title.
     footerGroups: groups.flatMap((g) => {
-      const links = g.list.map((p) => ({ href: p.href, label: p.navLabel }));
       const cols = [];
-      for (let k = 0; k < links.length; k += 10) cols.push({ title: k === 0 ? g.label : "", links: links.slice(k, k + 10) });
+      for (const p of g.list) {
+        const title = g.hubless && g.sections.length > 1 ? FOOTER_TITLE[p.section.replace(/^\d+-/, "")] || "Resources" : g.label;
+        let col = cols.find((c) => c.title === title);
+        if (!col) cols.push((col = { title, links: [] }));
+        col.links.push({ href: p.href, label: p.navLabel });
+      }
       return cols;
     }),
   };
@@ -640,11 +659,13 @@ function templatePage(L, opts) {
     main = L.article(ctx, parsed.h1, intro.lead, intro.rest, sections);
     after = L.moreArticles(ctx, [1, 2, 3].map((k) => posts[(at + k) % posts.length]));
   } else {
-    const special = page.href === "/" && cfg.family === "kovra" ? homeGlb(ctx, parsed.h1, intro, sections) : null;
+    const custom = HOMES[cfg.family];
+    const special = page.href === "/" && custom.page ? custom.page(ctx, parsed.h1, intro, sections) : null;
+    if (page.href === "/" && !special) console.warn("Home page: the copy no longer matches the custom design, so the template layout is used.");
     main = special || L.hero(ctx, parsed.h1, intro.lead);
     if (page.href === "/get-quote/") main += brand.form("quote", privacy && privacy.href);
     if (page.href === "/contact/") main += brand.form("contact", privacy && privacy.href);
-    if (special) ctx.homeAssets = true;
+    if (special) ctx.homeAssets = custom.key;
     else if (page.component === "legal") main += L.legal(ctx, intro.rest, sections);
     else {
       if (intro.rest.length) main += L.introRest(ctx, intro.rest);
@@ -662,7 +683,7 @@ function templatePage(L, opts) {
     if (posts.length && page.href === cfg.blogIndex) after = L.blogList(ctx, posts);
   }
   const title = page.seoTitle || (page.component === "article" ? parsed.h1 : seoTitle(parsed.h1, page.navLabel, brand.name, cfg.tidySeo, page.href === "/"));
-  const description = page.seoDescription || seoDescription(shared.tidy(page.body), cfg.tidySeo);
+  const description = page.seoDescription || page.data.description || seoDescription(shared.tidy(page.body), cfg.tidySeo);
   const ld = page.noindex ? [] : structuredData({ cfg, page, group, title, description, sections, ctx, brand, parsed });
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   // Template animation runtime (jQuery, GSAP, ScrollTrigger, SplitText, Webflow interactions).
@@ -684,7 +705,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <meta property="og:type" content="${page.component === "article" ? "article" : "website"}">
 ${brand.head(page, cfg.publicOrigin || cfg.origin)}
 ${ld.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>\n`).join("")}${headLinks}
-${motionHead}<link rel="stylesheet" href="/css/custom.css">${ctx.homeAssets ? '\n<link rel="stylesheet" href="/brand/home-glb.css">' : ""}
+${motionHead}<link rel="stylesheet" href="/css/custom.css">${ctx.homeAssets ? '\n<link rel="stylesheet" href="/brand/home-' + ctx.homeAssets + '.css">' : ""}
 </head>
 <body class="tpl-page">
 <div class="page-wrapper">
@@ -700,7 +721,7 @@ ${L.ownsLegal ? "" : brand.legalBar(legal)}
 ${bodyScripts}
 <script>try{if(window.gsap&&matchMedia("(prefers-reduced-motion: reduce)").matches){gsap.globalTimeline.timeScale(1000);if(window.ScrollTrigger){ScrollTrigger.getAll().forEach(function(t){t.animation&&t.animation.progress(1)})}}}catch(e){}</script>
 ${SITE_SCRIPT}
-${brand.script}${L.siteJs ? '\n<script src="/brand/glb-site.js" defer></script>' : ""}${ctx.homeAssets ? '\n<script src="/brand/home-glb.js" defer></script>' : ""}
+${brand.script}${L.siteJs ? '\n<script src="/brand/glb-site.js" defer></script>' : ""}${ctx.homeAssets ? `\n<script src="/brand/${ctx.homeAssets === "glb" ? "home-glb" : "home"}.js" defer></script>` : ""}
 </body>
 </html>
 `;

@@ -1,6 +1,8 @@
 ---
 title: "Home"
 url: "https://www.forexbrokertech.net/"
+description: "White label, grey label and turnkey forex brokerage technology: MT4 and MT5, liquidity bridge, CRM, payments and risk tools, connected and set up in 2 days."
+summary: "White label, grey label and turnkey technology: MT4 and MT5, liquidity, CRM, payments and risk tools, already connected."
 level: "Main"
 level_source: "page-structure.csv"
 section: "01-home"

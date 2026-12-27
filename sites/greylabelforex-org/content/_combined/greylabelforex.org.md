@@ -145,6 +145,8 @@ Generated directly from the master page files in `../pages/` (sorted numerically
 ---
 title: "Home"
 url: "https://www.greylabelforex.org/"
+description: "Grey label and white label MT4 and MT5, CRM, liquidity and payments, set up under your own brand. The technology for your forex brokerage, ready in about 2 days."
+summary: "Grey label and white label MT4 and MT5, CRM, liquidity and payments, set up under your own brand."
 level: "Main"
 level_source: "inferred"
 section: "01-core"

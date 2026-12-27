@@ -30,8 +30,6 @@ Starting a brokerage or trading business without the correct legal infrastructur
 
 - **Tailored for your business model**: Forex brokers, prop firms, trading companies, investment platforms.
 
-- **Track record of clients served**: 50+ clients and counting.
-
 ## What’s Included
 
 - **Legal Company Setup** − Incorporation of the company entity − Nominee structure (if required) − Shareholder/Director documentation − Registered address & corporate secretarial support
@@ -60,9 +58,9 @@ Starting a brokerage or trading business without the correct legal infrastructur
 
 **Step 1 – Discovery Call** We align on your business model, jurisdiction needs, tech stack and timeline. **Step 2 – Company Formation & Legal Setup** We launch the legal entity, nominate directors/shareholders, set up core corporate structure. **Step 3 – Tech Integration** Simultaneously we deploy trading infrastructure: platform, CRM, liquidity, hosting. **Step 4 – Compliance & Business Ready** We finalize documentation, register necessary reporting lines, ensure all systems are live. **Step 5 – Go Live & Support** Your brokerage is ready. We provide ongoing support, upgrades and maintenance.
 
-## Trusted by Hundreds of Brokers
+## Trusted by Brokers
 
-Over **100 entities incorporated** via our services. Average **92% client retention rate** driven by service excellence. Average setup time: ~**15 days** from agreement to company incorporation & core tech foundation.**FAQs**
+Average **92% client retention rate** driven by service excellence. Average setup time: ~**15 days** from agreement to company incorporation & core tech foundation.**FAQs**
 
 ### Q1. How long does formation take?
 

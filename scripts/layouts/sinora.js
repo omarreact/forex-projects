@@ -5,6 +5,8 @@
  */
 const { around, cols, pointsOf, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
 
+const { icon, footIcon } = require("./icons");
+
 const SPARK =
   '<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 16 16" fill="none" class="section-title-icon"><path d="M9.9987 1.33594L10.3578 2.93032C10.6625 4.2827 11.7186 5.33881 13.071 5.64345L14.6654 6.00261L13.071 6.36176C11.7186 6.6664 10.6625 7.72247 10.3578 9.07487L9.9987 10.6693L9.63957 9.07487C9.3349 7.72247 8.27883 6.6664 6.92643 6.36176L5.33203 6.00261L6.92643 5.64345C8.27877 5.33881 9.3349 4.2827 9.63957 2.93032L9.9987 1.33594Z" stroke="currentColor" stroke-linejoin="round"></path><path d="M4.66536 8L4.9219 9.13887C5.1395 10.1048 5.89386 10.8592 6.85983 11.0768L7.9987 11.3333L6.85983 11.5899C5.89386 11.8075 5.1395 12.5618 4.9219 13.5278L4.66536 14.6667L4.40882 13.5278C4.19122 12.5618 3.43686 11.8075 2.47088 11.5899L1.33203 11.3333L2.47088 11.0768C3.43686 10.8592 4.19122 10.1049 4.40882 9.13887L4.66536 8Z" stroke="currentColor" stroke-linejoin="round"></path></svg>';
 const ARROW =
@@ -112,7 +114,7 @@ module.exports = function sinora(tplDir, brand) {
   const plain = (secs) => secs.length === 1 && !secs[0].items.length;
   const under = (sec) => sec.items.map((i) => `<h3 class="feature-title tpl-h3">${esc(i.title)}</h3>${itemBody(i)}`).join("");
   const photo = (n, t, cls) => (brand ? brand.visual(n, t, cls) : "");
-  const icon = (k, cls) => img(IMG.icons[k % IMG.icons.length], cls, 32);
+  const tplIcon = (k, cls) => img(IMG.icons[k % IMG.icons.length], cls, 32);
   const title = (sec, n, extra) => `<div class="heading-block-left">${label(num(n))}<h2 class="section-heading is-left">${esc(sec.title)}</h2>${extra || ""}</div>`;
 
   // One function per template section. `n` is the section's place on the page.
@@ -133,7 +135,7 @@ module.exports = function sinora(tplDir, brand) {
     grid(secs, n) {
       const list = parts(secs);
       const top = secs.length === 1 ? head(secs[0], lead(secs[0]), n) : "";
-      const card = (it, k) => `<div class="value-card tpl-value"><div class="value-icon-wrap">${icon(n + k, "value-icon")}</div><div class="value-content"><${it.tag} class="value-title">${esc(it.title)}</${it.tag}><div class="value-description tpl-copy">${it.html}</div></div></div>`;
+      const card = (it, k) => `<div class="value-card tpl-value"><div class="value-icon-wrap">${tplIcon(n + k, "value-icon")}</div><div class="value-content"><${it.tag} class="value-title">${esc(it.title)}</${it.tag}><div class="value-description tpl-copy">${it.html}</div></div></div>`;
       const cards = list.map(card).join("");
       return open("tpl-band-grad") + `<div class="tpl-stack">${top}${list.length === 4 ? `<div class="core-values-grid tpl-values"><div class="core-values-cards">${cards}</div><div class="core-values-image-wrap">${photo(n, list[0].topic, "core-values-image")}</div></div>` : `<div class="tpl-grid ${cols(list.length)}">${cards}</div>`}</div>` + close;
     },
@@ -144,7 +146,7 @@ module.exports = function sinora(tplDir, brand) {
       const list = parts(secs);
       const top = secs.length === 1 ? head(secs[0], lead(secs[0]), n) : "";
       return open("tpl-band-off") + `<div class="tpl-stack">${top}<div class="tpl-core">${photo(n, list.map((i) => i.title).join(" "), "tpl-core-photo")}<div class="tpl-core-cards is-${list.length}">${list
-        .map((it, k) => `<div class="core-card tpl-core-card"><div class="core-card-icon-box">${icon(n + k, "core-card-icon")}</div><${it.tag} class="core-card-title">${esc(it.title)}</${it.tag}><div class="core-card-text tpl-copy">${it.html}</div></div>`)
+        .map((it, k) => `<div class="core-card tpl-core-card"><div class="core-card-icon-box">${tplIcon(n + k, "core-card-icon")}</div><${it.tag} class="core-card-title">${esc(it.title)}</${it.tag}><div class="core-card-text tpl-copy">${it.html}</div></div>`)
         .join("")}</div></div></div>` + close;
     },
 
@@ -197,7 +199,7 @@ module.exports = function sinora(tplDir, brand) {
       }
       return `<section class="section features-hero tpl-inner-hero"><div class="w-layout-blockcontainer container w-container"><div class="features-hero-wrapper"><div class="features-hero-content">${label(ctx.parentLabel, true)}` +
         `<h1 class="features-hero-heading tpl-inner-h1">${esc(h1)}</h1>${lead ? `<p class="features-hero-text tpl-inner-lead">${lead}</p>` : ""}</div>` +
-        (brand && !ctx.isLegal && !ctx.isFaq && !/contact/.test(ctx.layout) ? deco(`<div class="tpl-hero-shots${/about/.test(ctx.layout) ? " is-pair" : ""}">${photo(0, h1, "tpl-hero-shot")}${/about/.test(ctx.layout) ? photo(1, h1, "tpl-hero-shot") : ""}</div>`) : "") +
+        (brand && !ctx.isLegal && !ctx.isFaq && !/contact/.test(ctx.layout) ? deco(`<div class="tpl-hero-shots${/about/.test(ctx.layout) ? " is-pair" : ""}">${photo(0, h1.replace(/low-risk|branded/gi, ""), "tpl-hero-shot")}${/about/.test(ctx.layout) ? photo(1, h1, "tpl-hero-shot") : ""}</div>`) : "") +
         (!brand && ctx.isHub ? `<div class="tpl-hub-strip">${IMG.cards.slice(0, 3).map((c) => `<div class="tpl-hub-card">${img(c, "tpl-chip-img")}</div>`).join("")}</div>` : "") +
         `</div></div></section>`;
     },
@@ -274,7 +276,7 @@ module.exports = function sinora(tplDir, brand) {
 
     cta(ctx) {
       if (!ctx.quote) return "";
-      const logos = IMG.ctaLogos.map((l, k) => `<div class="cta-logo is-0${k + 1}">${img(l, "cta-logo-icon", 24)}</div>`).join("");
+      const logos = ["platform", "crm", "drop", "payments", "id", "partner"].map((k, i) => `<div class="cta-logo is-0${i + 1}" aria-hidden="true">${icon(k)}</div>`).join("");
       return `<section class="section cta"><div class="container"><div class="cta-card"><div class="cta-content"><div class="cta-heading-block">${label("Get started", true)}<h2 class="section-heading is-white">${esc(ctx.homeH1)}</h2></div>` +
         `<div class="tpl-cta-btns">${ctx.heroLinks.map((l, n) => button(l.href, l.label, n ? "tpl-btn-glass" : "")).join("")}</div></div>` +
         `<div class="cta-visual"><div class="cta-arc"></div>${logos}</div></div></div></section>`;
@@ -282,7 +284,7 @@ module.exports = function sinora(tplDir, brand) {
 
     footer(ctx) {
       const cols = ctx.footerGroups
-        .map((g) => `<div class="tpl-footer-col"><div class="tpl-footer-title">${esc(g.title) || "&nbsp;"}</div>${g.links.map((l) => `<a href="${l.href}" class="tpl-footer-link">${esc(l.label)}</a>`).join("")}</div>`)
+        .map((g) => `<details class="tpl-footer-col ft-col" open><summary class="tpl-footer-title">${footIcon(g.title)}${esc(g.title)}</summary>${g.links.map((l) => `<a href="${l.href}" class="tpl-footer-link">${esc(l.label)}</a>`).join("")}</details>`)
         .join("");
       return `<footer class="footer"><div class="container"><div class="footer-wrapper"><div class="footer-card tpl-footer-card">` +
         `<div class="footer-top"><div class="footer-brand"><a href="/" class="tpl-brand">${img(IMG.mark, "tpl-mark", 30)}<span class="tpl-brand-text">${esc(ctx.domain)}</span></a><p class="footer-brand-text">${esc(ctx.homeSummary)}</p></div></div>` +

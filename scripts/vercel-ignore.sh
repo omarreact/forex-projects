@@ -16,6 +16,7 @@ git cat-file -e "$prev^{commit}" 2>/dev/null || exit 1
 common=(
   scripts/build-site.js scripts/layouts/shared.js scripts/layouts/plan.js
   scripts/brand ':!scripts/brand/*glb*'
+  scripts/layouts/icons.js scripts/layouts/home-kit.js
   package.json package-lock.json vercel.json
 )
 
@@ -26,9 +27,9 @@ case "$site" in
            scripts/layouts/kovra-post.js scripts/layouts/home-glb.js scripts/brand shared/photos
            scripts/build-site.js scripts/layouts/shared.js scripts/layouts/plan.js
            package.json package-lock.json vercel.json) ;;
-  greylabelforex-org)        paths=(sites/greylabelforex-org scripts/layouts/sinora.js "${common[@]}") ;;
-  forexbrokertech-net)       paths=(sites/forexbrokertech-net scripts/layouts/introx.js "${common[@]}") ;;
-  forexbrokertechnology-com) paths=(sites/forexbrokertechnology-com scripts/layouts/fundoro.js "${common[@]}") ;;
+  greylabelforex-org)        paths=(sites/greylabelforex-org scripts/layouts/sinora.js scripts/layouts/home-glf.js "${common[@]}") ;;
+  forexbrokertech-net)       paths=(sites/forexbrokertech-net scripts/layouts/introx.js scripts/layouts/home-fbt.js "${common[@]}") ;;
+  forexbrokertechnology-com) paths=(sites/forexbrokertechnology-com scripts/layouts/fundoro.js scripts/layouts/home-fbtc.js "${common[@]}") ;;
   *) exit 1 ;;
 esac
 

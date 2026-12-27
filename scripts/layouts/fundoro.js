@@ -28,6 +28,8 @@ const IMG = {
   ctaLine: "6ac1f42aa9993b2e609a7ca8_Frame_2147258461_1_.webp",
 };
 
+const { footIcon } = require("./icons");
+
 module.exports = function fundoro(tplDir, brand) {
   const img = (name, cls) => `<img src="/images/${name}" loading="lazy" alt="" class="${cls}">`;
   const tag = (text, light) =>
@@ -235,7 +237,7 @@ module.exports = function fundoro(tplDir, brand) {
 
     footer(ctx) {
       const cols = ctx.footerGroups
-        .map((g) => `<div class="naviten-wrap"><p class="navitem-top-text">${esc(g.title) || "&nbsp;"}</p><div class="navitem-list">${g.links.map((l) => `<a href="${l.href}" class="navitem">${esc(l.label)}</a>`).join("")}</div></div>`)
+        .map((g) => `<details class="naviten-wrap ft-col" open><summary class="navitem-top-text">${footIcon(g.title)}${esc(g.title)}</summary><div class="navitem-list">${g.links.map((l) => `<a href="${l.href}" class="navitem">${esc(l.label)}</a>`).join("")}</div></details>`)
         .join("");
       return `<section class="footer" role="contentinfo"><div class="w-layout-blockcontainer container w-container"><div class="content-wrapper"><div class="footer-content-wrapper">` +
         `<div class="footer-text-wrapper tpl-footer-top"><div class="footer-content-left"><a href="/" class="footer-logo tpl-brand tpl-brand-light"><span class="tpl-brand-mark"></span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a><p class="footer-form-text tpl-footer-text">${esc(ctx.homeSummary)}</p></div>` +

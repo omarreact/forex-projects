@@ -122,7 +122,7 @@ Whether it’s a **Grey Label Forex Brokerage Platform**, a **Brandable Trading 
 
 Your brand deserves a logo that commands trust, a platform that performs flawlessly, and a presence that stands out globally.
 
-Partner with **Forex Broker Technology Limited** — the name behind hundreds of successful **Forex company formation services** and **white label brokerage platforms** worldwide.
+Partner with **Forex Broker Technology Limited** — the name behind successful **Forex company formation services** and **white label brokerage platforms** worldwide.
 
 ## Let’s Build Your Forex Brand
 

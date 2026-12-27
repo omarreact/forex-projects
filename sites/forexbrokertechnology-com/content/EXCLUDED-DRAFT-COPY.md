@@ -215,3 +215,70 @@ Stay Online. Trade Faster. Grow Smarter.
 **Banner 3 – Global Recognition & ComplianceHeadline:** Obtain an FSC License Accepted Worldwide **Subtext:** Enjoy regulatory credibility, tax efficiency, and strategic location advantages with a **FSC Mauritius forex license** or **Mauritius financial services license**.
 **Banner 4 – Fast & Cost-Effective LicensingHeadline:** Complete FSC License Setup in 6–8 Weeks **Subtext:** Start from just $35,000 with all corporate, legal, and compliance support included—covering **Mauritius investment dealer license costs** and **minimum capital for forex broker Mauritius**.
 **Banner 5 – Professional Support Every StepHeadline:** From Office Setup to Banking Introductions **Subtext:** Resident directors, compliance officers, and ongoing regulatory management included—your **FSC regulated forex broker Mauritius** license made easy.
+
+# Held back until confirmed (27 December 2026)
+
+Client numbers that disagreed with each other (97+, 50+, 100+) and testimonials that nobody has confirmed as real.
+Put a line back in its page once there is proof for it.
+
+## 01 Home Page (/)
+
+| Trusted Brokers | 97+ and growing |
+
+## Client Testimonials
+
+### 1. Mr. Rohan Verma — CEO, Finex Markets (India)
+
+“Forex Broker Technology has transformed the way our brokerage operates. From MT5 integration to data feeds and liquidity, everything was delivered exactly as promised. Their support team understands the brokerage business inside out, no generic replies, only expert technical solutions. We scaled 4× within 8 months.”
+
+### 2. Ms. Nisha Patel — Founder, DeltaTrade Prop Firm (India)
+
+“We moved from multiple vendors to a single reliable partner, FBT. The MT5 Manager API + CRM + risk management setup has made our operations smoother than ever. Their pricing is fair, timelines are accurate, and no hidden charges. I recommend them to every young prop firm.”
+
+### 3. Mr. Shailesh Menon — Managing Director, AlphaFX India
+
+“We were struggling with server stability and bridge configuration until we met Forex Broker Technology. They migrated our MT4 infrastructure without downtime and optimized execution. Our complaint rate dropped by 87% and client retention is now the highest since launch.”
+
+### 4. James Walker — COO, Royal Crest Markets (UK)
+
+“Finding a reliable fintech partner for liquidity and bridge management is extremely difficult. Forex Broker Technology is one of the rare companies that delivers enterprise-grade results without the industry arrogance. Strong technology, even stronger support.”
+
+### 5. Mohamed Al-Hassan — Founder, Gulf Edge Traders (UAE)
+
+“FBT launched our brokerage from scratch, platform, liquidity, CRM, hosting, website, SEO, the whole stack. What impressed me most was their transparency. Every milestone was delivered on time, and their technical expertise is simply elite.”
+
+## 03 Company Formation (/company-formation/)
+
+- **Track record of clients served**: 50+ clients and counting.
+
+## 03 Company Formation (/company-formation/)
+
+Over **100 entities incorporated** via our services.
+
+## 22 Saint Lucia (/saintlucia-company-formation/)
+
+- **Proven Track Record** – 50+ clients successfully incorporated.
+
+## 22 Saint Lucia (/saintlucia-company-formation/)
+
+- **100+ Entities Incorporated** – Trusted by businesses across Forex, Fintech, Investment, and Trading sectors.
+
+## 03 Company Formation (/company-formation/)
+
+Was: ## Trusted by Hundreds of Brokers
+Now: ## Trusted by Brokers
+
+## 22 Saint Lucia (/saintlucia-company-formation/)
+
+Was: Join hundreds of businesses
+Now: Join businesses
+
+## 22 Saint Lucia (/saintlucia-company-formation/)
+
+Was: Join over 100 international businesses
+Now: Join international businesses
+
+## 11 Logo Design (/logo-design/)
+
+Was: behind hundreds of successful
+Now: behind successful

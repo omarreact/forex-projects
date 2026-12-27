@@ -35,6 +35,8 @@ const IMG = {
   blogIcon: "69fc9f03968faa454aa4fd15_blog-button-icon.svg",
 };
 
+const { footIcon } = require("./icons");
+
 module.exports = function introx(tplDir, brand) {
   const index = readTemplate(tplDir, "index.html");
   const starSvg = svgsAfter(index, 'class="subtitle-wrapper"', 1)[0] || "";
@@ -315,7 +317,7 @@ module.exports = function introx(tplDir, brand) {
 
     footer(ctx) {
       const cols = ctx.footerGroups
-        .map((g) => `<div class="footer-col-wrapper"><div class="footer-col-title">${esc(g.title)}</div>${g.links.map((l) => `<a href="${l.href}" class="footer-item">${esc(l.label)}</a>`).join("")}</div>`)
+        .map((g) => `<details class="footer-col-wrapper ft-col" open><summary class="footer-col-title">${footIcon(g.title)}${esc(g.title)}</summary>${g.links.map((l) => `<a href="${l.href}" class="footer-item">${esc(l.label)}</a>`).join("")}</details>`)
         .join("");
       return `<section class="footer-section" role="contentinfo"><div class="w-layout-blockcontainer container w-container"><div class="footer-content-wrapper"><div class="footer-content-top tpl-footer-top">` +
         `<div class="footer-left-wrapper"><div class="footer-first-col"><a href="/" class="footer-logo-wrapper w-inline-block tpl-brand"><span class="tpl-brand-mark">${starSvg}</span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a><div class="footer-description-wrapper"><p class="footer-description">${esc(ctx.homeSummary)}</p></div></div></div>` +

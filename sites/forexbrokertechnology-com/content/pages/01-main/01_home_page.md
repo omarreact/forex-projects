@@ -1,6 +1,8 @@
 ---
 title: "Home Page"
 url: "https://www.forexbrokertechnology.com/"
+description: "MT4 and MT5 integrations, bridge, liquidity, data feeds, CRM, dedicated servers and company formation for forex brokers, from one technology partner."
+summary: "MT4 and MT5 integrations, bridge, liquidity, data feeds, CRM, hosting and company formation for forex brokers."
 level: "Main"
 level_source: "inferred"
 section: "01-main"
@@ -90,7 +92,6 @@ If it doesn't grow your brokerage - we don’t build it.
 
 | Statistic | Result |
 |---|---|
-| Trusted Brokers | 97+ and growing |
 | Years of Excellence | 7+ |
 | Global Server Locations | 25+ |
 | Uptime Guarantee | 99.99% |
@@ -168,29 +169,7 @@ Flexible add-ons available for CRM, bridge, marketing & server stack upgrades.
 
 If your target is **long-term growth**, we are the right technology partner.
 
-## Client Testimonials
-
-### 1. Mr. Rohan Verma — CEO, Finex Markets (India)
-
-“Forex Broker Technology has transformed the way our brokerage operates. From MT5 integration to data feeds and liquidity, everything was delivered exactly as promised. Their support team understands the brokerage business inside out, no generic replies, only expert technical solutions. We scaled 4× within 8 months.”
-
-### 2. Ms. Nisha Patel — Founder, DeltaTrade Prop Firm (India)
-
-“We moved from multiple vendors to a single reliable partner, FBT. The MT5 Manager API + CRM + risk management setup has made our operations smoother than ever. Their pricing is fair, timelines are accurate, and no hidden charges. I recommend them to every young prop firm.”
-
-### 3. Mr. Shailesh Menon — Managing Director, AlphaFX India
-
-“We were struggling with server stability and bridge configuration until we met Forex Broker Technology. They migrated our MT4 infrastructure without downtime and optimized execution. Our complaint rate dropped by 87% and client retention is now the highest since launch.”
-
-### 4. James Walker — COO, Royal Crest Markets (UK)
-
-“Finding a reliable fintech partner for liquidity and bridge management is extremely difficult. Forex Broker Technology is one of the rare companies that delivers enterprise-grade results without the industry arrogance. Strong technology, even stronger support.”
-
-### 5. Mohamed Al-Hassan — Founder, Gulf Edge Traders (UAE)
-
-“FBT launched our brokerage from scratch, platform, liquidity, CRM, hosting, website, SEO, the whole stack. What impressed me most was their transparency. Every milestone was delivered on time, and their technical expertise is simply elite.”
-
-### Ready to Build a Stronger Brokerage?
+## Ready to Build a Stronger Brokerage?
 
 The world’s most successful forex brokers rely on the right technology, not the cheapest technology.
 

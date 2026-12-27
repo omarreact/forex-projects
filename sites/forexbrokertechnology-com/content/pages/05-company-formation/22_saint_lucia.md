@@ -40,8 +40,6 @@ Launch your business in Saint Lucia, a globally recognized tax-efficient jurisdi
 
 - **Transparent Pricing** – No hidden costs, full clarity.
 
-- **Proven Track Record** – 50+ clients successfully incorporated.
-
 ## Don’t Know How to Start Your Brokerage?
 
 **Forex Broker Technology Makes It Simple**
@@ -86,11 +84,9 @@ We support 7+ major trading platforms, ensuring your brokerage is fully function
 
 ## Companies Incorporated in Saint Lucia
 
-Join hundreds of businesses that have successfully launched their operations in Saint Lucia with Forex Broker Technology’s expert guidance. Our fast-track incorporation services make setting up your international business simple, compliant, and efficient—including **Saint Lucia forex brokerage registration** and **Saint Lucia forex license requirements**.
+Join businesses that have successfully launched their operations in Saint Lucia with Forex Broker Technology’s expert guidance. Our fast-track incorporation services make setting up your international business simple, compliant, and efficient—including **Saint Lucia forex brokerage registration** and **Saint Lucia forex license requirements**.
 
 ## Our Track Record
-
-- **100+ Entities Incorporated** – Trusted by businesses across Forex, Fintech, Investment, and Trading sectors.
 
 - **92% Client Retention Rate** – Driven by our commitment to compliance, transparency, and reliable service.
 
@@ -174,7 +170,7 @@ Our step-by-step incorporation process ensures your company is established effic
 
 - Fast-track incorporation and document delivery.
 
-Join over 100 international businesses that have successfully launched in Saint Lucia with our support, benefiting from **Saint Lucia forex regulation**, **Saint Lucia investment dealer license**, and **Saint Lucia IBC for forex brokers**.
+Join international businesses that have successfully launched in Saint Lucia with our support, benefiting from **Saint Lucia forex regulation**, **Saint Lucia investment dealer license**, and **Saint Lucia IBC for forex brokers**.
 
 ## Frequently Asked Questions
 
