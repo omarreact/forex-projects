@@ -247,6 +247,8 @@ function load(site, cfg) {
       // motion.js first: the home page scripts use its helpers.
       const motion = `<script src="/brand/motion.js" data-site="${b.key}" defer></script>\n`, homeJs = '<script src="/brand/home.js" defer></script>';
       html = finish(html);
+      // "More" is a menu name, not a topic, so it says nothing above a page title.
+      if (MOTION_SITES.includes(b.key)) html = html.replace(/<!--d-->((?:(?!<!--\/?d-->)[\s\S])*?)<!--\/d-->/g, (m, inner) => (inner.replace(/<[^>]+>/g, "").trim() === "More" ? "" : m));
       if (MOTION_SITES.includes(b.key)) html = html.includes(homeJs) ? html.replace(homeJs, `${motion}${homeJs}\n<script src="/brand/home-${b.key}.js" defer></script>`) : html.replace("</body>", `${motion}</body>`);
     }
     for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);

@@ -44,3 +44,8 @@
 .lf section,.bt section,.tc section{overflow-x:clip}
 /* headings split into lines keep the heading's own typeface */
 main :is(h1,h2,h3) *{font-family:inherit!important}
+/* greylabelforex.org: FAQ groups sit close to their heading; comfortable margins on phones */
+.faq-grid.tpl-faq-grid{margin-top:0!important}
+@media (max-width:767px){.mo-canvas{opacity:.38}
+main .container.w-container{padding-left:20px;padding-right:20px}
+.tpl-section.faq{padding-top:2rem!important;padding-bottom:2rem!important}.tpl-section.faq .faq-wrapper{gap:1.5rem!important}}
