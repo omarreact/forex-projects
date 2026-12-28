@@ -9,6 +9,11 @@
   var nameOf = function (d) { return d.querySelector(".mg-name"); };
   var opened = function () { return drops.filter(function (d) { return d.classList.contains("is-open"); })[0]; };
 
+  // Mark the page you are on, and the first panel that holds it.
+  var here = [].slice.call(menu.querySelectorAll(".mg-panel a")).filter(function (a) { return a.pathname === location.pathname && !a.closest(".mg-foot,.mg-days"); });
+  here.forEach(function (a) { a.setAttribute("aria-current", "page"); });
+  if (here[0]) here[0].closest(".mg-drop").classList.add("is-here");
+
   function only(d) {
     clearTimeout(timer);
     var was = opened();

@@ -2,6 +2,7 @@
  * Megamenu of forexbrokertech.net. Five panels; inside each, the main services are nodes on one
  * wire, the way the banner draws them, with their pages underneath. Phones get the same content as
  * a folding list. Behaviour: scripts/brand/mega-fbt.js. Styles: "Megamenu" in scripts/brand/extra-fbt.css.
+ * The page you are on is marked by the script, so the header is the same on every page (WordPress shares one).
  * A new page needs a line in PANELS; the build warns when a menu page is missing from it.
  */
 const { icon } = require("./icons");
@@ -37,25 +38,23 @@ const PANELS = [
 ];
 
 module.exports = function mega(ctx, esc) {
-  const by = Object.fromEntries(ctx.pages.map((p) => [p.href, p])), here = ctx.page.href, used = new Set();
+  const by = Object.fromEntries(ctx.pages.map((p) => [p.href, p])), used = new Set();
   const page = (href) => { used.add(href); if (!by[href]) throw new Error(`Megamenu: no page at ${href}`); return by[href]; };
-  const now = (href) => (href === here ? ' aria-current="page"' : "");
 
-  const col = ([href, ic, line, links, name]) => `<div class="mg-col"><a class="mg-node" href="${href}"${now(href)}><i>${icon(ic)}</i><b>${esc(name || page(href).navLabel)}</b><small>${esc(line)}</small></a>${page(href) && links.length ? `<ul>${links.map(([h, i, n]) => `<li><a class="nav-dropdown-link mg-link" href="${h}"${now(h)}>${icon(i)}<span>${esc(n || page(h).navLabel)}</span></a></li>`).join("")}</ul>` : ""}${links.map(([h]) => (page(h), "")).join("")}</div>`;
+  const col = ([href, ic, line, links, name]) => `<div class="mg-col"><a class="mg-node" href="${href}"><i>${icon(ic)}</i><b>${esc(name || page(href).navLabel)}</b><small>${esc(line)}</small></a>${page(href) && links.length ? `<ul>${links.map(([h, i, n]) => `<li><a class="nav-dropdown-link mg-link" href="${h}">${icon(i)}<span>${esc(n || page(h).navLabel)}</span></a></li>`).join("")}</ul>` : ""}${links.map(([h]) => (page(h), "")).join("")}</div>`;
 
   const SIDE = {
     days: () => `<a class="mg-days" href="/forex-broker-turnkey/how-it-works/"><b>Launch in 2 days</b><small>What happens in each of the 48 hours</small><span class="mg-track"><u></u><span><i>${icon("brand")}</i>Day one<small>Brand, connect, link</small></span><span><i>${icon("check")}</i>Day two<small>Test, hand over, train</small></span></span><em>See the process${icon("arrow")}</em></a>`,
-    posts: () => `<div class="mg-posts"><b>From the blog</b>${ctx.pages.filter((p) => p.component === "article").slice(0, 3).map((p) => `<a href="${p.href}"${now(p.href)}>${icon("legal")}<span>${esc(p.navLabel)}</span>${icon("arrow")}</a>`).join("")}</div>`,
+    posts: () => `<div class="mg-posts"><b>From the blog</b>${ctx.pages.filter((p) => p.component === "article").slice(0, 3).map((p) => `<a href="${p.href}">${icon("legal")}<span>${esc(p.navLabel)}</span>${icon("arrow")}</a>`).join("")}</div>`,
   };
 
   const html = PANELS.map((p) => {
-    const inside = p.cols.some(([h, , , l]) => h === here || l.some(([x]) => x === here));
     const foot = p.foot ? `<div class="mg-foot"><span>${icon(p.foot[0])}${esc(p.foot[1])}</span>${p.foot[2].map(([h, t], i) => `<a href="${h}"${i === p.foot[2].length - 1 ? ' class="is-main"' : ""}>${esc(t)}${icon("arrow")}</a>`).join("")}</div>` : "";
-    return `<div class="nav-drop mg-drop${inside ? " is-here" : ""}"><button type="button" class="mg-name" aria-expanded="false" aria-controls="mg-${p.id}">${icon(p.icon)}<span>${esc(p.label)}</span></button>` +
+    return `<div class="nav-drop mg-drop"><button type="button" class="mg-name" aria-expanded="false" aria-controls="mg-${p.id}">${icon(p.icon)}<span>${esc(p.label)}</span></button>` +
       `<div class="nav-drop-panel mg-panel" id="mg-${p.id}"><div class="mg-in${p.side ? " has-side" : ""}"><div class="mg-cols is-${p.cols.length}">${p.cols.map(col).join("")}</div>${p.side ? SIDE[p.side]() : ""}</div>${foot}</div></div>`;
   }).join("");
 
-  if (here === "/") for (const g of ctx.navGroups) for (const p of g.list) if (!used.has(p.href)) console.warn(`Megamenu: ${p.href} is not in any panel`);
+  if (ctx.isHome) for (const g of ctx.navGroups) for (const p of g.list) if (!used.has(p.href)) console.warn(`Megamenu: ${p.href} is not in any panel`);
   const quote = ctx.quote ? `<div class="mg-act"><a class="is-main" href="${ctx.quote.href}">${icon("legal")}${esc(ctx.quote.navLabel)}</a><a href="/contact/">${icon("chat")}Contact</a></div>` : "";
   return html + quote;
 };
