@@ -1,0 +1,41 @@
+
+/* forexbrokertechnology.com on phones and tablets: bigger tap targets, header that stays, larger consent box. */
+@media (max-width:1100px){
+  html{scroll-padding-top:6rem}
+  .tpl-header-main{position:fixed;z-index:300;background:#fff;box-shadow:0 1px 0 #E3E7EE,0 6px 18px rgba(14,26,58,.06)}
+  .tpl-header-main .tpl-header{padding-top:.6rem;padding-bottom:.6rem}
+  .tpl-header-main .tpl-navbar{border:0;padding-top:0;padding-bottom:0}
+  .nav-menu-button{width:2.75rem;height:2.75rem;min-width:44px;min-height:44px}
+  .tpl-menu{max-height:calc(100dvh - 7rem);overscroll-behavior:contain}
+  .tpl-menu .nav-drop{flex-wrap:wrap;padding:0;gap:0}
+  .tpl-menu .nav-drop>:first-child{flex:1 1 0;min-height:48px;display:flex;align-items:center}
+  .tpl-menu .nav-drop-toggle{flex:0 0 48px;width:48px;height:48px}
+  .tpl-menu .nav-drop.is-open .nav-drop-toggle:after{transform:translate(-50%,-20%) rotate(225deg)}
+  .tpl-menu .nav-drop-panel{flex:1 0 100%}
+  .tpl-menu .nav-dropdown-link{min-height:44px;display:flex;align-items:center}
+}
+.bf-consent input[name=consent]{width:24px;height:24px}
+.bf-consent label{padding:.15rem 0 .5rem}
+/* Risk rule tester on the risk management page */
+.fbtc-rrt{box-sizing:border-box;width:min(72rem,calc(100% - 2.5rem));margin:1rem auto 4rem;padding:clamp(1.25rem,3vw,2.25rem);background:#fff;border:1px solid #E3E7EE;border-radius:10px;color:#0E1A3A}
+.fbtc-rrt:not(.is-live) [data-live]{display:none}
+.fbtc-rrt,.fbtc-rrt *{letter-spacing:normal}
+.fbtc-rrt-title{margin:0 0 .5rem;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2;color:#0E1A3A}
+.fbtc-rrt p{margin:0}.fbtc-rrt-intro{max-width:44rem;color:#555B66}
+.fbtc-rrt-groups{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0}
+.fbtc-rrt-group{min-height:48px;padding:0 1.4rem;border:1px solid #B9C1CF;border-radius:10px;background:#fff;color:#0E1A3A;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+.fbtc-rrt-group[aria-pressed=true]{background:#2456E8;border-color:#2456E8;color:#fff}
+.fbtc-rrt-label{display:flex;justify-content:space-between;gap:1rem;font-weight:600}.fbtc-rrt-label output{font-variant-numeric:tabular-nums}
+.fbtc-rrt-slider{display:block;width:100%;height:48px;margin:0;accent-color:#2456E8;cursor:pointer}
+.fbtc-rrt-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.75rem 0 1.25rem;padding:0;list-style:none}
+.fbtc-rrt-stages li{margin:0;padding:.8rem .9rem;border:1px solid #E3E7EE;border-top:4px solid #C9D0DC;border-radius:10px;background:#F4F6FA;color:#555B66;font-size:.95rem;line-height:1.35;transition:background .25s,border-color .25s}
+.fbtc-rrt-stages b{display:block;color:#0E1A3A;font-size:1.0625rem}
+.fbtc-rrt-stages li.is-now{background:#fff;border-color:var(--s);box-shadow:0 8px 22px rgba(14,26,58,.1)}
+.fbtc-rrt-stages li:nth-child(1){--s:#087A50}.fbtc-rrt-stages li:nth-child(2){--s:#9A5B00}.fbtc-rrt-stages li:nth-child(3){--s:#B3261E}
+.fbtc-rrt-bar-label{color:#555B66;font-size:.95rem}
+.fbtc-rrt-bar{height:14px;margin:.4rem 0 1rem;border-radius:7px;background:#E3E7EE;overflow:hidden}
+.fbtc-rrt-bar i{display:block;height:100%;border-radius:7px;background:var(--s,#087A50);transition:width .15s linear,background .25s}
+.fbtc-rrt-status{padding:.9rem 1rem;border-left:4px solid var(--s,#087A50);background:#F4F6FA;font-weight:600}
+.fbtc-rrt .fbtc-rrt-note{margin-top:1rem;color:#555B66;font-size:.95rem}
+@media (max-width:600px){.fbtc-rrt-group{flex:1 1 0;padding:0 .5rem}.fbtc-rrt-stages{grid-template-columns:1fr}.fbtc-rrt-status{min-height:3rem}}
+@media (prefers-reduced-motion:reduce){.fbtc-rrt *{transition:none!important}}

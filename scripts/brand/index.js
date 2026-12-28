@@ -11,7 +11,10 @@ const HERO_PHOTO = { glb: "1768055104895-e6185762f2a9", glf: "1629339942248-45d4
 const { BRANDS, SYMBOL } = require("./brands");
 const finish = require("./finish");
 // Sites that already have the motion layer. They go live one at a time.
-const MOTION_SITES = ["glf", "fbt"];
+const MOTION_SITES = ["glf", "fbt", "fbtc"];
+
+// Example rules a visitor can try on forexbrokertechnology.com's risk management page.
+const riskTester = () => `<!--d--><section class="fbtc-rrt" aria-labelledby="fbtc-rrt-t"><h2 class="fbtc-rrt-title" id="fbtc-rrt-t">Try a risk rule</h2><p class="fbtc-rrt-intro">Pick a client group and move the market. Each group has its own limits, so the same move can trigger a different response.</p><div data-live><div class="fbtc-rrt-groups" role="group" aria-label="Client group">${["Standard", "Pro", "VIP"].map((g, i) => `<button type="button" class="fbtc-rrt-group" data-group="${g}" aria-pressed="${i === 0}">${g}</button>`).join("")}</div><label class="fbtc-rrt-label" for="fbtc-rrt-move"><span>Market move</span><output for="fbtc-rrt-move">0.0%</output></label><input type="range" class="fbtc-rrt-slider" id="fbtc-rrt-move" min="0" max="10" step="0.1" value="0"></div><ul class="fbtc-rrt-stages"><li><b>Normal</b><span>Monitored in real time</span></li><li><b>Alert sent</b><span data-alert>When a threshold is crossed</span></li><li><b>Automatic control</b><span data-control>When the limit is reached</span></li></ul><div data-live><p class="fbtc-rrt-bar-label">Margin level</p><div class="fbtc-rrt-bar" aria-hidden="true"><i style="width:100%"></i></div><p class="fbtc-rrt-status" aria-live="polite"></p></div><p class="fbtc-rrt-note">Illustrative example, not real client data or trading advice.</p></section><!--/d-->`;
 
 // The path of one order, shown on forexbrokertech.net's liquidity bridge page.
 const ORDER_PATH = [
@@ -83,7 +86,8 @@ function load(site, cfg) {
     // Interactive banner layer (shared by every site that has a hero video).
     if (b.key === "glb") for (const f of ["home-glb.css", "home-glb.js"]) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
     else for (const [from, to] of [[`home-${b.key}.css`], ...(MOTION_SITES.includes(b.key) ? [["home.js"], ["motion.js"], [`home-${b.key}.js`]] : [["home-before.js", "home.js"]])]) if (fs.existsSync(path.join(__dirname, from))) fs.copyFileSync(path.join(__dirname, from), path.join(out, to || from));
-    if (b.key === "fbt") fs.copyFileSync(path.join(__dirname, "flow-fbt.js"), path.join(out, "flow-fbt.js"));
+    const extraJs = { fbt: "flow-fbt.js", fbtc: "risk-fbtc.js" }[b.key];
+    if (extraJs) fs.copyFileSync(path.join(__dirname, extraJs), path.join(out, extraJs));
     if (hasVideo) fs.copyFileSync(path.join(__dirname, "hero-motion.js"), path.join(out, "hero-motion.js"));
     const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);
     fs.writeFileSync(path.join(artDir, "hero.svg"), heroSvg);
@@ -262,6 +266,11 @@ function load(site, cfg) {
       if (MOTION_SITES.includes(b.key)) html = html.includes(homeJs) ? html.replace(homeJs, `${motion}${homeJs}\n<script src="/brand/home-${b.key}.js" defer></script>`) : html.replace("</body>", `${motion}</body>`);
     }
     if (b.key === "fbt" && href === "/forex-liquidity/liquidity-bridge/") html = html.replace('<section class="counter-section', () => orderPath() + '<section class="counter-section').replace("</body>", () => '<script src="/brand/flow-fbt.js" defer></script>\n</body>');
+    if (b.key === "fbtc" && href === "/risk-management/") {
+      const at = html.indexOf("<section", html.indexOf("Core Features of Our Risk Management Platform"));
+      if (at > 0) html = html.slice(0, at) + riskTester() + html.slice(at);
+      html = html.replace("</body>", () => '<script src="/brand/risk-fbtc.js" defer></script>\n</body>');
+    }
     for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);
     html = placePhotos(headerPhoto(html, href), href);
     // Menus with many links open in two columns.
@@ -361,7 +370,7 @@ ${hasVideo ? `.bf-video-hero{position:relative;isolation:isolate;overflow:hidden
 .bf-video-hero .bf-hero-card{position:relative;left:auto;bottom:auto;width:78%;max-width:470px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
 @media (max-width:767px){.bf-video-hero .bf-hero-card{width:100%}}
 ` : ""}:root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
-${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8") + (MOTION_SITES.includes(b.key) ? fs.readFileSync(path.join(__dirname, "motion.css"), "utf8") : "") + (b.key === "fbt" ? fs.readFileSync(path.join(__dirname, "extra-fbt.css"), "utf8") : "")}`;
+${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8") + (MOTION_SITES.includes(b.key) ? fs.readFileSync(path.join(__dirname, "motion.css"), "utf8") : "") + (["fbt", "fbtc"].includes(b.key) ? fs.readFileSync(path.join(__dirname, `extra-${b.key}.css`), "utf8") : "")}`;
 
   const script = `<script>
 (function(){
