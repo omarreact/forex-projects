@@ -682,7 +682,7 @@ function templatePage(L, opts) {
     if (L.decorate && !ctx.homeAssets) main = L.decorate(main, ctx);
     if (posts.length && page.href === cfg.blogIndex) after = L.blogList(ctx, posts);
   }
-  const title = page.seoTitle || (page.component === "article" ? parsed.h1 : seoTitle(parsed.h1, page.navLabel, brand.name, cfg.tidySeo, page.href === "/"));
+  const title = page.seoTitle || page.data.seo_title || (page.component === "article" ? parsed.h1 : seoTitle(parsed.h1, page.navLabel, brand.name, cfg.tidySeo, page.href === "/"));
   const description = page.seoDescription || page.data.description || seoDescription(shared.tidy(page.body), cfg.tidySeo);
   const ld = page.noindex ? [] : structuredData({ cfg, page, group, title, description, sections, ctx, brand, parsed });
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");

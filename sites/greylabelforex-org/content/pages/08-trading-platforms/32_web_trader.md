@@ -1,6 +1,7 @@
 ---
 title: "Web Trader"
 url: "https://www.greylabelforex.org/trading-platforms/web-trader/"
+description: "Let clients trade MT4 or MT5 from any browser, with no download, on your own domain and linked to your client portal. See features and how it works."
 level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"

@@ -1,6 +1,7 @@
 ---
 title: "Turnkey Packages"
 url: "https://www.greylabelforex.org/forex-broker-turnkey/packages/"
+description: "Compare our Starter, Growth and Professional turnkey forex broker packages: what each includes, how pricing works and how to choose the right one."
 level: "Sub"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"

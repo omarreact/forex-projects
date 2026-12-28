@@ -1,6 +1,7 @@
 ---
 title: "Privacy Policy"
 url: "https://www.greylabelforex.org/privacy-policy/"
+description: "How Grey Label Forex collects, uses, stores and protects your personal information when you visit this website or contact us."
 level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"

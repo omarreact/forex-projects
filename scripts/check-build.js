@@ -176,7 +176,7 @@ function main() {
       .replace(/<!--d-->[\s\S]*?<!--\/d-->/g, " ");
     const visibleWords = words(main);
     // "Q1:" is a list label in the copy; the FAQ component does not print it.
-    const sourceWords = words(page.body.replace(/^(\*\*)Q\d+:/gm, "$1"));
+    const sourceWords = words(page.body.replace(/^(\*\*)Q\d+:/gm, "$1").replace(/\]\([^)\s]*\)/g, "]"));
     const base = Math.max(sourceWords.length, 1);
     const delta = Math.abs(visibleWords.length - sourceWords.length) / base;
     if (delta > 0.01) {

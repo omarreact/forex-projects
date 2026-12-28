@@ -1,6 +1,7 @@
 ---
 title: "Forex Grey Label"
 url: "https://www.greylabelforex.org/forex-grey-label/"
+description: "Start a branded forex brokerage without buying a server. A grey label gives you MT4 or MT5, a client portal and liquidity, live in about two days."
 level: "Main"
 level_source: "inferred"
 section: "03-forex-grey-label"

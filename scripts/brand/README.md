@@ -23,7 +23,7 @@ Files:
 - `scripts/layouts/home-glf.js`, `home-fbt.js`, `home-fbtc.js`: one custom home page per site, with its styles in `scripts/brand/home-<key>.css` and shared behaviour in `home.js`. Copy still comes from the Markdown page. If the home copy loses an expected section, the build prints a warning and uses the template layout.
 - `scripts/layouts/icons.js`: the icon set and the rule that picks an icon from a heading.
 - `finish.js` / `finish.css`: on every page, icons instead of running numbers, topic icons on cards, footer columns that fold on phones.
-- `description:` (search result text) and `summary:` (footer line) in a page's front matter override the automatic text.
+- `seo_title:` (browser tab and search result title), `description:` (search result text) and `summary:` (footer line) in a page's front matter override the automatic text.
 - The home page picker on greylabelforex.org opens `/get-quote/?region=&platform=&timeline=`, and the form fills itself from those values.
 
 ## Motion and interaction (the same three sites)

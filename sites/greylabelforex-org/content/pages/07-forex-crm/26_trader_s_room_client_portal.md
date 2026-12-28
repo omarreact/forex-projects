@@ -1,6 +1,7 @@
 ---
 title: "Trader's Room (Client Portal)"
 url: "https://www.greylabelforex.org/forex-crm/traders-room/"
+description: "A branded client portal where traders register, verify identity, fund accounts and track activity. Mobile friendly, multilingual and connected to MT4 and MT5."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"

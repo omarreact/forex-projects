@@ -1,6 +1,7 @@
 ---
 title: "White Label Pricing"
 url: "https://www.greylabelforex.org/forex-white-label/pricing/"
+description: "How forex white label pricing works: the setup fee, the monthly fee, what affects the cost, MT4 against MT5, and what is already covered."
 level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"

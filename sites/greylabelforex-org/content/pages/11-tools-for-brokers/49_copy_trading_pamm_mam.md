@@ -1,6 +1,7 @@
 ---
 title: "Copy Trading / PAMM / MAM"
 url: "https://www.greylabelforex.org/tools-for-brokers/copy-trading/"
+description: "Copy trading, PAMM and MAM software for forex brokers. See how each model works, who it suits and how it connects to MT4 and MT5."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"

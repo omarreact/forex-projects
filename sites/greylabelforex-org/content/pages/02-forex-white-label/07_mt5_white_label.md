@@ -1,6 +1,7 @@
 ---
 title: "MT5 White Label"
 url: "https://www.greylabelforex.org/forex-white-label/mt5-white-label/"
+description: "MT5 white label for multi-asset brokers and prop firms. Offer forex, indices, stocks, metals and crypto CFDs under your own brand, on servers we maintain."
 level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"

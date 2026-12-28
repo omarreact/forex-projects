@@ -1,6 +1,8 @@
 ---
 title: "About Us"
 url: "https://www.greylabelforex.org/about-us/"
+seo_title: "About Grey Label Forex: Brokerage Technology Team"
+description: "Meet the team behind Grey Label Forex: MetaTrader, CRM, liquidity and compliance specialists who set up and support forex brokerages of every size."
 level: "Main"
 level_source: "inferred"
 section: "01-core"

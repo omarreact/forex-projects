@@ -1,6 +1,7 @@
 ---
 title: "MT4 / MT5 Admin License"
 url: "https://www.greylabelforex.org/mt-admin-license/"
+description: "Own your MetaTrader server with an MT4 or MT5 admin license. We help you obtain it, set it up and keep it running. See how owning compares with renting."
 level: "Main"
 level_source: "inferred"
 section: "04-mt-admin-license"

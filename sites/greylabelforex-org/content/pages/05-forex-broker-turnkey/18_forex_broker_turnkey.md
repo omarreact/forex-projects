@@ -1,6 +1,7 @@
 ---
 title: "Forex Broker Turnkey"
 url: "https://www.greylabelforex.org/forex-broker-turnkey/"
+description: "A complete forex brokerage from one partner: platform, CRM, website, liquidity and payments, built, connected and tested. See what a turnkey launch includes."
 level: "Main"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"

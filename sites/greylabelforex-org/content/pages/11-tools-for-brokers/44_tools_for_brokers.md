@@ -1,6 +1,7 @@
 ---
 title: "Tools for Brokers"
 url: "https://www.greylabelforex.org/tools-for-brokers/"
+description: "MT4 and MT5 plugins, risk management, payment gateways, reports, copy trading, PAMM and MAM. Broker tools that work with your CRM, bridge and back office."
 level: "Main"
 level_source: "inferred"
 section: "11-tools-for-brokers"

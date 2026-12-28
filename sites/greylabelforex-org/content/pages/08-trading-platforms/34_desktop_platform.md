@@ -1,6 +1,7 @@
 ---
 title: "Desktop Platform"
 url: "https://www.greylabelforex.org/trading-platforms/desktop/"
+description: "Branded MT4 and MT5 desktop terminals with full charting, custom indicators and expert advisors, connected to your CRM, liquidity and client portal."
 level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"

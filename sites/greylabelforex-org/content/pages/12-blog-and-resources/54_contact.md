@@ -1,6 +1,7 @@
 ---
 title: "Contact"
 url: "https://www.greylabelforex.org/contact/"
+description: "Contact Grey Label Forex about a new launch, a move from another provider or a live demo. Send a message or book a call with the team."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"

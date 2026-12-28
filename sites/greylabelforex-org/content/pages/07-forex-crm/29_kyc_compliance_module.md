@@ -1,6 +1,8 @@
 ---
 title: "KYC & Compliance Module"
 url: "https://www.greylabelforex.org/forex-crm/kyc/"
+seo_title: "Forex KYC Software for Brokers | Grey Label Forex"
+description: "Forex KYC software built into your CRM: document checks, manual or automated review, sanctions and PEP screening, and a full record for compliance."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"

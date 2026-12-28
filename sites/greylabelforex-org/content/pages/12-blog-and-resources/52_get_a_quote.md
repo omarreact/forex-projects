@@ -1,6 +1,7 @@
 ---
 title: "Get a Quote"
 url: "https://www.greylabelforex.org/get-quote/"
+description: "Tell us where you want to operate, which platform you prefer and when you want to launch. We reply with a tailored, itemised quote for your brokerage."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"

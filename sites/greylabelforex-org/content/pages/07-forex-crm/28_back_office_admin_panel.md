@@ -1,6 +1,8 @@
 ---
 title: "Back Office & Admin Panel"
 url: "https://www.greylabelforex.org/forex-crm/back-office/"
+seo_title: "Forex Back Office Software | Grey Label Forex"
+description: "One admin panel for sales, compliance, finance, support and management, with a single view of every client and reporting linked to MetaTrader."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"

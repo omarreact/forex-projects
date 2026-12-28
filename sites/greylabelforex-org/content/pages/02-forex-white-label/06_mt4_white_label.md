@@ -1,6 +1,7 @@
 ---
 title: "MT4 White Label"
 url: "https://www.greylabelforex.org/forex-white-label/mt4-white-label/"
+description: "MT4 white label with your branding and full manager control. See what the package includes, what moves the price and the steps from agreement to launch."
 level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"

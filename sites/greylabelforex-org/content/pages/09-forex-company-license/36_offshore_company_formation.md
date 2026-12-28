@@ -1,6 +1,7 @@
 ---
 title: "Offshore Company Formation"
 url: "https://www.greylabelforex.org/forex-company-license/company-formation/"
+description: "Offshore forex company formation for first-time brokers: common jurisdictions, the five steps from consultation to banking, and the real cost of going cheap."
 level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"

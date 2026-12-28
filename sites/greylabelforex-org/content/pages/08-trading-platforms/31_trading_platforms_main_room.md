@@ -1,6 +1,7 @@
 ---
 title: "Trading Platforms (Main Room)"
 url: "https://www.greylabelforex.org/trading-platforms/"
+description: "MT4 and MT5 trading platforms under your brand on desktop, web and mobile. Compare the platforms, access options and how they connect to your stack."
 level: "Main"
 level_source: "inferred"
 section: "08-trading-platforms"

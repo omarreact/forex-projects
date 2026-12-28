@@ -1,6 +1,7 @@
 ---
 title: "Sitemap (HTML)"
 url: "https://www.greylabelforex.org/sitemap/"
+description: "Every page on the Grey Label Forex website, grouped by topic, with a short note on what each one covers."
 level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"

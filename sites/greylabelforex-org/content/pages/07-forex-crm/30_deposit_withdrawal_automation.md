@@ -1,6 +1,7 @@
 ---
 title: "Deposit / Withdrawal Automation"
 url: "https://www.greylabelforex.org/forex-crm/payments-automation/"
+description: "Automate forex deposits and keep control of withdrawals. Connect cards, bank transfers, e-wallets and crypto, with smart routing across several PSPs."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"

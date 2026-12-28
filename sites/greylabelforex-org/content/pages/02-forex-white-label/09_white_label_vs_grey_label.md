@@ -1,6 +1,7 @@
 ---
 title: "White Label vs Grey Label"
 url: "https://www.greylabelforex.org/forex-white-label/vs-grey-label/"
+description: "White label or grey label? Compare control, cost and who each setup suits, with the questions to ask any provider before you sign."
 level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"

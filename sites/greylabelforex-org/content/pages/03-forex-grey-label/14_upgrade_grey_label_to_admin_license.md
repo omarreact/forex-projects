@@ -1,6 +1,8 @@
 ---
 title: "Upgrade Grey Label to Admin License"
 url: "https://www.greylabelforex.org/forex-grey-label/upgrade-to-admin/"
+seo_title: "Upgrade Grey Label to Admin License | Grey Label Forex"
+description: "Outgrown your grey label? Move up to a white label or your own MetaTrader server and keep your clients, CRM records and partner network in place."
 level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"

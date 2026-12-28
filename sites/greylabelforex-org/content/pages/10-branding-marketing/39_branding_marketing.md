@@ -1,6 +1,8 @@
 ---
 title: "Branding & Marketing"
 url: "https://www.greylabelforex.org/branding-marketing/"
+seo_title: "Forex Broker Branding and Marketing | Grey Label Forex"
+description: "Branding and marketing for forex brokers: identity, website, SEO and partner growth from the same team that sets up your trading technology."
 level: "Main"
 level_source: "inferred"
 section: "10-branding-marketing"

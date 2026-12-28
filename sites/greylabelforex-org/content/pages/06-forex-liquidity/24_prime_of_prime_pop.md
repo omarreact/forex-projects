@@ -1,6 +1,7 @@
 ---
 title: "Prime of Prime (PoP)"
 url: "https://www.greylabelforex.org/forex-liquidity/prime-of-prime/"
+description: "How prime of prime liquidity gives small and new brokers access to top-tier pricing, how to compare PoP providers and how we help you connect."
 level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"

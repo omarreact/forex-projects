@@ -1,6 +1,7 @@
 ---
 title: "A-Book / B-Book / Hybrid"
 url: "https://www.greylabelforex.org/forex-liquidity/a-book-b-book/"
+description: "A-book, B-book and hybrid execution explained in plain words: how each model works, the pros and cons, and how to choose the right one for your brokerage."
 level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"

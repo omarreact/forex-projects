@@ -1,6 +1,7 @@
 ---
 title: "MT4 Grey Label"
 url: "https://www.greylabelforex.org/forex-grey-label/mt4-grey-label/"
+description: "Offer MetaTrader 4 under your own name with our MT4 grey label. See what is included, who it suits, how the cost works and the launch timeline."
 level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"

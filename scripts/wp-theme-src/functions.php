@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'GL_THEME_VERSION', '1.0.0' );
+define( 'GL_THEME_VERSION', '__VERSION__' );
 require_once __DIR__ . '/inc/setup.php';
 if ( file_exists( __DIR__ . '/inc/posts.php' ) ) { require_once __DIR__ . '/inc/posts.php'; } // blog templates (sites with a sample post)
 
@@ -83,7 +83,7 @@ function gl_safe_style( $css ) {
 function gl_safe_custom_prop( $decl ) {
 	if ( ! preg_match( '/^--[a-zA-Z0-9_-]+\s*:\s*(.+)$/s', $decl, $m ) ) { return false; }
 	$v = $m[1];
-	if ( preg_match( '/[<>{}\\]|expression|javascript:|@import/i', $v ) ) { return false; }
+	if ( preg_match( '/[<>{}\\\\]|expression|javascript:|@import/i', $v ) ) { return false; }
 	// url() only to this site's own files
 	if ( preg_match_all( '/url\(\s*([\'"]?)([^\'")]*)\1\s*\)/i', $v, $u ) ) {
 		foreach ( $u[2] as $url ) {
@@ -115,7 +115,7 @@ function gl_mark_current( $html ) {
 	if ( false === strpos( $html, '<a' ) ) { return $html; }
 	return preg_replace_callback( '/<a\b[^>]*>/i', function ( $m ) {
 		$t = $m[0];
-		if ( false !== strpos( $t, 'aria-current' ) || ! preg_match( '/class="[^"]*\b(mm-link|ft-link|ft-legal)\b/', $t ) || ! preg_match( '/href="([^"]+)"/', $t, $h ) ) { return $t; }
+		if ( false !== strpos( $t, 'aria-current' ) || ! preg_match( '/class="[^"]*\b(mm-link|fm-link|fm-plain|ft-link|ft-legal)\b/', $t ) || ! preg_match( '/href="([^"]+)"/', $t, $h ) ) { return $t; }
 		return gl_is_current_href( html_entity_decode( $h[1] ) ) ? substr( $t, 0, -1 ) . ' aria-current="page">' : $t;
 	}, $html );
 }
@@ -132,6 +132,8 @@ function gl_render_el( $a, $content = '' ) {
 	}
 	if ( ! in_array( $tag, $tags, true ) ) { $tag = 'div'; }
 	$attr = '';
+	// the header part comes from the home page: only there does the menu bar start clear over a dark banner
+	if ( ! empty( $a['cls'] ) && ! is_front_page() ) { $a['cls'] = trim( preg_replace( '/(^|\s)lf-top(?=\s|$)/', '', $a['cls'] ) ); }
 	if ( ! empty( $a['cls'] ) ) { $attr .= ' class="' . esc_attr( $a['cls'] ) . '"'; }
 	if ( ! empty( $a['attrs'] ) && is_array( $a['attrs'] ) ) {
 		foreach ( $a['attrs'] as $k => $v ) {
@@ -147,7 +149,7 @@ function gl_render_el( $a, $content = '' ) {
 		}
 	}
 	// the HTML site marks the current page in the mega menu and footer links only
-	if ( 'a' === $tag && ! empty( $a['attrs']['href'] ) && ! empty( $a['cls'] ) && preg_match( '/(^|\s)(mm-link|ft-link|ft-legal)(\s|$)/', $a['cls'] ) && false === strpos( $attr, 'aria-current=' ) && gl_is_current_href( gl_fix( $a['attrs']['href'] ) ) ) {
+	if ( 'a' === $tag && ! empty( $a['attrs']['href'] ) && ! empty( $a['cls'] ) && preg_match( '/(^|\s)(mm-link|fm-link|fm-plain|ft-link|ft-legal)(\s|$)/', $a['cls'] ) && false === strpos( $attr, 'aria-current=' ) && gl_is_current_href( gl_fix( $a['attrs']['href'] ) ) ) {
 		$attr .= ' aria-current="page"';
 	}
 	if ( 'void' === $kind ) { return '<' . $tag . $attr . '/>'; }
@@ -155,7 +157,9 @@ function gl_render_el( $a, $content = '' ) {
 		return '<' . $tag . $attr . '>' . gl_mark_current( wp_kses( gl_fix( isset( $a['content'] ) ? $a['content'] : '' ), gl_allowed_html() ) ) . '</' . $tag . '>';
 	}
 	if ( ! empty( $a['cls'] ) && preg_match( '/(^|\s)nav-drop(\s|$)/', $a['cls'] ) && false !== strpos( $content, 'aria-current="page"' ) && false === strpos( $a['cls'], 'is-current' ) ) {
-		$attr = preg_replace( '/^ class="([^"]*)"/', ' class="$1 is-current"', $attr );
+		// the photo megamenus call this state is-here
+		$state = preg_match( '/(^|\s)fm-drop(\s|$)/', $a['cls'] ) ? 'is-here' : 'is-current';
+		$attr  = preg_replace( '/^ class="([^"]*)"/', ' class="$1 ' . $state . '"', $attr );
 	}
 	return '<' . $tag . $attr . '>' . $content . '</' . $tag . '>';
 }

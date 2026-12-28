@@ -1,6 +1,7 @@
 ---
 title: "Why Choose Us"
 url: "https://www.greylabelforex.org/about-us/why-choose-us/"
+description: "Why brokers choose Grey Label Forex: low setup pricing, itemised invoices, one team for the whole stack and a clear path from grey label to your own server."
 level: "Sub"
 level_source: "inferred"
 section: "01-core"

@@ -1,6 +1,7 @@
 ---
 title: "Payment Gateways (PSPs)"
 url: "https://www.greylabelforex.org/tools-for-brokers/payment-gateways/"
+description: "Connect cards, bank transfers, e-wallets, crypto and local payment methods to your forex CRM, so every client can fund an account in a familiar way."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"

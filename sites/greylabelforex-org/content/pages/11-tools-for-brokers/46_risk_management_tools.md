@@ -1,6 +1,8 @@
 ---
 title: "Risk Management Tools"
 url: "https://www.greylabelforex.org/tools-for-brokers/risk-management/"
+seo_title: "Forex Risk Management Tools for Brokers | Grey Label Forex"
+description: "Real-time exposure monitoring, alerts, client profiling, stop out management and hedging support for A-book, B-book and hybrid forex brokers."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"

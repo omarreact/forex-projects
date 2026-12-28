@@ -1,6 +1,8 @@
 ---
 title: "Grey Label Pricing"
 url: "https://www.greylabelforex.org/forex-grey-label/pricing/"
+seo_title: "Grey Label Forex Price: Setup and Monthly Fees"
+description: "How grey label forex pricing works: the one-time setup fee, the monthly fee, what comes as standard, optional extras and hidden costs to watch for elsewhere."
 level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"

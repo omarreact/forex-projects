@@ -1,6 +1,7 @@
 ---
 title: "Terms & Conditions"
 url: "https://www.greylabelforex.org/terms-and-conditions/"
+description: "The terms and conditions for using the Grey Label Forex website and the general basis on which we provide information about our services."
 level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"

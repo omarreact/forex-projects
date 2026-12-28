@@ -1,6 +1,7 @@
 ---
 title: "MT4 / MT5 Plugins"
 url: "https://www.greylabelforex.org/tools-for-brokers/mt-plugins/"
+description: "Ready-made and custom MT4 and MT5 server plugins for brokers: how they work, common uses, why quality matters and what is possible on your setup."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"

@@ -1,6 +1,7 @@
 ---
 title: "Fx Company & License"
 url: "https://www.greylabelforex.org/forex-company-license/"
+description: "Support with forex company formation, licence options, banking and payments, started alongside your technology so legal steps do not hold up your launch."
 level: "Main"
 level_source: "inferred"
 section: "09-forex-company-license"

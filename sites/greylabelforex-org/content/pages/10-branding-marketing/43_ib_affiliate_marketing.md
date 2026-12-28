@@ -1,6 +1,8 @@
 ---
 title: "IB & Affiliate Marketing"
 url: "https://www.greylabelforex.org/branding-marketing/ib-marketing/"
+seo_title: "Forex IB Marketing and Partner Programmes | Grey Label Forex"
+description: "Find, equip and pay introducing brokers well. Partner programme design, commission structures, marketing kits, recruitment and accurate tracking."
 level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"

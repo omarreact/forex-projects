@@ -1,6 +1,7 @@
 ---
 title: "Risk Disclosure"
 url: "https://www.greylabelforex.org/risk-disclosure/"
+description: "The main risks linked to our services and to forex and CFD trading. Please read this risk disclosure before you make any decision."
 level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"

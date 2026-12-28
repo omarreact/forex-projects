@@ -1,6 +1,8 @@
 ---
 title: "MT5 Grey Label"
 url: "https://www.greylabelforex.org/forex-grey-label/mt5-grey-label/"
+seo_title: "MT5 Grey Label Solution for New Brokers | Grey Label Forex"
+description: "Put your brand on MetaTrader 5 at a startup-friendly price. See what our MT5 grey label includes, how access works and how fast you can launch."
 level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"

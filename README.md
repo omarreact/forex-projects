@@ -84,7 +84,7 @@ See [`REPORT.md`](./REPORT.md) for full verification numbers and [`CHANGELOG-BOD
 
 ## WordPress themes
 
-> The zips in `downloads/` were made before the December 2026 rebrand. They still have the old look. Rebuild them with the commands below before using them.
+> `greylabelforexorg-wordpress-theme.zip` (2.0.0, 2026-12-29) has the current design. The other three zips in `downloads/` were made before the December 2026 rebrand and still have the old look. Rebuild them with the commands below before using them.
 
 Each site also ships as a WordPress block theme, generated from the same build (same method as the Fexiva project):
 

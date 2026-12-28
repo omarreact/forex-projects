@@ -145,6 +145,7 @@ Generated directly from the master page files in `../pages/` (sorted numerically
 ---
 title: "Home"
 url: "https://www.greylabelforex.org/"
+seo_title: "Grey Label Forex Solutions: Launch Your Brokerage in 2 Days"
 description: "Grey label and white label MT4 and MT5, CRM, liquidity and payments, set up under your own brand. The technology for your forex brokerage, ready in about 2 days."
 summary: "Grey label and white label MT4 and MT5, CRM, liquidity and payments, set up under your own brand."
 level: "Main"
@@ -260,6 +261,8 @@ Yes. We connect your platform to liquidity through a bridge and configure A-book
 ---
 title: "About Us"
 url: "https://www.greylabelforex.org/about-us/"
+seo_title: "About Grey Label Forex: Brokerage Technology Team"
+description: "Meet the team behind Grey Label Forex: MetaTrader, CRM, liquidity and compliance specialists who set up and support forex brokerages of every size."
 level: "Main"
 level_source: "inferred"
 section: "01-core"
@@ -365,6 +368,7 @@ You keep a dedicated contact for configuration changes, plus technical support f
 ---
 title: "Why Choose Us"
 url: "https://www.greylabelforex.org/about-us/why-choose-us/"
+description: "Why brokers choose Grey Label Forex: low setup pricing, itemised invoices, one team for the whole stack and a clear path from grey label to your own server."
 level: "Sub"
 level_source: "inferred"
 section: "01-core"
@@ -468,6 +472,7 @@ Yes. We'll arrange a live demo of the platform, client portal and back office.
 ---
 title: "Client Testimonials"
 url: "https://www.greylabelforex.org/about-us/testimonials/"
+description: "What brokers tell us matters most, how to read reviews of forex technology providers, and how to arrange a reference call with a current client."
 level: "Sub"
 level_source: "inferred"
 section: "01-core"
@@ -575,6 +580,7 @@ Contact your account manager or use our contact page. We'll always ask before pu
 ---
 title: "Forex White Label"
 url: "https://www.greylabelforex.org/forex-white-label/"
+description: "Run your own MT4 or MT5 brokerage with manager-level control of groups, spreads and commissions, while we look after servers, data feeds and maintenance."
 level: "Main"
 level_source: "inferred"
 section: "02-forex-white-label"
@@ -682,6 +688,7 @@ Yes. We support migrations from white label to a full MT4 or MT5 server license.
 ---
 title: "MT4 White Label"
 url: "https://www.greylabelforex.org/forex-white-label/mt4-white-label/"
+description: "MT4 white label with your branding and full manager control. See what the package includes, what moves the price and the steps from agreement to launch."
 level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
@@ -787,6 +794,7 @@ Yes. You can run MT5 alongside MT4 or migrate fully when you're ready.
 ---
 title: "MT5 White Label"
 url: "https://www.greylabelforex.org/forex-white-label/mt5-white-label/"
+description: "MT5 white label for multi-asset brokers and prop firms. Offer forex, indices, stocks, metals and crypto CFDs under your own brand, on servers we maintain."
 level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
@@ -898,6 +906,7 @@ Yes. Both platforms can be managed through one CRM and client portal.
 ---
 title: "White Label Pricing"
 url: "https://www.greylabelforex.org/forex-white-label/pricing/"
+description: "How forex white label pricing works: the setup fee, the monthly fee, what affects the cost, MT4 against MT5, and what is already covered."
 level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
@@ -1002,6 +1011,7 @@ No. Standard support and routine configuration changes are included.
 ---
 title: "White Label vs Grey Label"
 url: "https://www.greylabelforex.org/forex-white-label/vs-grey-label/"
+description: "White label or grey label? Compare control, cost and who each setup suits, with the questions to ask any provider before you sign."
 level: "Sub"
 level_source: "inferred"
 section: "02-forex-white-label"
@@ -1151,6 +1161,7 @@ It depends on the regulator. Many regulated firms prefer a white label or their 
 ---
 title: "Forex Grey Label"
 url: "https://www.greylabelforex.org/forex-grey-label/"
+description: "Start a branded forex brokerage without buying a server. A grey label gives you MT4 or MT5, a client portal and liquidity, live in about two days."
 level: "Main"
 level_source: "inferred"
 section: "03-forex-grey-label"
@@ -1257,6 +1268,7 @@ Yes. We migrate your clients, CRM data and partner structures when you move up.
 ---
 title: "MT4 Grey Label"
 url: "https://www.greylabelforex.org/forex-grey-label/mt4-grey-label/"
+description: "Offer MetaTrader 4 under your own name with our MT4 grey label. See what is included, who it suits, how the cost works and the launch timeline."
 level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
@@ -1359,6 +1371,8 @@ Yes. You can add MT5 or migrate whenever you're ready.
 ---
 title: "MT5 Grey Label"
 url: "https://www.greylabelforex.org/forex-grey-label/mt5-grey-label/"
+seo_title: "MT5 Grey Label Solution for New Brokers | Grey Label Forex"
+description: "Put your brand on MetaTrader 5 at a startup-friendly price. See what our MT5 grey label includes, how access works and how fast you can launch."
 level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
@@ -1462,6 +1476,8 @@ No. Client records, CRM data and IB structures move with you.
 ---
 title: "Grey Label Pricing"
 url: "https://www.greylabelforex.org/forex-grey-label/pricing/"
+seo_title: "Grey Label Forex Price: Setup and Monthly Fees"
+description: "How grey label forex pricing works: the one-time setup fee, the monthly fee, what comes as standard, optional extras and hidden costs to watch for elsewhere."
 level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
@@ -1574,6 +1590,8 @@ It depends on the white label package you choose. We'll quote it clearly and han
 ---
 title: "Upgrade Grey Label to Admin License"
 url: "https://www.greylabelforex.org/forex-grey-label/upgrade-to-admin/"
+seo_title: "Upgrade Grey Label to Admin License | Grey Label Forex"
+description: "Outgrown your grey label? Move up to a white label or your own MetaTrader server and keep your clients, CRM records and partner network in place."
 level: "Sub"
 level_source: "inferred"
 section: "03-forex-grey-label"
@@ -1673,6 +1691,7 @@ Their links, structures and commission plans move across with your CRM.
 ---
 title: "MT4 / MT5 Admin License"
 url: "https://www.greylabelforex.org/mt-admin-license/"
+description: "Own your MetaTrader server with an MT4 or MT5 admin license. We help you obtain it, set it up and keep it running. See how owning compares with renting."
 level: "Main"
 level_source: "inferred"
 section: "04-mt-admin-license"
@@ -1775,6 +1794,7 @@ Yes. We handle the full migration of clients and data.
 ---
 title: "MT4 Admin License"
 url: "https://www.greylabelforex.org/mt-admin-license/mt4-admin/"
+description: "Run your own MT4 trade server with administrator, manager and dealer tools. Setup steps, daily management, cost and a note on license availability."
 level: "Sub"
 level_source: "inferred"
 section: "04-mt-admin-license"
@@ -1881,6 +1901,7 @@ If you plan to offer more asset classes or want the platform with the most activ
 ---
 title: "MT5 Admin License"
 url: "https://www.greylabelforex.org/mt-admin-license/mt5-admin/"
+description: "Your own MT5 server for forex, stocks, metals and crypto. We help you secure the license, set it up, choose hosting and move across from another setup."
 level: "Sub"
 level_source: "inferred"
 section: "04-mt-admin-license"
@@ -1986,6 +2007,7 @@ Yes. Your own license allows you to supply white labels to partners.
 ---
 title: "Forex Broker Turnkey"
 url: "https://www.greylabelforex.org/forex-broker-turnkey/"
+description: "A complete forex brokerage from one partner: platform, CRM, website, liquidity and payments, built, connected and tested. See what a turnkey launch includes."
 level: "Main"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
@@ -2085,6 +2107,7 @@ On our turnkey packages page, or by requesting a quote.
 ---
 title: "Turnkey Packages"
 url: "https://www.greylabelforex.org/forex-broker-turnkey/packages/"
+description: "Compare our Starter, Growth and Professional turnkey forex broker packages: what each includes, how pricing works and how to choose the right one."
 level: "Sub"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
@@ -2202,6 +2225,7 @@ Yes. We regularly tailor bundles to what a broker already has.
 ---
 title: "Launch in 2 Days (Process)"
 url: "https://www.greylabelforex.org/forex-broker-turnkey/how-it-works/"
+description: "How a forex broker launches in 2 days, step by step: discovery, configuring and branding on day one, connecting and testing on day two, then handover."
 level: "Sub"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"
@@ -2296,6 +2320,7 @@ We launch everything else and connect the provider as soon as it's approved.
 ---
 title: "Forex Liquidity"
 url: "https://www.greylabelforex.org/forex-liquidity/"
+description: "Forex liquidity for brokers: Tier 1 pricing, provider matching, bridge setup and A-book, B-book or hybrid routing, connected to your MT4 or MT5 platform."
 level: "Main"
 level_source: "inferred"
 section: "06-forex-liquidity"
@@ -2389,6 +2414,7 @@ Yes. We can connect providers that offer crypto CFDs.
 ---
 title: "A-Book / B-Book / Hybrid"
 url: "https://www.greylabelforex.org/forex-liquidity/a-book-b-book/"
+description: "A-book, B-book and hybrid execution explained in plain words: how each model works, the pros and cons, and how to choose the right one for your brokerage."
 level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
@@ -2487,6 +2513,7 @@ Many begin with a hybrid model, keeping smaller flow internal and hedging larger
 ---
 title: "Liquidity Bridge"
 url: "https://www.greylabelforex.org/forex-liquidity/liquidity-bridge/"
+description: "What a forex liquidity bridge does, step by step, and how we set one up between your MT4 or MT5 server and your liquidity providers, with hybrid routing."
 level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
@@ -2585,6 +2612,7 @@ We provide ongoing monitoring, support and configuration changes.
 ---
 title: "Prime of Prime (PoP)"
 url: "https://www.greylabelforex.org/forex-liquidity/prime-of-prime/"
+description: "How prime of prime liquidity gives small and new brokers access to top-tier pricing, how to compare PoP providers and how we help you connect."
 level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"
@@ -2683,6 +2711,8 @@ Introductions and setup are usually part of our liquidity services. Any costs ap
 ---
 title: "Fx CRM | TradeRoom"
 url: "https://www.greylabelforex.org/forex-crm/"
+seo_title: "Forex CRM and TradeRoom Software | Grey Label Forex"
+description: "Forex CRM and Trader's Room connected to MT4 and MT5. Manage leads, KYC, payments, IBs and reports in one place, with roles, permissions and audit logs."
 level: "Main"
 level_source: "inferred"
 section: "07-forex-crm"
@@ -2780,6 +2810,7 @@ Yes. A full IB and affiliate portal is part of the system.
 ---
 title: "Trader's Room (Client Portal)"
 url: "https://www.greylabelforex.org/forex-crm/traders-room/"
+description: "A branded client portal where traders register, verify identity, fund accounts and track activity. Mobile friendly, multilingual and connected to MT4 and MT5."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
@@ -2876,6 +2907,7 @@ Yes. It can be enabled for client logins.
 ---
 title: "IB / Affiliate Portal"
 url: "https://www.greylabelforex.org/forex-crm/ib-portal/"
+description: "Keep introducing brokers and affiliates paid correctly and on time, with multi-level networks, flexible commission rules and clear partner reporting."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
@@ -2979,6 +3011,8 @@ Yes, through the portal, subject to your approval rules.
 ---
 title: "Back Office & Admin Panel"
 url: "https://www.greylabelforex.org/forex-crm/back-office/"
+seo_title: "Forex Back Office Software | Grey Label Forex"
+description: "One admin panel for sales, compliance, finance, support and management, with a single view of every client and reporting linked to MetaTrader."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
@@ -3082,6 +3116,8 @@ Yes. Multi-brand setups with separate permissions are supported.
 ---
 title: "KYC & Compliance Module"
 url: "https://www.greylabelforex.org/forex-crm/kyc/"
+seo_title: "Forex KYC Software for Brokers | Grey Label Forex"
+description: "Forex KYC software built into your CRM: document checks, manual or automated review, sanctions and PEP screening, and a full record for compliance."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
@@ -3181,6 +3217,7 @@ Yes. Documents, restrictions and risk rules can be configured per country.
 ---
 title: "Deposit / Withdrawal Automation"
 url: "https://www.greylabelforex.org/forex-crm/payments-automation/"
+description: "Automate forex deposits and keep control of withdrawals. Connect cards, bank transfers, e-wallets and crypto, with smart routing across several PSPs."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"
@@ -3286,6 +3323,7 @@ Yes. Every transaction is logged and can be exported for reconciliation.
 ---
 title: "Trading Platforms (Main Room)"
 url: "https://www.greylabelforex.org/trading-platforms/"
+description: "MT4 and MT5 trading platforms under your brand on desktop, web and mobile. Compare the platforms, access options and how they connect to your stack."
 level: "Main"
 level_source: "inferred"
 section: "08-trading-platforms"
@@ -3387,6 +3425,7 @@ Yes. Plugins, copy trading and other modules can be added at any time.
 ---
 title: "Web Trader"
 url: "https://www.greylabelforex.org/trading-platforms/web-trader/"
+description: "Let clients trade MT4 or MT5 from any browser, with no download, on your own domain and linked to your client portal. See features and how it works."
 level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"
@@ -3480,6 +3519,7 @@ Yes. Positions and history are shared across all devices.
 ---
 title: "Mobile Trading App (iOS / Android)"
 url: "https://www.greylabelforex.org/trading-platforms/mobile-app/"
+description: "Forex mobile trading apps for iOS and Android: use the official MetaTrader apps or launch your own branded app, linked to your CRM with push notifications."
 level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"
@@ -3581,6 +3621,7 @@ Yes, branded apps can send alerts, account updates and promotions.
 ---
 title: "Desktop Platform"
 url: "https://www.greylabelforex.org/trading-platforms/desktop/"
+description: "Branded MT4 and MT5 desktop terminals with full charting, custom indicators and expert advisors, connected to your CRM, liquidity and client portal."
 level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"
@@ -3677,6 +3718,7 @@ We can connect you with VPS partners for clients running automated strategies.
 ---
 title: "Fx Company & License"
 url: "https://www.greylabelforex.org/forex-company-license/"
+description: "Support with forex company formation, licence options, banking and payments, started alongside your technology so legal steps do not hold up your launch."
 level: "Main"
 level_source: "inferred"
 section: "09-forex-company-license"
@@ -3770,6 +3812,7 @@ No. We coordinate with licensed legal and compliance professionals who advise yo
 ---
 title: "Offshore Company Formation"
 url: "https://www.greylabelforex.org/forex-company-license/company-formation/"
+description: "Offshore forex company formation for first-time brokers: common jurisdictions, the five steps from consultation to banking, and the real cost of going cheap."
 level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"
@@ -3876,6 +3919,7 @@ Yes. We introduce banks and payment institutions familiar with forex businesses.
 ---
 title: "Forex License Options"
 url: "https://www.greylabelforex.org/forex-company-license/license-options/"
+description: "Compare offshore, mid-tier and top-tier forex broker licences: what each costs beyond the application fee, typical timelines and how to upgrade later."
 level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"
@@ -3982,6 +4026,7 @@ Our legal partners prepare and submit applications, while we support the technol
 ---
 title: "Bank & Merchant Account Support"
 url: "https://www.greylabelforex.org/forex-company-license/bank-merchant-account/"
+description: "Why banks hesitate with forex brokers, what they want to see, and how we help you arrange corporate bank accounts, merchant accounts and alternatives."
 level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"
@@ -4078,6 +4123,8 @@ At least two, so one outage doesn't stop deposits.
 ---
 title: "Branding & Marketing"
 url: "https://www.greylabelforex.org/branding-marketing/"
+seo_title: "Forex Broker Branding and Marketing | Grey Label Forex"
+description: "Branding and marketing for forex brokers: identity, website, SEO and partner growth from the same team that sets up your trading technology."
 level: "Main"
 level_source: "inferred"
 section: "10-branding-marketing"
@@ -4175,6 +4222,7 @@ Yes, with more customisation at higher package levels.
 ---
 title: "Forex Website Design"
 url: "https://www.greylabelforex.org/branding-marketing/website-design/"
+description: "Forex broker websites designed for trust and sign-ups, mobile first, multilingual and connected to your CRM. Choose a template or a fully custom design."
 level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
@@ -4276,6 +4324,7 @@ Yes. Sites are built on a content management system your team can use.
 ---
 title: "Logo & Brand Identity"
 url: "https://www.greylabelforex.org/branding-marketing/brand-identity/"
+description: "Forex broker logo and brand identity design that works on trading screens, apps and print. See what is included and our four-step design process."
 level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
@@ -4375,6 +4424,8 @@ Yes. We can support naming and check basic domain availability.
 ---
 title: "Forex SEO & Marketing"
 url: "https://www.greylabelforex.org/branding-marketing/forex-marketing/"
+seo_title: "Forex Broker SEO and Marketing Services | Grey Label Forex"
+description: "SEO, content, email and paid marketing for forex brokers, measured against revenue and planned within advertising rules. See what our service covers."
 level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
@@ -4477,6 +4528,8 @@ Yes. We produce guides, tutorials and market content for your audience.
 ---
 title: "IB & Affiliate Marketing"
 url: "https://www.greylabelforex.org/branding-marketing/ib-marketing/"
+seo_title: "Forex IB Marketing and Partner Programmes | Grey Label Forex"
+description: "Find, equip and pay introducing brokers well. Partner programme design, commission structures, marketing kits, recruitment and accurate tracking."
 level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"
@@ -4580,6 +4633,7 @@ Yes. Plans, materials and rules can vary by region or partner type.
 ---
 title: "Tools for Brokers"
 url: "https://www.greylabelforex.org/tools-for-brokers/"
+description: "MT4 and MT5 plugins, risk management, payment gateways, reports, copy trading, PAMM and MAM. Broker tools that work with your CRM, bridge and back office."
 level: "Main"
 level_source: "inferred"
 section: "11-tools-for-brokers"
@@ -4678,6 +4732,7 @@ Individually or as bundles, itemised in your quote.
 ---
 title: "MT4 / MT5 Plugins"
 url: "https://www.greylabelforex.org/tools-for-brokers/mt-plugins/"
+description: "Ready-made and custom MT4 and MT5 server plugins for brokers: how they work, common uses, why quality matters and what is possible on your setup."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
@@ -4775,6 +4830,8 @@ We monitor them and update them for new MetaTrader builds.
 ---
 title: "Risk Management Tools"
 url: "https://www.greylabelforex.org/tools-for-brokers/risk-management/"
+seo_title: "Forex Risk Management Tools for Brokers | Grey Label Forex"
+description: "Real-time exposure monitoring, alerts, client profiling, stop out management and hedging support for A-book, B-book and hybrid forex brokers."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
@@ -4881,6 +4938,7 @@ On a grey label, risk is largely handled at provider level. Full tools come with
 ---
 title: "Payment Gateways (PSPs)"
 url: "https://www.greylabelforex.org/tools-for-brokers/payment-gateways/"
+description: "Connect cards, bank transfers, e-wallets, crypto and local payment methods to your forex CRM, so every client can fund an account in a familiar way."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
@@ -4984,6 +5042,7 @@ Yes, as soon as the payment provider confirms the transaction.
 ---
 title: "Reports & Analytics"
 url: "https://www.greylabelforex.org/tools-for-brokers/reports/"
+description: "Turn trades, deposits, withdrawals and partner data into clear forex broker reports, so your team can see what is working and act on it sooner."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
@@ -5096,6 +5155,7 @@ Yes. Partner reports show referrals, deposits, volume and commissions for each I
 ---
 title: "Copy Trading / PAMM / MAM"
 url: "https://www.greylabelforex.org/tools-for-brokers/copy-trading/"
+description: "Copy trading, PAMM and MAM software for forex brokers. See how each model works, who it suits and how it connects to MT4 and MT5."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"
@@ -5191,6 +5251,7 @@ Rules vary by jurisdiction. Check with your compliance advisers before launching
 ---
 title: "Blogs & News (Index)"
 url: "https://www.greylabelforex.org/blog/"
+description: "Practical forex broker guides on grey labels, white labels, liquidity, licensing and marketing, written for people who run a brokerage."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
@@ -5238,14 +5299,14 @@ Articles on KYC, AML, onboarding, client money and running an efficient back off
 
 ## Popular Reads
 
-- Grey label or white label: how to decide
-- What it really costs to start a forex brokerage
-- A-book, B-book and hybrid execution explained simply
-- How small brokers can choose a liquidity provider
-- What to expect from a good forex CRM
-- Offshore incorporation for first-time brokers
-- Building an IB programme partners want to join
-- MT4 vs MT5 for a new brokerage brand
+- [Grey label or white label: how to decide](/forex-white-label/vs-grey-label/)
+- [What it really costs to start a forex brokerage](/pricing/)
+- [A-book, B-book and hybrid execution explained simply](/forex-liquidity/a-book-b-book/)
+- [How small brokers can choose a liquidity provider](/forex-liquidity/prime-of-prime/)
+- [What to expect from a good forex CRM](/forex-crm/)
+- [Offshore incorporation for first-time brokers](/forex-company-license/company-formation/)
+- [Building an IB programme partners want to join](/branding-marketing/ib-marketing/)
+- [MT4 vs MT5 for a new brokerage brand](/trading-platforms/)
 
 
 ### Forex Industry Updates
@@ -5291,6 +5352,7 @@ Yes. You're welcome to share links to any of our posts.
 ---
 title: "Pricing / Packages"
 url: "https://www.greylabelforex.org/pricing/"
+description: "How our forex technology pricing works across grey label, white label, admin license and turnkey packages, with setup fees, monthly fees and add-ons."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
@@ -5415,6 +5477,7 @@ Yes. You can upgrade or add services whenever you're ready.
 ---
 title: "Get a Quote"
 url: "https://www.greylabelforex.org/get-quote/"
+description: "Tell us where you want to operate, which platform you prefer and when you want to launch. We reply with a tailored, itemised quote for your brokerage."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
@@ -5514,6 +5577,7 @@ Yes. We can quote grey label, white label and turnkey options side by side.
 ---
 title: "FAQ"
 url: "https://www.greylabelforex.org/faq/"
+description: "Answers to common questions about grey label forex, white label, MT4 and MT5, launch times, licensing, liquidity, payments and support."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
@@ -5653,6 +5717,7 @@ Request a quote or book a call with our team.
 ---
 title: "Contact"
 url: "https://www.greylabelforex.org/contact/"
+description: "Contact Grey Label Forex about a new launch, a move from another provider or a live demo. Send a message or book a call with the team."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
@@ -5762,6 +5827,7 @@ Yes. We use your details only to respond to your enquiry.
 ---
 title: "Privacy Policy"
 url: "https://www.greylabelforex.org/privacy-policy/"
+description: "How Grey Label Forex collects, uses, stores and protects your personal information when you visit this website or contact us."
 level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
@@ -5878,6 +5944,7 @@ Only as long as necessary for the purposes described or as required by law.
 ---
 title: "Terms & Conditions"
 url: "https://www.greylabelforex.org/terms-and-conditions/"
+description: "The terms and conditions for using the Grey Label Forex website and the general basis on which we provide information about our services."
 level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
@@ -5991,6 +6058,7 @@ Yes. Any updates will be published on this page.
 ---
 title: "Risk Disclosure"
 url: "https://www.greylabelforex.org/risk-disclosure/"
+description: "The main risks linked to our services and to forex and CFD trading. Please read this risk disclosure before you make any decision."
 level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"
@@ -6087,6 +6155,7 @@ No. It is general information only.
 ---
 title: "Sitemap (HTML)"
 url: "https://www.greylabelforex.org/sitemap/"
+description: "Every page on the Grey Label Forex website, grouped by topic, with a short note on what each one covers."
 level: "Main"
 level_source: "inferred"
 section: "13-legal-and-sitemap"

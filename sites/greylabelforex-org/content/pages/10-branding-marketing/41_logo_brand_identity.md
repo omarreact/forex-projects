@@ -1,6 +1,7 @@
 ---
 title: "Logo & Brand Identity"
 url: "https://www.greylabelforex.org/branding-marketing/brand-identity/"
+description: "Forex broker logo and brand identity design that works on trading screens, apps and print. See what is included and our four-step design process."
 level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"

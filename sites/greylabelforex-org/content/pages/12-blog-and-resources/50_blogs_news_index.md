@@ -1,6 +1,7 @@
 ---
 title: "Blogs & News (Index)"
 url: "https://www.greylabelforex.org/blog/"
+description: "Practical forex broker guides on grey labels, white labels, liquidity, licensing and marketing, written for people who run a brokerage."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
@@ -48,14 +49,14 @@ Articles on KYC, AML, onboarding, client money and running an efficient back off
 
 ## Popular Reads
 
-- Grey label or white label: how to decide
-- What it really costs to start a forex brokerage
-- A-book, B-book and hybrid execution explained simply
-- How small brokers can choose a liquidity provider
-- What to expect from a good forex CRM
-- Offshore incorporation for first-time brokers
-- Building an IB programme partners want to join
-- MT4 vs MT5 for a new brokerage brand
+- [Grey label or white label: how to decide](/forex-white-label/vs-grey-label/)
+- [What it really costs to start a forex brokerage](/pricing/)
+- [A-book, B-book and hybrid execution explained simply](/forex-liquidity/a-book-b-book/)
+- [How small brokers can choose a liquidity provider](/forex-liquidity/prime-of-prime/)
+- [What to expect from a good forex CRM](/forex-crm/)
+- [Offshore incorporation for first-time brokers](/forex-company-license/company-formation/)
+- [Building an IB programme partners want to join](/branding-marketing/ib-marketing/)
+- [MT4 vs MT5 for a new brokerage brand](/trading-platforms/)
 
 
 ### Forex Industry Updates

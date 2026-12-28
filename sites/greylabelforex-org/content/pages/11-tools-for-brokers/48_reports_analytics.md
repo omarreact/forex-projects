@@ -1,6 +1,7 @@
 ---
 title: "Reports & Analytics"
 url: "https://www.greylabelforex.org/tools-for-brokers/reports/"
+description: "Turn trades, deposits, withdrawals and partner data into clear forex broker reports, so your team can see what is working and act on it sooner."
 level: "Sub"
 level_source: "inferred"
 section: "11-tools-for-brokers"

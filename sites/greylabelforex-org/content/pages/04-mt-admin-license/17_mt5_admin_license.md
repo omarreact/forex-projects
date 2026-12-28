@@ -1,6 +1,7 @@
 ---
 title: "MT5 Admin License"
 url: "https://www.greylabelforex.org/mt-admin-license/mt5-admin/"
+description: "Your own MT5 server for forex, stocks, metals and crypto. We help you secure the license, set it up, choose hosting and move across from another setup."
 level: "Sub"
 level_source: "inferred"
 section: "04-mt-admin-license"

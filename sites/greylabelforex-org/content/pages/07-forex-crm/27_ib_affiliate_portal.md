@@ -1,6 +1,7 @@
 ---
 title: "IB / Affiliate Portal"
 url: "https://www.greylabelforex.org/forex-crm/ib-portal/"
+description: "Keep introducing brokers and affiliates paid correctly and on time, with multi-level networks, flexible commission rules and clear partner reporting."
 level: "Sub"
 level_source: "inferred"
 section: "07-forex-crm"

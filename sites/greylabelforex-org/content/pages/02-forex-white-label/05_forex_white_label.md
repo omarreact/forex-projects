@@ -1,6 +1,7 @@
 ---
 title: "Forex White Label"
 url: "https://www.greylabelforex.org/forex-white-label/"
+description: "Run your own MT4 or MT5 brokerage with manager-level control of groups, spreads and commissions, while we look after servers, data feeds and maintenance."
 level: "Main"
 level_source: "inferred"
 section: "02-forex-white-label"

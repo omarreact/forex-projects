@@ -1,6 +1,7 @@
 ---
 title: "Forex Liquidity"
 url: "https://www.greylabelforex.org/forex-liquidity/"
+description: "Forex liquidity for brokers: Tier 1 pricing, provider matching, bridge setup and A-book, B-book or hybrid routing, connected to your MT4 or MT5 platform."
 level: "Main"
 level_source: "inferred"
 section: "06-forex-liquidity"

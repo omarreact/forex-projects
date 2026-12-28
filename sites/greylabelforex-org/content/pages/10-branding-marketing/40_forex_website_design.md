@@ -1,6 +1,7 @@
 ---
 title: "Forex Website Design"
 url: "https://www.greylabelforex.org/branding-marketing/website-design/"
+description: "Forex broker websites designed for trust and sign-ups, mobile first, multilingual and connected to your CRM. Choose a template or a fully custom design."
 level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"

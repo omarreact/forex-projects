@@ -1,6 +1,7 @@
 ---
 title: "Liquidity Bridge"
 url: "https://www.greylabelforex.org/forex-liquidity/liquidity-bridge/"
+description: "What a forex liquidity bridge does, step by step, and how we set one up between your MT4 or MT5 server and your liquidity providers, with hybrid routing."
 level: "Sub"
 level_source: "inferred"
 section: "06-forex-liquidity"

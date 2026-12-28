@@ -1,6 +1,7 @@
 ---
 title: "Mobile Trading App (iOS / Android)"
 url: "https://www.greylabelforex.org/trading-platforms/mobile-app/"
+description: "Forex mobile trading apps for iOS and Android: use the official MetaTrader apps or launch your own branded app, linked to your CRM with push notifications."
 level: "Sub"
 level_source: "inferred"
 section: "08-trading-platforms"

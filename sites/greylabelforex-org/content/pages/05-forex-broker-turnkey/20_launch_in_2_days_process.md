@@ -1,6 +1,7 @@
 ---
 title: "Launch in 2 Days (Process)"
 url: "https://www.greylabelforex.org/forex-broker-turnkey/how-it-works/"
+description: "How a forex broker launches in 2 days, step by step: discovery, configuring and branding on day one, connecting and testing on day two, then handover."
 level: "Sub"
 level_source: "inferred"
 section: "05-forex-broker-turnkey"

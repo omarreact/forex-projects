@@ -1,6 +1,7 @@
 ---
 title: "Client Testimonials"
 url: "https://www.greylabelforex.org/about-us/testimonials/"
+description: "What brokers tell us matters most, how to read reviews of forex technology providers, and how to arrange a reference call with a current client."
 level: "Sub"
 level_source: "inferred"
 section: "01-core"

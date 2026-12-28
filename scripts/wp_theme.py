@@ -18,7 +18,7 @@ SRC = os.path.join(ROOT, 'scripts', 'wp-theme-src')
 
 SITES = {
     'greylabelbroker-com':       dict(name='GreyLabelBroker',          slug='greylabelbroker',       domain='greylabelbroker.com',       tagline='Grey label forex broker technology'),
-    'greylabelforex-org':        dict(name='GreyLabelForexOrg',        slug='greylabelforexorg',     domain='greylabelforex.org',        tagline='Grey label forex technology provider'),
+    'greylabelforex-org':        dict(name='GreyLabelForexOrg',        slug='greylabelforexorg',     domain='greylabelforex.org', ver='2.0.0', tagline='Grey label forex technology provider'),
     'forexbrokertech-net':       dict(name='ForexBrokerTech',          slug='forexbrokertech',       domain='forexbrokertech.net',       tagline='Forex brokerage technology'),
     'forexbrokertechnology-com': dict(name='ForexBrokerTechnology',    slug='forexbrokertechnology', domain='forexbrokertechnology.com', tagline='Forex broker technology and company formation'),
 }
@@ -342,7 +342,7 @@ def main():
     json.dump(scripts, open(os.path.join(OUT, 'inc', 'scripts.json'), 'w'), indent=1)
 
     # placeholders in the copied theme source
-    subs = {'__NAME__': cfg['name'], '__SLUG__': cfg['slug'], '__DOMAIN__': cfg['domain'], '__TAGLINE__': cfg['tagline'],
+    subs = {'__VERSION__': cfg.get('ver', '1.0.0'), '__NAME__': cfg['name'], '__SLUG__': cfg['slug'], '__DOMAIN__': cfg['domain'], '__TAGLINE__': cfg['tagline'],
             '__NPAGES__': str(len(plist)), '__ORIGIN__': 'https://www.' + cfg['domain']}
     for r, _, fs in os.walk(OUT):
         for fn in fs:
@@ -351,7 +351,7 @@ def main():
                 for k, v in subs.items(): t2 = t2.replace(k, v)
                 if t2 != t: open(p, 'w', encoding='utf-8').write(t2)
     open(os.path.join(OUT, 'readme.txt'), 'w', encoding='utf-8').write((
-        '=== %(name)s ===\nContributors: pincodeit\nRequires at least: 6.4\nTested up to: 6.7\nRequires PHP: 7.4\nStable tag: 1.0.0\nLicense: GPLv2 or later\n\n'
+        '=== %(name)s ===\nContributors: pincodeit\nRequires at least: 6.4\nTested up to: 6.7\nRequires PHP: 7.4\nStable tag: %(ver)s\nLicense: GPLv2 or later\n\n'
         'Block theme for %(domain)s. %(n)d pages, every element an editable block.\n\n== Installation ==\n1. Appearance > Themes > Add New > Upload Theme, choose the zip, Install Now, Activate.\n'
         '2. On activation the theme creates the pages at the same URLs as the HTML version, sets Home as the front page and switches permalinks to Post name.\n'
         '3. Appearance > Theme Setup shows the status of every page and can create missing ones or restore the originals.\n'
@@ -359,7 +359,7 @@ def main():
         + ('== Blog ==\n* Posts use the design of the HTML sample post: header with the featured image, contents, share buttons, author box, previous/next, related posts and comments.\n'
            '* Posts live at /blog/post-name/. Categories and tags at /blog/category/name/ and /blog/tag/name/. The Blog page lists the latest posts.\n'
            '* Theme Setup creates one sample post (Guides). Custom fields gl_byline and gl_bio override the author name and bio on a post.\n\n' if has_posts else '') +
-        '== Notes ==\n* Forms are not connected to a mail service; replace the form block with your form plugin.\n* The Webflow template licence must cover this use before the site goes live.\n') % dict(name=cfg['name'], domain=cfg['domain'], n=len(plist), slug=cfg['slug']))
+        '== Notes ==\n* Forms are not connected to a mail service; replace the form block with your form plugin.\n* The Webflow template licence must cover this use before the site goes live.\n') % dict(name=cfg['name'], domain=cfg['domain'], n=len(plist), slug=cfg['slug'], ver=cfg.get('ver', '1.0.0')))
     print('%s: theme %s | pages %d | blocks %d | head differences %d | orphans %s' % (key, OUT, len(plist), nblocks, diff_heads, orphans or 'none'))
     if zipit:
         zdir = os.path.join(ROOT, 'downloads'); os.makedirs(zdir, exist_ok=True)

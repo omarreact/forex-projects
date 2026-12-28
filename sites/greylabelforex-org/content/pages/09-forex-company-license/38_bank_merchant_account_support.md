@@ -1,6 +1,7 @@
 ---
 title: "Bank & Merchant Account Support"
 url: "https://www.greylabelforex.org/forex-company-license/bank-merchant-account/"
+description: "Why banks hesitate with forex brokers, what they want to see, and how we help you arrange corporate bank accounts, merchant accounts and alternatives."
 level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"

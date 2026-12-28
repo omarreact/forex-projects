@@ -1,6 +1,7 @@
 ---
 title: "Pricing / Packages"
 url: "https://www.greylabelforex.org/pricing/"
+description: "How our forex technology pricing works across grey label, white label, admin license and turnkey packages, with setup fees, monthly fees and add-ons."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"

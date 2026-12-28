@@ -1,6 +1,7 @@
 ---
 title: "MT4 Admin License"
 url: "https://www.greylabelforex.org/mt-admin-license/mt4-admin/"
+description: "Run your own MT4 trade server with administrator, manager and dealer tools. Setup steps, daily management, cost and a note on license availability."
 level: "Sub"
 level_source: "inferred"
 section: "04-mt-admin-license"

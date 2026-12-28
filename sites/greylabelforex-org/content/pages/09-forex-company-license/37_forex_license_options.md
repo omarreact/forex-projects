@@ -1,6 +1,7 @@
 ---
 title: "Forex License Options"
 url: "https://www.greylabelforex.org/forex-company-license/license-options/"
+description: "Compare offshore, mid-tier and top-tier forex broker licences: what each costs beyond the application fee, typical timelines and how to upgrade later."
 level: "Sub"
 level_source: "inferred"
 section: "09-forex-company-license"

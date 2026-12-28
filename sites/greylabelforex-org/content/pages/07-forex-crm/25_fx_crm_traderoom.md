@@ -1,6 +1,8 @@
 ---
 title: "Fx CRM | TradeRoom"
 url: "https://www.greylabelforex.org/forex-crm/"
+seo_title: "Forex CRM and TradeRoom Software | Grey Label Forex"
+description: "Forex CRM and Trader's Room connected to MT4 and MT5. Manage leads, KYC, payments, IBs and reports in one place, with roles, permissions and audit logs."
 level: "Main"
 level_source: "inferred"
 section: "07-forex-crm"

@@ -6,7 +6,7 @@
 const mega = require("./glf-mega");
 const { around, cols, pointsOf, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
 
-const { icon, footIcon } = require("./icons");
+const { icon, footIcon, pickIcon } = require("./icons");
 
 const SPARK =
   '<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 16 16" fill="none" class="section-title-icon"><path d="M9.9987 1.33594L10.3578 2.93032C10.6625 4.2827 11.7186 5.33881 13.071 5.64345L14.6654 6.00261L13.071 6.36176C11.7186 6.6664 10.6625 7.72247 10.3578 9.07487L9.9987 10.6693L9.63957 9.07487C9.3349 7.72247 8.27883 6.6664 6.92643 6.36176L5.33203 6.00261L6.92643 5.64345C8.27877 5.33881 9.3349 4.2827 9.63957 2.93032L9.9987 1.33594Z" stroke="currentColor" stroke-linejoin="round"></path><path d="M4.66536 8L4.9219 9.13887C5.1395 10.1048 5.89386 10.8592 6.85983 11.0768L7.9987 11.3333L6.85983 11.5899C5.89386 11.8075 5.1395 12.5618 4.9219 13.5278L4.66536 14.6667L4.40882 13.5278C4.19122 12.5618 3.43686 11.8075 2.47088 11.5899L1.33203 11.3333L2.47088 11.0768C3.43686 10.8592 4.19122 10.1049 4.40882 9.13887L4.66536 8Z" stroke="currentColor" stroke-linejoin="round"></path></svg>';
@@ -155,8 +155,9 @@ module.exports = function sinora(tplDir, brand) {
     sticky([a], n) {
       const { lead: before, points, tail } = pointsOf(a);
       const cards = a.items.length > 0;
+      const used = new Set();
       const right = cards
-        ? `<div class="why-choose-grid tpl-why${points.length % 2 ? " is-odd" : ""}">${points.map((x, k) => `<div class="why-card tpl-why-card"><h3 class="why-card-title">${esc(x.title)}</h3><div class="why-card-bottom">${img(IMG.icons[(n + k) % IMG.icons.length], "why-card-icon")}<div class="why-card-description tpl-copy">${blocks(parseBlocks(x.md))}</div></div></div>`).join("")}</div>`
+        ? `<div class="why-choose-grid tpl-why${points.length % 2 ? " is-odd" : ""}">${points.map((x) => `<div class="why-card tpl-why-card"><span class="sec-ic" aria-hidden="true">${icon(pickIcon(x.title, used))}</span><h3 class="why-card-title">${esc(x.title)}</h3><div class="why-card-bottom"><div class="why-card-description tpl-copy">${blocks(parseBlocks(x.md))}</div></div></div>`).join("")}</div>`
         : `<div class="tpl-point-card">${checkList(points.map((x) => x.html))}${tail.length ? `<div class="tpl-copy tpl-after">${blocks(tail)}</div>` : ""}</div>`;
       return open(band(n)) + `<div class="why-choose-wrapper tpl-why-wrap"><div class="why-choose-content"><div class="tpl-stick">${title(a, n, `<div class="tpl-copy">${blocks(before)}</div>`)}</div></div>${right}</div>` + close;
     },
@@ -181,7 +182,7 @@ module.exports = function sinora(tplDir, brand) {
       const groups = mega.menu(ctx, esc);
       return `<div class="navbar tpl-navbar${ctx.homeAssets ? " lf-top" : ""}" role="banner"><div class="container"><div class="navbar-wrapper"><div class="navbar-block tpl-navbar-block">` +
         `<a href="/" class="brand-logo-wrap tpl-brand">${img(IMG.mark, "tpl-mark", 30)}<span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
-        `<nav class="navigation tpl-menu" aria-label="Main" data-wide="1280">${groups}</nav>` +
+        `<nav class="navigation tpl-menu" aria-label="Main" data-wide="1280">${groups}${ctx.quote ? `<a class="fm-phone-quote" href="${ctx.quote.href}">${esc(ctx.quote.navLabel)}${icon("arrow")}</a>` : ""}</nav>` +
         `<div class="tpl-nav-actions">${ctx.quote ? deco(button(ctx.quote.href, ctx.quote.navLabel, "tpl-nav-btn")) : ""}<button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div>` +
         `</div></div></div></div>`;
     },

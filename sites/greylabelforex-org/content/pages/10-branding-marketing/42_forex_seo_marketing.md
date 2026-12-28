@@ -1,6 +1,8 @@
 ---
 title: "Forex SEO & Marketing"
 url: "https://www.greylabelforex.org/branding-marketing/forex-marketing/"
+seo_title: "Forex Broker SEO and Marketing Services | Grey Label Forex"
+description: "SEO, content, email and paid marketing for forex brokers, measured against revenue and planned within advertising rules. See what our service covers."
 level: "Sub"
 level_source: "inferred"
 section: "10-branding-marketing"

@@ -1,6 +1,7 @@
 ---
 title: "FAQ"
 url: "https://www.greylabelforex.org/faq/"
+description: "Answers to common questions about grey label forex, white label, MT4 and MT5, launch times, licensing, liquidity, payments and support."
 level: "Main"
 level_source: "inferred"
 section: "12-blog-and-resources"
