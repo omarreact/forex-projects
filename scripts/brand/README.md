@@ -30,6 +30,7 @@ Files:
 
 - `motion.js` / `motion.css`: on every page. Scroll bar, icons that draw themselves, light on cards, tap rings, living banner background (candles, network, order-flow lines), "On this page" rail, page transitions. `window.BF` holds the helpers.
 - `home-glf.js`, `home-fbt.js`, `home-fbtc.js`: the interactive parts of each home page.
+- `extra-fbt.css` / `flow-fbt.js`: forexbrokertech.net only. Phone menu with 48px rows, header that stays on screen below 1200px, and the order path on `/forex-liquidity/liquidity-bridge/`.
 - With "reduce motion" on, or without JavaScript, every page shows finished and complete.
 
 ## Forms

@@ -11,7 +11,16 @@ const HERO_PHOTO = { glb: "1768055104895-e6185762f2a9", glf: "1629339942248-45d4
 const { BRANDS, SYMBOL } = require("./brands");
 const finish = require("./finish");
 // Sites that already have the motion layer. They go live one at a time.
-const MOTION_SITES = ["glf"];
+const MOTION_SITES = ["glf", "fbt"];
+
+// The path of one order, shown on forexbrokertech.net's liquidity bridge page.
+const ORDER_PATH = [
+  ["Order from client", "A trader places an order on your MT4 or MT5 platform, and it reaches your trading server."],
+  ["Bridge routing", "The bridge applies your routing rules by group, size, symbol or trader behavior, then sends the order on."],
+  ["Provider fill", "Feeds from several providers are aggregated for the best bid and ask, and the order is filled."],
+  ["Back to the platform", "The fill and price flow back through the bridge to your server, and the trader sees the result."],
+];
+const orderPath = () => `<!--d--><section class="fbt-lbf" aria-label="Path of an order"><h2 class="fbt-lbf-title">Follow one order through the bridge</h2><p class="fbt-lbf-intro">Tap a step, or play the whole path.</p><div class="fbt-lbf-steps" role="group" aria-label="Steps">${ORDER_PATH.map(([t], i) => `<button type="button" class="fbt-lbf-step" aria-pressed="false"><span class="fbt-lbf-num">${i + 1}</span><span>${t}</span></button>`).join("")}</div><div class="fbt-lbf-track" aria-hidden="true"><i></i></div><div class="fbt-lbf-detail" aria-live="polite">${ORDER_PATH.map(([t, d]) => `<div data-note><strong>${t}</strong><p>${d}</p></div>`).join("")}</div><button type="button" class="fbt-lbf-play" hidden>Play the order</button></section><!--/d-->`;
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -74,6 +83,7 @@ function load(site, cfg) {
     // Interactive banner layer (shared by every site that has a hero video).
     if (b.key === "glb") for (const f of ["home-glb.css", "home-glb.js"]) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
     else for (const [from, to] of [[`home-${b.key}.css`], ...(MOTION_SITES.includes(b.key) ? [["home.js"], ["motion.js"], [`home-${b.key}.js`]] : [["home-before.js", "home.js"]])]) if (fs.existsSync(path.join(__dirname, from))) fs.copyFileSync(path.join(__dirname, from), path.join(out, to || from));
+    if (b.key === "fbt") fs.copyFileSync(path.join(__dirname, "flow-fbt.js"), path.join(out, "flow-fbt.js"));
     if (hasVideo) fs.copyFileSync(path.join(__dirname, "hero-motion.js"), path.join(out, "hero-motion.js"));
     const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);
     fs.writeFileSync(path.join(artDir, "hero.svg"), heroSvg);
@@ -251,6 +261,7 @@ function load(site, cfg) {
       if (MOTION_SITES.includes(b.key)) html = html.replace(/<!--d-->((?:(?!<!--\/?d-->)[\s\S])*?)<!--\/d-->/g, (m, inner) => (inner.replace(/<[^>]+>/g, "").trim() === "More" ? "" : m));
       if (MOTION_SITES.includes(b.key)) html = html.includes(homeJs) ? html.replace(homeJs, `${motion}${homeJs}\n<script src="/brand/home-${b.key}.js" defer></script>`) : html.replace("</body>", `${motion}</body>`);
     }
+    if (b.key === "fbt" && href === "/forex-liquidity/liquidity-bridge/") html = html.replace('<section class="counter-section', () => orderPath() + '<section class="counter-section').replace("</body>", () => '<script src="/brand/flow-fbt.js" defer></script>\n</body>');
     for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);
     html = placePhotos(headerPhoto(html, href), href);
     // Menus with many links open in two columns.
@@ -350,7 +361,7 @@ ${hasVideo ? `.bf-video-hero{position:relative;isolation:isolate;overflow:hidden
 .bf-video-hero .bf-hero-card{position:relative;left:auto;bottom:auto;width:78%;max-width:470px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
 @media (max-width:767px){.bf-video-hero .bf-hero-card{width:100%}}
 ` : ""}:root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
-${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8") + (MOTION_SITES.includes(b.key) ? fs.readFileSync(path.join(__dirname, "motion.css"), "utf8") : "")}`;
+${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8") + (MOTION_SITES.includes(b.key) ? fs.readFileSync(path.join(__dirname, "motion.css"), "utf8") : "") + (b.key === "fbt" ? fs.readFileSync(path.join(__dirname, "extra-fbt.css"), "utf8") : "")}`;
 
   const script = `<script>
 (function(){

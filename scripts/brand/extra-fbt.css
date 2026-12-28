@@ -1,0 +1,35 @@
+
+/* forexbrokertech.net on phones and tablets: bigger tap targets, header that stays, larger consent box. */
+@media (max-width:1199px){
+  html{scroll-padding-top:6rem}
+  .main-navbar.tpl-navbar{position:sticky;top:0;z-index:300}
+  .tpl-navbar .navbar-content-wrapper{background:#18202B}
+  .nav-menu-button{width:2.75rem;height:2.75rem;min-width:44px;min-height:44px}
+  .tpl-menu{max-height:calc(100dvh - 7rem);overscroll-behavior:contain}
+  .tpl-menu .nav-drop{flex-wrap:wrap;padding:0;gap:0}
+  .tpl-menu .nav-item-button{flex:1 1 0;min-height:48px;display:flex;align-items:center}
+  .tpl-menu .nav-drop-toggle{flex:0 0 48px;width:48px;height:48px}
+  .tpl-menu .nav-drop.is-open .nav-drop-toggle:after{transform:translate(-50%,-20%) rotate(225deg)}
+  .tpl-menu .nav-drop-panel{flex:1 0 100%}
+  .tpl-menu .nav-dropdown-link{min-height:44px;display:flex;align-items:center}
+}
+.bf-consent input[name=consent]{width:24px;height:24px}
+.bf-consent label{padding:.15rem 0 .5rem}
+/* Order path on the liquidity bridge page */
+.fbt-lbf{box-sizing:border-box;width:min(72rem,calc(100% - 2.5rem));margin:0 auto 4rem;padding:clamp(1.25rem,3vw,2.25rem);background:#121A24;border:1px solid #2A3646;border-radius:14px;color:#A3B0C0}
+.fbt-lbf-title{margin:0 0 .5rem;color:#E6EDF5;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2}
+.fbt-lbf-intro{margin:0 0 1.25rem;font-size:1rem}
+.fbt-lbf-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.fbt-lbf-step{position:relative;display:flex;align-items:center;gap:.7rem;min-height:56px;padding:.6rem .8rem;border:1px solid #2A3646;border-radius:10px;background:#1A2330;color:#E6EDF5;font-family:inherit;font-size:1.0625rem;font-weight:600;line-height:1.25;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+.fbt-lbf-step:hover{border-color:#22D3EE}
+.fbt-lbf-num{flex:0 0 1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:50%;background:#2A3646;color:#E6EDF5;font-size:.95rem;transition:background .25s,color .25s}
+.fbt-lbf-step.is-done .fbt-lbf-num{background:#22D3EE;color:#0B1016}
+.fbt-lbf-step.is-active{background:#0F2A4F;border-color:#22D3EE}
+.fbt-lbf-track{height:4px;margin:1rem 0;border-radius:2px;background:#2A3646;overflow:hidden}
+.fbt-lbf-track i{display:block;height:100%;background:linear-gradient(90deg,#2E7BFF,#22D3EE);transform-origin:left;transform:scaleX(var(--p,.25));transition:transform .5s ease}
+.fbt-lbf-detail{min-height:6.5rem;padding:1rem 1.1rem;border-radius:10px;background:#0B1016}
+.fbt-lbf-detail strong{display:block;margin-bottom:.35rem;color:#22D3EE;font-size:1.1rem}.fbt-lbf-detail p{margin:0;color:#C3CEDB}
+.fbt-lbf-play{min-height:48px;margin-top:1rem;padding:0 1.5rem;border:0;border-radius:10px;background:#22D3EE;color:#0B1016;font-family:inherit;font-size:1.0625rem;font-weight:600;cursor:pointer}
+@media (max-width:900px){.fbt-lbf-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.fbt-lbf-steps{grid-template-columns:1fr}.fbt-lbf-play{width:100%}.fbt-lbf-detail{min-height:9rem}}
+@media (prefers-reduced-motion:reduce){.fbt-lbf *{transition:none!important}}
