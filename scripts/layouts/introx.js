@@ -36,6 +36,7 @@ const IMG = {
 };
 
 const { footIcon } = require("./icons");
+const mega = require("./fbt-mega");
 
 module.exports = function introx(tplDir, brand) {
   const index = readTemplate(tplDir, "index.html");
@@ -165,18 +166,11 @@ module.exports = function introx(tplDir, brand) {
     slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
 
     header(ctx) {
-      const groups = ctx.navGroups
-        .map((g) => {
-          const label = g.hubless
-            ? `<span class="nav-item-button tpl-nav-static"><div class="nav-button-wrapper">${rollText(g.label, "nav-button-text")}</div></span>`
-            : `<a href="${g.hub.href}" class="nav-item-button w-inline-block"><div class="nav-button-wrapper">${rollText(g.label, "nav-button-text")}</div></a>`;
-          return `<div class="nav-drop">${label}<button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.label)}"></button><div class="nav-drop-panel">${ctx.panelLinks(g)}</div></div>`;
-        })
-        .join("");
+      const groups = mega(ctx, esc);
       const quote = ctx.quote ? `<div class="navbar-button-wrapper">${primaryBtn(ctx.quote.href, ctx.quote.navLabel)}</div>` : "";
       return `<div class="main-navbar tpl-navbar" role="banner"><div class="container navbar w-container"><div class="navbar-content-wrapper">` +
         `<a href="/" class="w-nav-brand tpl-brand"><span class="tpl-brand-mark">${starSvg}</span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
-        `<nav class="navbar-item-wrapper tpl-menu"><div class="navbar-item-wrap">${groups}</div></nav>${quote}` +
+        `<nav class="navbar-item-wrapper tpl-menu" aria-label="Main"><div class="navbar-item-wrap">${groups}</div></nav>${quote}` +
         `<button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>` +
         `</div></div></div>`;
     },

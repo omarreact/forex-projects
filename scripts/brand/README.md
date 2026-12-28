@@ -30,8 +30,10 @@ Files:
 
 - `motion.js` / `motion.css`: on every page. Scroll bar, icons that draw themselves, light on cards, tap rings, living banner background (candles, network, order-flow lines), "On this page" rail, page transitions. `window.BF` holds the helpers.
 - `home-glf.js`, `home-fbt.js`, `home-fbtc.js`: the interactive parts of each home page.
-- `extra-fbt.css` / `flow-fbt.js`: forexbrokertech.net only. Phone menu with 48px rows, header that stays on screen below 1200px, and the order path on `/forex-liquidity/liquidity-bridge/`.
+- `extra-fbt.css` / `flow-fbt.js`: forexbrokertech.net only. Header that stays on screen, megamenu, and the order path on `/forex-liquidity/liquidity-bridge/`.
 - `extra-fbtc.css` / `risk-fbtc.js`: forexbrokertechnology.com only. The same phone menu and fixed header (below 1100px), and the risk rule tester on `/risk-management/`. Its thresholds are examples and are labelled so.
+- forexbrokertech.net megamenu: `scripts/layouts/fbt-mega.js` (panels, menu names, icons), `mega-fbt.js`, styles in `extra-fbt.css`. A new page needs its line in `PANELS`; the build prints a warning when a page is missing. `nav` in `build-site.js` still sets the breadcrumbs and footer columns.
+- forexbrokertech.net banner: `scripts/layouts/fbt-scene.js` draws the eight machines as isometric SVG, `home-fbt.js` runs the three stories. Systems, wires and stories are lists at the top of `scripts/layouts/home-fbt.js`.
 - forexbrokertechnology.com megamenu: `scripts/layouts/fbtc-mega.js` (cards and the line under each page), `mega-menu.js` (shared), styles in `extra-fbtc.css`. A new page needs its line in `LINE`.
 - forexbrokertechnology.com banner slides: `SLIDES` in `scripts/layouts/home-fbtc.js`. They change every 7 seconds until the visitor picks one, and pause on hover, on keyboard focus and off screen.
 - greylabelforex.org: glass menu bar in `extra-glf.css` and `nav-glf.js` (clear over the home banner, lighter below it). Home page photos are the ID lists at the top of `scripts/layouts/home-glf.js`; the banner photo is `HERO`. Pick photos without company logos.

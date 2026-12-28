@@ -4,6 +4,7 @@
  * layout. All copy comes from the Markdown page; illustrations sit in art()/deco().
  */
 const { esc, deco, icon, html, blocksOf, listed, art, photo, link, matches } = require("./home-kit");
+const dotmap = require("../brand/dotmap-fbtc");
 
 const WANT = [/Innovation Meets/, /Worldwide Choose/, /Core Strength/, /Our Solutions/, /Measurable Value/, /Performance You Can Trust/, /Technology Partnership/, /Makes Us Different/, /Help You Scale/, /Client Results/, /Pricing Packages/, /You Get$/, /Stronger Brokerage/, /^Forex Broker Technology$/];
 const FLOW = [["Price feed", "feed", "Live", "Spiking"], ["Bridge", "bridge", "Routing", "Rerouting"], ["MT4 / MT5 server", "servers", "Synced", "Holding"], ["Risk engine", "risk", "Watching", "Alerting"], ["CRM and payments", "crm", "Connected", "Connected"]];
@@ -23,18 +24,31 @@ const bold = (h) => {
 const tableOf = (s) => blocksOf(s).find((b) => b.t === "table");
 const others = (s) => blocksOf(s).filter((b) => b.t !== "table");
 
-// Banner slides after the first one. Each has its own picture: a hub, a route and a list of places.
+// Banner: a full-width photo per slide behind the text, and a working drawing beside it.
+const shell = (name, title, body, foot) => `<div class="tc-con ts-p ready" data-${name}><div class="tc-con-h"><img src="/brand/art/symbol.svg" width="26" height="26" alt=""><b>${title}</b><span>Illustration</span></div>${body}${foot}</div>`;
+// Systems around the trading server: name, icon, place in the drawing (%), what the link does.
+const HUB = [["CRM", "crm", 19, 20, "Client accounts stay in step"], ["Payments", "payments", 81, 20, "Deposits reach the right account"], ["Price feed", "feed", 19, 80, "Prices stream to the platform"], ["Liquidity", "drop", 81, 80, "Orders reach your providers"]];
+const hub = shell("hub", "Integrations", `<div class="ts-hub"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${HUB.map(([, , x, y]) => `<path d="M${x} ${y}L50 50"/>`).join("")}</svg><b>${icon("servers")}MT4 / MT5</b>${HUB.map(([t, i, x, y, say]) => `<button type="button" aria-pressed="false" style="left:${x}%;top:${y}%" data-x="${x}" data-y="${y}" data-tell="${say}">${icon(i)}${t}</button>`).join("")}<i class="ts-dot" aria-hidden="true"></i></div>`,
+  `<div class="tc-con-f"><p aria-live="polite" data-say>Choose a system to see its link</p></div>`);
+// The way of one order: name, icon, place (%), what happens there.
+const ROUTE = [["Trader places an order", "user", 14, 30, "The order is placed"], ["Bridge routes it", "bridge", 38, 62, "The bridge picks the route"], ["Provider fills it", "drop", 62, 30, "The provider fills the order"], ["Risk rules keep watch", "risk", 86, 62, "Risk rules check the exposure"]];
+const route = shell("route", "Order route", `<div class="ts-route"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M14 30C26 30 26 62 38 62S50 30 62 30S74 62 86 62"/><path class="run" d="M14 30"/></svg><ol>${ROUTE.map(([t, i, x, y, say]) => `<li style="left:${x}%;top:${y}%" data-tell="${say}"><i>${icon(i)}</i><span>${t}</span></li>`).join("")}</ol><i class="ts-dot" aria-hidden="true"></i></div>`,
+  `<div class="tc-con-f"><p aria-live="polite" data-say>One order, four steps</p><button type="button" data-send>${icon("arrow")}Send an order</button></div>`);
+// Places on the dotted map, in its 66 x 33 grid.
+const PLACES = [["Saint Lucia", "/saintlucia-company-formation/", 15.6, 13.9], ["Comoros", "/comoros-company-formation/", 53.6, 23.2], ["Mauritius", "/mauritius-company-formation/", 58.8, 26.3]];
+const places = `<div class="tc-con ts-p" data-places><div class="tc-con-h"><img src="/brand/art/symbol.svg" width="26" height="26" alt=""><b>Company formation</b></div><div class="ts-map" aria-hidden="true"><div><svg viewBox="-.5 -.5 66 33"><path d="${dotmap}"/></svg>${PLACES.map(([t, , x, y]) => `<i style="left:${((x + 0.5) / 0.66).toFixed(1)}%;top:${((y + 0.5) / 0.33).toFixed(1)}%"><b>${t}</b></i>`).join("")}</div></div><ul class="ts-places">${PLACES.map(([t, h]) => `<li><a href="${h}">${t}${icon("arrow")}</a></li>`).join("")}</ul></div>`;
+
 const SLIDES = [
-  { tab: "Integrations", title: "Connect MT4 and MT5 to everything you run", text: "CRM, payments, price feeds and liquidity work with your trading servers, so your team stops copying data between systems.", go: ["/mt5-integrations/", "See MT5 integrations"], also: ["/mt4-integrations/", "MT4 integrations"], photo: "1558494949-ef010cbdcc31",
-    card: `<div class="ts-hub"><b>MT4 / MT5</b>${[["CRM", "crm"], ["Payments", "payments"], ["Price feed", "feed"], ["Liquidity", "drop"]].map(([t, i], k) => `<span style="--k:${k}">${icon(i)}${t}</span>`).join("")}</div>` },
-  { tab: "Liquidity and risk", title: "Route every order and watch the risk", text: "The bridge sends orders to your liquidity providers while group rules and alerts keep your exposure in view.", go: ["/bridge/", "See the bridge"], also: ["/risk-management/", "Try a risk rule"], photo: "1451187580459-43490279c0fa",
-    card: `<ol class="ts-route">${[["Trader places an order", "user"], ["Bridge routes it", "bridge"], ["Provider fills it", "drop"], ["Risk rules keep watch", "risk"]].map(([t, i], k) => `<li style="--k:${k}"><i>${icon(i)}</i>${t}</li>`).join("")}</ol>` },
-  { tab: "Company formation", title: "Set up the company behind your brokerage", text: "Get help with incorporation, licensing steps and ongoing corporate services in the jurisdiction you choose.", go: ["/company-formation/", "See company formation"], also: ["/get-quote/", "Ask a question"], photo: "1521791055366-0d553872125f",
-    card: `<ul class="ts-places">${[["Saint Lucia", "/saintlucia-company-formation/"], ["Comoros", "/comoros-company-formation/"], ["Mauritius", "/mauritius-company-formation/"]].map(([t, h]) => `<li><a href="${h}">${icon("building")}${t}${icon("arrow")}</a></li>`).join("")}</ul>` },
+  { tab: "Integrations", title: "Connect MT4 and MT5 to everything you run", text: "CRM, payments, price feeds and liquidity work with your trading servers, so your team stops copying data between systems.", go: ["/mt5-integrations/", "See MT5 integrations"], also: ["/mt4-integrations/", "MT4 integrations"], panel: hub },
+  { tab: "Liquidity and risk", title: "Route every order and watch the risk", text: "The bridge sends orders to your liquidity providers while group rules and alerts keep your exposure in view.", go: ["/bridge/", "See the bridge"], also: ["/risk-management/", "Try a risk rule"], panel: route },
+  { tab: "Company formation", title: "Set up the company behind your brokerage", text: "Get help with incorporation, licensing steps and ongoing corporate services in the jurisdiction you choose.", go: ["/company-formation/", "See company formation"], also: ["/get-quote/", "Ask a question"], panel: places },
 ];
+// City lights, fibre optics, a price chart, office towers. The first loads at once, the others after the page.
+const BACK = ["1782743549468-97ead60055f9", "1727434032773-af3cd98375ba", "1611974789855-9c2a0a7236a3", "1783542785013-bbbdf23e9149"];
+const back = `<div class="ts-bg" aria-hidden="true">${BACK.map((id, i) => `<picture data-v="${i}"${i ? " hidden" : ' class="is-on"'}><source media="(max-width: 900px)" srcset="/brand/photos/${id}-1280x720.webp"><img src="/brand/photos/${id}-1920x1080.webp" width="1920" height="1080" alt=""${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></picture>`).join("")}</div>`;
 const TABS = ["One ecosystem", ...SLIDES.map((s) => s.tab)];
 const slideText = (s, i) => `<div class="ts-t" data-t="${i + 1}"><h2 class="ts-h">${s.title}</h2><p>${s.text}</p><div class="tc-btns"><a class="tc-btn" href="${s.go[0]}">${s.go[1]}${icon("arrow")}</a><a class="tc-btn is-line" href="${s.also[0]}">${s.also[1]}</a></div></div>`;
-const slidePic = (s, i) => `<div class="ts-v ts-pic" data-v="${i + 1}">${photo(s.photo, "", "(max-width: 900px) 92vw, 600px")}<div class="ts-card">${s.card}</div></div>`;
+const slidePanel = (s, i) => `<div class="ts-v" data-v="${i + 1}">${s.panel}</div>`;
 const controls = `<div class="ts-nav" hidden><div class="ts-tabs" role="group" aria-label="Choose a slide">${TABS.map((t, i) => `<button type="button" data-go="${i}"${i ? "" : ' aria-current="true"'}><i><u></u></i><span>${t}</span></button>`).join("")}</div><div class="ts-btns"><button type="button" data-step="-1" aria-label="Previous slide">${icon("arrow")}</button><button type="button" data-auto aria-label="Pause slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5l11 7-11 7z"/></svg></button><button type="button" data-step="1" aria-label="Next slide">${icon("arrow")}</button></div><p class="tc-sr" aria-live="polite" data-now></p></div>`;
 
 module.exports = function homeFbtc(ctx, h1, intro, sections) {
@@ -50,9 +64,9 @@ module.exports = function homeFbtc(ctx, h1, intro, sections) {
   const scaleEnd = blocksOf(scale).filter((b) => !isStep(b));
 
   return `<div class="tc">
-<section class="tc-hero ts" data-slides aria-label="Highlights" aria-roledescription="carousel"><div class="tc-w ts-g"><div class="ts-texts"><div class="ts-t is-on" data-t="0"><h1>${esc(h1).replace(/\S+-\S+/g, '<span class="tc-nb">$&</span>')}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="tc-btns"><a class="tc-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="tc-btn is-line" href="/our-solution/">${icon("layers")}See our solutions</a></div>`)}</div>${deco(SLIDES.map(slideText).join(""))}</div>
+<section class="tc-hero ts" data-slides aria-label="Highlights" aria-roledescription="carousel">${deco(back)}<div class="tc-w ts-g"><div class="ts-texts"><div class="ts-t is-on" data-t="0"><h1>${esc(h1).replace(/\S+-\S+/g, '<span class="tc-nb">$&</span>')}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="tc-btns"><a class="tc-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="tc-btn is-line" href="/our-solution/">${icon("layers")}See our solutions</a></div>`)}</div>${deco(SLIDES.map(slideText).join(""))}</div>
 ${deco(controls)}
-<div class="ts-pics">${deco(`<div class="ts-v is-on" data-v="0"><div class="tc-con" data-con><div class="tc-con-h"><img src="/brand/art/symbol.svg" width="26" height="26" alt=""><b>Operations</b><span>Illustration</span></div><ol aria-hidden="true">${FLOW.map(([t, i, s, w], k) => `<li data-calm="${s}" data-busy="${w}"><i>${icon(i)}</i><b>${t}</b><svg viewBox="0 0 120 28" preserveAspectRatio="none"><path d="M0 14H120"/></svg><em>${s}</em></li>`).join("")}</ol><div class="tc-con-f"><p aria-live="polite" data-say>One unified ecosystem</p><button type="button" data-spike>${icon("feed")}Send a market spike</button></div></div></div>${SLIDES.map(slidePic).join("")}`)}</div></div></section>
+<div class="ts-pics">${deco(`<div class="ts-v is-on" data-v="0"><div class="tc-con" data-con><div class="tc-con-h"><img src="/brand/art/symbol.svg" width="26" height="26" alt=""><b>Operations</b><span>Illustration</span></div><ol aria-hidden="true">${FLOW.map(([t, i, s, w], k) => `<li data-calm="${s}" data-busy="${w}"><i>${icon(i)}</i><b>${t}</b><svg viewBox="0 0 120 28" preserveAspectRatio="none"><path d="M0 14H120"/></svg><em>${s}</em></li>`).join("")}</ol><div class="tc-con-f"><p aria-live="polite" data-say>One unified ecosystem</p><button type="button" data-spike>${icon("feed")}Send a market spike</button></div></div></div>${SLIDES.map(slidePanel).join("")}`)}</div></div></section>
 ${intro.rest.length ? `<div class="tc-w">${html(intro.rest)}</div>` : ""}
 <section class="tc-meet"><div class="tc-w tc-meet-g"><h2>${esc(meet.title)}</h2><div>${html(blocksOf(meet))}</div></div><div class="tc-w">${deco(`<div class="tc-meet-ph">${photo("1564457461758-8ff96e439e83", "", "(max-width: 1300px) 92vw, 1280px", true)}</div>`)}</div></section>
 
