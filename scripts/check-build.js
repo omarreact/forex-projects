@@ -175,8 +175,9 @@ function main() {
       // Badges and button labels are marked as decoration by the layouts; they are not page copy.
       .replace(/<!--d-->[\s\S]*?<!--\/d-->/g, " ");
     const visibleWords = words(main);
-    // "Q1:" is a list label in the copy; the FAQ component does not print it.
-    const sourceWords = words(page.body.replace(/^(\*\*)Q\d+:/gm, "$1").replace(/\]\([^)\s]*\)/g, "]"));
+    // "Q1:" is a list label in the copy; the FAQ component does not print it. forexbrokertechnology.com
+    // prints no list numbers at all: its lists have icons, and steps get theirs from the layout.
+    const sourceWords = words((site === "forexbrokertechnology-com" ? page.body.replace(/^1\.\s.* 2\.\s.*$/gm, (l) => l.replace(/(^|\s)\d+\.\s+/g, " ")).replace(/^(#+\s+|\*\*)Q?\d+[.:)]\s*/gm, "$1").replace(/^\d+\.\s+/gm, "").replace(/(FAQs\s*\*\*)1\./g, "$1") : page.body).replace(/^(\*\*)Q\d+:/gm, "$1").replace(/\]\([^)\s]*\)/g, "]"));
     const base = Math.max(sourceWords.length, 1);
     const delta = Math.abs(visibleWords.length - sourceWords.length) / base;
     if (delta > 0.01) {

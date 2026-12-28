@@ -4,10 +4,9 @@
  * layout. All copy comes from the Markdown page; illustrations sit in art()/deco().
  */
 const { esc, deco, icon, html, blocksOf, listed, art, photo, link, matches } = require("./home-kit");
-const dotmap = require("../brand/dotmap-fbtc");
+const draw = require("./draw-fbtc");
 
 const WANT = [/Innovation Meets/, /Worldwide Choose/, /Core Strength/, /Our Solutions/, /Measurable Value/, /Performance You Can Trust/, /Technology Partnership/, /Makes Us Different/, /Help You Scale/, /Client Results/, /Pricing Packages/, /You Get$/, /Stronger Brokerage/, /^Forex Broker Technology$/];
-const FLOW = [["Price feed", "feed", "Live", "Spiking"], ["Bridge", "bridge", "Routing", "Rerouting"], ["MT4 / MT5 server", "servers", "Synced", "Holding"], ["Risk engine", "risk", "Watching", "Alerting"], ["CRM and payments", "crm", "Connected", "Connected"]];
 const GROUP = ["mt", "mt", "mt", "mt", "risk", "risk", "risk", "mt", "web", "web", "web"];
 const WHY = ["servers", "feed", "team", "web", "support", "risk"];
 const PAGES = [["/mt4-integrations/", "plug"], ["/mt5-integrations/", "platform"], ["/mt5-data-feeds/", "feed"], ["/mt5-manager-api/", "code"], ["/liquidity-solution/", "drop"], ["/risk-management/", "risk"], ["/bridge/", "bridge"], ["/dedicated-server-mt5/", "servers"], ["/forex-web-design/", "web"], ["/logo-design/", "brand"], ["/forex-seo-services/", "search"]];
@@ -25,20 +24,10 @@ const tableOf = (s) => blocksOf(s).find((b) => b.t === "table");
 const others = (s) => blocksOf(s).filter((b) => b.t !== "table");
 
 // Banner: a full-width photo per slide, with the words and a drawing straight on top of it (no frame).
-// Systems around the trading server: name, icon, place in the drawing (%).
-const HUB = [["CRM", "crm", 18, 14], ["Payments", "payments", 82, 14], ["Price feed", "feed", 18, 86], ["Liquidity", "drop", 82, 86]];
-const hub = `<div class="ts-hub" data-hub><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${HUB.map(([, , x, y]) => `<path d="M${x} ${y}L50 50"/>`).join("")}</svg><b>${icon("servers")}MT4 / MT5</b>${HUB.map(([t, i, x, y]) => `<button type="button" aria-pressed="false" style="left:${x}%;top:${y}%" data-x="${x}" data-y="${y}">${icon(i)}${t}</button>`).join("")}<i class="ts-dot" aria-hidden="true"></i></div>`;
-// The way of one order: name, icon, place (%).
-const ROUTE = [["Trader places an order", "user", 13, 24], ["Bridge routes it", "bridge", 38, 64], ["Provider fills it", "drop", 62, 24], ["Risk rules keep watch", "risk", 87, 64]];
-const route = `<div class="ts-route" data-route><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M13 24C25.5 24 25.5 64 38 64S50 24 62 24S74.5 64 87 64"/><path class="run" d="M13 24"/></svg><ol>${ROUTE.map(([t, i, x, y]) => `<li style="left:${x}%;top:${y}%"><i>${icon(i)}</i><span>${t}</span></li>`).join("")}</ol><i class="ts-dot" aria-hidden="true"></i></div>`;
-// Places on the dotted map, in its 66 x 33 grid.
-const PLACES = [["Saint Lucia", "/saintlucia-company-formation/", 15.6, 13.9], ["Comoros", "/comoros-company-formation/", 53.6, 23.2], ["Mauritius", "/mauritius-company-formation/", 58.8, 26.3]];
-const places = `<div class="ts-map" data-places><div><svg viewBox="-.5 -.5 66 33" aria-hidden="true"><path d="${dotmap}"/></svg>${PLACES.map(([t, h, x, y]) => `<a href="${h}" style="left:${((x + 0.5) / 0.66).toFixed(1)}%;top:${((y + 0.5) / 0.33).toFixed(1)}%"><i></i><b>${t}</b></a>`).join("")}</div></div>`;
-
 const SLIDES = [
-  { tab: "Integrations", title: "Connect MT4 and MT5 to everything you run", text: "CRM, payments, price feeds and liquidity work with your trading servers, so your team stops copying data between systems.", go: ["/mt5-integrations/", "See MT5 integrations"], also: ["/mt4-integrations/", "MT4 integrations"], panel: hub },
-  { tab: "Liquidity and risk", title: "Route every order and watch the risk", text: "The bridge sends orders to your liquidity providers while group rules and alerts keep your exposure in view.", go: ["/bridge/", "See the bridge"], also: ["/risk-management/", "Try a risk rule"], panel: route },
-  { tab: "Company formation", title: "Set up the company behind your brokerage", text: "Get help with incorporation, licensing steps and ongoing corporate services in the jurisdiction you choose.", go: ["/company-formation/", "See company formation"], also: ["/get-quote/", "Ask a question"], panel: places },
+  { tab: "Integrations", title: "Connect MT4 and MT5 to everything you run", text: "CRM, payments, price feeds and liquidity work with your trading servers, so your team stops copying data between systems.", go: ["/mt5-integrations/", "See MT5 integrations"], also: ["/mt4-integrations/", "MT4 integrations"], panel: draw.hub("MT4 / MT5", "servers", [["CRM", "crm"], ["Payments", "payments"], ["Price feed", "feed"], ["Liquidity", "drop"]]) },
+  { tab: "Liquidity and risk", title: "Route every order and watch the risk", text: "The bridge sends orders to your liquidity providers while group rules and alerts keep your exposure in view.", go: ["/bridge/", "See the bridge"], also: ["/risk-management/", "Try a risk rule"], panel: draw.route([["Trader places an order", "user"], ["Bridge routes it", "bridge"], ["Provider fills it", "drop"], ["Risk rules keep watch", "risk"]]) },
+  { tab: "Company formation", title: "Set up the company behind your brokerage", text: "Get help with incorporation, licensing steps and ongoing corporate services in the jurisdiction you choose.", go: ["/company-formation/", "See company formation"], also: ["/get-quote/", "Ask a question"], panel: draw.places() },
 ];
 // City lights, fibre optics, a price chart, office towers. The first loads at once, the others after the page.
 const BACK = ["1782743549468-97ead60055f9", "1727434032773-af3cd98375ba", "1611974789855-9c2a0a7236a3", "1783542785013-bbbdf23e9149"];
@@ -63,7 +52,7 @@ module.exports = function homeFbtc(ctx, h1, intro, sections) {
   return `<div class="tc">
 <section class="tc-hero ts" data-slides aria-label="Highlights" aria-roledescription="carousel">${deco(back)}<div class="tc-w ts-g"><div class="ts-texts"><div class="ts-t is-on" data-t="0"><h1>${esc(h1).replace(/\S+-\S+/g, '<span class="tc-nb">$&</span>')}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="tc-btns"><a class="tc-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="tc-btn is-line" href="/our-solution/">${icon("layers")}See our solutions</a></div>`)}</div>${deco(SLIDES.map(slideText).join(""))}</div>
 ${deco(controls)}
-<div class="ts-pics">${deco(`<div class="ts-v is-on" data-v="0"><ol class="ts-con" data-con aria-hidden="true">${FLOW.map(([t, i, s, w]) => `<li data-calm="${s}" data-busy="${w}"><i>${icon(i)}</i><b>${t}</b><svg viewBox="0 0 120 28" preserveAspectRatio="none"><path d="M0 14H120"/></svg><em>${s}</em></li>`).join("")}</ol></div>${SLIDES.map(slidePanel).join("")}`)}</div></div></section>
+<div class="ts-pics">${deco(`<div class="ts-v is-on" data-v="0">${draw.stack([["Price feed", "feed", "Live", "Spiking"], ["Bridge", "bridge", "Routing", "Rerouting"], ["MT4 / MT5 server", "servers", "Synced", "Holding"], ["Risk engine", "risk", "Watching", "Alerting"], ["CRM and payments", "crm", "Connected", "Connected"]])}</div>${SLIDES.map(slidePanel).join("")}`)}</div></div></section>
 ${intro.rest.length ? `<div class="tc-w">${html(intro.rest)}</div>` : ""}
 <section class="tc-meet"><div class="tc-w tc-meet-g"><h2>${esc(meet.title)}</h2><div>${html(blocksOf(meet))}</div></div><div class="tc-w">${deco(`<div class="tc-meet-ph">${photo("1564457461758-8ff96e439e83", "", "(max-width: 1300px) 92vw, 1280px", true)}</div>`)}</div></section>
 

@@ -249,6 +249,7 @@
   "sizes": [
    "1000x750",
    "1280x720",
+   "1280x720",
    "1920x1080",
    "400x240",
    "400x500",
@@ -287,6 +288,7 @@
   "sizes": [
    "1000x750",
    "1200x900",
+   "1280x720",
    "1280x720",
    "1920x1080",
    "400x500",
@@ -474,6 +476,7 @@
   "alt": "Network cables connected to a server rack",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1280x720",
    "1920x1080",
    "400x500",
@@ -3563,6 +3566,7 @@
   "alt": "Abstract glowing lines on a dark background",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -3585,6 +3589,7 @@
   "alt": "Kuala Lumpur skyline at night",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -3618,6 +3623,7 @@
   "alt": "Full moon over a city skyline",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -3629,6 +3635,7 @@
   "alt": "City skyline at night",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -3674,6 +3681,7 @@
   "alt": "City at night with a bridge",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -3729,6 +3737,7 @@
   "alt": "City by the water at night",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -3872,6 +3881,7 @@
   "alt": "City from the air at night",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -3883,6 +3893,7 @@
   "alt": "Sphere of network lines",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -3927,6 +3938,7 @@
   "alt": "The Earth from space",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -4158,6 +4170,7 @@
   "alt": "Gold starburst on a dark background",
   "sizes": [
    "1000x750",
+   "1280x720",
    "1920x1080",
    "500x375",
    "960x540"
@@ -4284,6 +4297,7 @@
  "1672617195300-a7158db4ab91": {
   "alt": "Screen of candlestick charts",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4396,6 +4410,7 @@
  "1594915440248-1e419eba6611": {
   "alt": "Fiber optic cables in a network switch",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4436,6 +4451,7 @@
  "1760344594784-60ff14035eb0": {
   "alt": "Flowing green lines on black",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4476,6 +4492,7 @@
  "1776052823208-b9d3df048e34": {
   "alt": "Blue glowing fiber optics",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4492,6 +4509,7 @@
  "1758260193408-3d7164c318b0": {
   "alt": "Skyscrapers reaching to the sky",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4548,6 +4566,7 @@
  "1675334758735-5f989ff8237f": {
   "alt": "Flowing curves of blue light",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4604,6 +4623,7 @@
  "1606814540563-5c02d62fd409": {
   "alt": "Blue light in a dark room",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4637,6 +4657,7 @@
  "1644088379091-d574269d422f": {
   "alt": "Blue lines and dots abstract",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4677,6 +4698,7 @@
  "1625838144804-300f3907c110": {
   "alt": "Monitor in a dark room",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",
@@ -4701,6 +4723,7 @@
  "1768300835487-f4711bf749de": {
   "alt": "Green and blue water blur",
   "sizes": [
+   "1280x720",
    "1920x1080"
   ],
   "topic": "wide",

@@ -86,6 +86,8 @@ function load(site, cfg) {
     // Interactive banner layer (shared by every site that has a hero video).
     if (b.key === "glb") for (const f of ["home-glb.css", "home-glb.js"]) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
     else for (const [from, to] of [[`home-${b.key}.css`], ...(MOTION_SITES.includes(b.key) ? [["home.js"], ["motion.js"], [`home-${b.key}.js`]] : [["home-before.js", "home.js"]])]) if (fs.existsSync(path.join(__dirname, from))) fs.copyFileSync(path.join(__dirname, from), path.join(out, to || from));
+    // forexbrokertechnology.com: all pages share one stylesheet and one script.
+    if (b.key === "fbtc") for (const x of ["css", "js"]) fs.appendFileSync(path.join(out, `home-fbtc.${x}`), "\n" + fs.readFileSync(path.join(__dirname, `inner-fbtc.${x}`), "utf8"));
     for (const f of { glf: ["nav-glf.js", "mega-menu.js"], fbt: ["flow-fbt.js", "mega-fbt.js"], fbtc: ["risk-fbtc.js", "mega-menu.js"] }[b.key] || []) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
     if (hasVideo) fs.copyFileSync(path.join(__dirname, "hero-motion.js"), path.join(out, "hero-motion.js"));
     const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);

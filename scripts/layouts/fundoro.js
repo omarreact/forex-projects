@@ -222,13 +222,11 @@ module.exports = function fundoro(tplDir, brand) {
       return "";
     },
 
+    // Green band above the footer. The quote page already is the next step, so it has none.
     cta(ctx) {
-      const links = ctx.heroLinks;
-      if (!links.length) return "";
-      return `<section class="cta-section"><div class="w-layout-blockcontainer container cta w-container"><div class="content-wrapper"><div class="cta-content-wrapper"><div class="cta-title-wrap">` +
-        tag(ctx.domain, true) + `<h2 class="cta-title">${esc(ctx.homeH1)}</h2>` +
-        `</div><div class="cta-buttons">${links.map((l, n) => btn(l.href, l.label, n === 0 ? "tpl-btn-light" : "tpl-btn-ghost")).join("")}</div></div></div></div>` +
-        `<img src="/images/${IMG.ctaLine}" loading="lazy" alt="" class="cta-line-shape"></section>`;
+      const [quote, hub] = ctx.heroLinks;
+      if (!quote || ctx.page.href === quote.href) return "";
+      return `<section class="cta-section tc-cta"><div class="tc-w"><h2 class="tc-cta-t">${esc(ctx.homeH1)}</h2><div class="tc-btns"><a class="tc-btn is-line" href="${quote.href}">${esc(quote.label)}</a>${hub && ctx.page.href !== hub.href ? `<a class="tc-btn is-ghost" href="${hub.href}">${esc(hub.label)}</a>` : ""}</div></div></section>`;
     },
 
     footer(ctx) {

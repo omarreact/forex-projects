@@ -18,6 +18,8 @@ const HOMES = {
   introx: { key: "fbt", page: fsHome("home-fbt") },
   fundoro: { key: "fbtc", page: fsHome("home-fbtc") },
 };
+// Custom inner pages, same rule: null means the template layout is used.
+const INNER = { fundoro: fsHome("inner-fbtc") };
 const { plan } = require("./layouts/plan");
 const shared = require("./layouts/shared");
 const brandLayer = require("./brand");
@@ -635,7 +637,7 @@ function templatePage(L, opts) {
     }),
   };
   // Home banners stay short: headline, a short lead and the buttons.
-    let intro = shared.splitIntro(parsed.intro, page.href === "/" ? { maxWords: 26 } : null);
+    let intro = shared.splitIntro(parsed.intro, page.href === "/" || INNER[cfg.family] ? { maxWords: 26 } : null);
   // greylabelbroker.com inner banners show only the route, the title and a short subheading:
   // the whole intro opens the page body instead.
   if (cfg.family === "kovra" && page.href !== "/" && page.component !== "article" && intro.lead) intro = { lead: "", rest: [{ t: "p", html: intro.lead }].concat(intro.rest) };
@@ -648,7 +650,11 @@ function templatePage(L, opts) {
   const posts = cfg.blogSection ? pages.filter((p) => p.section === cfg.blogSection) : [];
   let main = "";
   let after = "";
-  if (page.component === "post" && L.post) {
+  const inner = INNER[cfg.family] && page.href !== "/" && page.component === "sections" ? INNER[cfg.family](ctx, parsed.h1, intro, sections, page.href === "/get-quote/" ? brand.form("quote", privacy && privacy.href) : "") : null;
+  if (inner) {
+    main = inner;
+    ctx.homeAssets = HOMES[cfg.family].key;
+  } else if (page.component === "post" && L.post) {
     ctx.blogHref = cfg.blogIndex || "/blog/";
     main = L.post(ctx);
   } else if (page.component === "article") {

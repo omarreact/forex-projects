@@ -123,7 +123,18 @@
     var ways = $("a", places), placeAt = -1;
     var mark = function (k) { placeAt = k; ways.forEach(function (e, i) { e.classList.toggle("on", i === k); }); };
     ways.forEach(function (a, k) { ["mouseenter", "focus"].forEach(function (ev) { a.addEventListener(ev, function () { mark(k); }); }); });
-    mark(0); turns[3] = function () { mark((placeAt + 1) % ways.length); };
+    var only = places.getAttribute("data-only");
+    if (only !== null) mark(+only); else { mark(0); turns[3] = function () { mark((placeAt + 1) % ways.length); }; }
+  }
+
+  // On the other pages the banner has one drawing, which keeps going while it is on screen.
+  var solo = document.querySelector("[data-solo]"), act = turns.filter(Boolean)[0];
+  if (solo && act && !calm) {
+    var seen = false, held = false;
+    B.watch(solo, function (on) { seen = on; });
+    ["pointerenter", "pointerdown", "focusin"].forEach(function (ev) { solo.addEventListener(ev, function () { held = true; }); });
+    solo.addEventListener("pointerleave", function () { held = false; });
+    setInterval(function () { if (seen && !held && !document.hidden) act(); }, 1900);
   }
 
   // ---------- banner slides: tabs, arrows, swipe and a pause button ----------
