@@ -265,7 +265,7 @@ function load(site, cfg) {
       if (MOTION_SITES.includes(b.key)) html = html.replace(/<!--d-->((?:(?!<!--\/?d-->)[\s\S])*?)<!--\/d-->/g, (m, inner) => (inner.replace(/<[^>]+>/g, "").trim() === "More" ? "" : m));
       if (MOTION_SITES.includes(b.key)) html = html.includes(homeJs) ? html.replace(homeJs, `${motion}${homeJs}\n<script src="/brand/home-${b.key}.js" defer></script>`) : html.replace("</body>", `${motion}</body>`);
     }
-    if (b.key === "fbt" && href === "/forex-liquidity/liquidity-bridge/") html = html.replace('<section class="counter-section', () => orderPath() + '<section class="counter-section').replace("</body>", () => '<script src="/brand/flow-fbt.js" defer></script>\n</body>');
+    if (b.key === "fbt" && href === "/forex-liquidity/liquidity-bridge/") html = html.replace('<section class="in-sec is-alt"', (m) => orderPath() + m).replace("</body>", () => '<script src="/brand/flow-fbt.js" defer></script>\n</body>');
     if (b.key === "glf") html = html.replace("</body>", () => '<script src="/brand/nav-glf.js" defer></script>\n<script src="/brand/mega-menu.js" defer></script>\n</body>');
     if (b.key === "fbt") html = html.replace("</body>", () => '<script src="/brand/mega-fbt.js" defer></script>\n</body>');
     if (b.key === "fbtc") html = html.replace("</body>", () => '<script src="/brand/mega-menu.js" defer></script>\n</body>');
@@ -373,7 +373,7 @@ ${hasVideo ? `.bf-video-hero{position:relative;isolation:isolate;overflow:hidden
 .bf-video-hero .bf-hero-card{position:relative;left:auto;bottom:auto;width:78%;max-width:470px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
 @media (max-width:767px){.bf-video-hero .bf-hero-card{width:100%}}
 ` : ""}:root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
-${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8") + (MOTION_SITES.includes(b.key) ? fs.readFileSync(path.join(__dirname, "motion.css"), "utf8") : "") + (["glf", "fbt", "fbtc"].includes(b.key) ? fs.readFileSync(path.join(__dirname, `extra-${b.key}.css`), "utf8") : "")}`;
+${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8") + (MOTION_SITES.includes(b.key) ? fs.readFileSync(path.join(__dirname, "motion.css"), "utf8") : "") + (["glf", "fbt", "fbtc"].includes(b.key) ? fs.readFileSync(path.join(__dirname, `extra-${b.key}.css`), "utf8") + (b.key === "fbt" ? fs.readFileSync(path.join(__dirname, "inner-fbt.css"), "utf8") : "") : "")}`;
 
   const script = `<script>
 (function(){

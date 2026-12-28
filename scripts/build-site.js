@@ -662,10 +662,14 @@ function templatePage(L, opts) {
     const custom = HOMES[cfg.family];
     const special = page.href === "/" && custom.page ? custom.page(ctx, parsed.h1, intro, sections) : null;
     if (page.href === "/" && !special) console.warn("Home page: the copy no longer matches the custom design, so the template layout is used.");
-    main = special || L.hero(ctx, parsed.h1, intro.lead);
-    if (page.href === "/get-quote/") main += brand.form("quote", privacy && privacy.href);
-    if (page.href === "/contact/") main += brand.form("contact", privacy && privacy.href);
-    if (special) ctx.homeAssets = custom.key;
+    // A layout with its own inner pages builds the whole <main> itself.
+    const whole = !special && page.href !== "/" && L.page;
+    const formKind = { "/get-quote/": "quote", "/contact/": "contact" }[page.href];
+    main = special || (whole ? L.page(ctx, parsed.h1, intro, sections, formKind && brand.form(formKind, privacy && privacy.href)) : L.hero(ctx, parsed.h1, intro.lead));
+    if (!whole && page.href === "/get-quote/") main += brand.form("quote", privacy && privacy.href);
+    if (!whole && page.href === "/contact/") main += brand.form("contact", privacy && privacy.href);
+    if (special) { ctx.homeAssets = custom.key; ctx.closed = !!L.page; }
+    else if (whole) ctx.wholePage = true;
     else if (page.component === "legal") main += L.legal(ctx, intro.rest, sections);
     else {
       if (intro.rest.length) main += L.introRest(ctx, intro.rest);
@@ -680,7 +684,7 @@ function templatePage(L, opts) {
     }
     // Layout extras on generated pages: gradient subheadings and icons.
     if (L.decorate && !ctx.homeAssets) main = L.decorate(main, ctx);
-    if (posts.length && page.href === cfg.blogIndex) after = L.blogList(ctx, posts);
+    if (posts.length && page.href === cfg.blogIndex && !ctx.wholePage) after = L.blogList(ctx, posts);
   }
   const title = page.seoTitle || page.data.seo_title || (page.component === "article" ? parsed.h1 : seoTitle(parsed.h1, page.navLabel, brand.name, cfg.tidySeo, page.href === "/"));
   const description = page.seoDescription || page.data.description || seoDescription(shared.tidy(page.body), cfg.tidySeo);
@@ -714,7 +718,7 @@ ${L.header(ctx)}
 ${main}
 </main>
 ${after.replace(/<section /, `<section aria-label="Articles" `)}
-${L.cta(ctx).replace(/^<section /, '<section aria-label="Get started" ')}
+${(ctx.closed ? "" : L.cta(ctx)).replace(/^<section /, '<section aria-label="Get started" ')}
 ${L.footer(ctx)}
 ${L.ownsLegal ? "" : brand.legalBar(legal)}
 </div>
