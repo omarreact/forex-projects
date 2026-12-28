@@ -100,4 +100,6 @@ function pickIcon(text, used) {
 const FOOTER = { About: "team", Company: "building", "White Label": "tune", "Grey Label": "launch", "Admin License": "servers", Turnkey: "layers", Liquidity: "drop", CRM: "crm", Platforms: "platform", "Company and License": "legal", "Branding and Marketing": "megaphone", "Broker Tools": "plug", Resources: "question", Integrations: "plug", Services: "brand", Solutions: "layers", Jurisdictions: "web" };
 const footIcon = (title) => icon(FOOTER[title] || pickIcon(title));
 const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" class="ic">${ICON[name] || ICON.check}</svg>`;
-module.exports = { ICON, icon, pickIcon, footIcon };
+/** True when the text itself names a topic the rules know. */
+const hasRule = (text) => RULES.some(([re]) => re.test(String(text || "")));
+module.exports = { ICON, icon, pickIcon, hasRule, footIcon };

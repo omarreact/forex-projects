@@ -545,7 +545,7 @@ function panelLinks(g) {
 }
 
 /** Sitemap page: the listed page names become links to those pages. */
-function linkSitemap(parsed, pages) {
+function linkSitemap(parsed, pages, items) {
   const norm = (t) => t.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/\band\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
   const byLabel = new Map([["blog", "/blog/"], ["contact us", "/contact/"]]);
   for (const p of pages) for (const l of [p.rawLabel, p.row.content_page.replace(/^\d+\s+-\s+/, "")]) if (!byLabel.has(norm(l))) byLabel.set(norm(l), p.href);
@@ -554,8 +554,7 @@ function linkSitemap(parsed, pages) {
     if (!href) console.warn(`Sitemap: no page called "${name}"`);
     return href ? `[${name}](${href})` : name;
   };
-  for (const s of parsed.sections)
-    s.blocks = s.blocks.map((line) => {
+  const linkLine = (line) => {
       const m = line.match(/^(\s*[-*]\s+)([^:*]+?)(\s*:.*)?$/);
       if (m) return m[1] + link(m[2]) + (m[3] || "");
       // One line of names separated by commas.
@@ -569,7 +568,12 @@ function linkSitemap(parsed, pages) {
         else out.push(link(names[i]));
       }
       return out.join(", ");
-    });
+  };
+  for (const s of parsed.sections) {
+    s.blocks = s.blocks.map(linkLine);
+    // Lists under ### headings too (greylabelforex.org).
+    if (items) for (const i of s.items) i.body = i.body.split("\n").map(linkLine).join("\n");
+  }
 }
 
 /** Breadcrumb, FAQ and article data for search engines, taken only from what the page shows. */
@@ -641,7 +645,7 @@ function templatePage(L, opts) {
   // greylabelbroker.com inner banners show only the route, the title and a short subheading:
   // the whole intro opens the page body instead.
   if (cfg.family === "kovra" && page.href !== "/" && page.component !== "article" && intro.lead) intro = { lead: "", rest: [{ t: "p", html: intro.lead }].concat(intro.rest) };
-  if (page.href === "/sitemap/") linkSitemap(parsed, pages);
+  if (page.href === "/sitemap/") linkSitemap(parsed, pages, cfg.family === "sinora");
   const sections = shared.restructure(parsed.sections, ctx);
   const LEGAL = ["/privacy-policy/", "/terms-and-conditions/", "/risk-disclosure/", "/sitemap/"];
   const privacy = pages.find((p) => p.href === "/privacy-policy/");
@@ -668,10 +672,14 @@ function templatePage(L, opts) {
     const custom = HOMES[cfg.family];
     const special = page.href === "/" && custom.page ? custom.page(ctx, parsed.h1, intro, sections) : null;
     if (page.href === "/" && !special) console.warn("Home page: the copy no longer matches the custom design, so the template layout is used.");
-    main = special || L.hero(ctx, parsed.h1, intro.lead);
-    if (page.href === "/get-quote/") main += brand.form("quote", privacy && privacy.href);
-    if (page.href === "/contact/") main += brand.form("contact", privacy && privacy.href);
-    if (special) ctx.homeAssets = custom.key;
+    // A layout with its own inner pages builds the whole <main> itself.
+    const whole = !special && page.href !== "/" && L.page;
+    const formKind = { "/get-quote/": "quote", "/contact/": "contact" }[page.href];
+    main = special || (whole ? L.page(ctx, parsed.h1, intro, sections, formKind && brand.form(formKind, privacy && privacy.href)) : L.hero(ctx, parsed.h1, intro.lead));
+    if (!whole && page.href === "/get-quote/") main += brand.form("quote", privacy && privacy.href);
+    if (!whole && page.href === "/contact/") main += brand.form("contact", privacy && privacy.href);
+    if (special) { ctx.homeAssets = custom.key; ctx.closed = !!L.page; }
+    else if (whole) ctx.wholePage = true;
     else if (page.component === "legal") main += L.legal(ctx, intro.rest, sections);
     else {
       if (intro.rest.length) main += L.introRest(ctx, intro.rest);
@@ -686,7 +694,7 @@ function templatePage(L, opts) {
     }
     // Layout extras on generated pages: gradient subheadings and icons.
     if (L.decorate && !ctx.homeAssets) main = L.decorate(main, ctx);
-    if (posts.length && page.href === cfg.blogIndex) after = L.blogList(ctx, posts);
+    if (posts.length && page.href === cfg.blogIndex && !ctx.wholePage) after = L.blogList(ctx, posts);
   }
   const title = page.seoTitle || page.data.seo_title || (page.component === "article" ? parsed.h1 : seoTitle(parsed.h1, page.navLabel, brand.name, cfg.tidySeo, page.href === "/"));
   const description = page.seoDescription || page.data.description || seoDescription(shared.tidy(page.body), cfg.tidySeo);
@@ -694,7 +702,7 @@ function templatePage(L, opts) {
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   // Template animation runtime (jQuery, GSAP, ScrollTrigger, SplitText, Webflow interactions).
   // The home page with its own script does not use it.
-  const bodyScripts = (ctx.homeAssets || L.ownMotion ? [] : scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
+  const bodyScripts = (ctx.homeAssets || L.ownMotion || L.noRuntime ? [] : scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
   // Layouts with their own motion: elements start hidden only when this runs and motion is allowed.
   const motionHead = L.ownMotion ? `<script>(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("mo");setTimeout(function(){if(!window.__mo)d.classList.remove("mo")},2500)}catch(e){}})(document.documentElement)</script>\n` : "";
   let html = `<!DOCTYPE html>
@@ -720,7 +728,7 @@ ${L.header(ctx)}
 ${main}
 </main>
 ${after.replace(/<section /, `<section aria-label="Articles" `)}
-${L.cta(ctx).replace(/^<section /, '<section aria-label="Get started" ')}
+${(ctx.closed ? "" : L.cta(ctx)).replace(/^<section /, '<section aria-label="Get started" ')}
 ${L.footer(ctx)}
 ${L.ownsLegal ? "" : brand.legalBar(legal)}
 </div>

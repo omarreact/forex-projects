@@ -1,4 +1,4 @@
-/* forexbrokertech.net home page: run a trade through the systems, find your model, power the rack, play the 48 hours. */
+/* forexbrokertech.net, home page and inner pages: run a trade through the systems, find your model, power the rack, play the 48 hours. */
 (function () {
   var B = window.BF; if (!B) return;
   var $ = B.$, calm = B.calm;
@@ -111,9 +111,18 @@
   }
 
   // ---------- small drawings that play when seen, and again when tapped ----------
-  $(".bt-bento>div,.bt-get").forEach(function (b) {
+  $(".bt-bento>div,.bt-get,.in-play").forEach(function (b) {
     if (calm) return;
-    b.classList.add("idle"); B.once(b, function () { b.classList.remove("idle"); }, { threshold: 0.4 });
-    b.addEventListener("pointerup", function () { b.classList.add("idle"); requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.remove("idle"); }); }); });
+    b.classList.add("idle"); B.once(b, function () { b.classList.remove("idle"); }, { threshold: Math.min(0.4, 260 / Math.max(1, b.offsetHeight)) });
+    if (!b.classList.contains("in-play")) b.addEventListener("pointerup", function () { b.classList.add("idle"); requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.remove("idle"); }); }); });
   });
+
+  // ---------- inner pages: drawings rest off screen, the contents list follows the reading ----------
+  $(".in-scene,.in-close-art").forEach(function (s) { B.watch(s, function (on) { s.classList.toggle("rest", !on); }); });
+  var toc = $(".in-toc a");
+  if (toc.length && "IntersectionObserver" in window) {
+    var parts = toc.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var mark = function () { var k = -1; parts.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < innerHeight * 0.35) k = i; }); toc.forEach(function (a, i) { a.classList.toggle("on", i === Math.max(0, k)); }); };
+    addEventListener("scroll", mark, { passive: true }); mark();
+  }
 })();
