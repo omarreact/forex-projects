@@ -26,6 +26,12 @@ Files:
 - `description:` (search result text) and `summary:` (footer line) in a page's front matter override the automatic text.
 - The home page picker on greylabelforex.org opens `/get-quote/?region=&platform=&timeline=`, and the form fills itself from those values.
 
+## Motion and interaction (the same three sites)
+
+- `motion.js` / `motion.css`: on every page. Scroll bar, icons that draw themselves, light on cards, tap rings, living banner background (candles, network, order-flow lines), "On this page" rail, page transitions. `window.BF` holds the helpers.
+- `home-glf.js`, `home-fbt.js`, `home-fbtc.js`: the interactive parts of each home page.
+- With "reduce motion" on, or without JavaScript, every page shows finished and complete.
+
 ## Forms
 
 Contact and Get a Quote pages carry a real form (validation, consent, honeypot) that posts to [Web3Forms](https://web3forms.com).

@@ -71,7 +71,7 @@ function load(site, cfg) {
     for (const f of fs.readdirSync(lib)) if (f.endsWith(".webp")) fs.copyFileSync(path.join(lib, f), path.join(out, "photos", f));
     // Interactive banner layer (shared by every site that has a hero video).
     if (b.key === "glb") for (const f of ["home-glb.css", "home-glb.js"]) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
-    else for (const [from, to] of [[`home-${b.key}.css`], ["home.js"]]) if (fs.existsSync(path.join(__dirname, from))) fs.copyFileSync(path.join(__dirname, from), path.join(out, to || from));
+    else for (const [from, to] of [[`home-${b.key}.css`], ["home.js"], ["motion.js"], [`home-${b.key}.js`]]) if (fs.existsSync(path.join(__dirname, from))) fs.copyFileSync(path.join(__dirname, from), path.join(out, to || from));
     if (hasVideo) fs.copyFileSync(path.join(__dirname, "hero-motion.js"), path.join(out, "hero-motion.js"));
     const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);
     fs.writeFileSync(path.join(artDir, "hero.svg"), heroSvg);
@@ -241,7 +241,12 @@ function load(site, cfg) {
   }
 
   function postProcess(html, href) {
-    if (b.key !== "glb") html = finish(html);
+    if (b.key !== "glb") {
+      // motion.js first: the home page scripts use its helpers.
+      const motion = `<script src="/brand/motion.js" data-site="${b.key}" defer></script>\n`, homeJs = '<script src="/brand/home.js" defer></script>';
+      html = finish(html);
+      html = html.includes(homeJs) ? html.replace(homeJs, `${motion}${homeJs}\n<script src="/brand/home-${b.key}.js" defer></script>`) : html.replace("</body>", `${motion}</body>`);
+    }
     for (const [from, to] of Object.entries(b.imageMap)) html = html.split(`/images/${from}`).join(`/brand/art/${to}`);
     html = placePhotos(headerPhoto(html, href), href);
     // Menus with many links open in two columns.
@@ -341,7 +346,7 @@ ${hasVideo ? `.bf-video-hero{position:relative;isolation:isolate;overflow:hidden
 .bf-video-hero .bf-hero-card{position:relative;left:auto;bottom:auto;width:78%;max-width:470px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
 @media (max-width:767px){.bf-video-hero .bf-hero-card{width:100%}}
 ` : ""}:root{--bf-legal-bg:${b.theme === "#1438F5" ? "#0A1033" : b.theme}}
-${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8")}`;
+${b.css}${b.key === "glb" ? "" : fs.readFileSync(path.join(__dirname, "finish.css"), "utf8") + fs.readFileSync(path.join(__dirname, "motion.css"), "utf8")}`;
 
   const script = `<script>
 (function(){
