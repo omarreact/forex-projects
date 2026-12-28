@@ -28,7 +28,7 @@ case "$site" in
            scripts/build-site.js scripts/layouts/shared.js scripts/layouts/plan.js
            package.json package-lock.json vercel.json) ;;
   greylabelforex-org)        paths=(sites/greylabelforex-org scripts/layouts/sinora.js scripts/layouts/glf-inner.js scripts/layouts/glf-panels.js scripts/layouts/glf-photos.js scripts/layouts/glf-mega.js scripts/layouts/home-glf.js "${common[@]}") ;;
-  forexbrokertech-net)       paths=(sites/forexbrokertech-net scripts/layouts/introx.js scripts/layouts/fbt-mega.js scripts/layouts/fbt-inner.js scripts/layouts/fbt-scene.js scripts/layouts/home-fbt.js "${common[@]}") ;;
+  forexbrokertech-net)       paths=(sites/forexbrokertech-net scripts/layouts/introx.js scripts/layouts/fbt-mega.js scripts/layouts/fbt-inner.js scripts/layouts/fbt-photos.js shared/photos scripts/layouts/fbt-scene.js scripts/layouts/home-fbt.js "${common[@]}") ;;
   forexbrokertechnology-com) paths=(sites/forexbrokertechnology-com scripts/layouts/fundoro.js scripts/layouts/fbtc-mega.js scripts/layouts/home-fbtc.js
            scripts/layouts/inner-fbtc.js scripts/layouts/draw-fbtc.js "${common[@]}") ;;
   *) exit 1 ;;

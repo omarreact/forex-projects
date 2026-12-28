@@ -6,6 +6,7 @@
  * A new page needs a line in PANELS; the build warns when a menu page is missing from it.
  */
 const { icon } = require("./icons");
+const { POSTS, shot } = require("./fbt-photos");
 
 // Column: main page, icon, line under it, then [page, icon, menu name] for the pages below.
 const PANELS = [
@@ -45,7 +46,7 @@ module.exports = function mega(ctx, esc) {
 
   const SIDE = {
     days: () => `<a class="mg-days" href="/forex-broker-turnkey/how-it-works/"><b>Launch in 2 days</b><small>What happens in each of the 48 hours</small><span class="mg-track"><u></u><span><i>${icon("brand")}</i>Day one<small>Brand, connect, link</small></span><span><i>${icon("check")}</i>Day two<small>Test, hand over, train</small></span></span><em>See the process${icon("arrow")}</em></a>`,
-    posts: () => `<div class="mg-posts"><b>From the blog</b>${ctx.pages.filter((p) => p.component === "article").slice(0, 3).map((p) => `<a href="${p.href}">${icon("legal")}<span>${esc(p.navLabel)}</span>${icon("arrow")}</a>`).join("")}</div>`,
+    posts: () => `<div class="mg-posts"><b>From the blog</b>${ctx.pages.filter((p) => p.component === "article").slice(0, 3).map((p, i) => `<a href="${p.href}"><span class="in-ph">${shot(POSTS[i], 96, { mute: true })}</span><span>${esc(p.navLabel)}</span>${icon("arrow")}</a>`).join("")}</div>`,
   };
 
   const html = PANELS.map((p) => {

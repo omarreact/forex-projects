@@ -9,6 +9,7 @@ const { esc, deco, parseBlocks, renderBlocks, plainTable } = require("./shared")
 const { icon, pickIcon, hasRule } = require("./icons");
 const { trio, solo } = require("./fbt-scene");
 const { PANELS } = require("./fbt-mega");
+const { FACE, POSTS, pickFor, shot } = require("./fbt-photos");
 
 // Which machine stands for which page (names from MACHINES in fbt-scene.js).
 const MACHINE_OF = {
@@ -78,13 +79,19 @@ const pic = (title, html, used) => {
 };
 const body = (s) => md(s.blocks || s.body);
 
-module.exports = function inner(brand) {
+module.exports = function inner() {
   const by = (ctx) => (ctx._by = ctx._by || Object.fromEntries(ctx.pages.map((p) => [p.href, p])));
   const name = (ctx, href) => (NAME[href] && NAME[href][0]) || (by(ctx)[href] || ctx.page).navLabel || "";
   const icOf = (href) => (NAME[href] ? NAME[href][1] : "check");
   const groupOf = (href) => GROUPS.find((g) => g.list.includes(href));
   const btns = () => deco(`<div class="bt-btns"><a class="bt-btn" href="/get-quote/">${icon("legal")}Get a Quote</a><a class="bt-btn is-line" href="/contact/">${icon("play")}Ask for a live demo</a></div>`);
   const sec = (cls, inside, attr) => `<section class="${cls}"${attr || ""}><div class="bt-w">${inside}</div></section>`;
+  /** Photos already on this page. Pages linked at its foot keep their own photo for themselves. */
+  const usedOn = (ctx) => (ctx._ph = ctx._ph || new Set([ctx.page.href, ...((groupOf(ctx.page.href) || { list: [] }).list)].map((h) => FACE[h]).filter(Boolean)));
+  const ph = (ctx, title, text, w, cls, opt) => deco(`<div class="in-ph${cls ? " " + cls : ""}">${shot(pickFor(usedOn(ctx), title, text), w, opt)}</div>`);
+  const face = (ctx, w, cls, opt) => deco(`<div class="in-ph${cls ? " " + cls : ""}">${shot(FACE[ctx.page.href], w, opt)}</div>`);
+  /** The page's own photo the first time, then one that fits the words. */
+  const main = (st, title, text, w, cls) => { if (!st.faced && FACE[st.ctx.page.href]) { st.faced = true; return face(st.ctx, w, cls); } return ph(st.ctx, title, text, w, cls); };
   const tile = (n) => `<i class="bt-ic" aria-hidden="true">${icon(n)}</i>`;
 
   // ---------- opening ----------
@@ -112,19 +119,19 @@ module.exports = function inner(brand) {
   const headOf = (s) => (s ? `<div class="in-head"><h2>${esc(s.title)}</h2>${s.blocks ? body(s) : ""}</div>` : "");
   const V = {
     // A wire with the points on it; numbered when the copy is a sequence.
-    track(s, list, seq) {
+    track(st, s, list, seq) {
       const used = new Set();
-      return `${headOf(s)}<div class="in-track is-${list.length} in-play${seq ? " is-seq" : ""}">${list.map((p, k) => `<div style="--k:${k}">${seq ? deco(`<i class="bt-ic" aria-hidden="true">${k + 1}</i>`) : tile(pic(p.title, p.html, used))}<${p.tag}>${esc(p.title)}</${p.tag}>${p.html}</div>`).join("")}</div>`;
+      return `${headOf(s)}<div class="in-track is-${list.length} in-play${seq ? " is-seq" : ""}">${list.map((p, k) => `<div style="--k:${k}">${seq ? deco(`<i class="bt-ic" aria-hidden="true">${k + 1}</i>`) : tile(pic(p.title, p.html, used))}${ph(st.ctx, p.title, p.html, 380, "", { half: true })}<${p.tag}>${esc(p.title)}</${p.tag}>${p.html}</div>`).join("")}</div>`;
     },
     // Tiles that fill whole rows; the first one is the wide blue one when the count needs it.
-    tiles(s, list) {
+    tiles(st, s, list) {
       const used = new Set(), n = list.length;
-      return `${headOf(s)}<div class="in-tiles is-${n}">${list.map((p, k) => `<div class="in-tile">${tile(pic(p.title, p.html, used))}<div><${p.tag}>${esc(p.title)}</${p.tag}>${p.html}</div></div>`).join("")}</div>`;
+      return `${headOf(s)}<div class="in-tiles is-${n}">${list.map((p, k) => `<div class="in-tile">${ph(st.ctx, p.title, p.html, 620, "", { half: true })}${tile(pic(p.title, p.html, used))}<div><${p.tag}>${esc(p.title)}</${p.tag}>${p.html}</div></div>`).join("")}</div>`;
     },
     // Heading stays on the left, points are the lines of a ledger.
-    ledger(s, list) {
+    ledger(st, s, list) {
       const used = new Set();
-      return `<div class="in-ledger">${headOf(s)}<div class="in-rows in-play">${list.map((p, k) => `<div style="--k:${k}">${tile(pic(p.title, p.html, used))}<${p.tag}>${esc(p.title)}</${p.tag}><div>${p.html}</div></div>`).join("")}</div></div>`;
+      return `<div class="in-ledger"><div class="in-side">${headOf(s)}${main(st, s ? s.title : list[0].title, "", 480, "is-tall")}</div><div class="in-rows in-play">${list.map((p, k) => `<div style="--k:${k}">${tile(pic(p.title, p.html, used))}<${p.tag}>${esc(p.title)}</${p.tag}><div>${p.html}</div></div>`).join("")}</div></div>`;
     },
   };
   function points(st, s, list) {
@@ -136,7 +143,7 @@ module.exports = function inner(brand) {
       pick = fits[(st.seed + st.turn++) % fits.length];
     }
     st.last = pick;
-    return V[pick](s, list, seq);
+    return V[pick](st, s, list, seq);
   }
 
   // ---------- short sections ----------
@@ -144,14 +151,11 @@ module.exports = function inner(brand) {
     if (run.length >= 3) return points(st, null, pts(run, "h2"));
     if (run.length === 2) {
       const used = new Set();
-      return `<div class="in-duo${st.seed % 2 ? " is-flip" : ""}">${run.map((s) => `<div>${tile(pic(s.title, "", used))}<div><h2>${esc(s.title)}</h2>${body(s)}</div></div>`).join("")}</div>`;
+      return `<div class="in-duo${st.seed % 2 ? " is-flip" : ""}">${run.map((s) => `<div>${ph(st.ctx, s.title, s.blocks.join(" "), 640, "is-card")}${tile(pic(s.title, "", used))}<div><h2>${esc(s.title)}</h2>${body(s)}</div></div>`).join("")}</div>`;
     }
     const s = run[0];
-    if (!st.photo) {
-      st.photo = true;
-      return `<div class="in-split${st.seed % 2 ? " is-flip" : ""}"><div class="in-ph">${deco(brand.visual(st.seed % 5, `${s.title} ${s.blocks.join(" ")}`, "in-img"))}</div><div><h2>${esc(s.title)}</h2>${body(s)}</div></div>`;
-    }
-    return `<div class="in-say">${tile(pic(s.title))}<h2>${esc(s.title)}</h2><div>${body(s)}</div></div>`;
+    st.flip = st.flip === undefined ? !!(st.seed % 2) : !st.flip;
+    return `<div class="in-split${st.flip ? " is-flip" : ""}">${main(st, s.title, s.blocks.join(" "), 620)}<div><h2>${esc(s.title)}</h2>${body(s)}</div></div>`;
   }
 
   // ---------- the page's own last section, or a general invitation, as the closing band ----------
@@ -168,16 +172,16 @@ module.exports = function inner(brand) {
     if (!g || g.hub === "/contact/") return "";
     const list = g.list.filter((h) => h !== here);
     if (!list.length) return "";
-    return deco(sec("in-more", `<h2>${g.hub === "/about-us/" ? "More about us" : `More on ${esc(name(ctx, g.hub))}`}</h2><div class="in-links is-${list.length}">${list.map((h) => `<a href="${h}">${tile(icOf(h))}<span>${esc(name(ctx, h))}</span>${icon("arrow")}</a>`).join("")}</div>`));
+    return deco(sec("in-more", `<h2>${g.hub === "/about-us/" ? "More about us" : `More on ${esc(name(ctx, g.hub))}`}</h2><div class="in-links is-${list.length}">${list.map((h) => `<a href="${h}"><span class="in-ph">${shot(FACE[h], 300, { mute: true, half: true })}</span><span>${esc(name(ctx, h))}</span>${icon("arrow")}</a>`).join("")}</div>`));
   }
 
   // ---------- special sections ----------
-  const checks = (s, b) => {
+  const checks = (st, s, b) => {
     const at = b.findIndex((x) => x.t === "ul"), before = b.slice(0, at), after = b.slice(at + 1);
-    return `<div class="in-checks in-play"><div><h2>${esc(s.title)}</h2>${renderBlocks(before, R)}</div><ul>${b[at].items.map((t, k) => `<li style="--k:${k}">${icon("check")}<span>${t}</span></li>`).join("")}</ul>${after.length ? `<div class="in-after">${renderBlocks(after, R)}</div>` : ""}</div>`;
+    return `<div class="in-checks in-play"><div><h2>${esc(s.title)}</h2>${renderBlocks(before, R)}${main(st, s.title, "", 440, "is-inset")}</div><ul>${b[at].items.map((t, k) => `<li style="--k:${k}">${icon("check")}<span>${t}</span></li>`).join("")}</ul>${after.length ? `<div class="in-after">${renderBlocks(after, R)}</div>` : ""}</div>`;
   };
-  const tiers = (list) => `<div class="in-tiers">${list.map((t, k) => `<div>${tile(["launch", "grow", "building"][k] || "layers")}<h2>${esc(t.title)}</h2>${body(t)}${(t.items || []).map((i) => `<h3>${esc(i.title)}</h3>${body(i)}`).join("")}${deco(`<a class="bt-btn${k === 1 ? " is-white" : " is-line"}" href="/get-quote/">Get a Quote</a>`)}</div>`).join("")}</div>`;
-  const models = (s) => `${headOf(s)}<div class="bt-frame">${s.items.map((it) => { const m = MODEL_HREF.find(([re]) => re.test(it.title)); return `<div class="bt-col"><i class="bt-ic" aria-hidden="true">${icon(m[2])}</i><h3>${esc(it.title)}</h3>${body(it)}${deco(`<ul class="bt-leds">${COVERS.map((c, i) => `<li class="${m[3].includes(i) ? "on" : ""}"><i></i>${c}${m[3].includes(i) ? "" : `<span class="bt-sr"> not included</span>`}</li>`).join("")}</ul><a href="${m[1]}" class="bt-more">See this model${icon("arrow")}</a>`)}</div>`; }).join("")}</div>`;
+  const tiers = (ctx, list) => `<div class="in-tiers">${list.map((t, k) => `<div>${ph(ctx, ["startup", "growth", "enterprise"][k], "", 400, "is-card")}${tile(["launch", "grow", "building"][k] || "layers")}<h2>${esc(t.title)}</h2>${body(t)}${(t.items || []).map((i) => `<h3>${esc(i.title)}</h3>${body(i)}`).join("")}${deco(`<a class="bt-btn${k === 1 ? " is-white" : " is-line"}" href="/get-quote/">Get a Quote</a>`)}</div>`).join("")}</div>`;
+  const models = (ctx, s) => `${headOf(s)}<div class="bt-frame">${s.items.map((it) => { const m = MODEL_HREF.find(([re]) => re.test(it.title)); return `<div class="bt-col">${deco(`<div class="in-ph is-card">${shot(FACE[m[1]], 320, { half: true })}</div>`)}<i class="bt-ic" aria-hidden="true">${icon(m[2])}</i><h3>${esc(it.title)}</h3>${body(it)}${deco(`<ul class="bt-leds">${COVERS.map((c, i) => `<li class="${m[3].includes(i) ? "on" : ""}"><i></i>${c}${m[3].includes(i) ? "" : `<span class="bt-sr"> not included</span>`}</li>`).join("")}</ul><a href="${m[1]}" class="bt-more">See this model${icon("arrow")}</a>`)}</div>`; }).join("")}</div>`;
   const answers = (s) => s.items.map((i) => `<div class="in-qa"><h3>${icon("question")}${esc(i.title)}</h3>${body(i)}</div>`).join("");
 
   /** The sections of a service page, in the order of the copy. */
@@ -185,11 +189,11 @@ module.exports = function inner(brand) {
     const out = [];
     for (let i = 0; i < sections.length; ) {
       const s = sections[i], b = joined(s.blocks || []), lists = b.filter((x) => x.t === "ul");
-      if (s.kind === "packages") { out.push(tiers(s.tiers)); i++; continue; }
-      if (s.items.length >= 2 && s.items.every((it) => MODEL_HREF.some(([re]) => re.test(it.title)))) { out.push(models(s)); i++; continue; }
+      if (s.kind === "packages") { out.push(tiers(ctx, s.tiers)); i++; continue; }
+      if (s.items.length >= 2 && s.items.every((it) => MODEL_HREF.some(([re]) => re.test(it.title)))) { out.push(models(ctx, s)); i++; continue; }
       if (s.items.length >= 2 && s.items.every((it) => /\?\s*$/.test(it.title))) { out.push(`${headOf(s)}<div class="in-qas">${answers(s)}</div>`); i++; continue; }
       if (s.items.length >= 2) { out.push(points(st, s, pts(s.items))); i++; continue; }
-      if (lists.length === 1 && lists[0].items.length >= 3) { out.push(checks(s, b)); st.last = "checks"; i++; continue; }
+      if (lists.length === 1 && lists[0].items.length >= 3) { out.push(checks(st, s, b)); st.last = "checks"; i++; continue; }
       if (s.items.length || b.some((x) => x.t !== "p")) { out.push(`<div class="in-prose"><h2>${esc(s.title)}</h2>${body(s)}${s.items.map((it) => `<h3>${esc(it.title)}</h3>${body(it)}`).join("")}</div>`); i++; continue; }
       let j = i;
       while (j < sections.length && !sections[j].items.length && !sections[j].kind && sections[j].title && !/^\s*([-*]|\d+\.|\|)/m.test(sections[j].blocks.join("\n"))) j++;
@@ -199,18 +203,20 @@ module.exports = function inner(brand) {
   }
 
   const wrap = (html, cls) => `<div class="bt in${cls ? " " + cls : ""}">${html}</div>`;
-  const cover = (n, cls, topic) => brand.visual(n, topic, cls);
+  const coverOf = (ctx, p) => POSTS[ctx.pages.filter((x) => x.component === "article").findIndex((x) => x.href === p.href) % POSTS.length];
   const minutes = (p) => Math.max(1, Math.round((p.body.match(/\S+/g) || []).length / 220));
-  const card = (p, n) => `<a class="in-post" href="${p.href}"><span class="in-post-ph">${cover(n, "in-img", p.navLabel)}</span><span class="in-post-t"><b>${esc(p.navLabel)}</b><small>${icon("clock")}${minutes(p)} min read</small></span></a>`;
+  const card = (ctx, p, n) => `<a class="in-post" href="${p.href}"><span class="in-post-ph">${shot(coverOf(ctx, p), n ? 420 : 860, { mute: true })}</span><span class="in-post-t"><b>${esc(p.navLabel)}</b><small>${icon("clock")}${minutes(p)} min read</small></span></a>`;
 
   const slug = (t) => String(t).toLowerCase().replace(/<[^>]+>|&[a-z#0-9]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   /** Long texts: a contents list that stays beside the column. */
-  function doc(rest, sections) {
+  function doc(ctx, rest, sections, withPhotos) {
     const titled = sections.filter((s) => s.title);
     const toc = titled.length > 3 ? deco(`<nav class="in-toc" aria-label="On this page"><b>On this page</b>${titled.map((s) => `<a href="#${slug(s.title)}">${esc(s.title)}</a>`).join("")}</nav>`) : "";
+    const every = Math.max(2, Math.round(titled.length / 3)); let at = 0;
     const text = sections.map((s) => {
       const qa = s.items.length && s.items.every((i) => /\?\s*$/.test(i.title));
-      return `${s.title ? `<h2 id="${slug(s.title)}">${esc(s.title)}</h2>` : ""}${body(s)}${qa ? `<div class="in-qas is-doc">${answers(s)}</div>` : s.items.map((it) => `<h3>${esc(it.title)}</h3>${body(it)}`).join("")}`;
+      const before = withPhotos && s.title && ++at > 1 && (at - 1) % every === 0 && at < titled.length && !qa ? ph(ctx, s.title, s.blocks.join(" ") + s.items.map((i) => i.title).join(" "), 740, "is-wide") : "";
+      return `${before}${s.title ? `<h2 id="${slug(s.title)}">${esc(s.title)}</h2>` : ""}${body(s)}${qa ? `<div class="in-qas is-doc">${answers(s)}</div>` : s.items.map((it) => `<h3>${esc(it.title)}</h3>${body(it)}`).join("")}`;
     }).join("");
     return sec("in-sec in-doc-sec", `<div class="in-doc-g">${toc}<div class="in-doc">${renderBlocks(rest, R)}${text}</div></div>`);
   }
@@ -218,39 +224,40 @@ module.exports = function inner(brand) {
   return {
     /** Whole <main> of a normal page. */
     page(ctx, h1, intro, sections, form) {
-      const href = ctx.page.href, st = { seed: seedOf(href), turn: 0, last: "", photo: false };
+      const href = ctx.page.href, st = { seed: seedOf(href), turn: 0, last: "", ctx };
       ctx.homeAssets = "fbt";
       ctx.closed = true;
-      const rest = intro.rest.length ? sec("in-lead", `<div class="in-big">${renderBlocks(intro.rest, R)}</div>`) : "";
+      const strip = href === "/about-us/" ? deco(`<div class="in-strip">${["team", "partner", "server"].map((k) => `<div class="in-ph">${shot(pickFor(usedOn(ctx), k), 420)}</div>`).join("")}</div>`) : "";
+      const rest = intro.rest.length ? sec("in-lead", `<div class="in-big">${renderBlocks(intro.rest, R)}</div>${strip}`) : "";
 
-      if (ctx.page.component === "legal") return wrap(hero(ctx, h1, intro.lead, { plain: true, side: "", cls: "is-low" }) + doc(intro.rest, sections));
+      if (ctx.page.component === "legal") return wrap(hero(ctx, h1, intro.lead, { plain: true, side: deco(`<div class="in-cover">${shot(FACE[href], 640, { eager: true })}</div>`), cls: "is-doc" }) + doc(ctx, intro.rest, sections));
       if (href === "/sitemap/") {
         const list = (s) => `<ul>${md(s.blocks).replace(/^<p>|<\/p>$/g, "").split(/,\s*(?=<a )/).map((x) => `<li>${x}</li>`).join("")}</ul>`;
-        return wrap(hero(ctx, h1, intro.lead, { plain: true, side: "", cls: "is-low" }) + sec("in-sec", `<div class="in-index">${sections.map((s) => `<div><h2>${esc(s.title)}</h2>${list(s)}</div>`).join("")}</div>`));
+        return wrap(hero(ctx, h1, intro.lead, { plain: true, side: "", cls: "is-low" }) + sec("in-sec", `<div class="in-index">${sections.map((s) => `<div>${ph(ctx, s.title, "", 290, "is-strip", { half: true })}<h2>${esc(s.title)}</h2>${list(s)}</div>`).join("")}</div>`));
       }
       if (href === "/faq/") {
         const nav = deco(`<nav class="in-toc" aria-label="Question groups"><b>Questions about</b>${sections.map((s) => `<a href="#${slug(s.title)}">${esc(s.title.replace(/ Questions$/, ""))}</a>`).join("")}</nav>`);
-        return wrap(hero(ctx, h1, intro.lead) + rest + sec("in-sec", `<div class="in-doc-g is-faq">${nav}<div>${sections.map((s) => `<div class="in-qgroup"><h2 id="${slug(s.title)}">${esc(s.title)}</h2><div class="in-qas">${answers(s)}</div></div>`).join("")}</div></div>`) + band(ctx, null));
+        return wrap(hero(ctx, h1, intro.lead) + rest + sec("in-sec", `<div class="in-doc-g is-faq">${nav}<div>${sections.map((s) => `<div class="in-qgroup">${ph(ctx, { "Starting Out": "launch", "Technology Questions": "server", "Support Questions": "support" }[s.title] || "trading", "", 740, "is-wide")}<h2 id="${slug(s.title)}">${esc(s.title)}</h2><div class="in-qas">${answers(s)}</div></div>`).join("")}</div></div>`) + band(ctx, null));
       }
       if (form) {
         const [first, ...others] = sections, used = new Set();
-        const aside = `<div class="in-aside"><h2>${esc(first.title)}</h2>${body(first)}${first.items.map((i) => `<div>${tile(pic(i.title, "", used))}<div><h3>${esc(i.title)}</h3>${body(i)}</div></div>`).join("")}</div>`;
+        const aside = `<div class="in-aside"><h2>${esc(first.title)}</h2>${body(first)}${first.items.map((i) => `<div>${tile(pic(i.title, "", used))}<div><h3>${esc(i.title)}</h3>${body(i)}</div></div>`).join("")}${face(ctx, 420, "is-card")}</div>`;
         return wrap(hero(ctx, h1, intro.lead, { plain: true }) + rest + `<section class="in-sec in-form"><div class="bt-w in-form-g">${form}${aside}</div></section>` + sec("in-sec is-alt", shorts(st, others)));
       }
       if (href === "/blog/") {
         const posts = ctx.pages.filter((p) => p.component === "article"), [cover1, who, latest] = sections;
-        return wrap(hero(ctx, h1, intro.lead, { plain: true }) + rest + sec("in-sec", V.track(cover1, pts(cover1.items), false)) +
-          sec("in-sec is-alt", `<div class="in-latest"><div><h2>${esc(who.title)}</h2>${body(who)}</div><div><h2>${esc(latest.title)}</h2>${body(latest)}</div></div>${deco(`<div class="in-posts">${posts.map(card).join("")}</div>`)}`) + band(ctx, null));
+        return wrap(hero(ctx, h1, intro.lead, { plain: true }) + rest + sec("in-sec", V.track(st, cover1, pts(cover1.items), false)) +
+          sec("in-sec is-alt", `<div class="in-latest"><div><h2>${esc(who.title)}</h2>${body(who)}</div><div><h2>${esc(latest.title)}</h2>${body(latest)}</div></div>${deco(`<div class="in-posts">${posts.map((p, n) => card(ctx, p, n)).join("")}</div>`)}`) + band(ctx, null));
       }
       const last = sections[sections.length - 1], own = closing(last);
       return wrap(hero(ctx, h1, intro.lead) + rest + flow(ctx, st, own ? sections.slice(0, -1) : sections) + related(ctx) + band(ctx, own ? last : null));
     },
 
     article(ctx, h1, lead, rest, sections) {
-      ctx.homeAssets = "fbt"; ctx.closed = true;
-      const top = `<section class="bt-hero in-hero is-post"><div class="bt-w bt-hero-g"><div class="bt-hero-t">${deco(`<nav class="in-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i></i><a href="${ctx.blogHref}">Blog</a></nav>`)}<h1>${esc(h1)}</h1>${lead ? `<p>${lead}</p>` : ""}${deco(`<p class="in-min">${icon("clock")}${ctx.readMinutes} min read</p>`)}</div>${deco(`<div class="in-cover">${brand.visual(0, h1, "in-img").replace("<img ", '<img data-bf-lead="1" ')}</div>`)}</div></section>`;
-      return wrap(top + doc(rest, sections));
+      ctx.homeAssets = "fbt"; ctx.closed = true; ctx._ph = new Set([coverOf(ctx, ctx.page)]);
+      const top = `<section class="bt-hero in-hero is-post"><div class="bt-w bt-hero-g"><div class="bt-hero-t">${deco(`<nav class="in-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i></i><a href="${ctx.blogHref}">Blog</a></nav>`)}<h1>${esc(h1)}</h1>${lead ? `<p>${lead}</p>` : ""}${deco(`<p class="in-min">${icon("clock")}${ctx.readMinutes} min read</p>`)}</div>${deco(`<div class="in-cover">${shot(coverOf(ctx, ctx.page), 640, { eager: true })}</div>`)}</div></section>`;
+      return wrap(top + doc(ctx, rest, sections, true));
     },
-    moreArticles: (ctx, posts) => `<section class="bt in in-after-main"><div class="bt-w"><h2>More articles</h2><div class="in-posts is-3">${posts.map(card).join("")}</div></div></section>`,
+    moreArticles: (ctx, posts) => `<section class="bt in in-after-main"><div class="bt-w"><h2>More articles</h2><div class="in-posts is-3">${posts.map((p, n) => card(ctx, p, n)).join("")}</div></div></section>`,
   };
 };
