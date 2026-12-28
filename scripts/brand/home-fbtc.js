@@ -81,6 +81,52 @@
     plans.forEach(function (p, k) { p.addEventListener("click", function (e) { if (!e.target.closest("a")) choose(k); }); });
   }
 
+  // ---------- banner drawings: links to the server, the way of an order, places on the map ----------
+  // Each returns the function that takes one step by itself while its slide is on show.
+  var hub = document.querySelector("[data-hub]"), route = document.querySelector("[data-route]"), places = document.querySelector("[data-places]"), turns = [];
+  var fly = function (dot, at, ms, done) {
+    var t0 = performance.now(); dot.style.opacity = 1;
+    requestAnimationFrame(function go(t) {
+      var p = B.clamp((t - t0) / ms, 0, 1), q = at(p); dot.style.left = q[0] + "%"; dot.style.top = q[1] + "%";
+      if (p < 1) requestAnimationFrame(go); else { dot.style.opacity = 0; if (done) done(); }
+    });
+  };
+  if (hub) {
+    var sys = $("button", hub), wires = $(".ts-hub>svg path", hub), core = hub.querySelector(".ts-hub>b"), hubSay = hub.querySelector("[data-say]"), hubAt = -1, hubRun = 0;
+    var join1 = function (k) {
+      var b = sys[k], x = +b.getAttribute("data-x"), y = +b.getAttribute("data-y"), mine = ++hubRun;
+      hubAt = k; press(sys, b); wires.forEach(function (w, i) { w.classList.toggle("on", i === k); }); hubSay.textContent = b.getAttribute("data-tell"); core.classList.remove("hit");
+      if (!calm) fly(hub.querySelector(".ts-dot"), function (p) { if (mine !== hubRun) return [50, 50]; var e = 1 - Math.pow(1 - p, 2); return [x + (50 - x) * e, y + (50 - y) * e]; }, 750, function () { if (mine === hubRun) core.classList.add("hit"); });
+    };
+    sys.forEach(function (b, k) { b.addEventListener("click", function () { join1(k); }); });
+    turns[1] = function () { join1((hubAt + 1) % sys.length); };
+  }
+  if (route) {
+    var stops = $("li", route), way = route.querySelector("path"), trail = route.querySelector(".run"), routeSay = route.querySelector("[data-say]"), send = route.querySelector("[data-send]"), going = false, len = way.getTotalLength();
+    var reach = function (n) { stops.forEach(function (s, i) { s.classList.toggle("on", i < n); }); if (n) routeSay.textContent = stops[n - 1].getAttribute("data-tell"); };
+    // The green line is drawn point by point up to where the order is.
+    var draw = function (d) { var a = []; for (var k = 0, n = Math.ceil(d * 60); k <= n; k++) { var q = way.getPointAtLength(Math.min(d, k / 60) * len); a.push(q.x.toFixed(2) + " " + q.y.toFixed(2)); } trail.setAttribute("d", "M" + a.join("L")); };
+    var finish = function () { reach(4); draw(1); setTimeout(function () { routeSay.textContent = "Order filled, exposure in view"; going = false; send.disabled = false; }, 1100); };
+    var order = function () {
+      if (going) return; going = true; send.disabled = true; reach(0); draw(0);
+      if (calm) return finish();
+      var was = 0;
+      // The dot waits a moment at every stop.
+      fly(route.querySelector(".ts-dot"), function (p) {
+        var leg = Math.min(2, Math.floor(p * 3)), in1 = B.clamp((p * 3 - leg - 0.3) / 0.7, 0, 1), d = (leg + in1 * in1 * (3 - 2 * in1)) / 3, n = 1 + Math.floor(d * 3 + 0.02);
+        if (n !== was) reach(was = n); draw(d); var q = way.getPointAtLength(d * len); return [q.x, q.y];
+      }, 3900, finish);
+    };
+    send.addEventListener("click", order);
+    var sent = 0; turns[2] = function () { if (!sent) { sent = 1; order(); } };
+  }
+  if (places) {
+    var pins = $(".ts-map i", places), ways = $("a", places), placeAt = -1;
+    var mark = function (k) { placeAt = k; [pins, ways].forEach(function (l) { l.forEach(function (e, i) { e.classList.toggle("on", i === k); }); }); };
+    ways.forEach(function (a, k) { ["mouseenter", "focus"].forEach(function (ev) { a.addEventListener(ev, function () { mark(k); }); }); });
+    mark(0); turns[3] = function () { mark((placeAt + 1) % ways.length); };
+  }
+
   // ---------- banner slides: tabs, arrows, swipe and a pause button ----------
   var ts = document.querySelector("[data-slides]");
   if (ts) {
@@ -106,7 +152,15 @@
     ts.addEventListener("focusin", function (e) { hold("focus", e.target.matches(":focus-visible")); }); ts.addEventListener("focusout", function () { hold("focus", false); });
     document.addEventListener("visibilitychange", function () { hold("tab", document.hidden); });
     B.watch(ts, function (on) { hold("away", !on); });
-    if (con) con.querySelector("[data-spike]").addEventListener("click", function () { play(false); });
+    // The photos of the other slides wait until the page itself has loaded.
+    var fetchPhotos = function () { $(".ts-bg [hidden]", ts).forEach(function (p) { p.hidden = false; }); };
+    if (document.readyState === "complete") fetchPhotos(); else addEventListener("load", fetchPhotos);
+    // The drawing on show moves by itself until the visitor points at it or uses it.
+    var used = false, pics = ts.querySelector(".ts-pics");
+    ["pointerenter", "pointerdown", "focusin"].forEach(function (ev) { pics.addEventListener(ev, function () { used = true; }); });
+    pics.addEventListener("pointerleave", function () { used = false; });
+    if (!calm) setInterval(function () { if (turns[now] && !used && !why.away && !why.tab) turns[now](); }, 1900);
+    $(".tc-con button", ts).forEach(function (b) { b.addEventListener("click", function () { play(false); }); });
     var x0 = null, y0 = 0;
     ts.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
     ts.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) pick(now + (dx < 0 ? 1 : -1)); }, { passive: true });
