@@ -543,7 +543,7 @@ function panelLinks(g) {
 }
 
 /** Sitemap page: the listed page names become links to those pages. */
-function linkSitemap(parsed, pages) {
+function linkSitemap(parsed, pages, items) {
   const norm = (t) => t.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/\band\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
   const byLabel = new Map([["blog", "/blog/"], ["contact us", "/contact/"]]);
   for (const p of pages) for (const l of [p.rawLabel, p.row.content_page.replace(/^\d+\s+-\s+/, "")]) if (!byLabel.has(norm(l))) byLabel.set(norm(l), p.href);
@@ -552,8 +552,7 @@ function linkSitemap(parsed, pages) {
     if (!href) console.warn(`Sitemap: no page called "${name}"`);
     return href ? `[${name}](${href})` : name;
   };
-  for (const s of parsed.sections)
-    s.blocks = s.blocks.map((line) => {
+  const linkLine = (line) => {
       const m = line.match(/^(\s*[-*]\s+)([^:*]+?)(\s*:.*)?$/);
       if (m) return m[1] + link(m[2]) + (m[3] || "");
       // One line of names separated by commas.
@@ -567,7 +566,12 @@ function linkSitemap(parsed, pages) {
         else out.push(link(names[i]));
       }
       return out.join(", ");
-    });
+  };
+  for (const s of parsed.sections) {
+    s.blocks = s.blocks.map(linkLine);
+    // Lists under ### headings too (greylabelforex.org).
+    if (items) for (const i of s.items) i.body = i.body.split("\n").map(linkLine).join("\n");
+  }
 }
 
 /** Breadcrumb, FAQ and article data for search engines, taken only from what the page shows. */
@@ -639,7 +643,7 @@ function templatePage(L, opts) {
   // greylabelbroker.com inner banners show only the route, the title and a short subheading:
   // the whole intro opens the page body instead.
   if (cfg.family === "kovra" && page.href !== "/" && page.component !== "article" && intro.lead) intro = { lead: "", rest: [{ t: "p", html: intro.lead }].concat(intro.rest) };
-  if (page.href === "/sitemap/") linkSitemap(parsed, pages);
+  if (page.href === "/sitemap/") linkSitemap(parsed, pages, cfg.family === "sinora");
   const sections = shared.restructure(parsed.sections, ctx);
   const LEGAL = ["/privacy-policy/", "/terms-and-conditions/", "/risk-disclosure/", "/sitemap/"];
   const privacy = pages.find((p) => p.href === "/privacy-policy/");
@@ -688,7 +692,7 @@ function templatePage(L, opts) {
   const headLinks = links.map((tag) => rootAsset(tag, renameMap)).join("\n");
   // Template animation runtime (jQuery, GSAP, ScrollTrigger, SplitText, Webflow interactions).
   // The home page with its own script does not use it.
-  const bodyScripts = (ctx.homeAssets || L.ownMotion ? [] : scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
+  const bodyScripts = (ctx.homeAssets || L.ownMotion || L.noRuntime ? [] : scripts || []).map((tag) => rootAsset(tag, renameMap)).join("\n");
   // Layouts with their own motion: elements start hidden only when this runs and motion is allowed.
   const motionHead = L.ownMotion ? `<script>(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("mo");setTimeout(function(){if(!window.__mo)d.classList.remove("mo")},2500)}catch(e){}})(document.documentElement)</script>\n` : "";
   let html = `<!DOCTYPE html>

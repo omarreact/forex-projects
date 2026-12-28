@@ -1,12 +1,11 @@
 /**
- * greylabelforex.org on the Sinora template: rounded dark hero with sparkle label, off-white bands,
- * gradient "feature cards" next to photos, benefit cards with the template icons, numbered work cards,
- * two-column FAQ, CTA card with arc and orbit logos, dark footer with a white footer card.
+ * greylabelforex.org on the Sinora template: header, footer and the call to action of the home page.
+ * The home page itself is in home-glf.js, every other page in glf-inner.js.
  */
 const mega = require("./glf-mega");
-const { around, cols, pointsOf, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
-
-const { icon, footIcon, pickIcon } = require("./icons");
+const inner = require("./glf-inner");
+const { esc, deco } = require("./shared");
+const { icon } = require("./icons");
 
 const SPARK =
   '<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 16 16" fill="none" class="section-title-icon"><path d="M9.9987 1.33594L10.3578 2.93032C10.6625 4.2827 11.7186 5.33881 13.071 5.64345L14.6654 6.00261L13.071 6.36176C11.7186 6.6664 10.6625 7.72247 10.3578 9.07487L9.9987 10.6693L9.63957 9.07487C9.3349 7.72247 8.27883 6.6664 6.92643 6.36176L5.33203 6.00261L6.92643 5.64345C8.27877 5.33881 9.3349 4.2827 9.63957 2.93032L9.9987 1.33594Z" stroke="currentColor" stroke-linejoin="round"></path><path d="M4.66536 8L4.9219 9.13887C5.1395 10.1048 5.89386 10.8592 6.85983 11.0768L7.9987 11.3333L6.85983 11.5899C5.89386 11.8075 5.1395 12.5618 4.9219 13.5278L4.66536 14.6667L4.40882 13.5278C4.19122 12.5618 3.43686 11.8075 2.47088 11.5899L1.33203 11.3333L2.47088 11.0768C3.43686 10.8592 4.19122 10.1049 4.40882 9.13887L4.66536 8Z" stroke="currentColor" stroke-linejoin="round"></path></svg>';
@@ -29,29 +28,6 @@ const IMG = {
     "6b07b68da2cb37978edb7f79_Group_2147261292.webp",
     "6b07b68e2015c03b0b87a61c_card.webp",
   ],
-  icons: [
-    "6b07b68b5f6a648d94dfa58e_Frame_9_.webp",
-    "6b07b68d05a8e29823fe1c38_Frame_4_.webp",
-    "6b07b68d3ac3cd39526b70ea_Frame_3_.webp",
-    "6b07b68d4f2a47e3d1dc111b_Frame_1_.webp",
-    "6b07b68d55ad364f75fd0767_Frame_2_.webp",
-    "6b07b68dad724da614837c8a_Frame_5_.webp",
-    "6b07b68b05a8e29823fe1c18_Frame_11_.webp",
-    "6b07b68b11cdd63a7d544de8_Frame_13_.webp",
-    "6b07b68a5f6a648d94dfa567_Frame_14_.webp",
-    "6b07b68a3d709d4976aee87f_Frame_15_.webp",
-    "6b07b68b82ef7f4138b51006_Frame_10_.webp",
-    "6b07b68b517dbe6003867114_Group.webp",
-  ],
-  work: ["6a4e71bd510a96556e0e67a9_Frame.svg", "6a4e741794d1c36f369a7ea3_Frame_1_.svg", "6a4e7416a1545a7c1be4d356_Frame_2_.svg"],
-  ctaLogos: [
-    "6b07b68c1d80c3b83455cd30_Frame_6_.webp",
-    "6b07b68c10f9e84ccb2abc8d_Frame_7_.webp",
-    "6b07b68c422a302700a8387b_logo-86.webp",
-    "6b07b68c5f6a648d94dfa5ad_Frame_8_.png",
-    "6b07b68c82ef7f4138b51033_logo-89.webp",
-    "6b07b68c176b511a2cfb2422_logo-85.webp",
-  ],
 };
 
 module.exports = function sinora(tplDir, brand) {
@@ -59,128 +35,15 @@ module.exports = function sinora(tplDir, brand) {
   const label = (text, white) => deco(`<div class="section-short-title-block${white ? " tpl-white" : ""}">${SPARK}<div class="section-short-title">${esc(text)}</div></div>`);
   const button = (href, text, cls) =>
     `<a href="${href}" class="secondary-button w-inline-block ${cls || ""}"><div class="button-text-mask"><div class="secondary-button-text">${esc(text)}</div></div><div class="secondary-button-arrow-wrap">${ARROW}</div></a>`;
-  const num = (n) => String(n + 1).padStart(2, "0");
-
-  const checkList = (items) => `<ul class="tpl-checks">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
-  const blockR = {
-    p: (html) => `<p class="tpl-p">${html}</p>`,
-    ul: checkList,
-    ol: (items) => `<ol class="tpl-ol">${items.map((i) => `<li>${i}</li>`).join("")}</ol>`,
-    table: (head, rows) => plainTable(head, rows, "tpl-light-table"),
-  };
-  const blocks = (list) => renderBlocks(list, blockR);
-  const itemBody = (item) => blocks(parseBlocks(item.body));
-
-  const band = (n) => (n % 2 === 0 ? "tpl-band-white" : "tpl-band-off");
-  const open = (cls) => `<section class="section tpl-section ${cls}"><div class="w-layout-blockcontainer container w-container">`;
-  const close = `</div></section>`;
-  const head = (sec, lead, n, white) =>
-    `<div class="section-heading-block tpl-head">${label(num(n), white)}` +
-    (sec.title ? `<h2 class="section-heading${white ? " is-white" : ""}">${esc(sec.title)}</h2>` : "") +
-    (lead && lead.length ? `<div class="section-sub-heading tpl-lead">${blocks(lead)}</div>` : "") +
-    `</div>`;
-
-  function featureRows(items, n0) {
-    return `<div class="features-list tpl-rows">${items
-      .map((it, n) => {
-        const k = n0 + n;
-        const main = `<div class="features-row-main"><p class="features-index">${deco(`00-${n + 1}`)}</p><div class="feature-big-card features-card"><div class="feature-under-card"><div class="feature-content-box"><h3 class="feature-title">${esc(it.title)}</h3><div class="feature-description tpl-copy">${itemBody(it)}</div></div>${brand ? "" : img(IMG.cards[k % IMG.cards.length], "feature-card-image tpl-card-img")}</div></div></div>`;
-        const photo = img(IMG.photos[k % IMG.photos.length], "features-row-image");
-        return `<div class="features-row${n % 2 ? " tpl-row-rev" : ""}">${main}${photo}</div>`;
-      })
-      .join("")}</div>`;
-  }
-
-  function benefitGrid(items, n0) {
-    return `<div class="tpl-grid ${cols(items.length)}">${items
-      .map(
-        (it, n) =>
-          `<div class="benefit-card"><div class="benefit-icon-wrap">${img(IMG.icons[(n0 + n) % IMG.icons.length], "benefit-icon", 32)}</div><div class="benefit-content"><h3 class="benefit-title">${esc(it.title)}</h3><div class="benefit-description tpl-copy">${itemBody(it)}</div></div></div>`
-      )
-      .join("")}</div>`;
-  }
-
-  function split(sec, c, n, inner) {
-    const photo = `<div class="tpl-split-media">${img(IMG.photos[n % IMG.photos.length], "tpl-split-photo")}${brand ? `<div class="benefit-icon-wrap tpl-split-icon">${img(IMG.icons[n % IMG.icons.length], "benefit-icon", 32)}</div>` : `<div class="tpl-split-chip">${img(IMG.cards[n % IMG.cards.length], "tpl-chip-img")}</div>`}</div>`;
-    const copy = `<div class="tpl-split-copy">${label(num(n))}${sec.title ? `<h2 class="section-heading tpl-left">${esc(sec.title)}</h2>` : ""}<div class="tpl-copy">${inner}</div></div>`;
-    return `<div class="tpl-split${(n >> 1) % 2 ? " tpl-row-rev" : ""}">${photo}${copy}</div>`;
-  }
-
-  const text = (sec) => blocks(parseBlocks(sec.blocks.join("\n")));
-  const lead = (sec) => parseBlocks(sec.blocks.join("\n"));
-  const topic = (sec) => `${sec.title || ""} ${sec.blocks.join(" ")} ${sec.items.map((i) => i.title).join(" ")}`.slice(0, 220);
-  // Slots hold either several short sections or the ### items of one section.
-  const parts = (secs) => (secs.length > 1 ? secs.map((s) => ({ title: s.title, html: text(s), tag: "h2", topic: topic(s) })) : secs[0].items.map((i) => ({ title: i.title, html: itemBody(i), tag: "h3", topic: `${i.title} ${i.body}`.slice(0, 220) })));
-  const whole = (sec) => ({ title: sec.title, html: text(sec), tag: "h2", topic: topic(sec) });
-  const plain = (secs) => secs.length === 1 && !secs[0].items.length;
-  const under = (sec) => sec.items.map((i) => `<h3 class="feature-title tpl-h3">${esc(i.title)}</h3>${itemBody(i)}`).join("");
-  const photo = (n, t, cls) => (brand ? brand.visual(n, t, cls) : "");
-  const tplIcon = (k, cls) => img(IMG.icons[k % IMG.icons.length], cls, 32);
-  const title = (sec, n, extra) => `<div class="heading-block-left">${label(num(n))}<h2 class="section-heading is-left">${esc(sec.title)}</h2>${extra || ""}</div>`;
-
-  // One function per template section. `n` is the section's place on the page.
-  const SLOTS = {
-    split: ([a], n) => open(band(n)) + `<div class="tpl-two">${title(a, n)}<div class="tpl-copy tpl-two-text">${text(a)}${under(a)}</div></div>` + close,
-
-    // Features page: a framed card next to a photo, alternating sides.
-    rows(secs, n) {
-      const single = secs.length === 1 && secs[0].items.length < 2;
-      const list = single ? [whole(secs[0]), ...parts(secs)] : parts(secs);
-      const top = secs.length === 1 && !single ? head(secs[0], lead(secs[0]), n) : "";
-      return open("tpl-band-white") + `<div class="tpl-stack">${top}<div class="features-list tpl-rows">${list
-        .map((it, k) => `<div class="features-row${(n + k) % 2 ? " tpl-row-rev" : ""}"><div class="features-row-main">${deco(`<p class="features-index">00-${k + 1}</p>`)}<div class="feature-big-card features-card"><div class="feature-under-card"><div class="feature-content-box"><${it.tag} class="feature-title">${esc(it.title)}</${it.tag}><div class="feature-description tpl-copy">${it.html}</div></div></div></div></div>${photo(n + k, it.topic, "features-row-image")}</div>`)
-        .join("")}</div></div>` + close;
-    },
-
-    // Core values: white cards on the tinted band, with a photo beside four of them.
-    grid(secs, n) {
-      const list = parts(secs);
-      const top = secs.length === 1 ? head(secs[0], lead(secs[0]), n) : "";
-      const card = (it, k) => `<div class="value-card tpl-value"><div class="value-icon-wrap">${tplIcon(n + k, "value-icon")}</div><div class="value-content"><${it.tag} class="value-title">${esc(it.title)}</${it.tag}><div class="value-description tpl-copy">${it.html}</div></div></div>`;
-      const cards = list.map(card).join("");
-      return open("tpl-band-grad") + `<div class="tpl-stack">${top}${list.length === 4 ? `<div class="core-values-grid tpl-values"><div class="core-values-cards">${cards}</div><div class="core-values-image-wrap">${photo(n, list[0].topic, "core-values-image")}</div></div>` : `<div class="tpl-grid ${cols(list.length)}">${cards}</div>`}</div>` + close;
-    },
-
-    // Core features: cards standing on a wide photo. A single short section becomes the mission statement.
-    band(secs, n) {
-      if (plain(secs)) return open("mission " + band(n)) + `<div class="mission-block">${label(num(n))}<h2 class="section-heading">${esc(secs[0].title)}</h2><div class="tpl-mission">${text(secs[0])}</div></div>` + close;
-      const list = parts(secs);
-      const top = secs.length === 1 ? head(secs[0], lead(secs[0]), n) : "";
-      return open("tpl-band-off") + `<div class="tpl-stack">${top}<div class="tpl-core">${photo(n, list.map((i) => i.title).join(" "), "tpl-core-photo")}<div class="tpl-core-cards is-${list.length}">${list
-        .map((it, k) => `<div class="core-card tpl-core-card"><div class="core-card-icon-box">${tplIcon(n + k, "core-card-icon")}</div><${it.tag} class="core-card-title">${esc(it.title)}</${it.tag}><div class="core-card-text tpl-copy">${it.html}</div></div>`)
-        .join("")}</div></div></div>` + close;
-    },
-
-    // Why choose us: heading on the left, cards or points on the right.
-    sticky([a], n) {
-      const { lead: before, points, tail } = pointsOf(a);
-      const cards = a.items.length > 0;
-      const used = new Set();
-      const right = cards
-        ? `<div class="why-choose-grid tpl-why${points.length % 2 ? " is-odd" : ""}">${points.map((x) => `<div class="why-card tpl-why-card"><span class="sec-ic" aria-hidden="true">${icon(pickIcon(x.title, used))}</span><h3 class="why-card-title">${esc(x.title)}</h3><div class="why-card-bottom"><div class="why-card-description tpl-copy">${blocks(parseBlocks(x.md))}</div></div></div>`).join("")}</div>`
-        : `<div class="tpl-point-card">${checkList(points.map((x) => x.html))}${tail.length ? `<div class="tpl-copy tpl-after">${blocks(tail)}</div>` : ""}</div>`;
-      return open(band(n)) + `<div class="why-choose-wrapper tpl-why-wrap"><div class="why-choose-content"><div class="tpl-stick">${title(a, n, `<div class="tpl-copy">${blocks(before)}</div>`)}</div></div>${right}</div>` + close;
-    },
-
-    // Our story: text on the left, large photo on the right.
-    photo: ([a], n) => open(band(n)) + `<div class="story-wrapper tpl-story${(n >> 1) % 2 ? " tpl-row-rev" : ""}"><div class="story-content">${title(a, n)}<div class="tpl-copy">${text(a)}${under(a)}</div></div><div class="story-image-wrap">${photo(n, topic(a), "story-image")}</div></div>` + close,
-
-    // Home features: a wide framed card with a narrower one beside it.
-    duo(secs, n) {
-      const card = (it, small) => `<div class="feature-${small ? "small" : "big"}-card"><div class="feature-under-card tpl-under"><div class="feature-content-box"><${it.tag} class="feature-title">${esc(it.title)}</${it.tag}><div class="feature-description tpl-copy">${it.html}</div></div></div></div>`;
-      const one = secs.length === 1 && secs[0].items.length === 1;
-      const top = secs.length === 1 && !one ? head(secs[0], lead(secs[0]), n) : "";
-      const list = one ? [whole(secs[0]), parts(secs)[0]] : parts(secs);
-      return open("tpl-band-grad") + `<div class="tpl-stack">${top}<div class="feature-card-block tpl-duo">${list.map((it, k) => card(it, k === 1)).join("")}</div></div>` + close;
-    },
-  };
-
   return {
-    slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
+    // No page needs the template's animation runtime (jQuery, GSAP): scripts/brand has its own motion.
+    noRuntime: true,
+    // Every page but the home page is drawn by glf-inner.js.
+    slot: inner.slot,
 
     header(ctx) {
       const groups = mega.menu(ctx, esc);
-      return `<div class="navbar tpl-navbar${ctx.homeAssets ? " lf-top" : ""}" role="banner"><div class="container"><div class="navbar-wrapper"><div class="navbar-block tpl-navbar-block">` +
+      return `<div class="navbar tpl-navbar lf-top" role="banner"><div class="container"><div class="navbar-wrapper"><div class="navbar-block tpl-navbar-block">` +
         `<a href="/" class="brand-logo-wrap tpl-brand">${img(IMG.mark, "tpl-mark", 30)}<span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
         `<nav class="navigation tpl-menu" aria-label="Main" data-wide="1280">${groups}${ctx.quote ? `<a class="fm-phone-quote" href="${ctx.quote.href}">${esc(ctx.quote.navLabel)}${icon("arrow")}</a>` : ""}</nav>` +
         `<div class="tpl-nav-actions">${ctx.quote ? deco(button(ctx.quote.href, ctx.quote.navLabel, "tpl-nav-btn")) : ""}<button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div>` +
@@ -194,78 +57,12 @@ module.exports = function sinora(tplDir, brand) {
           deco(`<div class="hero-btn-wrap">${ctx.heroLinks.map((l, n) => button(l.href, l.label, n ? "tpl-btn-light" : "")).join("")}</div>`) +
           `</div>` + (brand ? deco(brand.heroArt()) : `<div class="tpl-hero-media">${img(IMG.photos[1], "tpl-hero-photo tpl-hp-1")}${img(IMG.photos[3], "tpl-hero-photo tpl-hp-2")}${img(IMG.photos[4], "tpl-hero-photo tpl-hp-3")}<div class="tpl-hero-chip">${img(IMG.cards[3], "tpl-chip-img")}</div></div>`) + `</div></div></div></section>`;
       }
-      return `<section class="section features-hero tpl-inner-hero"><div class="w-layout-blockcontainer container w-container"><div class="features-hero-wrapper"><div class="features-hero-content">${label(ctx.parentLabel, true)}` +
-        `<h1 class="features-hero-heading tpl-inner-h1">${esc(h1)}</h1>${lead ? `<p class="features-hero-text tpl-inner-lead">${lead}</p>` : ""}</div>` +
-        (brand && !ctx.isLegal && !ctx.isFaq && !/contact/.test(ctx.layout) ? deco(`<div class="tpl-hero-shots${/about/.test(ctx.layout) ? " is-pair" : ""}">${photo(0, h1.replace(/low-risk|branded/gi, ""), "tpl-hero-shot")}${/about/.test(ctx.layout) ? photo(1, h1, "tpl-hero-shot") : ""}</div>`) : "") +
-        (!brand && ctx.isHub ? `<div class="tpl-hub-strip">${IMG.cards.slice(0, 3).map((c) => `<div class="tpl-hub-card">${img(c, "tpl-chip-img")}</div>`).join("")}</div>` : "") +
-        `</div></div></section>`;
+      return inner.hero(ctx, h1, lead);
     },
 
-    introRest(ctx, list) {
-      return open("mission tpl-band-white tpl-intro") + `<div class="mission-block"><div class="tpl-mission">${blocks(list)}</div></div>` + close;
-    },
-
-    section(ctx, sec, c, n) {
-      if (c.kind === "faq") {
-        const items = sec.items.map(
-          (it) =>
-            `<div class="faq-item tpl-faq-item"><div class="faq-question" data-faq-q role="button" tabindex="0" aria-expanded="false"><h3 class="faq-question-title">${esc(it.title)}</h3><div class="faq-icon"><div class="faq-icon-line"></div><div class="faq-icon-line is-vertical"></div></div></div><div class="faq-answer tpl-faq-a"><div class="faq-answer-inner tpl-copy">${itemBody(it)}</div></div></div>`
-        );
-        const half = Math.ceil(items.length / 2);
-        return open("faq tpl-band-off") + `<div class="faq-wrapper">` + (sec.title ? head({ title: sec.title }, c.blocks, n) : `<div class="section-heading-block tpl-head">${label("FAQ")}${deco(`<h2 class="section-heading">Frequently asked questions</h2>`)}</div>`) +
-          `<div class="faq-grid tpl-faq-grid"><div class="faq-column">${items.slice(0, half).join("")}</div><div class="faq-column">${items.slice(half).join("")}</div></div></div>` + close;
-      }
-      if (c.kind === "packages") {
-        // The template's plan card: tinted top with name and summary, features below.
-        const cards = sec.tiers
-          .map((t) => {
-            const intro = parseBlocks(t.blocks.join("\n"));
-            return `<div class="pricing-card tpl-plan"><div class="pricing-card-top"><h2 class="tpl-plan-name">${esc(t.title)}</h2><div class="tpl-copy">${blocks(intro)}</div>${ctx.quote ? deco(button(ctx.quote.href, ctx.quote.navLabel)) : ""}</div>` +
-              `<div class="pricing-card-body">${t.items.map((it) => `<div class="pricing-features"><h3 class="pricing-features-title">${esc(it.title)}</h3><div class="tpl-copy">${itemBody(it)}</div></div>`).join("")}</div></div>`;
-          })
-          .join("");
-        return open("tpl-band-off tpl-packages") + `<div class="tpl-plans">${cards}</div>` + close;
-      }
-      if (c.kind === "cards" || c.kind === "pricing") {
-        const long = sec.items.length <= 3 && sec.items.every((it) => it.body.split(/\s+/).length > 30);
-        return open(long ? "tpl-band-white" : "benefits tpl-band-grad") + `<div class="tpl-stack">` + head(sec, c.blocks, n) + (long ? featureRows(sec.items, n) : benefitGrid(sec.items, n)) + `</div>` + close;
-      }
-      if (c.kind === "steps") {
-        const { lead, list: ol, tail } = around(c.blocks, "ol");
-        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
-        const cards = ol.items
-          .map(
-            (it, k) =>
-              `<div class="work-card"><div class="work-icon-wrap">${img(IMG.work[k % IMG.work.length], "work-icon", 120)}</div><div class="work-card-content"><div class="work-number">${k + 1}</div><div class="work-bottom-content"><div class="work-bottom-paragraph tpl-copy">${it}</div></div></div></div>`
-          )
-          .join("");
-        return open(band(n)) + `<div class="work-wrapper">${head(sec, lead, n)}<div class="work-block tpl-work">${cards}</div>${end}</div>` + close;
-      }
-      if (c.kind === "list") {
-        const { lead, list: ul, tail } = around(c.blocks, "ul");
-        const end = tail.length ? `<div class="tpl-tail">${blocks(tail)}</div>` : "";
-        return open(band(n)) + split(sec, c, n, blocks(lead) + `<ul class="tpl-checks tpl-check-cards">${ul.items.map((i) => `<li>${i}</li>`).join("")}</ul>${end}`) + close;
-      }
-      const words = wordCount(c.blocks) + sec.items.reduce((a, it) => a + it.body.split(/\s+/).length, 0);
-      const itemsHtml = sec.items.map((it) => `<h3 class="tpl-h3">${esc(it.title)}</h3>${itemBody(it)}`).join("");
-      const hasTable = c.blocks.some((b) => b.t === "table");
-      if (n % 2 === 1 && words > 0 && words <= 160 && !hasTable) return open(band(n)) + split(sec, c, n, blocks(c.blocks) + itemsHtml) + close;
-      return open(band(n)) + `<div class="tpl-stack">${head(sec, [], n)}<div class="tpl-prose">${blocks(c.blocks)}${itemsHtml}</div></div>` + close;
-    },
-
-    // Legal pages use the template's single-column document.
-    legal(ctx, rest, sections) {
-      const doc = {
-        p: (html) => `<p class="legal-text">${html}</p>`,
-        ul: (items) => `<ul class="legal-list">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`,
-        ol: (items) => `<ol class="legal-list">${items.map((i) => `<li>${i}</li>`).join("")}</ol>`,
-        table: (h, rows) => plainTable(h, rows, "tpl-light-table"),
-      };
-      const body = (md) => renderBlocks(parseBlocks(md), doc);
-      return `<section class="section legal-section tpl-legal"><div class="container"><div class="legal-content">${renderBlocks(rest, doc)}` +
-        sections.map((s) => `${s.title ? `<h2 class="legal-heading">${esc(s.title)}</h2>` : ""}${body(s.blocks.join("\n"))}${s.items.map((it) => `<h3 class="legal-subheading tpl-legal-sub">${esc(it.title)}</h3>${body(it.body)}`).join("")}`).join("") +
-        `</div></div></section>`;
-    },
+    introRest: inner.introRest,
+    section: inner.section,
+    legal: inner.legal,
 
     blogList() {
       return "";
@@ -273,6 +70,7 @@ module.exports = function sinora(tplDir, brand) {
 
     cta(ctx) {
       if (!ctx.quote) return "";
+      if (!ctx.isHome) return inner.cta(ctx);
       const logos = ["platform", "crm", "drop", "payments", "id", "partner"].map((k, i) => `<div class="cta-logo is-0${i + 1}" aria-hidden="true">${icon(k)}</div>`).join("");
       return `<section class="section cta"><div class="container"><div class="cta-card"><div class="cta-content"><div class="cta-heading-block">${label("Get started", true)}<h2 class="section-heading is-white">${esc(ctx.homeH1)}</h2></div>` +
         `<div class="tpl-cta-btns">${ctx.heroLinks.map((l, n) => button(l.href, l.label, n ? "tpl-btn-glass" : "")).join("")}</div></div>` +

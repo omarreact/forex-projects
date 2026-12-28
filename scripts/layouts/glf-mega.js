@@ -37,24 +37,27 @@ const LINE = {
   "/forex-crm/back-office/": ["report", "Daily work for your team", "Back Office"],
   "/forex-crm/kyc/": ["id", "Identity checks at sign-up", "KYC and Compliance"],
   "/forex-crm/payments-automation/": ["payments", "Deposits and withdrawals", "Payments Automation"],
-  "/trading-platforms/": ["platform", "", "All Platforms"],
-  "/trading-platforms/mobile-app/": ["mobile", "", "Mobile Trading App"],
-  "/forex-company-license/": ["legal", "", "Company and License"],
-  "/forex-company-license/company-formation/": ["building", "", "Offshore Formation"],
-  "/forex-company-license/license-options/": ["legal", "", "License Options"],
-  "/forex-company-license/bank-merchant-account/": ["bank", "", "Bank and Merchant Accounts"],
-  "/branding-marketing/": ["brand", "", "Branding and Marketing"],
-  "/branding-marketing/website-design/": ["web", "", "Website Design"],
-  "/branding-marketing/brand-identity/": ["brand", "", "Logo and Identity"],
-  "/branding-marketing/forex-marketing/": ["search", "", "SEO and Marketing"],
-  "/branding-marketing/ib-marketing/": ["partner", "", "IB Marketing"],
-  "/tools-for-brokers/": ["plug", "", "All Broker Tools"],
-  "/tools-for-brokers/risk-management/": ["risk", "", "Risk Management"],
-  "/tools-for-brokers/payment-gateways/": ["payments", "", "Payment Gateways"],
-  "/tools-for-brokers/reports/": ["report", "", "Reports and Analytics"],
-  "/tools-for-brokers/copy-trading/": ["copy", "", "Copy Trading, PAMM, MAM"],
+  "/trading-platforms/": ["platform", "MT4 and MT5 on every device", "All Platforms"],
+  "/trading-platforms/mobile-app/": ["mobile", "iOS and Android", "Mobile Trading App"],
+  "/forex-company-license/": ["legal", "The legal side of a launch", "Company and License"],
+  "/forex-company-license/company-formation/": ["building", "A company for your brokerage", "Offshore Formation"],
+  "/forex-company-license/license-options/": ["legal", "Compare the licence tiers", "License Options"],
+  "/forex-company-license/bank-merchant-account/": ["bank", "Accounts that accept forex", "Bank and Merchant Accounts"],
+  "/branding-marketing/": ["brand", "Look trusted, get found", "Branding and Marketing"],
+  "/branding-marketing/website-design/": ["web", "Built to turn visitors into clients", "Website Design"],
+  "/branding-marketing/brand-identity/": ["brand", "A mark that works everywhere", "Logo and Identity"],
+  "/branding-marketing/forex-marketing/": ["search", "Traffic you own", "SEO and Marketing"],
+  "/branding-marketing/ib-marketing/": ["partner", "Find and keep good partners", "IB Marketing"],
+  "/tools-for-brokers/": ["plug", "Everything beyond the core stack", "All Broker Tools"],
+  "/tools-for-brokers/risk-management/": ["risk", "See where your book stands", "Risk Management"],
+  "/tools-for-brokers/payment-gateways/": ["payments", "More ways to pay", "Payment Gateways"],
+  "/tools-for-brokers/reports/": ["report", "Clear numbers, better decisions", "Reports and Analytics"],
+  "/tools-for-brokers/copy-trading/": ["copy", "Copy trading and managed accounts", "Copy Trading, PAMM, MAM"],
+  "/trading-platforms/web-trader/": ["web", "Trading in any browser"],
+  "/trading-platforms/desktop/": ["desktop", "The full MetaTrader terminal"],
+  "/tools-for-brokers/mt-plugins/": ["plug", "New features at server level"],
   "/blog/": ["report", "", "Blog"],
-  "/pricing/": ["coins", "", "Pricing"],
+  "/pricing/": ["coins", "How every quote is built", "Pricing"],
 };
 const CARD = {
   About: ["1522071820081-009f0129c71c", "/about-us/", "People who know brokerages"],
@@ -66,6 +69,11 @@ const CARD = {
   CRM: ["1551288049-bebda4e38f71", "/forex-crm/", "One view of every client"],
 };
 const SECTION = { "trading-platforms": ["Platforms", "platform"], "forex-company-license": ["Company and License", "legal"], "branding-marketing": ["Branding", "brand"], "tools-for-brokers": ["Broker Tools", "plug"] };
+
+// Names, icons and lines for the tabs, breadcrumbs and "next page" cards of the inner pages.
+exports.short = (p) => (LINE[p.href] || [])[2] || p.navLabel;
+exports.iconOf = (p) => (LINE[p.href] || [])[0] || "check";
+exports.lineOf = (p) => (LINE[p.href] || [])[1] || "";
 
 exports.menu = function (ctx, esc) {
   const known = new Set(ctx.pages.map((p) => p.href));

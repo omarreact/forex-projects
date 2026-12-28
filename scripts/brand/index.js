@@ -86,7 +86,7 @@ function load(site, cfg) {
     // Interactive banner layer (shared by every site that has a hero video).
     if (b.key === "glb") for (const f of ["home-glb.css", "home-glb.js"]) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
     else for (const [from, to] of [[`home-${b.key}.css`], ...(MOTION_SITES.includes(b.key) ? [["home.js"], ["motion.js"], [`home-${b.key}.js`]] : [["home-before.js", "home.js"]])]) if (fs.existsSync(path.join(__dirname, from))) fs.copyFileSync(path.join(__dirname, from), path.join(out, to || from));
-    for (const f of { glf: ["nav-glf.js", "mega-menu.js"], fbt: ["flow-fbt.js", "mega-fbt.js"], fbtc: ["risk-fbtc.js", "mega-menu.js"] }[b.key] || []) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
+    for (const f of { glf: ["nav-glf.js", "mega-menu.js", "inner-glf.css", "inner-glf.js"], fbt: ["flow-fbt.js", "mega-fbt.js"], fbtc: ["risk-fbtc.js", "mega-menu.js"] }[b.key] || []) fs.copyFileSync(path.join(__dirname, f), path.join(out, f));
     if (hasVideo) fs.copyFileSync(path.join(__dirname, "hero-motion.js"), path.join(out, "hero-motion.js"));
     const heroSvg = b.hero === "launch" ? art.launch(p) : b.hero === "sessions" ? art.sessions(p) : b.hero === "architecture" ? art.architecture(p) : art.stack(p);
     fs.writeFileSync(path.join(artDir, "hero.svg"), heroSvg);
@@ -266,6 +266,7 @@ function load(site, cfg) {
       if (MOTION_SITES.includes(b.key)) html = html.includes(homeJs) ? html.replace(homeJs, `${motion}${homeJs}\n<script src="/brand/home-${b.key}.js" defer></script>`) : html.replace("</body>", `${motion}</body>`);
     }
     if (b.key === "fbt" && href === "/forex-liquidity/liquidity-bridge/") html = html.replace('<section class="counter-section', () => orderPath() + '<section class="counter-section').replace("</body>", () => '<script src="/brand/flow-fbt.js" defer></script>\n</body>');
+    if (b.key === "glf" && href !== "/") html = html.replace("</head>", () => '<link rel="stylesheet" href="/brand/inner-glf.css">\n</head>').replace("</body>", () => '<script src="/brand/inner-glf.js" defer></script>\n</body>');
     if (b.key === "glf") html = html.replace("</body>", () => '<script src="/brand/nav-glf.js" defer></script>\n<script src="/brand/mega-menu.js" defer></script>\n</body>');
     if (b.key === "fbt") html = html.replace("</body>", () => '<script src="/brand/mega-fbt.js" defer></script>\n</body>');
     if (b.key === "fbtc") html = html.replace("</body>", () => '<script src="/brand/mega-menu.js" defer></script>\n</body>');

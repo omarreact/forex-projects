@@ -34,59 +34,16 @@ That extra control costs more, but it opens up far more ways to shape your offer
 
 ## Difference Between White Label and Grey Label Forex
 
-What you're comparing
-
-Grey Label
-
-White Label
-
-Your own branding
-
-Yes
-
-Yes
-
-Manager access
-
-Limited
-
-Full
-
-Who sets spreads and groups
-
-Mostly the provider
-
-Your team
-
-Setup fee
-
-Lowest
-
-Moderate
-
-Monthly fee
-
-Lowest
-
-Moderate
-
-Technical staff needed
-
-None
-
-Minimal
-
-Best suited to
-
-Startups, IBs, market tests
-
-Brokers with steady client flow
-
-Natural next step
-
-White label or admin license
-
-Admin license
+| What you're comparing | Grey Label | White Label |
+| --- | --- | --- |
+| Your own branding | Yes | Yes |
+| Manager access | Limited | Full |
+| Who sets spreads and groups | Mostly the provider | Your team |
+| Setup fee | Lowest | Moderate |
+| Monthly fee | Lowest | Moderate |
+| Technical staff needed | None | Minimal |
+| Best suited to | Startups, IBs, market tests | Brokers with steady client flow |
+| Natural next step | White label or admin license | Admin license |
 
 
 ### The Control Question

@@ -37,6 +37,7 @@ Files:
 - forexbrokertechnology.com megamenu: `scripts/layouts/fbtc-mega.js` (cards and the line under each page), `mega-menu.js` (shared), styles in `extra-fbtc.css`. A new page needs its line in `LINE`.
 - forexbrokertechnology.com banner slides: `SLIDES` in `scripts/layouts/home-fbtc.js`. They change every 7 seconds until the visitor picks one, and pause on hover, on keyboard focus and off screen.
 - greylabelforex.org: glass menu bar in `extra-glf.css` and `nav-glf.js` (clear over the home banner, lighter below it). Home page photos are the ID lists at the top of `scripts/layouts/home-glf.js`; the banner photo is `HERO`. Pick photos without company logos.
+- greylabelforex.org inner pages: `scripts/layouts/glf-inner.js` draws every page except the home page (styles `inner-glf.css`, behaviour `inner-glf.js`). Each kind of section has several designs and the page's place in the site picks one, so neighbouring pages differ. `glf-panels.js` holds the drawing in each banner, `glf-photos.js` the section photos by subject, `HERO` in `glf-inner.js` the banner photos (each needs a 960x540 and a 1920x1080 file). A new page needs a line in `glf-panels.js`; the build prints a warning when one is missing.
 - greylabelforex.org megamenu and footer: `scripts/layouts/glf-mega.js`. The footer lists only the main page of each subject; a new page needs its line in `LINE`.
 - With "reduce motion" on, or without JavaScript, every page shows finished and complete.
 
