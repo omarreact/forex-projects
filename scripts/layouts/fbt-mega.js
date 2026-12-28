@@ -58,3 +58,4 @@ module.exports = function mega(ctx, esc) {
   const quote = ctx.quote ? `<div class="mg-act"><a class="is-main" href="${ctx.quote.href}">${icon("legal")}${esc(ctx.quote.navLabel)}</a><a href="/contact/">${icon("chat")}Contact</a></div>` : "";
   return html + quote;
 };
+module.exports.PANELS = PANELS;

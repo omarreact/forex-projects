@@ -61,7 +61,7 @@
 .bt-iso .lane{animation:bt-lane 1.1s linear infinite}
 .bt-iso .ripple{animation:bt-rip 3.6s ease-out infinite;transform-box:fill-box;transform-origin:center}.bt-iso .r2{animation-delay:-1.8s}
 .bt-iso .hit .tapbtn{animation:bt-tap .5s ease-out .4s 2}.bt-iso .hit .tick{stroke-dasharray:16;animation:bt-tick .4s ease-out backwards;animation-delay:calc(.3s + var(--k)*.25s)}
-.bt-scene.rest *{animation-play-state:paused}
+.rest .bt-iso *{animation-play-state:paused}
 }
 @keyframes bt-land{from{opacity:0;transform:translateY(-70px)}}@keyframes bt-tag{from{opacity:0;transform:translateY(8px)}}@keyframes bt-fade{from{opacity:0}}
 @keyframes bt-run{to{stroke-dashoffset:-188}}@keyframes bt-spin{to{transform:rotate(360deg)}}@keyframes bt-blip{0%{opacity:1}70%,100%{opacity:.15}}

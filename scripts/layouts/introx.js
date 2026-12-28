@@ -37,6 +37,7 @@ const IMG = {
 
 const { footIcon } = require("./icons");
 const mega = require("./fbt-mega");
+const inner = require("./fbt-inner");
 
 module.exports = function introx(tplDir, brand) {
   const index = readTemplate(tplDir, "index.html");
@@ -161,8 +162,12 @@ module.exports = function introx(tplDir, brand) {
     },
   };
 
+  const own = brand ? inner(brand) : null;
+
   return {
     family: "introx",
+    ownsLegal: true,
+    page: own && own.page,
     slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
 
     header(ctx) {
@@ -262,33 +267,8 @@ module.exports = function introx(tplDir, brand) {
       return `<section class="tpl-legal"><div class="w-layout-blockcontainer container w-container"><div class="tpl-doc">${blocks(rest)}${body}</div></div></section>`;
     },
 
-    // Blog posts use the template's article page: centred title, wide image, one text column, more posts.
-    article(ctx, h1, lead, rest, sections) {
-      const doc = { ...blockR, ol: (items) => `<ol class="tpl-ol">${items.map((i) => `<li>${i}</li>`).join("")}</ol>`, ul: (items) => `<ul class="tpl-ul">${items.map((i) => `<li>${i}</li>`).join("")}</ul>` };
-      const md = (t) => renderBlocks(parseBlocks(t), doc);
-      const faqItem = (it) =>
-        `<div class="faq-tab-link"><div class="faq-tab-top" data-faq-q role="button" tabindex="0" aria-expanded="false"><h3 class="faq-title">${esc(it.title)}</h3><div class="faq-icon"><div class="horizontal-plus-line"></div><div class="vertical-plus-line"></div></div></div><div class="faq-description-wrapper tpl-copy">${itemBody(it)}</div></div>`;
-      const body = sections
-        .map((s) => {
-          const c = ctx.classify(s);
-          const title = s.title ? `<h2>${esc(s.title)}</h2>` : "";
-          if (c.kind === "faq") return `${title}${renderBlocks(c.blocks, doc)}<div class="tpl-doc-faq">${s.items.map(faqItem).join("")}</div>`;
-          return `${title}${renderBlocks(c.blocks, doc)}${s.items.map((it) => `<h3>${esc(it.title)}</h3>${md(it.body)}`).join("")}`;
-        })
-        .join("");
-      return `<section class="blog-single-section tpl-article"><div class="w-layout-blockcontainer container w-container"><div class="blog-single-top">` +
-        deco(`<div class="hero-badge"><a href="${ctx.blogHref}" class="subtitle-wrapper tpl-badge-link">${starSvg}<div class="subtitle-text">Blog</div></a></div>`) +
-        `<div class="blog-single-title"><h1 class="tpl-inner-h1">${esc(h1)}</h1></div>${lead ? `<div class="blog-single-description tpl-article-lead"><p>${lead}</p></div>` : ""}` +
-        deco(`<div class="blog-time-wrapper tpl-read">${ctx.readMinutes} min read</div>`) +
-        `</div><div class="blog-single-wrapper">${deco(img(IMG.blog[0], "blog-single-image", ` data-bf-lead="1"`))}<div class="blog-single-wrap"><div class="tpl-doc">${renderBlocks(rest, doc)}${body}</div></div></div></div></section>`;
-    },
-
-    moreArticles(ctx, posts) {
-      const cards = posts
-        .map((p, n) => `<div class="blog-item-wrapper tpl-blog-card"><a href="${p.href}" class="blog-image-link w-inline-block" tabindex="-1" aria-hidden="true">${img(IMG.blog[n % IMG.blog.length], "blog-main-image")}</a><a href="${p.href}" class="blog-main-title">${esc(p.navLabel)}</a></div>`)
-        .join("");
-      return `<section class="solutions-section tpl-blog-list"><div class="w-layout-blockcontainer container w-container"><div class="solutions-top-wrapper"><h2 class="tpl-h2">More articles</h2></div><div class="tpl-blog-grid">${cards}</div></div></section>`;
-    },
+    article: (...a) => own.article(...a),
+    moreArticles: (...a) => own.moreArticles(...a),
 
     blogList(ctx, posts) {
       const cards = posts
@@ -309,15 +289,16 @@ module.exports = function introx(tplDir, brand) {
         `</div></div></div></section>`;
     },
 
+    // Short on purpose: the megamenu and the sitemap page hold every page.
     footer(ctx) {
-      const cols = ctx.footerGroups
-        .map((g) => `<details class="footer-col-wrapper ft-col" open><summary class="footer-col-title">${footIcon(g.title)}${esc(g.title)}</summary>${g.links.map((l) => `<a href="${l.href}" class="footer-item">${esc(l.label)}</a>`).join("")}</details>`)
-        .join("");
-      return `<section class="footer-section" role="contentinfo"><div class="w-layout-blockcontainer container w-container"><div class="footer-content-wrapper"><div class="footer-content-top tpl-footer-top">` +
-        `<div class="footer-left-wrapper"><div class="footer-first-col"><a href="/" class="footer-logo-wrapper w-inline-block tpl-brand"><span class="tpl-brand-mark">${starSvg}</span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a><div class="footer-description-wrapper"><p class="footer-description">${esc(ctx.homeSummary)}</p></div></div></div>` +
-        `<div class="footer-right-col tpl-footer-cols">${cols}</div></div>` +
-        `<div class="footer-copyright-wrapper"><div class="footer-copywrite-left"><div class="footer-copyright-text">© ${new Date().getFullYear()} ${esc(ctx.domain)}</div></div></div>` +
-        `</div></div></section>`;
+      const COLS = [
+        ["Models", [["/forex-white-label/", "Forex White Label"], ["/forex-grey-label/", "Forex Grey Label"], ["/mt-admin-license/", "Admin License"], ["/forex-broker-turnkey/", "Turnkey Brokerage"]]],
+        ["Technology", [["/trading-platforms/", "Trading Platforms"], ["/forex-liquidity/", "Liquidity"], ["/forex-crm/", "Forex CRM"], ["/tools-for-brokers/", "Broker Tools"]]],
+        ["Company", [["/about-us/", "About Us"], ["/pricing/", "Pricing"], ["/blog/", "Blog"], ["/contact/", "Contact"]]],
+      ];
+      return `<section class="ft" role="contentinfo"><div class="ft-in"><div class="ft-top"><div class="ft-brand"><a href="/" class="footer-logo-wrapper tpl-brand"><span class="tpl-brand-mark">${starSvg}</span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a><p>${esc(ctx.homeSummary)}</p></div>` +
+        COLS.map(([title, links]) => `<nav class="ft-nav" aria-label="${title}"><b>${title}</b>${links.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</nav>`).join("") +
+        `</div><div class="ft-end"><span>© ${new Date().getFullYear()} ${esc(ctx.domain)}</span><nav aria-label="Legal">${ctx.legalLinks.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join("")}</nav></div></div></section>`;
     },
 
     css: `
