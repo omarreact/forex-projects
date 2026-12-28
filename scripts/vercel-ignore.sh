@@ -29,7 +29,7 @@ case "$site" in
            package.json package-lock.json vercel.json) ;;
   greylabelforex-org)        paths=(sites/greylabelforex-org scripts/layouts/sinora.js scripts/layouts/home-glf.js "${common[@]}") ;;
   forexbrokertech-net)       paths=(sites/forexbrokertech-net scripts/layouts/introx.js scripts/layouts/home-fbt.js "${common[@]}") ;;
-  forexbrokertechnology-com) paths=(sites/forexbrokertechnology-com scripts/layouts/fundoro.js scripts/layouts/home-fbtc.js "${common[@]}") ;;
+  forexbrokertechnology-com) paths=(sites/forexbrokertechnology-com scripts/layouts/fundoro.js scripts/layouts/fbtc-mega.js scripts/layouts/home-fbtc.js "${common[@]}") ;;
   *) exit 1 ;;
 esac
 

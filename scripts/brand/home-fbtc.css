@@ -137,3 +137,33 @@ html.js [data-in]:not(.in) .tc-tr svg{clip-path:inset(0 100% 0 0)}html.js [data-
 @media (max-width:640px){.tc{font-size:1rem}.tc-w{width:calc(100% - 2rem)}.tc-btns .tc-btn{flex:1 1 100%}.tc-con li{grid-template-columns:1.6rem minmax(0,1fr) auto;padding:0 1.1rem}.tc-con li svg:not(.ic){display:none}.tc-why ul,.tc-scale ol,.tc-core ul{grid-template-columns:1fr}.tc-why li{min-height:4.6rem;padding:.9rem 0}.tc-scale li>div{min-height:0}.tc-get li{padding:1.1rem;font-size:1rem}.tc-get ul{gap:.7rem}.tc-perf tbody th{font-size:1.02rem;padding-right:.75rem}.tc-perf tbody th i{margin-right:.6rem}.tc-diff th,.tc-diff td{padding:1rem .8rem;font-size:1rem}.tc-diff .no{display:none}.tc-diff td .tc-in{display:none}.tc-val li{grid-template-columns:4.5rem 1fr;gap:1.1rem}.tc-loose span{font-size:.92rem}.tc-acts a{padding:1.2rem;gap:1rem}}
 @media (max-width:640px){.tc-con-f button{flex:1 1 100%;justify-content:center}.tc-pick .mo-chip{flex:1 1 auto;justify-content:center}.tc-sw{padding:0 1rem;gap:.7rem;font-size:1rem}}
 main:has(>.tc){padding-bottom:0!important}
+/* banner slides: texts and pictures sit on top of each other, so the height never jumps */
+.ts{touch-action:pan-y}
+.ts-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2.75rem 5rem;align-items:center}
+.ts-texts,.ts-pics{display:grid;align-items:center;min-width:0}.ts-t,.ts-v{grid-area:1/1;min-width:0}
+.ts-texts{order:1}.ts-pics{order:2;align-items:stretch}.ts-nav{order:3;grid-column:1/-1}.ts-nav[hidden]{display:none}
+.ts-t:not(.is-on),.ts-v:not(.is-on){visibility:hidden;opacity:0;pointer-events:none}
+.ts-t{transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}.ts-t:not(.is-on){transform:translateX(calc(var(--dir,1)*2.5rem));transition:opacity .2s,transform 0s .2s,visibility 0s .2s}
+.ts-v{align-self:center;transition:opacity .5s,visibility 0s}.ts-v:not(.is-on){transition:opacity .3s,visibility 0s .3s}
+.tc .ts-h{font-size:clamp(2.3rem,4.4vw,4rem);line-height:1.06;letter-spacing:-.035em}
+.ts-pic{position:relative;align-self:stretch!important;min-height:25rem;border-radius:12px;overflow:hidden;background:var(--n)}
+.ts-pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 7s ease-out}.ts-pic.is-on>img{transform:none}
+.ts-pic:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,58,.05),rgba(14,26,58,.55))}
+.ts-card{position:absolute;z-index:1;left:1.5rem;right:1.5rem;bottom:1.5rem;padding:1.25rem;border-radius:10px;background:#fff;color:var(--n);box-shadow:0 20px 40px rgba(14,26,58,.3);transition:transform .7s cubic-bezier(.2,.8,.2,1) .15s,opacity .5s .15s}.ts-pic:not(.is-on) .ts-card{transform:translateY(2rem);opacity:0}
+.ts-card .ic{color:var(--g)}
+.ts-hub{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.ts-hub b{grid-column:1/-1;display:grid;place-items:center;min-height:3rem;border-radius:8px;background:var(--n);color:#fff;font-weight:600}
+.ts-hub span{display:flex;align-items:center;gap:.6rem;min-height:2.9rem;padding:0 .9rem;border:1px solid var(--l);border-radius:8px;font-weight:600}
+.is-on .ts-hub span{animation:ts-link .5s calc(.6s + var(--k)*.35s) both}@keyframes ts-link{from{border-color:var(--l);background:#fff}50%{background:#DDF1E8}to{border-color:var(--g);background:#F3FAF7}}
+.ts-route li{position:relative;display:flex;align-items:center;gap:.9rem;min-height:3rem;font-weight:600}.ts-route li i{position:relative;z-index:1;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#E8F3EE}
+.ts-route li+li:before{content:"";position:absolute;left:1.05rem;top:-1rem;width:2px;height:2rem;background:var(--g);transform-origin:top}.is-on .ts-route li+li:before{animation:ts-draw .35s calc(.5s + var(--k)*.35s) both}@keyframes ts-draw{from{transform:scaleY(0)}}
+.ts-places li+li{border-top:1px solid var(--l)}.ts-places a{display:flex;align-items:center;gap:.9rem;min-height:3.25rem;color:var(--n);font-weight:600;text-decoration:none}.ts-places a .ic:last-child{margin-left:auto}.ts-places a:hover{color:var(--g)}
+.ts-nav{display:flex;align-items:center;gap:1.5rem 2.5rem}
+.ts-tabs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.ts-tabs button{display:block;min-height:3rem;padding:0;border:0;background:none;color:var(--u);font-family:inherit;font-size:1rem;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}.ts-tabs button[aria-current]{color:var(--n)}.ts-tabs button:hover{color:var(--g)}
+.ts-tabs i{display:block;height:3px;margin-bottom:.75rem;border-radius:2px;background:#C5CDDB;overflow:hidden}.ts-tabs u{display:block;height:100%;background:var(--g);transform:scaleX(0);transform-origin:left}
+.ts-tabs [aria-current] u{transform:none}.ts.auto .ts-tabs [aria-current] u{animation:ts-run 7s linear both}.ts.hold .ts-tabs [aria-current] u{animation-play-state:paused}@keyframes ts-run{from{transform:scaleX(0)}to{transform:none}}
+.ts-btns{display:flex;gap:.5rem}.ts-btns button{display:grid;place-items:center;width:3rem;height:3rem;padding:0;border:1px solid #8D97AC;border-radius:50%;background:#fff;color:var(--n);cursor:pointer;transition:background .2s,color .2s}.ts-btns button:hover{background:var(--n);color:#fff}.ts-btns [data-step="-1"] .ic{transform:rotate(180deg)}
+.ts-btns [data-auto] svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ts.auto .off,.ts:not(.auto) .on{display:none}
+@media (max-width:900px){.ts-g{grid-template-columns:minmax(0,1fr);gap:1.75rem}.ts-texts{align-items:start}.ts-nav{order:2;gap:1rem}.ts-pics{order:3}.ts-tabs{gap:.5rem}.ts-tabs button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ts-tabs i{margin:0}.ts-tabs button{display:grid;align-items:center}.ts-tabs i{width:100%}.ts-pic{min-height:23rem}}
+@media (max-width:640px){.ts-card{left:.9rem;right:.9rem;bottom:.9rem;padding:1rem}.ts-hub span{padding:0 .6rem;font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.ts *{animation:none!important;transition:none!important}}

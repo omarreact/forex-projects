@@ -32,6 +32,8 @@ Files:
 - `home-glf.js`, `home-fbt.js`, `home-fbtc.js`: the interactive parts of each home page.
 - `extra-fbt.css` / `flow-fbt.js`: forexbrokertech.net only. Phone menu with 48px rows, header that stays on screen below 1200px, and the order path on `/forex-liquidity/liquidity-bridge/`.
 - `extra-fbtc.css` / `risk-fbtc.js`: forexbrokertechnology.com only. The same phone menu and fixed header (below 1100px), and the risk rule tester on `/risk-management/`. Its thresholds are examples and are labelled so.
+- forexbrokertechnology.com megamenu: `scripts/layouts/fbtc-mega.js` (cards and the line under each page), `mega-fbtc.js`, styles in `extra-fbtc.css`. A new page needs its line in `LINE`.
+- forexbrokertechnology.com banner slides: `SLIDES` in `scripts/layouts/home-fbtc.js`. They change every 7 seconds until the visitor picks one, and pause on hover, on keyboard focus and off screen.
 - With "reduce motion" on, or without JavaScript, every page shows finished and complete.
 
 ## Forms

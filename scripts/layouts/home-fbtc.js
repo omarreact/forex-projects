@@ -23,6 +23,20 @@ const bold = (h) => {
 const tableOf = (s) => blocksOf(s).find((b) => b.t === "table");
 const others = (s) => blocksOf(s).filter((b) => b.t !== "table");
 
+// Banner slides after the first one. Each has its own picture: a hub, a route and a list of places.
+const SLIDES = [
+  { tab: "Integrations", title: "Connect MT4 and MT5 to everything you run", text: "CRM, payments, price feeds and liquidity work with your trading servers, so your team stops copying data between systems.", go: ["/mt5-integrations/", "See MT5 integrations"], also: ["/mt4-integrations/", "MT4 integrations"], photo: "1558494949-ef010cbdcc31",
+    card: `<div class="ts-hub"><b>MT4 / MT5</b>${[["CRM", "crm"], ["Payments", "payments"], ["Price feed", "feed"], ["Liquidity", "drop"]].map(([t, i], k) => `<span style="--k:${k}">${icon(i)}${t}</span>`).join("")}</div>` },
+  { tab: "Liquidity and risk", title: "Route every order and watch the risk", text: "The bridge sends orders to your liquidity providers while group rules and alerts keep your exposure in view.", go: ["/bridge/", "See the bridge"], also: ["/risk-management/", "Try a risk rule"], photo: "1451187580459-43490279c0fa",
+    card: `<ol class="ts-route">${[["Trader places an order", "user"], ["Bridge routes it", "bridge"], ["Provider fills it", "drop"], ["Risk rules keep watch", "risk"]].map(([t, i], k) => `<li style="--k:${k}"><i>${icon(i)}</i>${t}</li>`).join("")}</ol>` },
+  { tab: "Company formation", title: "Set up the company behind your brokerage", text: "Get help with incorporation, licensing steps and ongoing corporate services in the jurisdiction you choose.", go: ["/company-formation/", "See company formation"], also: ["/get-quote/", "Ask a question"], photo: "1521791055366-0d553872125f",
+    card: `<ul class="ts-places">${[["Saint Lucia", "/saintlucia-company-formation/"], ["Comoros", "/comoros-company-formation/"], ["Mauritius", "/mauritius-company-formation/"]].map(([t, h]) => `<li><a href="${h}">${icon("building")}${t}${icon("arrow")}</a></li>`).join("")}</ul>` },
+];
+const TABS = ["One ecosystem", ...SLIDES.map((s) => s.tab)];
+const slideText = (s, i) => `<div class="ts-t" data-t="${i + 1}"><h2 class="ts-h">${s.title}</h2><p>${s.text}</p><div class="tc-btns"><a class="tc-btn" href="${s.go[0]}">${s.go[1]}${icon("arrow")}</a><a class="tc-btn is-line" href="${s.also[0]}">${s.also[1]}</a></div></div>`;
+const slidePic = (s, i) => `<div class="ts-v ts-pic" data-v="${i + 1}">${photo(s.photo, "", "(max-width: 900px) 92vw, 600px")}<div class="ts-card">${s.card}</div></div>`;
+const controls = `<div class="ts-nav" hidden><div class="ts-tabs" role="group" aria-label="Choose a slide">${TABS.map((t, i) => `<button type="button" data-go="${i}"${i ? "" : ' aria-current="true"'}><i><u></u></i><span>${t}</span></button>`).join("")}</div><div class="ts-btns"><button type="button" data-step="-1" aria-label="Previous slide">${icon("arrow")}</button><button type="button" data-auto aria-label="Pause slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M8 5l11 7-11 7z"/></svg></button><button type="button" data-step="1" aria-label="Next slide">${icon("arrow")}</button></div><p class="tc-sr" aria-live="polite" data-now></p></div>`;
+
 module.exports = function homeFbtc(ctx, h1, intro, sections) {
   if (!matches(sections, WANT)) return null;
   const [meet, why, core, sol, value, perf, partner, diff, scale, results, price, get, ready, last] = sections;
@@ -36,8 +50,9 @@ module.exports = function homeFbtc(ctx, h1, intro, sections) {
   const scaleEnd = blocksOf(scale).filter((b) => !isStep(b));
 
   return `<div class="tc">
-<section class="tc-hero"><div class="tc-w tc-hero-g"><div><h1>${esc(h1).replace(/\S+-\S+/g, '<span class="tc-nb">$&</span>')}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="tc-btns"><a class="tc-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="tc-btn is-line" href="/our-solution/">${icon("layers")}See our solutions</a></div>`)}</div>
-${deco(`<div class="tc-con" data-con><div class="tc-con-h"><img src="/brand/art/symbol.svg" width="26" height="26" alt=""><b>Operations</b><span>Illustration</span></div><ol aria-hidden="true">${FLOW.map(([t, i, s, w], k) => `<li data-calm="${s}" data-busy="${w}"><i>${icon(i)}</i><b>${t}</b><svg viewBox="0 0 120 28" preserveAspectRatio="none"><path d="M0 14H120"/></svg><em>${s}</em></li>`).join("")}</ol><div class="tc-con-f"><p aria-live="polite" data-say>One unified ecosystem</p><button type="button" data-spike>${icon("feed")}Send a market spike</button></div></div>`)}</div></section>
+<section class="tc-hero ts" data-slides aria-label="Highlights" aria-roledescription="carousel"><div class="tc-w ts-g"><div class="ts-texts"><div class="ts-t is-on" data-t="0"><h1>${esc(h1).replace(/\S+-\S+/g, '<span class="tc-nb">$&</span>')}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="tc-btns"><a class="tc-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="tc-btn is-line" href="/our-solution/">${icon("layers")}See our solutions</a></div>`)}</div>${deco(SLIDES.map(slideText).join(""))}</div>
+${deco(controls)}
+<div class="ts-pics">${deco(`<div class="ts-v is-on" data-v="0"><div class="tc-con" data-con><div class="tc-con-h"><img src="/brand/art/symbol.svg" width="26" height="26" alt=""><b>Operations</b><span>Illustration</span></div><ol aria-hidden="true">${FLOW.map(([t, i, s, w], k) => `<li data-calm="${s}" data-busy="${w}"><i>${icon(i)}</i><b>${t}</b><svg viewBox="0 0 120 28" preserveAspectRatio="none"><path d="M0 14H120"/></svg><em>${s}</em></li>`).join("")}</ol><div class="tc-con-f"><p aria-live="polite" data-say>One unified ecosystem</p><button type="button" data-spike>${icon("feed")}Send a market spike</button></div></div></div>${SLIDES.map(slidePic).join("")}`)}</div></div></section>
 ${intro.rest.length ? `<div class="tc-w">${html(intro.rest)}</div>` : ""}
 <section class="tc-meet"><div class="tc-w tc-meet-g"><h2>${esc(meet.title)}</h2><div>${html(blocksOf(meet))}</div></div><div class="tc-w">${deco(`<div class="tc-meet-ph">${photo("1564457461758-8ff96e439e83", "", "(max-width: 1300px) 92vw, 1280px", true)}</div>`)}</div></section>
 

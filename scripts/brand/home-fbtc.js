@@ -80,4 +80,37 @@
     who.forEach(function (b, k) { b.addEventListener("click", function () { choose(k); if (innerWidth <= 900) plans[k].scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }); });
     plans.forEach(function (p, k) { p.addEventListener("click", function (e) { if (!e.target.closest("a")) choose(k); }); });
   }
+
+  // ---------- banner slides: tabs, arrows, swipe and a pause button ----------
+  var ts = document.querySelector("[data-slides]");
+  if (ts) {
+    var go = $("[data-go]", ts), now = 0, nowText = ts.querySelector("[data-now]"), auto = ts.querySelector("[data-auto]");
+    var show = function (n, tell) {
+      n = (n + go.length) % go.length; if (n === now) return;
+      ts.style.setProperty("--dir", n > now ? 1 : -1); now = n;
+      $("[data-t],[data-v]", ts).forEach(function (e) { e.classList.toggle("is-on", +(e.getAttribute("data-t") || e.getAttribute("data-v")) === n); });
+      go.forEach(function (b, k) { if (k === n) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      if (tell) nowText.textContent = "Slide " + (n + 1) + " of " + go.length + ": " + go[n].textContent;
+    };
+    var play = function (on) { ts.classList.toggle("auto", on); auto.setAttribute("aria-label", on ? "Pause slides" : "Play slides"); };
+    // Any choice by the visitor stops the automatic change.
+    var pick = function (n) { play(false); show(n, true); };
+    go.forEach(function (b, k) { b.addEventListener("click", function () { pick(k); }); });
+    $("[data-step]", ts).forEach(function (b) { b.addEventListener("click", function () { pick(now + +b.getAttribute("data-step")); }); });
+    auto.addEventListener("click", function () { play(!ts.classList.contains("auto")); });
+    // The running bar under the current tab is the clock: when it is full, the next slide comes.
+    ts.addEventListener("animationend", function (e) { if (e.animationName === "ts-run") show(now + 1); });
+    var why = {}, hold = function (k, v) { why[k] = v; ts.classList.toggle("hold", !!(why.over || why.focus || why.away || why.tab)); };
+    var over = ts.querySelector(".ts-g");
+    if (matchMedia("(hover: hover)").matches) { over.addEventListener("mouseenter", function () { hold("over", true); }); over.addEventListener("mouseleave", function () { hold("over", false); }); }
+    ts.addEventListener("focusin", function (e) { hold("focus", e.target.matches(":focus-visible")); }); ts.addEventListener("focusout", function () { hold("focus", false); });
+    document.addEventListener("visibilitychange", function () { hold("tab", document.hidden); });
+    B.watch(ts, function (on) { hold("away", !on); });
+    if (con) con.querySelector("[data-spike]").addEventListener("click", function () { play(false); });
+    var x0 = null, y0 = 0;
+    ts.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    ts.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) pick(now + (dx < 0 ? 1 : -1)); }, { passive: true });
+    ts.querySelector(".ts-nav").hidden = false;
+    play(!calm);
+  }
 })();

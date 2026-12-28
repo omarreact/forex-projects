@@ -3,6 +3,7 @@
  * centred tag + headline hero with the template's card images, white rounded feature cards,
  * image-and-text feature cards, dark CTA band and dark footer.
  */
+const mega = require("./fbtc-mega");
 const { around, cols, pointsOf, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
 
 const IMG = {
@@ -151,17 +152,12 @@ module.exports = function fundoro(tplDir, brand) {
     slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
 
     header(ctx) {
-      const groups = ctx.navGroups
-        .map((g) => {
-          const label = g.hubless ? `<span class="nav-link-small tpl-nav-static">${esc(g.label)}</span>` : `<a href="${g.hub.href}" class="nav-link-small">${esc(g.label)}</a>`;
-          return `<div class="nav-drop">${label}<button type="button" class="nav-drop-toggle" aria-expanded="false" aria-label="${esc(g.label)}"></button><div class="nav-drop-panel">${ctx.panelLinks(g)}</div></div>`;
-        })
-        .join("");
+      const groups = mega(ctx, esc);
       const first = ctx.heroLinks[0];
       return `<section class="header-main tpl-header-main">` +
         `<div class="header section tpl-header" role="banner"><div class="w-layout-blockcontainer navbar-container w-container"><div class="navbar tpl-navbar"><div class="nav-content-wrapper"><div class="header-content">` +
         `<a href="/" class="original-logo tpl-brand"><span class="tpl-brand-mark"></span><span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
-        `<nav class="nav-menu tpl-menu">${groups}</nav>` +
+        `<nav class="nav-menu tpl-menu" aria-label="Main">${groups}</nav>` +
         (first ? `<div class="header-button tpl-header-btn">${btn(first.href, first.label, "tpl-btn-dark")}</div>` : "") +
         `<button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>` +
         `</div></div></div></div></div></section>`;
