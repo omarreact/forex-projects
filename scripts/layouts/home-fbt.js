@@ -1,24 +1,28 @@
 /**
  * Home page of forexbrokertech.net. The copy sells systems that are already connected, so the
- * page shows them: a wired system map you can poke at in the banner, and the stack drawn as an
+ * page shows them: the systems as small wired machines in the banner (fbt-scene.js), and the stack drawn as an
  * equipment rack. All copy comes from the Markdown page; illustrations sit in art()/deco().
  */
 const { esc, deco, icon, html, blocksOf, listed, art, photo, link, matches } = require("./home-kit");
+const scene = require("./fbt-scene");
 
 const WANT = [/Starting Model/, /Technology Stack/, /Two Day Setup/, /Pick Our Technology/, /Who We Work With/, /Start the Conversation/];
-// id, label, icon, column, row, what it does (from the stack list), page
+// id, label, short label for phones, icon, column, row, what it does (from the stack list), page
 const NODES = [
-  ["apps", "Trader apps", "mobile", 1, 2, "MT4 and MT5 on browser, phone and desktop under your brand", "/trading-platforms/"],
-  ["server", "MT4 / MT5 server", "servers", 2, 2, "Your branded trading environment, with groups and instruments loaded", "/forex-white-label/"],
-  ["bridge", "Bridge", "bridge", 3, 2, "Links your server to tier 1 and prime of prime liquidity", "/forex-liquidity/liquidity-bridge/"],
-  ["liq", "Liquidity", "drop", 4, 2, "Pricing and execution from tier 1 and prime of prime providers", "/forex-liquidity/"],
-  ["crm", "CRM and portals", "crm", 1, 1, "Client portal, IB portal, back office and verification", "/forex-crm/"],
-  ["pay", "Payments", "payments", 2, 1, "Automated deposits and withdrawals across multiple providers", "/forex-crm/payments-automation/"],
-  ["risk", "Risk monitoring", "risk", 3, 3, "Server plugins and exposure monitoring", "/tools-for-brokers/risk-management/"],
-  ["rep", "Reports", "report", 2, 3, "Business reports alongside your plugins and exposure monitoring", "/tools-for-brokers/reports/"],
+  ["apps", "Trader apps", "Apps", "mobile", 1, 2, "MT4 and MT5 on browser, phone and desktop under your brand", "/trading-platforms/"],
+  ["server", "MT4 / MT5 server", "Server", "servers", 2, 2, "Your branded trading environment, with groups and instruments loaded", "/forex-white-label/"],
+  ["bridge", "Bridge", "Bridge", "bridge", 3, 2, "Links your server to tier 1 and prime of prime liquidity", "/forex-liquidity/liquidity-bridge/"],
+  ["liq", "Liquidity", "Liquidity", "drop", 4, 2, "Pricing and execution from tier 1 and prime of prime providers", "/forex-liquidity/"],
+  ["crm", "CRM and portals", "CRM", "crm", 1, 1, "Client portal, IB portal, back office and verification", "/forex-crm/"],
+  ["pay", "Payments", "Payments", "payments", 2, 1, "Automated deposits and withdrawals across multiple providers", "/forex-crm/payments-automation/"],
+  ["risk", "Risk monitoring", "Risk", "risk", 3, 3, "Server plugins and exposure monitoring", "/tools-for-brokers/risk-management/"],
+  ["rep", "Reports", "Reports", "report", 2, 3, "Business reports alongside your plugins and exposure monitoring", "/tools-for-brokers/reports/"],
 ];
-const WIRES = "apps-server,server-bridge,bridge-liq,apps-crm,crm-pay,pay-server,server-rep,bridge-risk";
-const map = deco(`<div class="bt-map" data-wires="${WIRES}"><svg aria-hidden="true"></svg><div class="bt-nodes" role="group" aria-label="System map">${NODES.map(([id, t, ic, c, r], i) => `<button type="button" class="bt-node" data-n="${id}" style="--c:${c};--r:${r}" aria-pressed="${i === 1 ? "true" : "false"}"><i>${icon(ic)}</i><span>${t}</span></button>`).join("")}</div><div class="bt-story" data-story hidden><div class="mo-chips"><button type="button" class="mo-chip" data-tell="trade" aria-pressed="false">${icon("grow")}Place a trade</button><button type="button" class="mo-chip" data-tell="deposit" aria-pressed="false">${icon("payments")}Make a deposit</button><button type="button" class="mo-chip" data-tell="risk" aria-pressed="false">${icon("risk")}Move the market</button></div><p aria-live="polite">Pick one and follow it through your systems.</p></div><div class="bt-read">${NODES.map(([id, t, , , , d, href], i) => `<p data-for="${id}"${i === 1 ? "" : " hidden"}><b>${t}</b><span>${d}</span><a href="${href}">Details${icon("arrow")}</a></p>`).join("")}</div></div>`);
+const WIRES = ["apps-server", "server-bridge", "bridge-liq", "apps-crm", "crm-pay", "pay-server", "server-rep", "bridge-risk"];
+const STORIES = [["trade", "grow", "Place a trade"], ["deposit", "payments", "Make a deposit"], ["risk", "risk", "Move the market"]];
+const map = deco(scene(NODES, WIRES));
+// The console under the drawing: pick a story, read what each system does.
+const desk = deco(`<div class="bt-desk" data-desk><i class="bt-desk-bar" aria-hidden="true"></i><div class="mo-chips" data-story hidden>${STORIES.map(([k, ic, t]) => `<button type="button" class="mo-chip" data-tell="${k}" aria-pressed="false">${icon(ic)}${t}</button>`).join("")}</div><div class="bt-read">${NODES.map(([id, t, , ic, , , d, href]) => `<p data-for="${id}"${id === "server" ? "" : " hidden"}><i>${icon(ic)}</i><span><b>${t}</b><span data-say>${d}</span></span><a href="${href}" aria-label="${t}: details">Details${icon("arrow")}</a></p>`).join("")}</div></div>`);
 
 const COVERS = ["Your brand", "Pricing and execution control", "Own server and license", "Company and banking", "Website and branding"];
 const MODEL = [["tune", "/forex-white-label/", [0, 1]], ["launch", "/forex-grey-label/", [0]], ["servers", "/mt-admin-license/", [0, 1, 2]], ["layers", "/forex-broker-turnkey/", [0, 1, 3, 4]]];
@@ -41,7 +45,7 @@ module.exports = function homeFbt(ctx, h1, intro, sections) {
   const [first, ...more] = intro.rest;
 
   return `<div class="bt">
-<section class="bt-hero"><div class="bt-w"><div class="bt-hero-t"><h1>${esc(h1)}</h1><div>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="bt-btns"><a class="bt-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="bt-btn is-line" href="/forex-broker-turnkey/how-it-works/">${icon("clock")}Launch in 2 days</a></div>`)}</div></div>${map}</div></section>
+<section class="bt-hero"><div class="bt-w bt-hero-g"><div class="bt-hero-t"><h1>${esc(h1)}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="bt-btns"><a class="bt-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="bt-btn is-line" href="/forex-broker-turnkey/how-it-works/">${icon("clock")}Launch in 2 days</a></div><ul class="bt-have"><li>${icon("platform")}MT4 and MT5</li><li>${icon("coins")}Itemized quotes</li><li>${icon("play")}Live demo</li></ul>`)}</div>${map}</div><div class="bt-w">${desk}</div></section>
 
 <section class="bt-lead"><div class="bt-w bt-lead-g"><div class="bt-lead-ph">${deco(photo("1762163516269-3c143e04175c", "", "(max-width: 900px) 92vw, 520px"))}</div><div><div class="bt-say">${html([first])}</div>${html(more)}</div></div></section>
 
