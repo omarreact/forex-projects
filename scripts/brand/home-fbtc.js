@@ -1,4 +1,4 @@
-/* forexbrokertechnology.com home page: a console that reacts, a before/after switch, filters and a plan picker. */
+/* forexbrokertechnology.com home page: banner drawings, a before/after switch, filters and a plan picker. */
 (function () {
   var B = window.BF; if (!B) return;
   var $ = B.$, calm = B.calm;
@@ -8,7 +8,7 @@
   var con = document.querySelector("[data-con]");
   if (con) {
     var rows = $("li", con).map(function (li, i) { var a = []; for (var k = 0; k < 41; k++) a.push(14); return { li: li, path: li.querySelector("svg:not(.ic) path"), em: li.querySelector("em"), v: a, kick: 0, i: i, s: 0 }; });
-    var say = con.querySelector("[data-say]"), btn = con.querySelector("[data-spike]"), tick = 0, timer = 0, busy = 0;
+    var tick = 0, timer = 0, busy = 0;
     var value = function (r) {
       tick++; var n = tick / 5;
       var b = [14 + Math.sin(n * 0.9) * 4 + (Math.random() - 0.5) * 9, Math.floor(n / 6) % 2 ? 8 : 18, 16 + (Math.random() - 0.5) * 2 - (Math.floor(n) % 11 === 0 ? 9 : 0), 15 + Math.sin(n * 0.35) * 6, 20 - (Math.floor(n / 5) % 4) * 4][r.i];
@@ -19,13 +19,12 @@
     rows.forEach(function (r) { for (var k = 0; k < 41; k++) { r.v.shift(); r.v.push(value(r)); } line(r); });
     var beat = function () { rows.forEach(function (r) { r.v.shift(); r.v.push(value(r)); line(r); }); };
     if (!calm) B.watch(con, function (on) { clearInterval(timer); if (on) timer = setInterval(beat, 110); });
-    var TELL = ["Prices jump on the feed", "The bridge reroutes orders", "The server keeps trading", "The risk engine alerts your team", "Client accounts stay in step"];
-    btn.addEventListener("click", function () {
-      if (busy) return; busy = 1; btn.disabled = true; con.classList.add("hot");
-      rows.forEach(function (r, i) { setTimeout(function () { r.kick = 26; r.li.classList.add("busy"); r.em.textContent = r.li.getAttribute("data-busy"); say.textContent = TELL[i]; }, i * 850); });
-      setTimeout(function () { rows.forEach(function (r) { r.li.classList.remove("busy"); r.em.textContent = r.li.getAttribute("data-calm"); }); con.classList.remove("hot"); say.textContent = "Spike handled. Back to normal"; btn.disabled = false; busy = 0; }, 5 * 850 + 900);
-    });
-    con.classList.add("ready");
+    // A price spike passes through the five lines, from the feed down to the client accounts.
+    var spike = function () {
+      if (busy) return; busy = 1;
+      rows.forEach(function (r, i) { setTimeout(function () { r.kick = 26; r.li.classList.add("busy"); r.em.textContent = r.li.getAttribute("data-busy"); }, i * 600); });
+      setTimeout(function () { rows.forEach(function (r) { r.li.classList.remove("busy"); r.em.textContent = r.li.getAttribute("data-calm"); }); setTimeout(function () { busy = 0; }, 5000); }, 5 * 600 + 700);
+    };
   }
 
   // ---------- the wide photo opens up as it scrolls in ----------
@@ -83,7 +82,7 @@
 
   // ---------- banner drawings: links to the server, the way of an order, places on the map ----------
   // Each returns the function that takes one step by itself while its slide is on show.
-  var hub = document.querySelector("[data-hub]"), route = document.querySelector("[data-route]"), places = document.querySelector("[data-places]"), turns = [];
+  var hub = document.querySelector("[data-hub]"), route = document.querySelector("[data-route]"), places = document.querySelector("[data-places]"), turns = [con && spike];
   var fly = function (dot, at, ms, done) {
     var t0 = performance.now(); dot.style.opacity = 1;
     requestAnimationFrame(function go(t) {
@@ -92,24 +91,24 @@
     });
   };
   if (hub) {
-    var sys = $("button", hub), wires = $(".ts-hub>svg path", hub), core = hub.querySelector(".ts-hub>b"), hubSay = hub.querySelector("[data-say]"), hubAt = -1, hubRun = 0;
+    var sys = $("button", hub), wires = $("svg:not(.ic) path", hub), core = hub.querySelector("b"), hubAt = -1, hubRun = 0;
     var join1 = function (k) {
       var b = sys[k], x = +b.getAttribute("data-x"), y = +b.getAttribute("data-y"), mine = ++hubRun;
-      hubAt = k; press(sys, b); wires.forEach(function (w, i) { w.classList.toggle("on", i === k); }); hubSay.textContent = b.getAttribute("data-tell"); core.classList.remove("hit");
+      hubAt = k; press(sys, b); wires.forEach(function (w, i) { w.classList.toggle("on", i === k); }); core.classList.remove("hit");
       if (!calm) fly(hub.querySelector(".ts-dot"), function (p) { if (mine !== hubRun) return [50, 50]; var e = 1 - Math.pow(1 - p, 2); return [x + (50 - x) * e, y + (50 - y) * e]; }, 750, function () { if (mine === hubRun) core.classList.add("hit"); });
     };
     sys.forEach(function (b, k) { b.addEventListener("click", function () { join1(k); }); });
+    if (calm) join1(0);
     turns[1] = function () { join1((hubAt + 1) % sys.length); };
   }
   if (route) {
-    var stops = $("li", route), way = route.querySelector("path"), trail = route.querySelector(".run"), routeSay = route.querySelector("[data-say]"), send = route.querySelector("[data-send]"), going = false, len = way.getTotalLength();
-    var reach = function (n) { stops.forEach(function (s, i) { s.classList.toggle("on", i < n); }); if (n) routeSay.textContent = stops[n - 1].getAttribute("data-tell"); };
+    var stops = $("li", route), way = route.querySelector("path"), trail = route.querySelector(".run"), going = false, len = way.getTotalLength();
+    var reach = function (n) { stops.forEach(function (s, i) { s.classList.toggle("on", i < n); }); };
     // The green line is drawn point by point up to where the order is.
     var draw = function (d) { var a = []; for (var k = 0, n = Math.ceil(d * 60); k <= n; k++) { var q = way.getPointAtLength(Math.min(d, k / 60) * len); a.push(q.x.toFixed(2) + " " + q.y.toFixed(2)); } trail.setAttribute("d", "M" + a.join("L")); };
-    var finish = function () { reach(4); draw(1); setTimeout(function () { routeSay.textContent = "Order filled, exposure in view"; going = false; send.disabled = false; }, 1100); };
+    var finish = function () { reach(4); draw(1); setTimeout(function () { going = false; }, 2200); };
     var order = function () {
-      if (going) return; going = true; send.disabled = true; reach(0); draw(0);
-      if (calm) return finish();
+      if (going) return; going = true; reach(0); draw(0);
       var was = 0;
       // The dot waits a moment at every stop.
       fly(route.querySelector(".ts-dot"), function (p) {
@@ -117,12 +116,12 @@
         if (n !== was) reach(was = n); draw(d); var q = way.getPointAtLength(d * len); return [q.x, q.y];
       }, 3900, finish);
     };
-    send.addEventListener("click", order);
-    var sent = 0; turns[2] = function () { if (!sent) { sent = 1; order(); } };
+    if (calm) finish(); // no movement wanted: the finished route
+    turns[2] = order;
   }
   if (places) {
-    var pins = $(".ts-map i", places), ways = $("a", places), placeAt = -1;
-    var mark = function (k) { placeAt = k; [pins, ways].forEach(function (l) { l.forEach(function (e, i) { e.classList.toggle("on", i === k); }); }); };
+    var ways = $("a", places), placeAt = -1;
+    var mark = function (k) { placeAt = k; ways.forEach(function (e, i) { e.classList.toggle("on", i === k); }); };
     ways.forEach(function (a, k) { ["mouseenter", "focus"].forEach(function (ev) { a.addEventListener(ev, function () { mark(k); }); }); });
     mark(0); turns[3] = function () { mark((placeAt + 1) % ways.length); };
   }
@@ -160,7 +159,7 @@
     ["pointerenter", "pointerdown", "focusin"].forEach(function (ev) { pics.addEventListener(ev, function () { used = true; }); });
     pics.addEventListener("pointerleave", function () { used = false; });
     if (!calm) setInterval(function () { if (turns[now] && !used && !why.away && !why.tab) turns[now](); }, 1900);
-    $(".tc-con button", ts).forEach(function (b) { b.addEventListener("click", function () { play(false); }); });
+    $(".ts-pics button", ts).forEach(function (b) { b.addEventListener("click", function () { play(false); }); });
     var x0 = null, y0 = 0;
     ts.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
     ts.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) pick(now + (dx < 0 ? 1 : -1)); }, { passive: true });
