@@ -192,3 +192,33 @@
 @media (max-width:700px){.lf-chat p:nth-child(n){margin-left:0!important}
 .lf-stairs{display:flex;align-items:stretch;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1rem!important;padding:1.4rem 1rem 1.6rem!important;scrollbar-width:none;overscroll-behavior-x:contain}.lf-stairs::-webkit-scrollbar{display:none}
 .lf-stairs li{flex:0 0 78%;scroll-snap-align:center}.lf-step{min-height:16.5rem!important;border-right:0}.lf-stairs li.sel .lf-step{transform:translateY(-8px)}}
+/* pictures */
+.lf .lf-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:0!important;display:grid;align-items:center;min-height:min(58rem,100svh);padding:clamp(8.5rem,13vh,10.5rem) 0 clamp(3.5rem,8vh,5.5rem)!important;background:#070C26!important}
+.lf-hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+/* the moving candles are light on black, so "screen" leaves only the light on top of the photo */
+.lf-hero .bf-hero-video{background:none;mix-blend-mode:screen;z-index:-2;opacity:.85}.lf-hero .bf-hv-shade{display:none}
+.lf-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(6,10,38,.86) 0%,rgba(6,10,38,.62) 38%,rgba(6,10,38,.1) 72%,rgba(6,10,38,.15) 100%),linear-gradient(0deg,rgba(6,10,38,.75) 0%,rgba(6,10,38,0) 35%,rgba(6,10,38,0) 78%,rgba(6,10,38,.5) 100%)}
+.lf-clock{background:rgba(8,14,46,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-color:rgba(255,255,255,.24)}
+.lf-trio{display:grid;grid-template-columns:1fr 1.9fr 1fr;gap:1rem;margin-top:3rem}.lf-trio figure{margin:0;height:clamp(15rem,24vw,21rem);border-radius:8px;overflow:hidden}
+.lf-trio figure:nth-child(1){margin-top:2.5rem}.lf-trio figure:nth-child(3){margin-top:-1.5rem;margin-bottom:4rem;height:auto}
+.lf-trio img,.lf-step-ph img,.lf-plan-ph img,.lf-faq-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.lf-trio figure:hover img,.lf-step:hover .lf-step-ph img,.lf-plan-ph:hover img,.lf-faq-ph:hover img{transform:scale(1.06)}
+.lf-step{overflow:hidden;min-height:calc(23.5rem + var(--k)*2.6rem)}.lf-step-ph{align-self:stretch;height:8.5rem;margin:-1.6rem -1.6rem .6rem;overflow:hidden}
+.lf-desk{position:relative;padding:clamp(1.25rem,3.2vw,2.75rem);border-radius:12px;overflow:hidden;isolation:isolate;background:var(--n)}.lf-desk-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.lf-desk .lf-term{background:rgba(255,255,255,.94);border-color:#fff;box-shadow:0 26px 60px rgba(5,9,35,.45)}
+.lf-kit-l li{isolation:isolate;overflow:hidden}.lf-kit-ph{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.lf-kit-l li:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,16,51,.38) 0%,rgba(10,16,51,.55) 40%,rgba(10,16,51,.92) 72%,rgba(10,16,51,.95) 100%);transition:opacity .4s}
+.lf-kit-l li:first-child:before{background:linear-gradient(100deg,rgba(20,56,245,.96) 25%,rgba(20,56,245,.62) 100%)}
+.lf-kit-l li:hover .lf-kit-ph{transform:scale(1.07)}.lf-kit-l li:hover:before{opacity:.9}
+.lf-kit-l li{min-height:15.5rem;justify-content:space-between}.lf-kit-l li>span{font-weight:600}
+.lf-kit-l li:first-child .lf-candles{display:none}
+.lf-plan-ph{height:12.5rem;margin-top:1.5rem;border-radius:8px;overflow:hidden}
+.lf-help-ph{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%;border-radius:12px}
+.lf-help-r .lf-chat{position:relative;margin:-3.25rem 1.5rem 0}.lf-help-r .lf-chat p{box-shadow:0 10px 26px rgba(10,16,51,.22)}.lf-help-r .lf-chat p:last-child{margin-bottom:0!important}
+.lf-help-r .lf-chat p:nth-child(2){margin-left:1.25rem!important}.lf-help-r .lf-chat p:nth-child(3){margin-left:2.5rem!important}
+.lf .lf-talk{position:relative;isolation:isolate;overflow:hidden}.lf-talk-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.lf-talk:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,44,205,.95) 0%,rgba(20,56,245,.84) 55%,rgba(20,56,245,.66) 100%)}
+.lf-faq-ph{height:15rem;margin-top:1.75rem;border-radius:8px;overflow:hidden}
+@media (max-width:900px){.lf .lf-hero{padding-top:7.5rem!important}.lf-hero:before{background:linear-gradient(180deg,rgba(6,10,38,.72) 0%,rgba(6,10,38,.66) 45%,rgba(6,10,38,.5) 100%)}.lf-hero-bg{object-position:40% 50%}.lf-faq-ph{display:none}}
+@media (max-width:700px){.lf-trio{grid-template-columns:1fr 1fr;gap:.75rem;margin-top:2rem}.lf-trio figure:nth-child(n){margin:0;height:10rem}.lf-trio figure:nth-child(2){grid-column:1/-1;grid-row:1;height:13.5rem}.lf-help-r .lf-chat{margin:-2rem .75rem 0}.lf-help-r .lf-chat p:nth-child(n){margin-left:0!important}.lf-step{min-height:23rem!important}}
+@media (max-width:560px){.lf-kit-l li{min-height:7.5rem;justify-content:flex-start}.lf-kit-l li:not(:first-child):before{background:linear-gradient(90deg,rgba(10,16,51,.8) 0%,rgba(10,16,51,.86) 55%,rgba(10,16,51,.7) 100%)}.lf-kit-l li:first-child{min-height:14rem;justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){.lf img{transition:none!important}}

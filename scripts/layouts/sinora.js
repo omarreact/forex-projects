@@ -183,7 +183,7 @@ module.exports = function sinora(tplDir, brand) {
           return `<div class="nav-drop">${lbl}<button type="button" class="nav-drop-toggle tpl-drop-toggle" aria-expanded="false" aria-label="${esc(g.label)}"></button><div class="nav-drop-panel">${ctx.panelLinks(g)}</div></div>`;
         })
         .join("");
-      return `<div class="navbar tpl-navbar" role="banner"><div class="container"><div class="navbar-wrapper"><div class="navbar-block tpl-navbar-block">` +
+      return `<div class="navbar tpl-navbar${ctx.homeAssets ? " lf-top" : ""}" role="banner"><div class="container"><div class="navbar-wrapper"><div class="navbar-block tpl-navbar-block">` +
         `<a href="/" class="brand-logo-wrap tpl-brand">${img(IMG.mark, "tpl-mark", 30)}<span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
         `<nav class="navigation tpl-menu">${groups}</nav>` +
         `<div class="tpl-nav-actions">${ctx.quote ? deco(button(ctx.quote.href, ctx.quote.navLabel, "tpl-nav-btn")) : ""}<button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div>` +
