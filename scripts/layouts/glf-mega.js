@@ -1,10 +1,10 @@
 /**
- * Megamenu and short footer of greylabelforex.org. The panels hang under the floating glass bar:
- * links with one line each and a photo card, or five plain columns for "More". Below them, a strip
- * for visitors who are still choosing. Behaviour: scripts/brand/mega-menu.js. Styles: extra-glf.css.
+ * Menu and short footer of greylabelforex.org. Four names in the bar, the same four as in the footer.
+ * Each opens a panel under the floating glass bar with one submenu per part of the site: a photo that
+ * links to its main page, then its other pages. On phones the submenus fold. Below them, a strip for
+ * visitors who are still choosing. Behaviour: scripts/brand/mega-menu.js. Styles: extra-glf.css.
  */
 const { icon } = require("./icons");
-const photos = require("../brand/photos");
 
 // href -> icon, line under the name, and a shorter name where the page title is long.
 const LINE = {
@@ -56,19 +56,35 @@ const LINE = {
   "/trading-platforms/web-trader/": ["web", "Trading in any browser"],
   "/trading-platforms/desktop/": ["desktop", "The full MetaTrader terminal"],
   "/tools-for-brokers/mt-plugins/": ["plug", "New features at server level"],
-  "/blog/": ["report", "", "Blog"],
+  "/blog/": ["report", "Guides for brokerage owners", "Blog"],
+  "/faq/": ["question", "Quick answers before you ask", "FAQ"],
+  "/contact/": ["chat", "Talk to the team", "Contact"],
   "/pricing/": ["coins", "How every quote is built", "Pricing"],
 };
-const CARD = {
-  About: ["1522071820081-009f0129c71c", "/about-us/", "People who know brokerages"],
-  "White Label": ["1504868584819-f8e8b4b6d7e3", "/forex-white-label/", "Run it your own way"],
-  "Grey Label": ["1600880292203-757bb62b4baf", "/forex-grey-label/", "Start small, grow later"],
-  "Admin License": ["1762163516269-3c143e04175c", "/mt-admin-license/", "Your server, your rules"],
-  Turnkey: ["1517048676732-d65bc937f952", "/forex-broker-turnkey/how-it-works/", "See the 2-day plan"],
-  Liquidity: ["1689732888407-310424e3a372", "/forex-liquidity/", "From order to provider"],
-  CRM: ["1551288049-bebda4e38f71", "/forex-crm/", "One view of every client"],
-};
-const SECTION = { "trading-platforms": ["Platforms", "platform"], "forex-company-license": ["Company and License", "legal"], "branding-marketing": ["Branding", "brand"], "tools-for-brokers": ["Broker Tools", "plug"] };
+// The bar: name -> submenus. A submenu is a part of the site (its pages come from the first folder of
+// their address) with a name, icon and photo, or a list of single pages.
+const BAR = [
+  ["Solutions", [
+    ["forex-grey-label", "Grey Label", "launch", "1600880292203-757bb62b4baf"],
+    ["forex-white-label", "White Label", "tune", "1504868584819-f8e8b4b6d7e3"],
+    ["mt-admin-license", "Admin License", "servers", "1762163516269-3c143e04175c"],
+    ["forex-broker-turnkey", "Turnkey", "layers", "1517048676732-d65bc937f952"],
+  ]],
+  ["Technology", [
+    ["trading-platforms", "Trading Platforms", "platform", "1773266110858-acb9b6c43b15"],
+    ["forex-crm", "Forex CRM", "crm", "1551288049-bebda4e38f71"],
+    ["forex-liquidity", "Liquidity", "drop", "1689732888407-310424e3a372"],
+    ["tools-for-brokers", "Broker Tools", "plug", "1504639725590-34d0984388bd"],
+  ]],
+  ["Services", [
+    ["forex-company-license", "Company and License", "legal", "1454165804606-c3d57bc86b40"],
+    ["branding-marketing", "Branding and Marketing", "brand", "1561070791-2526d30994b5"],
+  ]],
+  ["Company", [
+    ["about-us", "About Us", "team", "1522071820081-009f0129c71c"],
+    ["/pricing/", "/blog/", "/faq/", "/contact/"],
+  ]],
+];
 
 // Names, icons and lines for the tabs, breadcrumbs and "next page" cards of the inner pages.
 exports.short = (p) => (LINE[p.href] || [])[2] || p.navLabel;
@@ -76,33 +92,29 @@ exports.iconOf = (p) => (LINE[p.href] || [])[0] || "check";
 exports.lineOf = (p) => (LINE[p.href] || [])[1] || "";
 
 exports.menu = function (ctx, esc) {
-  const known = new Set(ctx.pages.map((p) => p.href));
+  const page = new Map(ctx.pages.map((p) => [p.href, p]));
   const cur = (p) => (p.href === ctx.page.href ? ' aria-current="page"' : "");
-  const nameOf = (p) => esc((LINE[p.href] || [])[2] || p.navLabel);
+  const nameOf = (p) => esc(exports.short(p));
+  const listed = new Set();
   const strip = `<div class="fm-strip"><p>${icon("question")}Still choosing? <a href="/forex-white-label/vs-grey-label/">Compare white label and grey label</a></p>${ctx.quote ? `<a class="fm-quote" href="${ctx.quote.href}">${esc(ctx.quote.navLabel)}${icon("arrow")}</a>` : ""}</div>`;
-  return ctx.navGroups
-    .map((g, i) => {
-      const id = `fm-${i}`, card = CARD[g.label];
-      let body;
-      if (card) {
-        const [photo, href, title] = card;
-        body = `<div class="fm-in"><div class="fm-links">${g.list.map((p) => { const [ic, line] = LINE[p.href] || ["check", ""]; return `<a href="${p.href}" class="nav-dropdown-link fm-link"${cur(p)}><i>${icon(ic)}</i><span><b>${nameOf(p)}</b>${line ? `<small>${esc(line)}</small>` : ""}</span></a>`; }).join("")}</div>` +
-          `<a class="fm-card" href="${href}"><img data-src="/brand/photos/${photo}-500x375.webp" width="500" height="375" alt="${esc(photos.alt(photo))}" loading="lazy" decoding="async"><span>${title}${icon("arrow")}</span></a></div>`;
-      } else {
-        const cols = new Map();
-        for (const p of g.list) {
-          const key = SECTION[p.href.split("/")[1]] || ["Resources", "question"];
-          if (!cols.has(key[0])) cols.set(key[0], { ic: key[1], list: [] });
-          cols.get(key[0]).list.push(p);
-        }
-        body = `<div class="fm-cols">${[...cols].map(([t, c]) => `<div><p class="fm-h">${icon(c.ic)}${t}</p>${c.list.map((p) => `<a href="${p.href}" class="nav-dropdown-link fm-plain"${cur(p)}>${nameOf(p)}</a>`).join("")}</div>`).join("")}</div>`;
-      }
-      const text = `<span class="nav-link-text">${esc(g.label)}</span>`;
-      const label = g.hubless ? `<button type="button" class="nav-link fm-name" aria-expanded="false" aria-controls="${id}">${text}</button>` : `<a href="${g.hub.href}" class="nav-link w-inline-block fm-name">${text}</a>`;
-      const here = g.list.some((p) => p.href === ctx.page.href) ? " is-here" : "";
-      return `<div class="nav-drop fm-drop${here}">${label}<button type="button" class="nav-drop-toggle tpl-drop-toggle" aria-expanded="false" aria-controls="${id}" aria-label="Show ${esc(g.label)} pages"></button><div class="nav-drop-panel fm-panel" id="${id}">${body}${known.has("/forex-white-label/vs-grey-label/") ? strip : ""}</div></div>`;
-    })
-    .join("");
+  const sub = ([dir, name, ic, photo]) => {
+    const list = ctx.pages.filter((p) => p.href.split("/")[1] === dir), hub = page.get(`/${dir}/`);
+    if (!hub) { console.warn(`Menu: no page at /${dir}/`); return ""; }
+    list.forEach((p) => listed.add(p.href));
+    const here = list.includes(ctx.page);
+    return `<div class="fm-sub${here ? " is-on" : ""}"><div class="fm-head"><a href="${hub.href}" class="nav-dropdown-link fm-hub"${cur(hub)}><img data-src="/brand/photos/${photo}-500x375.webp" width="500" height="375" alt="" loading="lazy" decoding="async"><i>${icon(ic)}</i><b>${esc(name)}</b></a><button type="button" class="fm-more" aria-expanded="${here}" aria-label="Show ${esc(name)} pages"></button></div>` +
+      `<div class="fm-list">${list.filter((p) => p !== hub).map((p) => `<a href="${p.href}" class="nav-dropdown-link fm-plain"${cur(p)}>${nameOf(p)}</a>`).join("")}</div></div>`;
+  };
+  const singles = (hrefs) => `<div class="fm-links">${hrefs.map((h) => page.get(h) || (console.warn(`Menu: no page at ${h}`), null)).filter(Boolean).map((p) => { listed.add(p.href); return `<a href="${p.href}" class="nav-dropdown-link fm-link"${cur(p)}><i>${icon(exports.iconOf(p))}</i><span><b>${nameOf(p)}</b><small>${esc(exports.lineOf(p))}</small></span></a>`; }).join("")}</div>`;
+  const html = BAR.map(([name, subs], i) => {
+    const id = `fm-${i}`, before = new Set(listed);
+    const body = subs.map((x) => (x[0].startsWith("/") ? singles(x) : sub(x))).join("");
+    const here = !before.has(ctx.page.href) && listed.has(ctx.page.href) ? " is-here" : "";
+    return `<div class="nav-drop fm-drop${here}"><button type="button" class="nav-link fm-name" aria-expanded="false" aria-controls="${id}"><span class="nav-link-text">${name}</span></button><button type="button" class="nav-drop-toggle tpl-drop-toggle" aria-expanded="false" aria-controls="${id}" aria-label="Show ${name} pages" tabindex="-1"></button><div class="nav-drop-panel fm-panel" id="${id}"><div class="fm-cols is-${subs.length}">${body}</div>${strip}</div></div>`;
+  }).join("");
+  // Legal pages, the sitemap and the quote page are reached from the footer and the button.
+  if (ctx.page.href === "/") ctx.pages.filter((p) => !listed.has(p.href) && !/^\/($|get-quote|sitemap|privacy|terms|risk-disclosure)/.test(p.href)).forEach((p) => console.warn(`Menu: ${p.href} is not in it`));
+  return html;
 };
 
 // The footer keeps the main page of each subject. Everything else is in the menu and the sitemap.

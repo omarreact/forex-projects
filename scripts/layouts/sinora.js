@@ -45,7 +45,7 @@ module.exports = function sinora(tplDir, brand) {
       const groups = mega.menu(ctx, esc);
       return `<div class="navbar tpl-navbar lf-top" role="banner"><div class="container"><div class="navbar-wrapper"><div class="navbar-block tpl-navbar-block">` +
         `<a href="/" class="brand-logo-wrap tpl-brand">${img(IMG.mark, "tpl-mark", 30)}<span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
-        `<nav class="navigation tpl-menu" aria-label="Main" data-wide="1280">${groups}${ctx.quote ? `<a class="fm-phone-quote" href="${ctx.quote.href}">${esc(ctx.quote.navLabel)}${icon("arrow")}</a>` : ""}</nav>` +
+        `<nav class="navigation tpl-menu" aria-label="Main" data-wide="1024">${groups}${ctx.quote ? `<a class="fm-phone-quote" href="${ctx.quote.href}">${esc(ctx.quote.navLabel)}${icon("arrow")}</a>` : ""}</nav>` +
         `<div class="tpl-nav-actions">${ctx.quote ? deco(button(ctx.quote.href, ctx.quote.navLabel, "tpl-nav-btn")) : ""}<button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div>` +
         `</div></div></div></div>`;
     },
@@ -269,7 +269,7 @@ body{background:#f8f7f5;color:#444}
 .tpl-light-table th,.tpl-light-table td{padding:.8rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid #ececec;line-height:1.5}
 .tpl-light-table th{background:#111;color:#fff;font-weight:500}
 .page-wrapper,body{overflow-x:clip}
-@media (max-width:1279px){
+@media (max-width:1023px){
   .nav-menu-button{display:flex}
   .tpl-menu{display:none;position:absolute;top:100%;left:1rem;right:1rem;flex-direction:column;align-items:stretch;background:#fff;border-radius:18px;padding:1rem;box-shadow:0 22px 44px rgba(17,17,17,.12);max-height:calc(100vh - 6rem);overflow:auto}
   .tpl-navbar.is-open .tpl-menu{display:flex}

@@ -3,6 +3,13 @@
   "use strict";
   var bar = document.querySelector(".tpl-navbar"), dark = [].slice.call(document.querySelectorAll(".lf-hero,.lf-kit,.gi-dark"));
   if (!bar) return;
+  // Submenus fold on phones: one open at a time within a panel.
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest(".fm-more");
+    if (!b) return;
+    var on = b.getAttribute("aria-expanded") !== "true";
+    [].forEach.call(b.closest(".fm-cols").querySelectorAll(".fm-more"), function (x) { x.setAttribute("aria-expanded", String(on && x === b)); });
+  });
   document.documentElement.classList.add("nav-fix");
   if (!dark.length) return bar.classList.remove("lf-top");
   var set = function () {

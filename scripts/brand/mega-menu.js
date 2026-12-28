@@ -18,7 +18,7 @@
 
   function set(d, on) {
     d.classList.toggle("is-open", on);
-    [].forEach.call(d.querySelectorAll("[aria-expanded]"), function (b) { b.setAttribute("aria-expanded", String(on)); });
+    [].forEach.call(d.querySelectorAll("button[aria-controls]"), function (b) { b.setAttribute("aria-expanded", String(on)); });
   }
   function only(d) {
     clearTimeout(openT); clearTimeout(closeT);
