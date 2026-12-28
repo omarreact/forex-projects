@@ -3,6 +3,7 @@
  * gradient "feature cards" next to photos, benefit cards with the template icons, numbered work cards,
  * two-column FAQ, CTA card with arc and orbit logos, dark footer with a white footer card.
  */
+const mega = require("./glf-mega");
 const { around, cols, pointsOf, esc, deco, parseBlocks, renderBlocks, plainTable, wordCount } = require("./shared");
 
 const { icon, footIcon } = require("./icons");
@@ -177,15 +178,10 @@ module.exports = function sinora(tplDir, brand) {
     slot: (ctx, name, secs, n) => SLOTS[name](secs, n),
 
     header(ctx) {
-      const groups = ctx.navGroups
-        .map((g) => {
-          const lbl = g.hubless ? `<span class="nav-link tpl-nav-static"><span class="nav-link-text">${esc(g.label)}</span></span>` : `<a href="${g.hub.href}" class="nav-link w-inline-block"><span class="nav-link-text">${esc(g.label)}</span></a>`;
-          return `<div class="nav-drop">${lbl}<button type="button" class="nav-drop-toggle tpl-drop-toggle" aria-expanded="false" aria-label="${esc(g.label)}"></button><div class="nav-drop-panel">${ctx.panelLinks(g)}</div></div>`;
-        })
-        .join("");
+      const groups = mega.menu(ctx, esc);
       return `<div class="navbar tpl-navbar${ctx.homeAssets ? " lf-top" : ""}" role="banner"><div class="container"><div class="navbar-wrapper"><div class="navbar-block tpl-navbar-block">` +
         `<a href="/" class="brand-logo-wrap tpl-brand">${img(IMG.mark, "tpl-mark", 30)}<span class="tpl-brand-text">${esc(ctx.domain)}</span></a>` +
-        `<nav class="navigation tpl-menu">${groups}</nav>` +
+        `<nav class="navigation tpl-menu" aria-label="Main" data-wide="1280">${groups}</nav>` +
         `<div class="tpl-nav-actions">${ctx.quote ? deco(button(ctx.quote.href, ctx.quote.navLabel, "tpl-nav-btn")) : ""}<button type="button" class="nav-menu-button" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div>` +
         `</div></div></div></div>`;
     },
@@ -283,11 +279,9 @@ module.exports = function sinora(tplDir, brand) {
     },
 
     footer(ctx) {
-      const cols = ctx.footerGroups
-        .map((g) => `<details class="tpl-footer-col ft-col" open><summary class="tpl-footer-title">${footIcon(g.title)}${esc(g.title)}</summary>${g.links.map((l) => `<a href="${l.href}" class="tpl-footer-link">${esc(l.label)}</a>`).join("")}</details>`)
-        .join("");
+      const cols = mega.footer(ctx, esc);
       return `<footer class="footer"><div class="container"><div class="footer-wrapper"><div class="footer-card tpl-footer-card">` +
-        `<div class="footer-top"><div class="footer-brand"><a href="/" class="tpl-brand">${img(IMG.mark, "tpl-mark", 30)}<span class="tpl-brand-text">${esc(ctx.domain)}</span></a><p class="footer-brand-text">${esc(ctx.homeSummary)}</p></div></div>` +
+        `<div class="footer-top"><div class="footer-brand"><a href="/" class="tpl-brand">${img(IMG.mark, "tpl-mark", 30)}<span class="tpl-brand-text">${esc(ctx.domain)}</span></a><p class="footer-brand-text">${esc(ctx.homeSummary)}</p>${ctx.quote ? `<a href="${ctx.quote.href}" class="ft-quote">${esc(ctx.quote.navLabel)}${icon("arrow")}</a>` : ""}</div></div>` +
         `<div class="tpl-footer-cols">${cols}</div></div>` +
         `<div class="footer-bottom tpl-footer-bottom"><div>© ${new Date().getFullYear()} ${esc(ctx.domain)}</div></div></div></div></footer>`;
     },

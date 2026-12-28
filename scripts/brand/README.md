@@ -32,9 +32,10 @@ Files:
 - `home-glf.js`, `home-fbt.js`, `home-fbtc.js`: the interactive parts of each home page.
 - `extra-fbt.css` / `flow-fbt.js`: forexbrokertech.net only. Phone menu with 48px rows, header that stays on screen below 1200px, and the order path on `/forex-liquidity/liquidity-bridge/`.
 - `extra-fbtc.css` / `risk-fbtc.js`: forexbrokertechnology.com only. The same phone menu and fixed header (below 1100px), and the risk rule tester on `/risk-management/`. Its thresholds are examples and are labelled so.
-- forexbrokertechnology.com megamenu: `scripts/layouts/fbtc-mega.js` (cards and the line under each page), `mega-fbtc.js`, styles in `extra-fbtc.css`. A new page needs its line in `LINE`.
+- forexbrokertechnology.com megamenu: `scripts/layouts/fbtc-mega.js` (cards and the line under each page), `mega-menu.js` (shared), styles in `extra-fbtc.css`. A new page needs its line in `LINE`.
 - forexbrokertechnology.com banner slides: `SLIDES` in `scripts/layouts/home-fbtc.js`. They change every 7 seconds until the visitor picks one, and pause on hover, on keyboard focus and off screen.
 - greylabelforex.org: glass menu bar in `extra-glf.css` and `nav-glf.js` (clear over the home banner, lighter below it). Home page photos are the ID lists at the top of `scripts/layouts/home-glf.js`; the banner photo is `HERO`. Pick photos without company logos.
+- greylabelforex.org megamenu and footer: `scripts/layouts/glf-mega.js`. The footer lists only the main page of each subject; a new page needs its line in `LINE`.
 - With "reduce motion" on, or without JavaScript, every page shows finished and complete.
 
 ## Forms

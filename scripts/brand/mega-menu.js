@@ -1,12 +1,20 @@
-/* Megamenu of forexbrokertechnology.com. Hover or click on wide screens, folding list on phones. */
+/* Megamenu of greylabelforex.org and forexbrokertechnology.com. Hover or click on wide screens, folding list on phones. */
 (function () {
   "use strict";
   var doc = document.documentElement, menu = document.querySelector(".tpl-menu");
   var drops = [].slice.call(document.querySelectorAll(".fm-drop"));
   if (!menu || !drops.length) return;
   doc.classList.add("mm-js"); // the shared menu script steps aside
-  var wide = matchMedia("(min-width: 1101px)"), hover = matchMedia("(hover: hover)");
+  var wide = matchMedia("(min-width: " + (menu.getAttribute("data-wide") || 1101) + "px)"), hover = matchMedia("(hover: hover)");
   var openT, closeT;
+
+  // Card photos marked data-src are fetched the first time someone reaches for the menu.
+  var fetchCards = function () {
+    if (!wide.matches) return;
+    [].forEach.call(menu.querySelectorAll("img[data-src]"), function (i) { i.src = i.getAttribute("data-src"); i.removeAttribute("data-src"); });
+  };
+  menu.addEventListener("mouseenter", fetchCards);
+  menu.addEventListener("focusin", fetchCards);
 
   function set(d, on) {
     d.classList.toggle("is-open", on);

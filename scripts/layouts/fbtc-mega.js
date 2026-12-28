@@ -1,7 +1,7 @@
 /**
  * Megamenu of forexbrokertechnology.com. Wide screens: a panel across the header with a photo card,
  * the group's pages with a line each, and a way to get in touch. Phones: the same links as a list
- * that folds. Behaviour is in scripts/brand/mega-fbtc.js, styles in scripts/brand/extra-fbtc.css.
+ * that folds. Behaviour is in scripts/brand/mega-menu.js, styles in scripts/brand/extra-fbtc.css.
  */
 const { icon } = require("./icons");
 const photos = require("../brand/photos");
