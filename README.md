@@ -1,129 +1,28 @@
 # Forex Projects
 
-One repository containing four separate forex-technology websites. Each website has its own clear top-level project folder. Shared build tools, libraries and reusable assets stay in the repository root.
+Four separate websites. Each folder is a complete project with its own code, content, media and settings. **Nothing is shared between them.**
 
-## The four websites
-
-| Project folder | Website | Source site | Vercel project |
-|---|---|---|---|
-| [`glbroker/`](./glbroker/) | [glbroker.vercel.app](https://glbroker.vercel.app/) | Grey Label Broker (`greylabelbroker-com`) | `greylabelbroker-com` |
-| [`glforex/`](./glforex/) | [glforex.vercel.app](https://glforex.vercel.app/) | Grey Label Forex (`greylabelforex-org`) | `greylabelforex-org` |
-| [`fxbtech/`](./fxbtech/) | [fxbtech.vercel.app](https://fxbtech.vercel.app/) | ForexBrokerTech (`forexbrokertech-net`) | `forexbrokertech-net` |
-| [`fbtechnology/`](./fbtechnology/) | [fbtechnology.vercel.app](https://fbtechnology.vercel.app/) | Forex Broker Technology (`forexbrokertechnology-com`) | `forexbrokertechnology-com` |
-
-> **Not in this repository:** [forexgl.vercel.app](https://forexgl.vercel.app/) is ForexGreyLabel.io, a separate project with its own repository (`omarreact/ForexGreyLabel.io`) and its own Vercel project (`forexgreylabelio`).
-
-## Standard project structure
-
-Every site follows the same layout. The folder names match the supplied ZIP structure, including the requested spelling `refarence`.
-
-```text
-forex-projects/
-├── glbroker/
-│   ├── content/       # Source Markdown, page map, copy indexes and trackers
-│   ├── html/          # Generated static site and QA screenshots
-│   ├── refarence/     # Original Webflow template and brand source assets
-│   └── wptheme/       # Installable WordPress theme ZIP and generated workspace
-├── glforex/
-│   ├── content/
-│   ├── html/
-│   ├── refarence/
-│   └── wptheme/
-├── fxbtech/
-│   ├── content/
-│   ├── html/
-│   ├── refarence/
-│   └── wptheme/
-├── fbtechnology/
-│   ├── content/
-│   ├── html/
-│   ├── refarence/
-│   └── wptheme/
-├── shared/            # Shared assets, including the reusable photo library
-├── scripts/           # Shared static-site and WordPress build tooling
-├── docs/              # Workspace-wide documentation and visual references
-├── _archive/          # Preserved original exports and template archives
-├── site-folders.json  # Stable mapping from existing build slugs to readable folders
-└── package.json
-```
-
-### What goes in each folder?
-
-- **content/** — source-of-truth Markdown pages, blog copy, content indexes, missing-copy trackers and `mapping/page-map.csv` under `content/mapping/`. Generated combined-copy files live in `content/_combined/`.
-- **html/** — generated deployable site output is `html/site/`. Screenshot and visual QA references are in `html/checks/`. Do not edit generated site files by hand.
-- **refarence/** — the original exported template is under `refarence/template/`; site logos, icons, fonts, illustrations and motion source assets are under `refarence/brand/`.
-- **wptheme/** — the installable WordPress theme ZIP sits here. The generated working directory is `wptheme/build/` and is ignored by Git.
-
-Each project contains its own `README.md` and `SITE.md`. Open the project's `README.md` first for a quick guide, then `SITE.md` for its content and template details.
-
-## Build and verify
-
-Run all commands from the repository root:
-
-```bash
-npm install
-
-# Build one website
-npm run build:glbroker
-npm run build:glforex
-npm run build:fxbtech
-npm run build:fbtechnology
-
-# Validate one website
-npm run check:glbroker
-npm run check:glforex
-npm run check:fxbtech
-npm run check:fbtechnology
-```
-
-The original slug-based commands (for example `npm run build:greylabelbroker-com`) are retained for existing automation and Vercel build commands.
-
-## WordPress theme export
-
-Build the static site first, then export its WordPress theme:
-
-```bash
-npm run wp:glbroker
-npm run wp:glforex
-npm run wp:fxbtech
-npm run wp:fbtechnology
-```
-
-Each archive is saved in that project's `wptheme/` directory. `npm run wp-check:<project>` compares a running WordPress site to the generated HTML; see each site's guide for the original slug accepted by the script.
-
-## Shared tooling
-
-- `scripts/build-site.js` generates one static site from its Markdown content, page map and original template.
-- `scripts/check-build.js` validates page coverage, internal links/assets, titles and source-copy parity.
-- `scripts/wp_theme.py` exports the editable WordPress block theme.
-- `scripts/wp_compare.py` compares a running WordPress site against the generated static site.
-- `scripts/vercel-ignore.sh` decides whether a change affects a particular site's deployment.
-- `scripts/site-paths.js` resolves a site slug to its readable project folder using `site-folders.json`.
-- `shared/photos/` contains the reusable photo library.
-
-## Vercel configuration
-
-Keep each Vercel project's **Root Directory** set to the repository root. Its **Output Directory** is the generated folder shown below:
-
-| Vercel project | Existing build command | Output Directory |
+| Folder | Website | Live |
 |---|---|---|
-| `greylabelbroker-com` | `npm run build:greylabelbroker-com` | `glbroker/html/site` |
-| `greylabelforex-org` | `npm run build:greylabelforex-org` | `glforex/html/site` |
-| `forexbrokertech-net` | `npm run build:forexbrokertech-net` | `fxbtech/html/site` |
-| `forexbrokertechnology-com` | `npm run build:forexbrokertechnology-com` | `fbtechnology/html/site` |
+| [`glbroker/`](./glbroker/) | Grey Label Broker (greylabelbroker.com) | [glbroker.vercel.app](https://glbroker.vercel.app/) |
+| [`glforex/`](./glforex/) | Grey Label Forex (greylabelforex.org) | [glforex.vercel.app](https://glforex.vercel.app/) |
+| [`fxbtech/`](./fxbtech/) | ForexBrokerTech (forexbrokertech.net) | [fxbtech.vercel.app](https://fxbtech.vercel.app/) |
+| [`fbtechnology/`](./fbtechnology/) | Forex Broker Technology (forexbrokertechnology.com) | [fbtechnology.vercel.app](https://fbtechnology.vercel.app/) |
 
-Keep each project's existing Ignored Build Step command, for example:
+To work on a site, open its folder and read its `README.md`:
 
 ```bash
-bash scripts/vercel-ignore.sh greylabelbroker-com
+cd fbtechnology
+npm install
+npm run build
 ```
 
-If a project folder is renamed, update that project's Output Directory in Vercel at the same time.
+## Rules
 
-## Important editing rules
+1. Never share files or code between the four folders.
+2. Images are WebP only.
+3. Commit straight to `main`. No pull requests.
 
-1. Edit website copy in `content/`, not in `html/site/` or WordPress-generated files.
-2. Edit original design inputs in `refarence/`; rebuild the site to publish changes.
-3. Treat `html/site/` and `wptheme/build/` as generated output.
-4. Keep genuinely shared functionality in `scripts/` and shared media in `shared/`.
-5. Do not delete or overwrite the original design exports in `_archive/`.
+`_archive/` holds the original content exports and `docs/` holds old notes. No website uses them.
+
+> [forexgl.vercel.app](https://forexgl.vercel.app/) (ForexGreyLabel.io) is a different project in its own repository.

@@ -1,0 +1,51 @@
+
+/* Motion layer (scripts/brand/motion.js) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
+::view-transition-old(root){animation:mo-out .18s ease-in both}::view-transition-new(root){animation:mo-in .32s ease-out both}}
+@keyframes mo-out{to{opacity:0}}@keyframes mo-in{from{opacity:0;transform:translateY(14px)}}
+.mo-bar{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--bf-primary);transform:scaleX(0);transform-origin:left;z-index:99999;pointer-events:none}
+.mo-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle 13rem at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--bf-primary) 20%,transparent),transparent 72%)}
+.mo-spot.on{opacity:1}
+.mo-ringbox{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.mo-ring{position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:currentColor;opacity:.22;animation:mo-ring .6s ease-out both}
+@keyframes mo-ring{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+.mo-w{display:inline-block;font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
+.mo-lean{transition:translate .18s ease-out,background .2s}
+.mo-canvas{position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mo-live{position:relative;isolation:isolate}.mo-live>:not(.mo-canvas){position:relative;z-index:1}
+.is-open>.tpl-faq-a{animation:mo-open .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes mo-open{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.mo-rail{position:fixed;right:1rem;top:50%;translate:0 -50%;z-index:60;display:grid;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mo-rail.show{opacity:1;visibility:visible}
+.mo-rail a{position:relative;display:grid;place-items:center;width:1.75rem;height:1.75rem}
+.mo-rail a:before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#8B96AD;transition:transform .25s,background .25s}
+.mo-rail a.on:before,.mo-rail a:hover:before{background:var(--bf-primary);transform:scale(1.7)}
+.mo-rail span{position:absolute;right:2rem;top:50%;translate:.5rem -50%;max-width:18rem;width:max-content;padding:.45rem .8rem;border-radius:6px;background:#0E1A3A;color:#fff;font-size:.9rem;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+.mo-rail a:hover span,.mo-rail a:focus-visible span{opacity:1;translate:0 -50%}
+/* controls shared by the interactive drawings */
+.mo-run{display:none;align-items:center;gap:1rem}.ready>.mo-run,.ready .mo-run{display:flex}
+.mo-play{flex:0 0 3rem;width:3rem;height:3rem;border:0;border-radius:50%;background:var(--bf-primary);cursor:pointer;display:grid;place-items:center;padding:0}
+.mo-play:before{content:"";width:.95rem;height:1.05rem;margin-left:.2rem;background:var(--mo-on,#fff);clip-path:polygon(0 0,100% 50%,100% 50%,0 100%);transition:clip-path .2s}
+.mo-play.on:before{margin-left:0;clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,0 100%)}
+.mo-range{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:100%;height:2.75rem;margin:0;background:none;cursor:grab;touch-action:pan-y}
+.mo-range:active{cursor:grabbing}
+.mo-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--bf-primary),var(--bf-primary)) 0/var(--f,0%) 100% no-repeat,var(--mo-track,#C9D1E6)}
+.mo-range::-moz-range-track{height:6px;border-radius:3px;background:var(--mo-track,#C9D1E6)}.mo-range::-moz-range-progress{height:6px;border-radius:3px;background:var(--bf-primary)}
+.mo-range::-webkit-slider-thumb{-webkit-appearance:none;width:1.6rem;height:1.6rem;margin-top:-.62rem;border-radius:50%;background:#fff;border:5px solid var(--bf-primary);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s}
+.mo-range::-moz-range-thumb{width:1rem;height:1rem;border-radius:50%;background:#fff;border:5px solid var(--bf-primary)}
+.mo-range:active::-webkit-slider-thumb{transform:scale(1.2)}
+.mo-out{flex:0 0 auto;min-width:6.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.mo-btn,.mo-chip{position:relative;display:inline-flex;align-items:center;gap:.55rem;min-height:2.9rem;padding:0 1.1rem;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:var(--bf-radius);background:none;color:inherit;font:600 1rem/1.2 inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mo-chip[aria-pressed=true],.mo-btn[aria-pressed=true]{background:var(--bf-primary);border-color:var(--bf-primary);color:var(--mo-on,#fff)}
+.mo-chips{display:flex;flex-wrap:wrap;gap:.6rem}
+@media (max-width:640px){.mo-run{flex-wrap:wrap;gap:.25rem 1rem}.mo-out{order:3;flex:1 1 100%}}
+@media print{.mo-bar,.mo-rail,.mo-canvas{display:none}}
+/* moving parts never widen the page */
+.lf section,.bt section,.tc section{overflow-x:clip}
+/* headings split into lines keep the heading's own typeface */
+main :is(h1,h2,h3) *{font-family:inherit!important}
+/* greylabelforex.org: FAQ groups sit close to their heading; comfortable margins on phones */
+.faq-grid.tpl-faq-grid{margin-top:0!important}
+@media (max-width:767px){.mo-canvas{opacity:.38}
+main .container.w-container{padding-left:20px;padding-right:20px}
+.tpl-section.faq{padding-top:2rem!important;padding-bottom:2rem!important}.tpl-section.faq .faq-wrapper{gap:1.5rem!important}}

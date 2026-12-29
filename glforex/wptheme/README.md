@@ -1,13 +1,10 @@
 # WordPress theme
 
-The installable WordPress theme ZIP for this website belongs in this folder.
-
-From the repository root, build the static website first and then export the theme:
+- `greylabelforexorg-wordpress-theme.zip`: the last exported theme. It is older than the current site.
+- `tools/`: makes a new theme from `html/site/`. Do not run it until a new theme is wanted.
 
 ```bash
-npm run build:glforex
-npm run wp:glforex
+pip install beautifulsoup4
+npm run build
+python3 wptheme/tools/wp_theme.py
 ```
-
-- `*-wordpress-theme.zip` — installable WordPress theme archive.
-- `build/` — generated theme workspace. It is ignored by Git and recreated by the exporter; do not hand-edit it.

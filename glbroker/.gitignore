@@ -1,0 +1,11 @@
+# Installed packages
+node_modules/
+__pycache__/
+
+# Generated: npm run build
+/html/site/
+/wptheme/build/
+
+# Local secrets
+.env
+.env.*

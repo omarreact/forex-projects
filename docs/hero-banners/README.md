@@ -65,7 +65,7 @@ Mobile figures after the change are two runs each; Lighthouse varies a little be
 ## Files here
 
 - `banner-videos-interactive.mp4`: both banners on desktop with a scripted pointer, then both on a phone
-- `before-after-glb.jpg`, `before-after-glf.jpg`: 1366 px and 390 px, before and after
+- `before-after-glb.webp`, `before-after-glf.webp`: 1366 px and 390 px, before and after
 
 
 Source assets now live in `glbroker/refarence/brand/` and `glforex/refarence/brand/`; the generated deployable copies are written into each site's `html/site/brand/` during the static build.

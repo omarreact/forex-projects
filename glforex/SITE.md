@@ -16,7 +16,7 @@
 
 ## Metadata Gaps
 
-- **Keywords filled on all 58 pages (2026-12-20):** `greylabelforex.org.docx.html` has no keyword metadata, so keywords were written into [`./content/keywords-needed.csv`](./content/keywords-needed.csv), modelled on the matching `greylabelbroker-com` page and this site's own H1/H2 wording, then applied with `python ../../scripts/apply-keywords.py` (every page body byte-identical).
+- **Keywords filled on all 58 pages (2026-12-20):** `greylabelforex.org.docx.html` has no keyword metadata, so keywords were written into [`./content/keywords-needed.csv`](./content/keywords-needed.csv), modelled on the matching `greylabelbroker-com` page and this site's own H1/H2 wording, then applied with `python scripts/apply-keywords.py` (every page body byte-identical).
 - **Levels inferred on all 58 pages:** `greylabelforex.org.docx.html` contains no `Level:` metadata; `level` was copied from the same-numbered `greylabelbroker-com` page and flagged with `level_source: inferred`.
 
 ## Sinora Failed Resources (from `template/sinora/EXPORT_REPORT.json`)
@@ -34,9 +34,9 @@ Sinora exported with **7 failed resources** (online Google Fonts URLs kept as re
 ## Open Issues
 
 - Template pairing (`sinora`, moved from `greylabelbroker-com/`) is approved; every row in `mapping/page-map.csv` is `approved` (2026-12-20).
-- Page 40 (`40_forex_website_design.md`) missing paragraph was restored verbatim in Pass 3 (logged in `../../CHANGELOG-BODY.md`).
+- Page 40 (`40_forex_website_design.md`) missing paragraph was restored verbatim in Pass 3 (logged in `docs/history/CHANGELOG-BODY.md`).
 - Legal pages 55–57 verified to have no template disclaimer note in `greylabelforex.org.docx.html`.
-- Keywords are done. To change them, edit [`./content/keywords-needed.csv`](./content/keywords-needed.csv) and re-run `python ../../scripts/apply-keywords.py`.
+- Keywords are done. To change them, edit [`./content/keywords-needed.csv`](./content/keywords-needed.csv) and re-run `python scripts/apply-keywords.py`.
 - 7 Google Fonts URLs remain remote references and can be self-hosted at build time.
 
 ## Standard project folders
@@ -48,4 +48,4 @@ Sinora exported with **7 failed resources** (online Google Fonts URLs kept as re
 - `refarence/brand/`: source brand assets, fonts and motion assets.
 - `wptheme/`: installable WordPress theme ZIP and generated workspace.
 
-Build and verify from the repository root with `npm run build:glforex` and `npm run check:glforex`.
+Build and verify inside this folder with `npm run build` and `npm run check`.

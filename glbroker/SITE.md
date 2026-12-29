@@ -18,8 +18,8 @@
 
 - Template pairing (`kovra-site`) is approved; every row in `mapping/page-map.csv` is `approved` (2026-12-20).
 - No dedicated `faq.html`, `privacy-policy.html`, `terms.html`, `risk-disclosure.html`, or `sitemap.html` exists in `kovra-site`.
-- Pass 3 body fixes applied (logged in `../../CHANGELOG-BODY.md`): removed verified true-duplicate flattened table-cell blocks on 27 pages (preserving all pipe tables and trailing prose) and restored legal template disclaimer notes on Pages 55–57.
-- Source Page 25 URL was fixed from `TradeRoom` to `https://www.greylabelbroker.com/forex-crm/` (logged in `../../REPORT.md`).
+- Pass 3 body fixes applied (logged in `docs/history/CHANGELOG-BODY.md`): removed verified true-duplicate flattened table-cell blocks on 27 pages (preserving all pipe tables and trailing prose) and restored legal template disclaimer notes on Pages 55–57.
+- Source Page 25 URL was fixed from `TradeRoom` to `https://www.greylabelbroker.com/forex-crm/` (logged in `docs/history/REPORT.md`).
 
 ## Standard project folders
 
@@ -30,4 +30,4 @@
 - `refarence/brand/`: source brand assets, fonts and motion assets.
 - `wptheme/`: installable WordPress theme ZIP and generated workspace.
 
-Build and verify from the repository root with `npm run build:glbroker` and `npm run check:glbroker`.
+Build and verify inside this folder with `npm run build` and `npm run check`.

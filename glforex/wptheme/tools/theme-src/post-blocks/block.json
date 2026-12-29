@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "greylabel/post",
+  "title": "Blog design part",
+  "category": "theme",
+  "description": "One part of the __NAME__ blog design (post header, contents, share, author, related posts, comments, post lists). Filled from the post being shown.",
+  "attributes": { "part": { "type": "string", "default": "header" } },
+  "usesContext": [ "postId", "postType" ],
+  "supports": { "html": false, "className": false, "customClassName": false, "reusable": false },
+  "editorScript": "file:./editor.js"
+}

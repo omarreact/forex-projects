@@ -20,6 +20,6 @@
 - Page URLs were only given for the 3 jurisdiction pages; the other 21 use slugs made from the page names (for example `/mt5-manager-api/`). Change them in the page front matter if the real site uses others.
 - Keywords exist only for the 3 jurisdiction pages; the other 21 pages have none yet. `level` is inferred.
 - There is no Get a Quote or Contact page in the plan, so the header has no quote button.
-- Built with the `fundoro` family in `scripts/build-site.js`. Live on Vercel as project `forexbrokertechnology-com`.
+- Built with the `fundoro` family in `scripts/build.js`. Live on Vercel as project `forexbrokertechnology-com`.
 - Template pairing (`fundoro`) is approved; every row in `mapping/page-map.csv` is `approved` (2026-12-20).
-- Typo fixes applied to source spreadsheet labels (`Company Formaton` → `Company Formation`, `Dedicate Server for MT4` → `Dedicated Server for MT4`, `Our Soluton` → `Our Solution`, capitalization of `comoros`/`mauritius`) are listed in `../../REPORT.md`.
+- Typo fixes applied to source spreadsheet labels (`Company Formaton` → `Company Formation`, `Dedicate Server for MT4` → `Dedicated Server for MT4`, `Our Soluton` → `Our Solution`, capitalization of `comoros`/`mauritius`) are listed in `docs/history/REPORT.md`.

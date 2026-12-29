@@ -1,0 +1,14 @@
+{
+  "name": "fxbtech",
+  "private": true,
+  "description": "ForexBrokerTech website",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/check.js",
+    "preview": "npx serve html/site"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12"
+  }
+}

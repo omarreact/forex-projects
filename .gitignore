@@ -1,25 +1,8 @@
-# Installed packages
 node_modules/
 __pycache__/
-
-# Build output (regenerate with: npm run build:<site>)
-/glbroker/html/site/
-/glforex/html/site/
-/fxbtech/html/site/
-/fbtechnology/html/site/
-
-# Generated WordPress theme workspaces (installable ZIPs remain committed)
-/glbroker/wptheme/build/
-/glforex/wptheme/build/
-/fxbtech/wptheme/build/
-/fbtechnology/wptheme/build/
-
-# Duplicate Webflow template zips (unzipped copies live in each site's refarence/template/)
-_archive/template-zips/
-
-# Local secrets and environment files
 .env
 .env.*
 *.pem
 *.key
 .claude/settings.local.json
+_archive/template-zips/

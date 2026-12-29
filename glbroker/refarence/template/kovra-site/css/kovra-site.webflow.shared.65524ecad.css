@@ -2902,7 +2902,7 @@ blockquote {
   grid-template-columns: var(--_size---stat-card-width) minmax(0, 1fr) var(--_size---approval-card-width);
   border-radius: var(--_radius---radius-28);
   background-color: var(--_colors---paper-100);
-  background-image: url("../images/6aee9959a336ba32844ffd3e_aurora-hero.avif");
+  background-image: url("../images/6aee9959a336ba32844ffd3e_aurora-hero.webp");
   background-position: 50%;
   background-size: cover;
   align-items: center;
@@ -2916,7 +2916,7 @@ blockquote {
   top: var(--_effects---zero);
   right: var(--_effects---zero);
   bottom: var(--_effects---zero);
-  background-image: url("../images/6aee99592e518fb3099f1468_dot-grid-tile.png");
+  background-image: url("../images/6aee99592e518fb3099f1468_dot-grid-tile.webp");
   background-size: var(--_size---dot-grid-tile) var(--_size---dot-grid-tile);
   pointer-events: none;
   background-repeat: repeat;
@@ -2924,7 +2924,7 @@ blockquote {
 }
 
 .dot-grid.is-light {
-  background-image: url("../images/6aeea8247c27c9854d1c995b_dot-grid-tile-light.png");
+  background-image: url("../images/6aeea8247c27c9854d1c995b_dot-grid-tile-light.webp");
 }
 
 .mock-card {
@@ -3525,15 +3525,15 @@ blockquote {
 }
 
 .feature-panel.is-connect {
-  background-image: url("../images/6aee9bef9cdda3be68c8780c_aurora-connect.avif");
+  background-image: url("../images/6aee9bef9cdda3be68c8780c_aurora-connect.webp");
 }
 
 .feature-panel.is-prompt {
-  background-image: url("../images/6aee9bf0b82d00e70cac4b94_aurora-prompt.avif");
+  background-image: url("../images/6aee9bf0b82d00e70cac4b94_aurora-prompt.webp");
 }
 
 .feature-panel.is-review {
-  background-image: url("../images/6aee9bf1b82d00e70cac4d16_aurora-review.avif");
+  background-image: url("../images/6aee9bf1b82d00e70cac4d16_aurora-review.webp");
 }
 
 .panel-card {
@@ -4391,7 +4391,7 @@ blockquote {
   border-radius: var(--_radius---radius-28);
   background-color: var(--_colors---night-950);
   text-align: center;
-  background-image: url("../images/6aeea824ab94141624834de3_aurora-cta.avif");
+  background-image: url("../images/6aeea824ab94141624834de3_aurora-cta.webp");
   background-position: 50%;
   background-size: cover;
   justify-content: center;
@@ -4606,7 +4606,7 @@ blockquote {
   margin-top: calc(var(--_size---header-height) * -1);
   padding: calc(var(--_size---header-height)  + var(--_spacing---page-header-top)) var(--_spacing---container-gutter) var(--_spacing---page-header-bottom);
   background-color: var(--_colors---paper-50);
-  background-image: url("../images/6aeeac64af73c062c3ff7d8a_page-header-bg.avif");
+  background-image: url("../images/6aeeac64af73c062c3ff7d8a_page-header-bg.webp");
   background-position: 100% 0;
   background-repeat: no-repeat;
   background-size: cover;
@@ -4820,7 +4820,7 @@ blockquote {
   height: var(--_size---builder-panel-height);
   background-color: var(--_colors---paper-100);
   border-radius: var(--_radius---radius-28);
-  background-image: url("../images/6aeeae62af68277d2aed6999_aurora-builder.avif");
+  background-image: url("../images/6aeeae62af68277d2aed6999_aurora-builder.webp");
   background-position: 50%;
   background-size: cover;
   justify-content: center;
@@ -5294,7 +5294,7 @@ blockquote {
   border-radius: var(--_radius---radius-24);
   align-items: flex-start;
   row-gap: var(--_spacing---overview-card-gap);
-  background-image: url("../images/6aeeb0235ac934dab54c1db0_aurora-integration.avif");
+  background-image: url("../images/6aeeb0235ac934dab54c1db0_aurora-integration.webp");
   background-position: 50%;
   background-size: cover;
   flex-direction: column;
@@ -5630,7 +5630,7 @@ blockquote {
 
 .plan-card.is-featured {
   background-color: var(--_colors---night-950);
-  background-image: url("../images/6aeeb6220c68266761d4028f_aurora-plan.avif");
+  background-image: url("../images/6aeeb6220c68266761d4028f_aurora-plan.webp");
   background-position: 50% 0;
   background-size: cover;
 }
@@ -6078,7 +6078,7 @@ blockquote {
   margin-top: calc(var(--_size---header-height) * -1);
   background-color: var(--_colors---paper-50);
   padding: calc(var(--_size---header-height)  + var(--_spacing---space-40)) var(--_spacing---container-gutter) var(--_spacing---section-padding);
-  background-image: url("../images/6aeebe4c7c27c9854d2421ff_aurora-404.avif");
+  background-image: url("../images/6aeebe4c7c27c9854d2421ff_aurora-404.webp");
   background-position: 50% 100%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -6122,7 +6122,7 @@ blockquote {
   background-color: var(--_colors---night-950);
   font-family: var(--_typography---font-body);
   padding: var(--_spacing---section-padding) var(--_spacing---container-gutter);
-  background-image: url("../images/6aeebe4c7c27c9854d242230_aurora-password.avif");
+  background-image: url("../images/6aeebe4c7c27c9854d242230_aurora-password.webp");
   background-position: 50% 100%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -6246,7 +6246,7 @@ blockquote {
   justify-content: space-between;
   align-items: flex-start;
   row-gap: var(--_spacing---space-64);
-  background-image: url("../images/6aeebfa9ebbd3468303f9368_aurora-signin.avif");
+  background-image: url("../images/6aeebfa9ebbd3468303f9368_aurora-signin.webp");
   background-position: 50% 100%;
   background-repeat: no-repeat;
   background-size: cover;

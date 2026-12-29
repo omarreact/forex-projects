@@ -1,28 +1,39 @@
 # ForexBrokerTech
 
-**Live website:** [fxbtech.vercel.app](https://fxbtech.vercel.app/)  
-**Internal build slug:** `forexbrokertech-net`  
-**Original template:** `introx1`
+Website for **forexbrokertech.net**, live at [fxbtech.vercel.app](https://fxbtech.vercel.app/). 73 pages.
 
+This folder is a complete project. It uses nothing outside itself, so you can copy it anywhere and it still builds.
 
-## Project folders
+## Commands
 
-| Folder | Purpose |
+Run these inside this folder:
+
+```bash
+npm install
+npm run build     # makes the site in html/site/
+npm run check     # checks pages, links, titles and copy
+npm run preview   # opens the built site on your computer
+```
+
+## Folders
+
+| Folder | What is in it |
 |---|---|
-| `content/` | Master copy, page indexes, trackers and page mapping |
-| `html/` | Generated static website and visual QA checks |
-| `refarence/` | Original template export and brand source assets |
-| `wptheme/` | Installable WordPress theme ZIP and generated workspace |
+| `content/` | The page copy, one Markdown file per page in `content/pages/`. Edit text here. |
+| `scripts/build.js` | Joins the copy and the design into finished pages |
+| `scripts/layouts/` | The design of each page section |
+| `scripts/brand/` | Logo, colors, forms, and the browser styles and scripts |
+| `refarence/template/` | The original design this site is based on (`introx1`) |
+| `refarence/brand/`, `refarence/photos/` | Logo, icons, fonts, videos and photos |
+| `html/site/` | The finished site. Generated, so do not edit it by hand. |
+| `wptheme/` | WordPress theme ZIP, and `tools/` to make a new one later |
+| `site.config.js` | Domain, addresses and menu |
+| `vercel.json` | Hosting settings |
 
-Start with [SITE.md](./SITE.md) for the full page/content status. Build commands are run from the repository root:
+## Media
 
-```bash
-npm run build:fxbtech
-npm run check:fxbtech
-```
+All images are WebP, videos are MP4 or WebM, and vector icons are SVG. When you add a photo, put the WebP files in `refarence/photos/` and list them in `refarence/photos/catalog.json`.
 
-To export a WordPress theme:
+## Vercel
 
-```bash
-npm run wp:fxbtech
-```
+Root Directory: `fxbtech`. Every other setting is in `vercel.json`. The site is only rebuilt when something in this folder changes.
