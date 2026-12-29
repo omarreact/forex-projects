@@ -709,7 +709,7 @@ html body .ps-body{padding-top:clamp(2rem,4vw,3.5rem)!important}
 .ps-form h3,.ps-form-note,.is-full{grid-column:1/-1}
 .ps-form-note{margin:-.4rem 0 0!important;color:#5B6873;font-size:.92rem}
 .ps-f{display:flex;flex-direction:column;gap:.35rem;font-weight:600;color:#0A2018;font-size:.92rem}
-.ps-f input,.ps-f textarea{font:inherit;font-weight:400;padding:.8rem .95rem;border-radius:.75rem;border:1px solid #CFDCD3;background:#fff;color:#0A2018;transition:border-color .2s,box-shadow .2s}
+.ps-f input,.ps-f textarea{font:inherit;font-size:1rem;font-weight:400;padding:.8rem .95rem;border-radius:.75rem;border:1px solid #CFDCD3;background:#fff;color:#0A2018;transition:border-color .2s,box-shadow .2s}
 .ps-f input:focus,.ps-f textarea:focus{outline:0;border-color:#3EBA49;box-shadow:0 0 0 4px rgba(62,186,73,.18)}
 .ps-check{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;color:#46535F}
 .ps-check input{margin-top:.25rem;accent-color:#17914C}

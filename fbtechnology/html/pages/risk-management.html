@@ -180,7 +180,7 @@ parent: Liquidity Solution | /liquidity-solution/
       <button type="button" class="chip aria-pressed:border-royal aria-pressed:bg-royal" aria-pressed="false">Pro</button>
       <button type="button" class="chip aria-pressed:border-royal aria-pressed:bg-royal" aria-pressed="false">VIP</button>
     </div>
-    <label for="market-move" class="flex justify-between gap-4 font-semibold">Market move <output class="tabular-nums">0.0%</output></label>
+    <div class="flex justify-between gap-4 font-semibold"><label for="market-move">Market move</label><output for="market-move" class="tabular-nums">0.0%</output></div>
     <input type="range" id="market-move" min="0" max="10" step="0.1" value="0" class="h-12 w-full cursor-pointer accent-royal">
     <ul class="mt-3 mb-5 grid gap-2.5 sm:grid-cols-3">
       <li class="rounded-[10px] border border-t-4 border-line bg-paper p-3.5 text-[.95rem] leading-[1.35] text-ink transition-colors on:border-(--stage) on:bg-white on:shadow-[0_8px_22px_#0E1A3A1A] is-on"><strong class="block text-body">Normal</strong><span>Monitored in real time</span></li>

@@ -33,11 +33,12 @@
     @keyframes show { to { visibility: visible } }
   </style>
 
-  <!-- Tailwind CSS from the CDN, with the design system of this site -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js" integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j" crossorigin="anonymous"></script>
+  <!-- Tailwind CSS from the CDN, with the design system of this site.
+       The script must stay below the styles: above them it can read a half-loaded page and leave it unstyled -->
   <style type="text/tailwindcss">
 {{> theme.css}}
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js" integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j" crossorigin="anonymous"></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body class="visible">

@@ -145,7 +145,7 @@ function load(cfg) {
         : "") +
       field("message", quote ? "Your plans" : "Message", "textarea", true, { wide: true }) +
       `</div>` +
-      `<input type="checkbox" name="botcheck" class="bf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">` +
+      `<input type="checkbox" name="botcheck" class="bf-hp" tabindex="-1" aria-hidden="true">` +
       `<div class="bf-consent"><input type="checkbox" id="${id}-consent" name="consent" required aria-describedby="${id}-consent-err"><label for="${id}-consent">${consent}</label></div>` +
       `<p class="bf-err" id="${id}-consent-err" aria-live="polite"></p>` +
       `<button type="submit" class="bf-submit">${quote ? "Send quote request" : "Send message"}</button>` +

@@ -16,7 +16,7 @@ const HTML = path.join(__dirname, "..", "html");
 const SITE = path.join(HTML, "site");
 const DOMAIN = "https://www.forexbrokertechnology.com";
 
-const read = (...file) => fs.readFileSync(path.join(HTML, ...file), "utf8");
+const read = (...file) => fs.readFileSync(path.join(HTML, ...file), "utf8").replace(/\r\n/g, "\n");
 const write = (file, text) => {
   fs.mkdirSync(path.dirname(path.join(SITE, file)), { recursive: true });
   fs.writeFileSync(path.join(SITE, file), text);
