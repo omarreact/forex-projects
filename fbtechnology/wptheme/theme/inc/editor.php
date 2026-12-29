@@ -1,0 +1,88 @@
+<?php
+/** The editor: one block, "Section", that holds a section of the design. Its text, photos and items are changed in place. */
+defined('ABSPATH') || exit;
+
+add_action('init', function () {
+    register_block_type('fbt/section', [
+        'api_version' => 3, 'title' => 'Section', 'category' => 'fbt-text', 'render_callback' => 'fbt_section',
+        'attributes' => ['html' => ['type' => 'string', 'source' => 'raw']],
+        'supports' => ['html' => true, 'className' => false, 'customClassName' => false, 'anchor' => false],
+    ]);
+    if (!is_admin() && !wp_is_serving_rest_request()) return;
+    $library = fbt_json('library');
+    foreach (['fbt-top' => 'Site: top of the page', 'fbt-text' => 'Site: text and photos', 'fbt-cards' => 'Site: cards and features', 'fbt-data' => 'Site: steps, tables, figures', 'fbt-action' => 'Site: next step and forms', 'fbt-pages' => 'Site: whole pages'] as $slug => $label) register_block_pattern_category($slug, ['label' => $label]);
+    foreach ($library['layouts'] as $page) {
+        register_block_pattern("fbt/page-{$page['slug']}", ['title' => $page['title'], 'description' => $page['about'], 'categories' => ['fbt-pages'], 'blockTypes' => ['core/post-content'], 'postTypes' => ['page'], 'viewportWidth' => 1280, 'content' => fbt_use_photos($page['content'])]);
+    }
+});
+
+add_filter('block_categories_all', fn($all) => array_merge([
+    ['slug' => 'fbt-top', 'title' => 'Site: top of the page'], ['slug' => 'fbt-text', 'title' => 'Site: text and photos'], ['slug' => 'fbt-cards', 'title' => 'Site: cards and features'],
+    ['slug' => 'fbt-data', 'title' => 'Site: steps, tables, figures'], ['slug' => 'fbt-action', 'title' => 'Site: next step and forms'],
+], $all));
+
+add_action('enqueue_block_editor_assets', function () {
+    if (get_current_screen()->base !== 'post') return;
+    $need = ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-editor', 'wp-plugins', 'wp-api-fetch', 'wp-core-data', 'wp-keycodes'];
+    wp_enqueue_script('fbt-section', FBT_URI . '/editor/section.js', $need, fbt_stamp('editor/section.js'), true);
+    wp_enqueue_style('fbt-ui', FBT_URI . '/editor/ui.css', [], fbt_stamp('editor/ui.css'));
+    wp_enqueue_script('fbt-page', FBT_URI . '/editor/page.js', $need, fbt_stamp('editor/page.js'), true);
+    $library = fbt_json('library')['sections'];
+    foreach ($library as &$section) $section['html'] = fbt_use_photos($section['html']);
+    $forms = [];
+    foreach (fbt_get('forms.list') as $form) $forms[$form['id']] = ['name' => $form['name'], 'html' => fbt_form($form['id'])];
+    wp_add_inline_script('fbt-section', 'window.FBT=' . wp_json_encode([
+        'theme' => FBT_URI, 'base' => fbt_base(), 'home' => home_url(), 'version' => FBT_VERSION, 'icons' => fbt_json('icons'), 'library' => $library, 'forms' => $forms,
+        'panel' => admin_url('admin.php?page=fbt-panel'), 'isBlog' => (int) get_option('page_for_posts') === (int) get_the_ID(),
+    ]) . ';', 'before');
+});
+
+function fbt_stamp($file) {
+    return FBT_VERSION . '.' . filemtime(FBT_DIR . "/$file");
+}
+
+/** The design inside the editor. Added to the editor's own frame only, so the dashboard around it is not touched. */
+add_filter('block_editor_settings_all', function ($settings) {
+    $settings['defaultEditorStyles'] = [];
+    $styles = '<style>' . fbt_font_css() . '</style>';
+    foreach (['assets/site.css', 'editor/canvas.css'] as $file) $styles .= '<link rel="stylesheet" href="' . esc_url(FBT_URI . "/$file?v=" . fbt_stamp($file)) . '">';
+    $settings['__unstableResolvedAssets']['styles'] = ($settings['__unstableResolvedAssets']['styles'] ?? '') . $styles . '<style>' . fbt_panel_css(true) . '</style>';
+    return $settings;
+}, 99);
+
+/** Drawings, icons and buttons of the design stay when someone saves who may not save free HTML. */
+add_filter('wp_kses_allowed_html', function ($tags, $context) {
+    if ($context !== 'post') return $tags;
+    $any = ['class' => true, 'id' => true, 'data-*' => true, 'role' => true, 'tabindex' => true, 'hidden' => true]
+        // WordPress knows "data-*" but no "aria-*"
+        + array_fill_keys(array_map(fn($name) => "aria-$name", ['hidden', 'label', 'labelledby', 'describedby', 'expanded', 'controls', 'selected', 'pressed', 'current', 'live', 'atomic', 'invalid', 'roledescription', 'orientation', 'valuetext', 'disabled']), true);
+    $draw = $any + array_fill_keys(['viewbox', 'preserveaspectratio', 'd', 'x', 'y', 'cx', 'cy', 'r', 'rx', 'ry', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points', 'transform', 'vector-effect', 'pathlength', 'fill', 'stroke', 'stroke-width', 'href', 'xmlns'], true);
+    foreach (['svg', 'g', 'path', 'rect', 'circle', 'line', 'polyline', 'polygon', 'ellipse', 'use'] as $tag) $tags[$tag] = $draw;
+    $tags['picture'] = $any;
+    $tags['source'] = $any + ['media' => true, 'srcset' => true, 'sizes' => true, 'type' => true, 'width' => true, 'height' => true];
+    $tags['button'] = $any + ['type' => true, 'disabled' => true];
+    $tags['input'] = $any + ['type' => true, 'min' => true, 'max' => true, 'step' => true, 'value' => true, 'name' => true];
+    $tags['output'] = $any + ['for' => true];
+    foreach (['img', 'details', 'summary', 'section', 'ol', 'li', 'a'] as $tag) $tags[$tag] = ($tags[$tag] ?? []) + $any;
+    $tags['img'] += ['fetchpriority' => true, 'srcset' => true, 'sizes' => true, 'decoding' => true, 'loading' => true];
+    return $tags;
+}, 10, 2);
+
+/** Pages show their text exactly as typed. Articles keep the usual WordPress touches. */
+add_action('template_redirect', function () {
+    if (!is_page() && !is_404()) return;
+    foreach (['wptexturize', 'convert_smilies', 'wp_filter_content_tags'] as $filter) foreach ([10, 12, 20] as $when) remove_filter('the_content', $filter, $when);
+});
+
+/** The content of a page. Ordinary blocks between the sections get the width and text style of the site. */
+function fbt_content($content = null) {
+    $html = apply_filters('the_content', $content ?? get_the_content());
+    if (fbt_only_sections()) {
+        echo $html;
+        return;
+    }
+    foreach (preg_split('/(?=<!--fbt-section-->)|(?<=<!--\/fbt-section-->)/', $html) as $part) {
+        if (strpos($part, '<!--fbt-section-->') === 0) echo str_replace(['<!--fbt-section-->', '<!--/fbt-section-->'], '', $part);
+        elseif (trim($part) !== '') echo '<div class="prose page-prose">' . $part . '</div>';
+    }
+}

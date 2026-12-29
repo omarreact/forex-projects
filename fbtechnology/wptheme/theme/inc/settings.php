@@ -1,0 +1,133 @@
+<?php
+/** Everything the Site Panel saves lives in one option, "fbt_settings". Only what differs from the start values matters. */
+defined('ABSPATH') || exit;
+
+const FBT_DEVICES = ['d' => '(min-width: 1101px)', 't' => '(min-width: 641px) and (max-width: 1100px)', 'm' => '(max-width: 640px)'];
+
+/** Colors of the design: name in the CSS => [name in the panel, value]. */
+const FBT_COLORS = [
+    'emerald' => ['Main color, buttons', '#087A50'], 'emerald-dark' => ['Button when pointed at', '#06633F'], 'mint' => ['Main color on dark', '#5FE0AA'],
+    'mint-pale' => ['Light green boxes', '#E8F4EE'], 'royal' => ['Second color', '#2456E8'], 'royal-pale' => ['Light blue boxes', '#EAF0FF'],
+    'navy' => ['Headings, dark sections', '#0E1A3A'], 'navy-light' => ['Boxes on dark sections', '#1A294F'], 'night' => ['Banner and footer', '#0A132C'],
+    'ink' => ['Text', '#4A5264'], 'mist' => ['Text on dark sections', '#C3CDE6'], 'haze' => ['Text on the banner', '#D6DEF2'],
+    'paper' => ['Light grey sections', '#F4F6FA'], 'line' => ['Lines', '#D5DBE6'],
+];
+
+/** Text sizes that follow "Heading size": the values of the design system. */
+const FBT_HEADINGS = [
+    'h4' => '1.18rem', 'h3' => '1.4rem', 'say' => 'clamp(1.25rem, 2vw, 1.6rem)', 'h2-small' => 'clamp(1.4rem, 2vw, 1.75rem)',
+    'h2' => 'clamp(1.85rem, 3.1vw, 2.75rem)', 'h2-large' => 'clamp(1.95rem, 3.6vw, 3.1rem)', 'h1' => 'clamp(2.1rem, 3.9vw, 3.6rem)',
+    'h1-large' => 'clamp(2.5rem, 4.8vw, 4.4rem)', 'figure' => 'clamp(3rem, 6vw, 5.2rem)',
+];
+
+function fbt_json($file) {
+    static $cache = [];
+    return $cache[$file] ??= json_decode(file_get_contents(FBT_DIR . "/content/$file.json"), true) ?: [];
+}
+
+function fbt_defaults() {
+    static $all;
+    if ($all) return $all;
+    $made = fbt_json('defaults');
+    $devices = fn($values) => array_fill_keys(['d', 't', 'm'], $values);
+    $all = [
+        'brand' => [
+            'type' => 'symbol', // symbol: drawn logo and text; image: uploaded logo
+            'first' => 'Forex Broker', 'second' => 'Technology',
+            'image' => '', 'image_w' => 0, 'image_h' => 0, 'dark' => '', 'dark_w' => 0, 'dark_h' => 0,
+            'alt' => 'Forex Broker Technology', 'icon' => '', 'share' => '',
+        ],
+        'header' => $made['header'] + [
+            // Empty = as designed
+            'devices' => $devices(['icon' => '', 'text' => '', 'height' => '', 'pad' => '', 'menu' => '', 'gap' => '', 'button' => '', 'bg' => '', 'color' => '', 'stick' => '', 'place' => '', 'hide_icon' => false, 'hide_text' => false, 'hide_menu' => false, 'hide_button' => false]),
+        ],
+        'footer' => $made['footer'] + [
+            'social' => [],
+            'devices' => $devices(['icon' => '', 'text' => '', 'height' => '', 'top' => '', 'bottom' => '', 'size' => '', 'columns' => '', 'bg' => '', 'color' => '', 'align' => '', 'hide_logo' => false, 'hide_blurb' => false, 'hide_groups' => false, 'hide_social' => false, 'hide_line' => false]),
+        ],
+        'band' => $made['band'] + ['show' => true],
+        'style' => [
+            'colors' => [], 'font' => '', 'heading_font' => '', 'font_file' => '', 'font_name' => '',
+            'devices' => $devices(['body' => '', 'heading' => '', 'space' => '']),
+        ],
+        'forms' => ['list' => [fbt_quote_form()], 'to' => '', 'from_name' => '', 'from_email' => '', 'smtp' => ['on' => false, 'host' => '', 'port' => 587, 'secure' => 'tls', 'user' => '']],
+        'blog' => [
+            'title' => 'Blog', 'intro' => 'News, guides and updates for forex brokers.', 'photo' => '/assets/photos/reflective-glass-skyscrapers-night-1920.webp', 'photo_small' => '/assets/photos/reflective-glass-skyscrapers-night-1280.webp',
+            'columns' => 3, 'per_page' => 9, 'date' => true, 'author' => false, 'category' => true, 'excerpt' => true, 'time' => true, 'related' => true, 'band' => true,
+            'read' => 'Read article', 'back' => 'All articles', 'more' => 'More articles', 'empty' => 'No articles yet. Please come back soon.',
+            'search_title' => 'Search results for “%s”', 'search_empty' => 'Nothing found. Try other words.',
+        ],
+        'speed' => ['inline' => true, 'motion' => true, 'waves' => true],
+    ];
+    return $all;
+}
+
+function fbt_quote_form() {
+    $field = fn($name, $label, $type, $required, $more = []) => $more + compact('name', 'label', 'type', 'required') + ['options' => [], 'wide' => false, 'auto' => ''];
+    return [
+        'id' => 'quote', 'name' => 'Quote form', 'subject' => 'Quote request from Forex Broker Technology website', 'button' => 'Send quote request',
+        'consent' => 'I agree that Forex Broker Technology may use these details to reply to this enquiry.',
+        'ok' => 'Thank you. Your message has been sent and we will reply soon.', 'bad' => 'Sorry, the message could not be sent. Please try again in a few minutes.',
+        'fields' => [
+            $field('name', 'Full name', 'text', true, ['auto' => 'name']),
+            $field('email', 'Work email', 'email', true, ['auto' => 'email']),
+            $field('company', 'Company', 'text', false, ['auto' => 'organization']),
+            $field('phone', 'Phone or WhatsApp', 'tel', false, ['auto' => 'tel']),
+            $field('service', 'What do you need?', 'select', true, ['options' => ['MT4/MT5 integrations', 'Data feeds', 'Liquidity and bridge', 'Risk management', 'Forex CRM and payments', 'Dedicated servers', 'Web, logo and marketing', 'Company formation', 'Other']]),
+            $field('platform', 'Platform', 'select', false, ['options' => ['MT4', 'MT5', 'Both', 'Not sure yet']]),
+            $field('timeline', 'When do you want to launch?', 'select', false, ['wide' => true, 'options' => ['Within 1 month', '1 to 3 months', '3 to 6 months', 'Just researching']]),
+            $field('message', 'Your plans', 'textarea', true, ['wide' => true]),
+        ],
+    ];
+}
+
+/** Saved values over the start values. Lists (menu items, fields ...) are taken whole. */
+function fbt_merge($base, $saved) {
+    if (!is_array($base) || !is_array($saved)) return $saved;
+    if ($base === [] || array_keys($base) === range(0, count($base) - 1)) return $saved;
+    foreach ($saved as $key => $value) $base[$key] = array_key_exists($key, $base) ? fbt_merge($base[$key], $value) : $value;
+    return $base;
+}
+
+/** The settings. fbt_settings($draft) uses unsaved ones for the rest of the request: the preview in the panel. */
+function fbt_settings($draft = null) {
+    static $all = null;
+    if ($draft !== null) $all = fbt_merge(fbt_defaults(), $draft);
+    return $all ??= fbt_merge(fbt_defaults(), (array) get_option('fbt_settings', []));
+}
+
+/** One value: fbt_get('blog.title'). */
+function fbt_get($path) {
+    $value = fbt_settings();
+    foreach (explode('.', $path) as $key) $value = $value[$key] ?? null;
+    return $value;
+}
+
+/** Cleans what the panel sends. Text may hold simple marks; anything else is stripped. */
+function fbt_clean($value, $key = '', $depth = 0) {
+    if ($depth > 9) return null;
+    if (is_array($value)) {
+        $clean = [];
+        foreach ($value as $name => $item) $clean[is_int($name) ? $name : preg_replace('/[^\w-]/', '', $name)] = fbt_clean($item, (string) $name, $depth + 1);
+        return $clean;
+    }
+    if (is_bool($value) || is_int($value) || is_float($value) || $value === null) return $value;
+    $value = (string) $value;
+    if (in_array($key, ['url', 'image', 'dark', 'icon_url', 'share', 'photo', 'photo_small', 'font_file'], true)) return fbt_local(esc_url_raw(trim($value)));
+    if ($key === 'to') return implode(', ', array_filter(array_map('sanitize_email', preg_split('/[,;\s]+/', $value))));
+    return wp_kses($value, ['strong' => [], 'em' => [], 'b' => [], 'i' => [], 'br' => []]);
+}
+
+function fbt_save($settings) {
+    $settings = array_intersect_key(fbt_clean($settings), fbt_defaults());
+    $old = get_option('fbt_settings');
+    if ($old && $old != $settings) {
+        // The last ten versions, to go back to
+        $history = array_slice(array_merge([['time' => time(), 'by' => wp_get_current_user()->display_name, 'settings' => $old]], (array) get_option('fbt_history', [])), 0, 10);
+        update_option('fbt_history', $history, false);
+    }
+    update_option('fbt_settings', $settings);
+    update_option('posts_per_page', max(1, (int) ($settings['blog']['per_page'] ?? 9)));
+    fbt_settings($settings);
+    do_action('fbt_saved');
+}

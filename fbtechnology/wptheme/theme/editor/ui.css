@@ -1,0 +1,10 @@
+/* Sidebar and toolbar of the Section block */
+.fbt-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fbt-note { margin: 0 0 12px; color: #5d6470; }
+.fbt-photo { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.fbt-photo img { width: 96px; height: 60px; border-radius: 4px; object-fit: cover; background: #e9ecf1; }
+.fbt-icons { display: grid; grid-template-columns: repeat(7, 38px); gap: 4px; }
+.fbt-icons button { display: grid; place-items: center; height: 38px; border: 1px solid transparent; border-radius: 6px; background: none; color: #0e1a3a; cursor: pointer; }
+.fbt-icons button:hover { background: #e8f4ee; }
+.fbt-icons button[aria-pressed=true] { border-color: #087a50; }
+.fbt-link { width: 360px; max-width: 88vw; }

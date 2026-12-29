@@ -1,0 +1,25 @@
+/* Inside the editor's page: makes the parts of WordPress around our sections invisible, so the page looks like the live one. */
+.editor-styles-wrapper { padding: 0 !important; }
+.block-editor-block-list__layout.is-root-container { padding: 0 !important; }
+.is-root-container > .fbt-section { margin: 0 !important; max-width: none !important; }
+.post-type-page .editor-visual-editor__post-title-wrapper, .post-type-page .edit-post-visual-editor__post-title-wrapper { display: none; }
+.post-type-page .is-root-container > .wp-block:not(.fbt-section) { width: min(80rem, 100% - 2.5rem); max-width: none; margin: 1.25rem auto; }
+
+/* Text that can be typed in must not look different */
+.fbt-section .rich-text { min-width: 0 !important; white-space: inherit !important; }
+.fbt-section .rich-text.whitespace-nowrap { white-space: nowrap !important; }
+.fbt-section :where(a, .fbt-button) { cursor: text; }
+.fbt-section .rich-text:hover { outline: 1px dashed #2456e8; outline-offset: 3px; }
+.fbt-section .rich-text:focus { outline: 2px solid #2456e8; outline-offset: 3px; }
+.fbt-section .fbt-sel:not(.rich-text) { outline: 2px solid #2456e8; outline-offset: 3px; }
+.fbt-section img, .fbt-section svg.icon { cursor: pointer; }
+.fbt-section .fbt-details:not([data-open]) > :not(.fbt-summary) { display: none; }
+.fbt-form { display: contents; }
+.fbt-empty { padding: 3rem; text-align: center; }
+
+/* Boxes that stand in for buttons, labels and questions start from the same look */
+@layer base {
+  .fbt-button { display: inline-block; text-align: center; cursor: pointer; }
+  .fbt-button[data-go] { display: inline-grid; align-content: center; }
+  .fbt-summary { display: list-item; list-style: none; cursor: pointer; }
+}

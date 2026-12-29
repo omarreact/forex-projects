@@ -1,0 +1,6 @@
+/* Classes the editor and the Site Panel can add, on top of the ones in use */
+@source inline("{sm:,md:,lg:,}grid-cols-{1,2,3,4,5,6,7,8}");
+@source inline("{bg-white,bg-paper,bg-navy,bg-emerald,bg-night,bg-royal-pale,bg-mint-pale}");
+@source inline("{pt,pb,py}-{section,section-large,0}");
+@source inline("text-{sm,base,body,lead,say,h4,h3,h2-small,h2,h2-large,h1,h1-large,figure,left,center,right}");
+@source inline("text-{white,navy,emerald,mint,royal,ink,mist,haze,amber}");

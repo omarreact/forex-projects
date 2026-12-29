@@ -1,0 +1,125 @@
+<?php
+/** Addresses, icons, sections and the CSS that comes from the Site Panel. */
+defined('ABSPATH') || exit;
+
+/** The folder WordPress is in: "" for a normal site, "/shop" for example.com/shop. */
+function fbt_base() {
+    static $base;
+    return $base ??= untrailingslashit((string) wp_parse_url(home_url(), PHP_URL_PATH));
+}
+
+/** Saved address -> address on this site. Addresses are saved without the domain, so the site can move. */
+function fbt_url($url) {
+    $url = (string) $url;
+    if (strncmp($url, '/assets/', 8) === 0) return FBT_URI . $url;
+    return isset($url[0]) && $url[0] === '/' && ($url[1] ?? '') !== '/' ? fbt_base() . $url : $url;
+}
+
+/** Address on this site -> address to save. */
+function fbt_local($url) {
+    foreach ([FBT_URI => '', home_url() => '', site_url() => ''] as $start => $new) {
+        if (strncmp($url, $start . '/', strlen($start) + 1) === 0) return $new . substr($url, strlen($start));
+    }
+    return $url;
+}
+
+/** All addresses in a piece of HTML. */
+function fbt_urls($html) {
+    return preg_replace_callback('/(?<=\s)(href|src|srcset|action)="(\/[^"]*)"/', function ($m) {
+        return $m[1] . '="' . ($m[1] === 'srcset' ? implode(', ', array_map('fbt_url', preg_split('/,\s+/', $m[2]))) : fbt_url($m[2])) . '"';
+    }, $html);
+}
+
+/** The green band above the footer: on unless switched off for everything, the blog or this page. */
+function fbt_show_band() {
+    if (!fbt_get('band.show')) return false;
+    if (is_page() || is_404()) return fbt_page_meta('fbt_band') !== 'no';
+    return (bool) fbt_get('blog.band');
+}
+
+function fbt_icon($name, $class = '') {
+    return '<svg class="icon' . ($class ? " $class" : '') . '" aria-hidden="true"><use href="' . esc_url(FBT_URI . '/assets/icons.svg?v=' . FBT_VERSION . '#' . sanitize_key($name)) . '" /></svg>';
+}
+
+function fbt_text($value) {
+    return wp_kses(str_replace('{year}', wp_date('Y'), (string) $value), ['strong' => [], 'em' => [], 'b' => [], 'i' => [], 'br' => []]);
+}
+
+/** Classes that hide something per device: ['m'] -> " hide-m". */
+function fbt_hide($devices) {
+    return implode('', array_map(fn($device) => " hide-$device", array_intersect(['d', 't', 'm'], (array) $devices)));
+}
+
+/** One section of a page, as saved, with working addresses and the form in place. */
+function fbt_section($attributes, $html) {
+    $html = preg_replace_callback('/<div[^>]*\sdata-fbt-form="([\w-]*)"[^>]*><\/div>/', fn($m) => fbt_form($m[1]), $html);
+    $html = fbt_urls(trim($html));
+    $html = str_replace('/assets/icons.svg#', '/assets/icons.svg?v=' . FBT_VERSION . '#', $html);
+    return fbt_only_sections() ? $html : "<!--fbt-section-->$html<!--/fbt-section-->";
+}
+
+/* ---------- Colors, fonts and sizes from the panel ---------- */
+
+function fbt_number($value) {
+    return is_numeric($value) ? (float) $value : null;
+}
+
+function fbt_color($value) {
+    return is_string($value) && preg_match('/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $value) ? $value : '';
+}
+
+function fbt_font($value) {
+    return trim(preg_replace('/[^\w\s,"\'-]/', '', (string) $value));
+}
+
+/** Only what differs from the design: with the start values this is empty. */
+function fbt_panel_css($for_editor = false) {
+    $s = fbt_settings();
+    $root = $css = '';
+    foreach ((array) $s['style']['colors'] as $name => $value) {
+        if (isset(FBT_COLORS[$name]) && fbt_color($value) && strcasecmp($value, FBT_COLORS[$name][1])) $root .= "--color-$name:$value;";
+    }
+    if ($s['style']['font_file'] && $s['style']['font_name']) {
+        $css .= '@font-face{font-family:"' . preg_replace('/[^\w\s-]/', '', $s['style']['font_name']) . '";font-weight:100 900;font-display:swap;src:url(' . esc_url(fbt_url($s['style']['font_file'])) . ') format("woff2")}';
+    }
+    if ($font = fbt_font($s['style']['font'])) $root .= "--font-sans:$font;--default-font-family:$font;";
+    if ($root) $css .= ":root{{$root}}";
+    if ($font) $css .= "body{font-family:$font}";
+    if ($font = fbt_font($s['style']['heading_font'])) $css .= "h1,h2,h3,h4{font-family:$font}";
+
+    $px = fn($selector, $rule, $value) => ($n = fbt_number($value)) === null ? '' : $selector . '{' . str_replace('#', $n . 'px', $rule) . '}';
+    $set = fn($selector, $rule, $value) => $value ? $selector . '{' . str_replace('#', $value, $rule) . '}' : '';
+    $off = fn($selector, $hidden) => $hidden ? $selector . '{display:none!important}' : '';
+
+    foreach (FBT_DEVICES as $device => $media) {
+        $y = $s['style']['devices'][$device];
+        $rules = '';
+        if (($n = fbt_number($y['body'])) !== null) $rules .= ':root{--text-base:' . $n / 16 . 'rem;--text-body:' . $n / 16 . 'rem}';
+        if ($n = fbt_number($y['heading'])) {
+            if ($n != 100) $rules .= ':root{' . implode('', array_map(fn($key, $size) => "--text-$key:calc($size * " . $n / 100 . ');', array_keys(FBT_HEADINGS), FBT_HEADINGS)) . '}';
+        }
+        if (($n = fbt_number($y['space'])) !== null && $n != 100) $rules .= ':root{--spacing-section:calc(clamp(3.5rem,6.2vw,6rem) * ' . $n / 100 . ');--spacing-section-large:calc(clamp(4rem,7.5vw,7rem) * ' . $n / 100 . ')}';
+        if (!$for_editor) $rules .= fbt_frame_css($s['header']['devices'][$device], $s['footer']['devices'][$device], $device, $px, $set, $off);
+        if ($rules) $css .= "@media $media{{$rules}}";
+    }
+    return $css;
+}
+
+function fbt_frame_css($h, $f, $device, $px, $set, $off) {
+    $places = ['left' => 'margin-right:auto', 'center' => 'margin-inline:auto', 'right' => 'margin-left:auto'];
+    $wide = $device === 'd';
+    return $px('[data-part=logo] svg', 'width:#;height:#', $h['icon']) . $px('[data-part=logo]', 'font-size:#', $h['text']) . $px('[data-part=logo] img', 'height:#;width:auto', $h['height'])
+        . $px('[data-menu]', 'padding-block:#', $h['pad']) . $px('#menu [data-group]>a', 'font-size:#', $h['menu'])
+        . $px($wide ? '#menu' : '#menu [data-group]>a', $wide ? 'gap:#' : 'min-height:calc(1.5em + #)', $h['gap']) . $px('[data-part=button]', 'font-size:#', $h['button'])
+        . $set('[data-part=header]', 'background:#', fbt_color($h['bg'])) . $set('[data-part=logo],[data-part=logo] span,#menu [data-group]>:is(a,button),[data-menu]>button', 'color:#', fbt_color($h['color']))
+        . ($h['stick'] === 'fixed' ? '[data-part=header]{position:fixed;box-shadow:0 1px 0 #E3E7EE,0 6px 18px #0E1A3A0F}' : ($h['stick'] === 'static' ? '[data-part=header]{position:absolute}' : ''))
+        . ($wide && isset($places[$h['place']]) ? '#menu{' . $places[$h['place']] . '}' : '')
+        . $off('[data-part=logo] :is(svg,img)', $h['hide_icon']) . $off('[data-part=logo]>span', $h['hide_text']) . $off('[data-part=button]', $h['hide_button']) . $off($wide ? '#menu' : '[data-menu]>button', $h['hide_menu'])
+        . $px('[data-part=foot-logo] svg', 'width:#;height:#', $f['icon']) . $px('[data-part=foot-logo]', 'font-size:#', $f['text']) . $px('[data-part=foot-logo] img', 'height:#;width:auto', $f['height'])
+        . $px('[data-part=footer]', 'padding-top:#', $f['top']) . $px('[data-part=footer]', 'padding-bottom:#', $f['bottom'])
+        . $px('[data-part=footer],[data-part=footer] summary', 'font-size:#', $f['size'])
+        . (fbt_number($f['columns']) ? '[data-footer-links]{grid-template-columns:repeat(' . (int) $f['columns'] . ',minmax(0,1fr))}' : '')
+        . $set('[data-part=footer]', 'background:#', fbt_color($f['bg'])) . $set('[data-part=footer],[data-part=footer] :is(a,summary)', 'color:#', fbt_color($f['color']))
+        . ($f['align'] === 'center' ? '[data-part=footer]{text-align:center}[data-part=footer] :is(summary,[data-part=foot-line]){justify-content:center}[data-part=foot-brand]{margin-inline:auto}[data-part=footer] li a{padding-left:0}' : '')
+        . $off('[data-part=foot-logo]', $f['hide_logo']) . $off('[data-part=foot-blurb]', $f['hide_blurb']) . $off('[data-footer-links]', $f['hide_groups']) . $off('[data-part=foot-social]', $f['hide_social']) . $off('[data-part=foot-line]', $f['hide_line']);
+}
