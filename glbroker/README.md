@@ -1,10 +1,8 @@
 # Grey Label Broker
 
-**Live website:** [forexgl.vercel.app](https://forexgl.vercel.app/)  
+**Live website:** [glbroker.vercel.app](https://glbroker.vercel.app/)  
 **Internal build slug:** `greylabelbroker-com`  
 **Original template:** `kovra-site`
-
-> **Domain note:** The Vercel project currently lists glbroker.vercel.app; verify the requested forexgl.vercel.app alias.
 
 ## Project folders
 
@@ -18,12 +16,12 @@
 Start with [SITE.md](./SITE.md) for the full page/content status. Build commands are run from the repository root:
 
 ```bash
-npm run build:forexgl
-npm run check:forexgl
+npm run build:glbroker
+npm run check:glbroker
 ```
 
 To export a WordPress theme:
 
 ```bash
-npm run wp:forexgl
+npm run wp:glbroker
 ```

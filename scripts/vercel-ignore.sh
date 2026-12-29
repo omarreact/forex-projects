@@ -21,8 +21,8 @@ common=(
 )
 
 case "$site" in
-  greylabelbroker-com|forexgl)
-    folder=forexgl
+  greylabelbroker-com|glbroker)
+    folder=glbroker
     paths=("$folder/content" "$folder/refarence" scripts/layouts/kovra.js scripts/layouts/kovra-mega.js
            scripts/layouts/kovra-post.js scripts/layouts/home-glb.js scripts/brand shared/photos "${common[@]}") ;;
   greylabelforex-org|glforex)

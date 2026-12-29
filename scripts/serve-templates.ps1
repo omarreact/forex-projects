@@ -52,9 +52,9 @@ $reserved = [System.Collections.Generic.HashSet[int]]::new()
 
 $templates = @(
     @{
-        Site          = "forexgl"
+        Site          = "glbroker"
         Template      = "kovra-site"
-        Relative      = "forexgl\refarence\template\kovra-site"
+        Relative      = "glbroker\refarence\template\kovra-site"
         PreferredPort = 3001
     },
     @{

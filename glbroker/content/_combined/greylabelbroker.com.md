@@ -1,4 +1,4 @@
-<!-- GENERATED FILE from forexgl/content/pages/ - DO NOT EDIT DIRECTLY. Run scripts/build-combined.py to rebuild. -->
+<!-- GENERATED FILE from glbroker/content/pages/ - DO NOT EDIT DIRECTLY. Run scripts/build-combined.py to rebuild. -->
 
 # greylabelbroker.com - Complete Website Content (58 Pages)
 

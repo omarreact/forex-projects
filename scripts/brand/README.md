@@ -52,7 +52,7 @@ Until a key is set, the form validates and then tells the visitor that online se
 
 ## Supplied logo (greylabelbroker-com)
 
-Since 2026-12-23 greylabelbroker.com uses the client's own logo (`forexgl/refarence/brand/logo-source.png`):
+Since 2026-12-23 greylabelbroker.com uses the client's own logo (`glbroker/refarence/brand/logo-source.png`):
 `logo-icon-128.png` (icon), `logo-word.webp` / `logo-word-light.webp` (wordmark for light and dark backgrounds),
 and favicons, touch icon, `icon-512.png` and `og.png` cut from it. `index.js` uses these images whenever
 `logo-icon-128.png` and `logo-word.webp` exist. Do not run `render-assets.js` for this site: it would replace those icons with the old symbol.

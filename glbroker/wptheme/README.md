@@ -5,8 +5,8 @@ The installable WordPress theme ZIP for this website belongs in this folder.
 From the repository root, build the static website first and then export the theme:
 
 ```bash
-npm run build:forexgl
-npm run wp:forexgl
+npm run build:glbroker
+npm run wp:glbroker
 ```
 
 - `*-wordpress-theme.zip` — installable WordPress theme archive.

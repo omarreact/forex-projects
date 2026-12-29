@@ -1,6 +1,6 @@
 # Layout catalog — greylabelbroker-com
 
-Template: `kovra-site`. Source: `forexgl/refarence/template/kovra-site/`.
+Template: `kovra-site`. Source: `glbroker/refarence/template/kovra-site/`.
 
 Each template page is listed with its layout type, heading, and landmark sections in document order. CSS classes are the first matching landmark on that page.
 

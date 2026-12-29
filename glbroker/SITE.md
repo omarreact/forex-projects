@@ -30,4 +30,4 @@
 - `refarence/brand/`: source brand assets, fonts and motion assets.
 - `wptheme/`: installable WordPress theme ZIP and generated workspace.
 
-Build and verify from the repository root with `npm run build:forexgl` and `npm run check:forexgl`.
+Build and verify from the repository root with `npm run build:glbroker` and `npm run check:glbroker`.

@@ -7,7 +7,7 @@ This report documents the current verified state of `forex-projects/` after Pass
 ## 1. Template Pairings & Decisions Resolved in Pass 3
 
 - **Template pairings (approved):**
-  - `kovra-site` → [`greylabelbroker-com`](./forexgl/SITE.md)
+  - `kovra-site` → [`greylabelbroker-com`](./glbroker/SITE.md)
   - `sinora` → [`greylabelforex-org`](./glforex/SITE.md) (moved from `greylabelbroker-com/`)
   - `introx1` → [`forexbrokertech-net`](./fxbtech/SITE.md)
   - `fundoro` → [`forexbrokertechnology-com`](./fbtechnology/SITE.md)

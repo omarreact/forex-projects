@@ -68,4 +68,4 @@ Mobile figures after the change are two runs each; Lighthouse varies a little be
 - `before-after-glb.jpg`, `before-after-glf.jpg`: 1366 px and 390 px, before and after
 
 
-Source assets now live in `forexgl/refarence/brand/` and `glforex/refarence/brand/`; the generated deployable copies are written into each site's `html/site/brand/` during the static build.
+Source assets now live in `glbroker/refarence/brand/` and `glforex/refarence/brand/`; the generated deployable copies are written into each site's `html/site/brand/` during the static build.

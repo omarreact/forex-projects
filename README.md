@@ -6,12 +6,12 @@ One repository containing four separate forex-technology websites. Each website 
 
 | Project folder | Website | Source site | Vercel project |
 |---|---|---|---|
-| [`forexgl/`](./forexgl/) | [forexgl.vercel.app](https://forexgl.vercel.app/) | Grey Label Broker (`greylabelbroker-com`) | `greylabelbroker-com` |
+| [`glbroker/`](./glbroker/) | [glbroker.vercel.app](https://glbroker.vercel.app/) | Grey Label Broker (`greylabelbroker-com`) | `greylabelbroker-com` |
 | [`glforex/`](./glforex/) | [glforex.vercel.app](https://glforex.vercel.app/) | Grey Label Forex (`greylabelforex-org`) | `greylabelforex-org` |
 | [`fxbtech/`](./fxbtech/) | [fxbtech.vercel.app](https://fxbtech.vercel.app/) | ForexBrokerTech (`forexbrokertech-net`) | `forexbrokertech-net` |
 | [`fbtechnology/`](./fbtechnology/) | [fbtechnology.vercel.app](https://fbtechnology.vercel.app/) | Forex Broker Technology (`forexbrokertechnology-com`) | `forexbrokertechnology-com` |
 
-> **Domain check:** the current Vercel project for `greylabelbroker-com` lists `glbroker.vercel.app` as an assigned alias. The requested `forexgl.vercel.app` alias was not present in the Vercel project details when this restructure was prepared. Verify or attach that alias in Vercel before relying on it. The `glforex.vercel.app` alias belongs to the separate Grey Label Forex project.
+> **Not in this repository:** [forexgl.vercel.app](https://forexgl.vercel.app/) is ForexGreyLabel.io, a separate project with its own repository (`omarreact/ForexGreyLabel.io`) and its own Vercel project (`forexgreylabelio`).
 
 ## Standard project structure
 
@@ -19,7 +19,7 @@ Every site follows the same layout. The folder names match the supplied ZIP stru
 
 ```text
 forex-projects/
-├── forexgl/
+├── glbroker/
 │   ├── content/       # Source Markdown, page map, copy indexes and trackers
 │   ├── html/          # Generated static site and QA screenshots
 │   ├── refarence/     # Original Webflow template and brand source assets
@@ -64,13 +64,13 @@ Run all commands from the repository root:
 npm install
 
 # Build one website
-npm run build:forexgl
+npm run build:glbroker
 npm run build:glforex
 npm run build:fxbtech
 npm run build:fbtechnology
 
 # Validate one website
-npm run check:forexgl
+npm run check:glbroker
 npm run check:glforex
 npm run check:fxbtech
 npm run check:fbtechnology
@@ -83,7 +83,7 @@ The original slug-based commands (for example `npm run build:greylabelbroker-com
 Build the static site first, then export its WordPress theme:
 
 ```bash
-npm run wp:forexgl
+npm run wp:glbroker
 npm run wp:glforex
 npm run wp:fxbtech
 npm run wp:fbtechnology
@@ -101,13 +101,13 @@ Each archive is saved in that project's `wptheme/` directory. `npm run wp-check:
 - `scripts/site-paths.js` resolves a site slug to its readable project folder using `site-folders.json`.
 - `shared/photos/` contains the reusable photo library.
 
-## Vercel configuration after this restructure is merged
+## Vercel configuration
 
-Keep each Vercel project's **Root Directory** set to the repository root. Set its **Output Directory** to the generated folder shown below:
+Keep each Vercel project's **Root Directory** set to the repository root. Its **Output Directory** is the generated folder shown below:
 
 | Vercel project | Existing build command | Output Directory |
 |---|---|---|
-| `greylabelbroker-com` | `npm run build:greylabelbroker-com` | `forexgl/html/site` |
+| `greylabelbroker-com` | `npm run build:greylabelbroker-com` | `glbroker/html/site` |
 | `greylabelforex-org` | `npm run build:greylabelforex-org` | `glforex/html/site` |
 | `forexbrokertech-net` | `npm run build:forexbrokertech-net` | `fxbtech/html/site` |
 | `forexbrokertechnology-com` | `npm run build:forexbrokertechnology-com` | `fbtechnology/html/site` |
@@ -118,7 +118,7 @@ Keep each project's existing Ignored Build Step command, for example:
 bash scripts/vercel-ignore.sh greylabelbroker-com
 ```
 
-These output-directory settings must be updated when the restructure is deployed. They are intentionally documented here instead of being changed before the pull request is reviewed and merged.
+If a project folder is renamed, update that project's Output Directory in Vercel at the same time.
 
 ## Important editing rules
 
