@@ -1,13 +1,13 @@
 # SITE.md - forexbrokertech.net
 
 - **Domain:** `forexbrokertech.net`
-- **Template:** `introx1` ([`./template/introx1/`](./template/introx1/))
+- **Template:** `introx1` ([`./template/introx1/`](./refarence/template/introx1/))
 - **Copy Status:** `pulled from Google Docs 2026-12-20` - 73 page files in [`./content/pages/`](./content/pages/) (58 pages from the master Doc + 15 blog posts), body text word for word; only the `H1:`/`H2:`/`H3:` labels became markdown headings
 - **Content Index:** [`./content/00-INDEX.md`](./content/00-INDEX.md)
 - **Missing Copy Tracker:** [`./content/MISSING-COPY.md`](./content/MISSING-COPY.md) (`1` master Google Doc cell with `rowspan="58"` covering all 58 site pages + `15` separate blog topic Google Docs = `16` distinct Doc links)
 - **Structured Table:** [`./content/01-page-structure.csv`](./content/01-page-structure.csv)
 - **Blog Topics:** [`./content/02-blog-topics.md`](./content/02-blog-topics.md)
-- **Page Map:** [`./mapping/page-map.csv`](./mapping/page-map.csv) (all rows `approved`, 2026-12-20)
+- **Page Map:** [`./mapping/page-map.csv`](./content/mapping/page-map.csv) (all rows `approved`, 2026-12-20)
 
 ## Page Count Gap
 

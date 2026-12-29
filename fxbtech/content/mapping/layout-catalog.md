@@ -1,6 +1,6 @@
 # Layout catalog — forexbrokertech-net
 
-Template: `introx1`. Source: `sites/forexbrokertech-net/template/introx1/`.
+Template: `introx1`. Source: `fxbtech/refarence/template/introx1/`.
 
 Each template page is listed with its layout type, heading, and landmark sections in document order. CSS classes are the first matching landmark on that page.
 

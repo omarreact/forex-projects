@@ -1,12 +1,12 @@
 # SITE.md - forexbrokertechnology.com
 
 - **Domain:** `forexbrokertechnology.com`
-- **Template:** `fundoro` ([`./template/fundoro/`](./template/fundoro/))
+- **Template:** `fundoro` ([`./template/fundoro/`](./refarence/template/fundoro/))
 - **Copy Status:** `pulled from Google Docs 2026-12-20` - 24 page files in [`./content/pages/`](./content/pages/); draft-only lines (banner options, punch-line lists, CTA labels) are in [`./content/EXCLUDED-DRAFT-COPY.md`](./content/EXCLUDED-DRAFT-COPY.md)
 - **Content Index:** [`./content/00-INDEX.md`](./content/00-INDEX.md)
 - **Company Formation Keywords:** [`./content/01-company-formation-pages.md`](./content/01-company-formation-pages.md) (3 jurisdictions × 7 primary + 7 secondary keywords)
 - **Missing Copy Tracker:** [`./content/MISSING-COPY.md`](./content/MISSING-COPY.md) (24 Google Docs total)
-- **Page Map:** [`./mapping/page-map.csv`](./mapping/page-map.csv) (all rows `approved`, 2026-12-20)
+- **Page Map:** [`./mapping/page-map.csv`](./content/mapping/page-map.csv) (all rows `approved`, 2026-12-20)
 
 ## Page Count Gap
 

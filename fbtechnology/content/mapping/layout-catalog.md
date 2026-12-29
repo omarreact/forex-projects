@@ -1,6 +1,6 @@
 # Layout catalog — forexbrokertechnology-com
 
-Template: `fundoro`. Source: `sites/forexbrokertechnology-com/template/fundoro/`.
+Template: `fundoro`. Source: `fbtechnology/refarence/template/fundoro/`.
 
 Each template page is listed with its layout type, heading, and landmark sections in document order. CSS classes are the first matching landmark on that page.
 

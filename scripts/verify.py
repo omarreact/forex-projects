@@ -255,7 +255,7 @@ def check_html_word_parity():
 def check_pages_and_index():
     res = {}
     for site_slug in ("greylabelbroker-com", "greylabelforex-org"):
-        cdir = SITES / site_slug / "content"
+        cdir = SITES / SITE_FOLDERS[site_slug] / "content"
         pfiles = sorted((cdir / "pages").rglob("*.md"), key=lambda p: int(p.name.split("_")[0]))
         nums = [int(p.name.split("_")[0]) for p in pfiles]
         gaps = sorted(set(range(1, 59)) - set(nums))
@@ -297,7 +297,7 @@ def check_templates():
         ("forexbrokertech-net", "introx1"),
         ("forexbrokertechnology-com", "fundoro"),
     ):
-        tdir = SITES / site_slug / "refarence" / "template" / tpl_name
+        tdir = SITES / SITE_FOLDERS[site_slug] / "refarence" / "template" / tpl_name
         required = {
             "index.html": (tdir / "index.html").is_file(),
             "css/": (tdir / "css").is_dir(),
