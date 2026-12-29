@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/build.js",
     "check": "node scripts/check.js",
-    "preview": "npx serve html/site"
+    "preview": "npx serve html/site",
+    "wptheme": "npm install --prefix wptheme/tools --silent && python3 wptheme/tools/wp_theme.py"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

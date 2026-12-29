@@ -1,0 +1,11 @@
+{
+  "name": "glbroker-theme-tools",
+  "private": true,
+  "description": "Used by slim.mjs to make the WordPress theme smaller",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "lightningcss": "^1.30.0",
+    "purgecss": "^7.0.0"
+  }
+}

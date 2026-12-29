@@ -10,13 +10,16 @@ Same method as the Fexiva project: every element of every page is one editable b
 template parts, per-page <head> data is in inc/seo.json, page scripts in inc/scripts.json, and URLs are placeholders
 (@@HOME@@/, @@THEME@@) that become real URLs when the page renders. Activating the theme creates the pages at the same URLs.
 """
-import json, os, posixpath, re, shutil, sys, zipfile
+import json, os, posixpath, re, shutil, subprocess, sys, zipfile
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # this website's folder
 SRC = os.path.join(ROOT, 'wptheme', 'tools', 'theme-src')
 
-SITE = dict(name='GreyLabelBroker', slug='greylabelbroker', domain='greylabelbroker.com', tagline='Grey label forex broker technology')
+SITE = dict(name='GreyLabelBroker', slug='greylabelbroker', domain='greylabelbroker.com', tagline='Grey label forex broker technology', ver='1.1.0')
+# Photos and films are not in the theme: they are loaded from the live website (GL_MEDIA in functions.php).
+MEDIA = 'https://glbroker.vercel.app'
+LINKED = r'brand/(?:photos/|hero-[\w-]+\.(?:mp4|webm|webp))'
 
 INLINE = {'a', 'strong', 'b', 'em', 'i', 'br', 'span', 'code', 'small', 'sup', 'sub', 'mark', 'u'}
 VOID = {'img', 'input', 'hr', 'br', 'source'}
@@ -259,7 +262,12 @@ def main():
             if fn.endswith('.css') and (os.sep + 'css' in r or os.sep + 'brand' in r):
                 p = os.path.join(r, fn); t = open(p, encoding='utf-8').read()
                 up = os.path.relpath(OUT, r).replace(os.sep, '/')
-                t2 = re.sub(r'url\((["\']?)/((?:css|js|images|fonts|brand)/)', lambda m: 'url(' + m.group(1) + up + '/' + m.group(2), t)
+                folder = os.path.relpath(r, OUT).replace(os.sep, '/')
+                def link(m):   # a photo in a stylesheet: the full address
+                    u = m.group(2); path = u.lstrip('/') if u.startswith('/') else posixpath.normpath(posixpath.join(folder, u))
+                    return 'url(%s%s/%s' % (m.group(1), MEDIA, path) if re.match(LINKED, path) else m.group(0)
+                t2 = re.sub(r'''url\((['"]?)([^'")]+)''', link, t)
+                t2 = re.sub(r'url\((["\']?)/((?:css|js|images|fonts|brand)/)', lambda m: 'url(' + m.group(1) + up + '/' + m.group(2), t2)
                 if t2 != t: open(p, 'w', encoding='utf-8').write(t2)
 
     # page list from the sitemap, in sitemap order
@@ -335,7 +343,7 @@ def main():
     json.dump(scripts, open(os.path.join(OUT, 'inc', 'scripts.json'), 'w'), indent=1)
 
     # placeholders in the copied theme source
-    subs = {'__VERSION__': cfg.get('ver', '1.0.0'), '__NAME__': cfg['name'], '__SLUG__': cfg['slug'], '__DOMAIN__': cfg['domain'], '__TAGLINE__': cfg['tagline'],
+    subs = {'__MEDIA__': MEDIA, '__VERSION__': cfg.get('ver', '1.0.0'), '__NAME__': cfg['name'], '__SLUG__': cfg['slug'], '__DOMAIN__': cfg['domain'], '__TAGLINE__': cfg['tagline'],
             '__NPAGES__': str(len(plist)), '__ORIGIN__': 'https://www.' + cfg['domain']}
     for r, _, fs in os.walk(OUT):
         for fn in fs:
@@ -354,6 +362,13 @@ def main():
            '* Theme Setup creates one sample post (Guides). Custom fields gl_byline and gl_bio override the author name and bio on a post.\n\n' if has_posts else '') +
         '== Notes ==\n* Forms are not connected to a mail service; replace the form block with your form plugin.\n* The Webflow template licence must cover this use before the site goes live.\n') % dict(name=cfg['name'], domain=cfg['domain'], n=len(plist), slug=cfg['slug'], ver=cfg.get('ver', '1.0.0')))
     print('%s: theme %s | pages %d | blocks %d | head differences %d | orphans %s' % (key, OUT, len(plist), nblocks, diff_heads, orphans or 'none'))
+    # linked media goes out, except the photo that becomes the featured image of the sample article
+    keep = json.load(open(os.path.join(OUT, 'content', 'sample-post.json')))['featured']['file'] if has_posts else ''
+    for r, _, fs in os.walk(os.path.join(OUT, 'brand')):
+        for fn in fs:
+            rel = os.path.relpath(os.path.join(r, fn), OUT).replace(os.sep, '/')
+            if re.match(LINKED, rel) and rel != keep: os.remove(os.path.join(r, fn))
+    subprocess.run(['node', os.path.join(ROOT, 'wptheme', 'tools', 'slim.mjs'), OUT], check=True)
     if zipit:
         zdir = os.path.join(site_dir, 'wptheme'); os.makedirs(zdir, exist_ok=True)
         zp = os.path.join(zdir, cfg['slug'] + '-wordpress-theme.zip')

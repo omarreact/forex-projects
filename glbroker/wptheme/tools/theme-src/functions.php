@@ -6,6 +6,8 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 define( 'GL_THEME_VERSION', '__VERSION__' );
+// Photos and films are loaded from this address, the theme does not carry them. To use another one, define it in wp-config.php.
+defined( 'GL_MEDIA' ) || define( 'GL_MEDIA', '__MEDIA__' );
 require_once __DIR__ . '/inc/setup.php';
 if ( file_exists( __DIR__ . '/inc/posts.php' ) ) { require_once __DIR__ . '/inc/posts.php'; } // blog templates (sites with a sample post)
 
@@ -17,13 +19,15 @@ add_action( 'init', function () {
 add_action( 'enqueue_block_editor_assets', function () {
 	wp_add_inline_script(
 		'greylabel-el-editor-script',
-		'window.glTheme=' . wp_json_encode( array( 'uri' => get_template_directory_uri(), 'home' => home_url( '/' ) ) ) . ';',
+		'window.glTheme=' . wp_json_encode( array( 'uri' => get_template_directory_uri(), 'media' => GL_MEDIA, 'home' => home_url( '/' ) ) ) . ';',
 		'before'
 	);
 } );
 
+/** Placeholders to addresses: photos and films to GL_MEDIA, other files to the theme, links to this site. */
 function gl_fix( $s ) {
-	return str_replace( array( '@@HOME@@/', '@@THEME@@' ), array( home_url( '/' ), get_template_directory_uri() ), (string) $s );
+	$s = preg_replace( '#@@THEME@@/(brand/photos/|brand/hero-[\w-]+\.(?:mp4|webm|webp))#', GL_MEDIA . '/$1', (string) $s );
+	return str_replace( array( '@@HOME@@/', '@@THEME@@' ), array( home_url( '/' ), get_template_directory_uri() ), $s );
 }
 
 add_filter( 'safe_style_css', function ( $p ) {
@@ -84,10 +88,10 @@ function gl_safe_custom_prop( $decl ) {
 	if ( ! preg_match( '/^--[a-zA-Z0-9_-]+\s*:\s*(.+)$/s', $decl, $m ) ) { return false; }
 	$v = $m[1];
 	if ( preg_match( '/[<>{}\\\\]|expression|javascript:|@import/i', $v ) ) { return false; }
-	// url() only to this site's own files
+	// url() only to this site's own files and its media address
 	if ( preg_match_all( '/url\(\s*([\'"]?)([^\'")]*)\1\s*\)/i', $v, $u ) ) {
 		foreach ( $u[2] as $url ) {
-			if ( 0 !== strpos( $url, get_template_directory_uri() ) && 0 !== strpos( $url, home_url() ) && ! preg_match( '#^/[^/]#', $url ) ) { return false; }
+			if ( 0 !== strpos( $url, GL_MEDIA . '/' ) && 0 !== strpos( $url, get_template_directory_uri() ) && 0 !== strpos( $url, home_url() ) && ! preg_match( '#^/[^/]#', $url ) ) { return false; }
 		}
 	}
 	return true;
@@ -191,11 +195,14 @@ add_action( 'after_setup_theme', function () {
 
 function gl_wf_file( $name ) {
 	$f = get_template_directory() . '/inc/' . $name;
-	return file_exists( $f ) ? str_replace( '@@THEME@@', get_template_directory_uri(), file_get_contents( $f ) ) : '';
+	return file_exists( $f ) ? gl_fix( file_get_contents( $f ) ) : '';
 }
 
 /* Stylesheets, icons and fonts of the HTML site, printed in the same order as the static pages. */
 add_action( 'wp_head', function () {
+	echo '<link rel="preconnect" href="' . esc_url( GL_MEDIA ) . '"/>' . "\n";
+	// WordPress puts a box around the header; without it the menu stays on top while scrolling
+	echo '<style>.wp-site-blocks .wp-block-template-part{display:contents}</style>' . "\n";
 	echo gl_wf_file( 'head.html' ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 	if ( is_front_page() ) { echo gl_wf_file( 'head-front.html' ) . "\n"; } // phpcs:ignore WordPress.Security.EscapeOutput
 }, 3 );
@@ -210,7 +217,7 @@ add_action( 'wp_footer', function () {
 	if ( is_front_page() ) { $k = '/'; } elseif ( is_page() ) { $k = '/' . get_page_uri() . '/'; } elseif ( isset( $db['__post__'] ) && ( is_singular( 'post' ) || is_archive() || is_search() || is_home() ) ) { $k = '__post__'; } else { $k = '/'; }
 	$list = isset( $db[ $k ] ) ? $db[ $k ] : ( isset( $db['/'] ) ? $db['/'] : array() );
 	foreach ( $list as $src ) {
-		echo '<script src="' . esc_url( get_template_directory_uri() . $src ) . '"></script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<script src="' . esc_url( get_template_directory_uri() . $src . '?v=' . GL_THEME_VERSION ) . '"></script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	echo gl_wf_file( 'site-script.html' ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 }, 20 );
@@ -292,6 +299,7 @@ add_action( 'wp_head', function () {
 	echo '<link rel="canonical" href="' . esc_url( $url ) . '"/>' . "\n";
 	echo '<meta property="og:title" content="' . esc_attr( $s['title'] ) . '"/><meta property="og:description" content="' . esc_attr( $s['description'] ) . '"/>';
 	echo '<meta property="og:type" content="website"/><meta property="og:url" content="' . esc_url( $url ) . '"/><meta property="og:site_name" content="' . esc_attr( get_bloginfo( 'name' ) ) . '"/>';
+	echo '<meta property="og:image" content="' . esc_url( GL_MEDIA . '/brand/og.webp' ) . '"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>' . "\n";
 	echo '<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="' . esc_attr( $s['title'] ) . '"/><meta name="twitter:description" content="' . esc_attr( $s['description'] ) . '"/>' . "\n";
 	foreach ( (array) $s['ld'] as $ld ) {
 		echo '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>' . "\n";

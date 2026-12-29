@@ -2,9 +2,9 @@
   var el = wp.element.createElement, RawHTML = wp.element.RawHTML;
   var be = wp.blockEditor, cm = wp.components;
   var useBlockProps = be.useBlockProps, InnerBlocks = be.InnerBlocks, RichText = be.RichText, InspectorControls = be.InspectorControls;
-  var T = window.glTheme || { uri: '', home: '' };
+  var T = window.glTheme || { uri: '', media: '', home: '' };
   var MAP = { 'for': 'htmlFor', tabindex: 'tabIndex', maxlength: 'maxLength', autocomplete: 'autoComplete', novalidate: 'noValidate', srcset: 'srcSet', colspan: 'colSpan', rowspan: 'rowSpan', readonly: 'readOnly' };
-  function fix(s) { return typeof s === 'string' ? s.split('@@THEME@@').join(T.uri).split('@@HOME@@/').join(T.home) : s; }
+  function fix(s) { return typeof s === 'string' ? s.replace(/@@THEME@@\/(brand\/photos\/|brand\/hero-[\w-]+\.(?:mp4|webm|webp))/g, T.media + '/$1').split('@@THEME@@').join(T.uri).split('@@HOME@@/').join(T.home) : s; }
   function toProps(attrs, tag) {
     var o = {};
     Object.keys(attrs || {}).forEach(function (k) {

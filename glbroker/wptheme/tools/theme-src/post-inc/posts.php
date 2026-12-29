@@ -398,7 +398,7 @@ function gl_sample_post() {
 	$cat = term_exists( $meta['category'], 'category' );
 	if ( ! $cat ) { $cat = wp_insert_term( $meta['category'], 'category' ); }
 	$cat_id  = is_array( $cat ) ? (int) $cat['term_id'] : (int) $cat;
-	$content = str_replace( array( '@@HOME@@/', '@@THEME@@' ), array( home_url( '/' ), get_template_directory_uri() ), file_get_contents( $dir . 'sample-post.html' ) );
+	$content = gl_fix( file_get_contents( $dir . 'sample-post.html' ) );
 	$admins  = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
 	$id      = wp_insert_post( array(
 		'post_type' => 'post', 'post_status' => 'publish', 'post_title' => $meta['title'], 'post_name' => $meta['slug'], 'post_excerpt' => $meta['excerpt'],
