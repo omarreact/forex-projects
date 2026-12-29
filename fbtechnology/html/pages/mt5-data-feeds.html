@@ -1,0 +1,326 @@
+<!--
+title: MT5 Data Feeds – Real-Time Accuracy and Lightning-Fast Market Updates for Forex Brokers
+description: In today’s high-speed trading environment, real-time, accurate market data is the backbone of every successful brokerage.
+url: /mt5-data-feeds/
+menu: MT5 Data Feeds
+parent: MT5 Integrations | /mt5-integrations/
+-->
+<!-- ===== Banner ===== -->
+<section class="relative isolate overflow-hidden bg-night pt-[clamp(7.5rem,10vw,9rem)] pb-[clamp(3.5rem,6vw,5.5rem)] text-haze [--heading:#fff]" data-waves>
+  <div class="absolute inset-x-0 top-0 -z-1 h-[46rem] md:h-full" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 900px)" srcset="/assets/photos/abstract-glowing-lines-dark-background-1280.webp">
+      <img src="/assets/photos/abstract-glowing-lines-dark-background-1920.webp" width="1920" height="1080" alt="" fetchpriority="high" class="size-full object-cover">
+    </picture>
+    <div class="shade-banner absolute inset-0"></div>
+  </div>
+  <div class="wrap grid items-center gap-x-20 gap-y-10 md:grid-cols-[1.05fr_.95fr]">
+    <div class="min-w-0">
+      <p class="mb-[1.1rem] flex items-center gap-2 text-base"><a href="/" class="text-white underline underline-offset-4">Home</a><svg class="icon size-4" aria-hidden="true"><use href="/assets/icons.svg#arrow" /></svg>Integrations</p>
+      <h1 class="text-h1 wrap-break-word">MT5 Data Feeds – Real-Time Accuracy and Lightning-Fast Market Updates for Forex Brokers</h1>
+      <p class="mt-[1.4rem] max-w-[34rem] text-[1.2rem] leading-[1.55]">In today’s high-speed trading environment, <strong>real-time, accurate market data</strong> is the backbone of every successful brokerage.</p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="/get-quote/" class="btn">Get a Quote<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow" /></svg></a>
+        <a href="/liquidity-solution/" class="btn btn-line">See liquidity</a>
+      </div>
+    </div>
+    <div class="min-w-0" data-drawing>
+      <!-- Drawing: running systems, one line each. data-busy is the word shown while a signal passes. -->
+      <ol class="grid text-haze" data-stack aria-hidden="true">
+        <li data-calm="Live" data-busy="Updating" class="group relative grid min-h-17 grid-cols-[2.75rem_1fr_auto] items-center gap-3.5 sm:min-h-20 sm:grid-cols-[3.25rem_1.2fr_1fr_5.6rem] sm:gap-5">
+          <span class="z-1 grid size-11 place-items-center rounded-full border-2 border-wire bg-navy-light text-[1.05rem] text-[#9DB6FF] transition-colors group-on:border-mint group-on:bg-emerald group-on:text-white sm:size-13"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#feed" /></svg></span>
+          <b class="text-lead font-semibold text-white">Forex</b>
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none" class="hidden h-7 w-full overflow-visible fill-none stroke-mint stroke-2 sm:block">
+            <path d="M0 14H120" vector-effect="non-scaling-stroke" />
+          </svg>
+          <em class="text-right text-mint not-italic transition-colors group-on:text-white">Live</em>
+        </li>
+        <li data-calm="Live" data-busy="Updating" class="group relative grid min-h-17 grid-cols-[2.75rem_1fr_auto] items-center gap-3.5 sm:min-h-20 sm:grid-cols-[3.25rem_1.2fr_1fr_5.6rem] sm:gap-5">
+          <span class="absolute -top-[.8rem] left-[1.375rem] -ml-px h-[1.6rem] w-0.5 bg-wire transition-colors group-on:bg-mint sm:-top-[.9rem] sm:left-[1.625rem] sm:h-[1.8rem]"></span>
+          <span class="z-1 grid size-11 place-items-center rounded-full border-2 border-wire bg-navy-light text-[1.05rem] text-[#9DB6FF] transition-colors group-on:border-mint group-on:bg-emerald group-on:text-white sm:size-13"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#coins" /></svg></span>
+          <b class="text-lead font-semibold text-white">Commodities</b>
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none" class="hidden h-7 w-full overflow-visible fill-none stroke-mint stroke-2 sm:block">
+            <path d="M0 14H120" vector-effect="non-scaling-stroke" />
+          </svg>
+          <em class="text-right text-mint not-italic transition-colors group-on:text-white">Live</em>
+        </li>
+        <li data-calm="Live" data-busy="Updating" class="group relative grid min-h-17 grid-cols-[2.75rem_1fr_auto] items-center gap-3.5 sm:min-h-20 sm:grid-cols-[3.25rem_1.2fr_1fr_5.6rem] sm:gap-5">
+          <span class="absolute -top-[.8rem] left-[1.375rem] -ml-px h-[1.6rem] w-0.5 bg-wire transition-colors group-on:bg-mint sm:-top-[.9rem] sm:left-[1.625rem] sm:h-[1.8rem]"></span>
+          <span class="z-1 grid size-11 place-items-center rounded-full border-2 border-wire bg-navy-light text-[1.05rem] text-[#9DB6FF] transition-colors group-on:border-mint group-on:bg-emerald group-on:text-white sm:size-13"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#report" /></svg></span>
+          <b class="text-lead font-semibold text-white">Indices</b>
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none" class="hidden h-7 w-full overflow-visible fill-none stroke-mint stroke-2 sm:block">
+            <path d="M0 14H120" vector-effect="non-scaling-stroke" />
+          </svg>
+          <em class="text-right text-mint not-italic transition-colors group-on:text-white">Live</em>
+        </li>
+        <li data-calm="Live" data-busy="Updating" class="group relative grid min-h-17 grid-cols-[2.75rem_1fr_auto] items-center gap-3.5 sm:min-h-20 sm:grid-cols-[3.25rem_1.2fr_1fr_5.6rem] sm:gap-5">
+          <span class="absolute -top-[.8rem] left-[1.375rem] -ml-px h-[1.6rem] w-0.5 bg-wire transition-colors group-on:bg-mint sm:-top-[.9rem] sm:left-[1.625rem] sm:h-[1.8rem]"></span>
+          <span class="z-1 grid size-11 place-items-center rounded-full border-2 border-wire bg-navy-light text-[1.05rem] text-[#9DB6FF] transition-colors group-on:border-mint group-on:bg-emerald group-on:text-white sm:size-13"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#layers" /></svg></span>
+          <b class="text-lead font-semibold text-white">Metals</b>
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none" class="hidden h-7 w-full overflow-visible fill-none stroke-mint stroke-2 sm:block">
+            <path d="M0 14H120" vector-effect="non-scaling-stroke" />
+          </svg>
+          <em class="text-right text-mint not-italic transition-colors group-on:text-white">Live</em>
+        </li>
+        <li data-calm="Live" data-busy="Updating" class="group relative grid min-h-17 grid-cols-[2.75rem_1fr_auto] items-center gap-3.5 sm:min-h-20 sm:grid-cols-[3.25rem_1.2fr_1fr_5.6rem] sm:gap-5">
+          <span class="absolute -top-[.8rem] left-[1.375rem] -ml-px h-[1.6rem] w-0.5 bg-wire transition-colors group-on:bg-mint sm:-top-[.9rem] sm:left-[1.625rem] sm:h-[1.8rem]"></span>
+          <span class="z-1 grid size-11 place-items-center rounded-full border-2 border-wire bg-navy-light text-[1.05rem] text-[#9DB6FF] transition-colors group-on:border-mint group-on:bg-emerald group-on:text-white sm:size-13"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#web" /></svg></span>
+          <b class="text-lead font-semibold text-white">Crypto</b>
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none" class="hidden h-7 w-full overflow-visible fill-none stroke-mint stroke-2 sm:block">
+            <path d="M0 14H120" vector-effect="non-scaling-stroke" />
+          </svg>
+          <em class="text-right text-mint not-italic transition-colors group-on:text-white">Live</em>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Introduction ===== -->
+<section class="py-section">
+  <div class="wrap">
+    <div class="max-w-[58rem] space-y-5">
+      <p class="text-say text-navy">At <strong>Forex Broker Technology Limited</strong>, we deliver <strong>institutional-grade MT5 data feed solutions</strong> that ensure ultra-low latency, transparent pricing, and uninterrupted execution, empowering brokers to offer the most competitive trading experiences in the industry.</p>
+      <p class="sm:text-lead">Whether you’re launching your firm through a <strong>forex company formation service</strong> or upgrading your existing platform, our <strong>MT5 white label solution for brokers</strong> is built to provide precision, reliability, and global scalability from day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why Reliable MT5 Data Feeds Are Essential (photo beside text) ===== -->
+<section class="pb-section">
+  <div class="wrap">
+    <div class="grid items-center gap-x-18 gap-y-10 md:grid-cols-[1fr_1.1fr]">
+      <div class="relative aspect-16/10 self-stretch md:aspect-auto md:max-h-[40rem] md:min-h-[26rem]">
+        <img src="/assets/photos/financial-stock-market-data-displayed-1000.webp" srcset="/assets/photos/financial-stock-market-data-displayed-500.webp 500w, /assets/photos/financial-stock-market-data-displayed-1000.webp 1000w" sizes="(max-width: 900px) 92vw, 620px" width="1000" height="750" alt="Financial stock market data displayed on a screen" loading="lazy" class="absolute inset-0 size-full rounded-xl object-cover">
+      </div>
+      <div class="space-y-4 sm:text-lead">
+        <h2 class="text-h2">Why Reliable MT5 Data Feeds Are Essential</h2>
+        <p>In the Forex market, a delay of even a millisecond can make or break a trade. <strong>Inconsistent or slow market data</strong> not only hurts execution quality but also damages your brokerage’s credibility. Our <strong>MT5 data feeds</strong> come directly from <strong>tier-1 liquidity providers</strong> and top data vendors, delivering consistent market depth, real-time pricing, and seamless updates that align with your <strong>forex brokerage license &amp; company formation</strong> goals.</p>
+        <p>With our optimized data feeds, brokers can:</p>
+        <ul class="my-5 last:mb-0">
+          <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span>Maintain <strong>tight spreads</strong> and accurate quotes at all times.</span></li>
+          <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span>Offer traders real-time pricing across Forex, indices, metals, and crypto.</span></li>
+          <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span>Reduce slippage and enhance execution speed.</span></li>
+          <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span>Build a trustworthy, regulation-ready trading environment.</span></li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Key Features of Our MT5 Data Feed Solutions (features on navy) ===== -->
+<section class="py-section bg-navy text-mist [--heading:#fff]">
+  <div class="wrap">
+    <div class="mb-7 max-w-[44rem] md:mb-10">
+      <h2 class="text-h2">Key Features of Our MT5 Data Feed Solutions</h2>
+    </div>
+    <div class="grid grid-cols-12 gap-px overflow-hidden rounded-xl border border-navy-line bg-navy-line">
+      <div class="col-span-12 bg-navy p-6 transition-colors hover:bg-navy-light sm:max-lg:col-span-6 sm:p-8 lg:col-span-4">
+        <svg class="icon mb-5.5 text-[1.5rem] text-mint" aria-hidden="true"><use href="/assets/icons.svg#drop" /></svg>
+        <h3 class="text-[1.25rem] leading-tight">Institutional-Grade Data Aggregation</h3>
+        <div class="mt-2.5 space-y-4 leading-[1.6]">
+          <p>Access aggregated quotes from top liquidity pools to ensure <strong>competitive pricing</strong>, accurate quotes, and deep market depth. Designed for both <strong>white label forex trading platform setup</strong> and full <strong>custom forex broker platform development</strong>.</p>
+        </div>
+      </div>
+      <div class="col-span-12 bg-navy p-6 transition-colors hover:bg-navy-light sm:max-lg:col-span-6 sm:p-8 lg:col-span-4">
+        <svg class="icon mb-5.5 text-[1.5rem] text-mint" aria-hidden="true"><use href="/assets/icons.svg#bridge" /></svg>
+        <h3 class="text-[1.25rem] leading-tight">Ultra-Low Latency Connectivity</h3>
+        <div class="mt-2.5 space-y-4 leading-[1.6]">
+          <p>Our infrastructure delivers <strong>sub-millisecond response times</strong>, ensuring seamless order execution and minimal downtime — perfect for <strong>high-frequency trading environments</strong> and <strong>scalable brokerage growth</strong>.</p>
+        </div>
+      </div>
+      <div class="col-span-12 bg-navy p-6 transition-colors hover:bg-navy-light sm:max-lg:col-span-6 sm:p-8 lg:col-span-4">
+        <svg class="icon mb-5.5 text-[1.5rem] text-mint" aria-hidden="true"><use href="/assets/icons.svg#target" /></svg>
+        <h3 class="text-[1.25rem] leading-tight">Multi-Asset Coverage</h3>
+        <div class="mt-2.5 space-y-4 leading-[1.6]">
+          <p>Support for <strong>Forex pairs, commodities, indices, metals, and cryptocurrencies</strong> — all unified through one platform, giving brokers flexibility to expand offerings under one <strong>forex brokerage technology provider</strong>.</p>
+        </div>
+      </div>
+      <div class="col-span-12 bg-navy p-6 transition-colors hover:bg-navy-light sm:max-lg:col-span-6 sm:p-8 lg:col-span-4">
+        <svg class="icon mb-5.5 text-[1.5rem] text-mint" aria-hidden="true"><use href="/assets/icons.svg#servers" /></svg>
+        <h3 class="text-[1.25rem] leading-tight">Redundant Hosting &amp; Failover Architecture</h3>
+        <div class="mt-2.5 space-y-4 leading-[1.6]">
+          <p>With geographically distributed servers and <strong>failover protection</strong>, your brokerage stays online 24/7, no interruptions, no performance dips.</p>
+        </div>
+      </div>
+      <div class="col-span-12 bg-navy p-6 transition-colors hover:bg-navy-light sm:max-lg:col-span-6 sm:p-8 lg:col-span-4">
+        <svg class="icon mb-5.5 text-[1.5rem] text-mint" aria-hidden="true"><use href="/assets/icons.svg#plug" /></svg>
+        <h3 class="text-[1.25rem] leading-tight">Full MT5 Integration</h3>
+        <div class="mt-2.5 space-y-4 leading-[1.6]">
+          <p>Seamlessly connect feeds with your <strong>MetaTrader 5 Manager and Administrator APIs</strong>. Integration is fast, secure, and fully compatible with <strong>forex CRM solutions for brokers</strong>, <strong>payment systems</strong>, and <strong>back-office tools</strong>.</p>
+        </div>
+      </div>
+      <div class="col-span-12 bg-navy p-6 transition-colors hover:bg-navy-light sm:max-lg:col-span-6 sm:p-8 lg:col-span-4">
+        <svg class="icon mb-5.5 text-[1.5rem] text-mint" aria-hidden="true"><use href="/assets/icons.svg#code" /></svg>
+        <h3 class="text-[1.25rem] leading-tight">Custom Symbol Mapping</h3>
+        <div class="mt-2.5 space-y-4 leading-[1.6]">
+          <p>Adapt your feed display to your brokerage branding, adjust symbols, decimal precision, and spreads to create a <strong>brandable forex trading platform for brokers</strong> that feels 100% yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Key Benefits for Brokers (feature directory) ===== -->
+<section class="py-section bg-paper">
+  <div class="wrap">
+    <div class="mb-7 max-w-[44rem] md:mb-10">
+      <h2 class="text-h2">Key Benefits for Brokers</h2>
+    </div>
+    <div class="grid gap-x-14 border-t-2 border-navy md:grid-cols-2">
+      <div class="group grid grid-cols-[3rem_1fr] gap-5 border-b border-line py-6.5">
+        <span class="grid size-12 place-items-center rounded-lg bg-white text-royal inset-ring inset-ring-line transition-colors group-hover:bg-royal group-hover:text-white"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#platform" /></svg></span>
+        <div class="space-y-1.5 leading-[1.6]">
+          <h3 class="text-[1.25rem] leading-tight">Enhanced Trader Confidence</h3>
+          <p>Deliver <strong>accurate and stable data</strong> that keeps traders engaged and loyal to your platform.</p>
+        </div>
+      </div>
+      <div class="group grid grid-cols-[3rem_1fr] gap-5 border-b border-line py-6.5">
+        <span class="grid size-12 place-items-center rounded-lg bg-white text-royal inset-ring inset-ring-line transition-colors group-hover:bg-royal group-hover:text-white"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#gauge" /></svg></span>
+        <div class="space-y-1.5 leading-[1.6]">
+          <h3 class="text-[1.25rem] leading-tight">Optimized Execution &amp; Profitability</h3>
+          <p>Fast feeds mean faster trades, reducing slippage, improving fills, and increasing broker profit margins.</p>
+        </div>
+      </div>
+      <div class="group grid grid-cols-[3rem_1fr] gap-5 border-b border-line py-6.5">
+        <span class="grid size-12 place-items-center rounded-lg bg-white text-royal inset-ring inset-ring-line transition-colors group-hover:bg-royal group-hover:text-white"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#servers" /></svg></span>
+        <div class="space-y-1.5 leading-[1.6]">
+          <h3 class="text-[1.25rem] leading-tight">Scalable Infrastructure</h3>
+          <p>Our system scales effortlessly with your growth, supporting global expansion for <strong>grey label forex brokerage platforms</strong> and <strong>turnkey brokerages</strong>.</p>
+        </div>
+      </div>
+      <div class="group grid grid-cols-[3rem_1fr] gap-5 border-b border-line py-6.5">
+        <span class="grid size-12 place-items-center rounded-lg bg-white text-royal inset-ring inset-ring-line transition-colors group-hover:bg-royal group-hover:text-white"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#risk" /></svg></span>
+        <div class="space-y-1.5 leading-[1.6]">
+          <h3 class="text-[1.25rem] leading-tight">Regulatory Alignment</h3>
+          <p>Stay compliant with KYC, AML, and financial transparency standards through consistent and verifiable data streams.</p>
+        </div>
+      </div>
+      <div class="group grid grid-cols-[3rem_1fr] gap-5 border-b border-line py-6.5 md:col-span-2">
+        <span class="grid size-12 place-items-center rounded-lg bg-white text-royal inset-ring inset-ring-line transition-colors group-hover:bg-royal group-hover:text-white"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#support" /></svg></span>
+        <div class="space-y-1.5 leading-[1.6]">
+          <h3 class="text-[1.25rem] leading-tight">Reduced Support Load</h3>
+          <p>Reliable data = fewer complaints, less downtime, and happier clients, allowing your team to focus on expansion and client acquisition.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pair It with Our Complete Forex Brokerage Ecosystem (two cards) ===== -->
+<section class="py-section">
+  <div class="wrap">
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="rounded-xl p-[clamp(1.6rem,3vw,2.75rem)] bg-navy text-mist [--heading:#fff]">
+        <svg class="icon mb-5 text-[1.6rem] text-mint" aria-hidden="true"><use href="/assets/icons.svg#layers" /></svg>
+        <h2 class="text-h2-small">Pair It with Our Complete Forex Brokerage Ecosystem</h2>
+        <div class="mt-[1.1rem] space-y-4">
+          <p>To maximize your MT5 performance, integrate our <strong>forex broker back-office software solutions</strong> and <strong>forex brokerage platform integration services</strong> for a complete setup.</p>
+          <p>We offer:</p>
+          <ul>
+            <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-mint" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span><strong class="block">Dedicated MT5 Hosting</strong> Built for speed and uptime, optimized for <strong>forex broker setup from scratch</strong>.</span></li>
+            <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-mint" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span><strong class="block">Forex CRM Solutions for Brokers</strong> Automate onboarding, manage IBs, and streamline deposits &amp; withdrawals.</span></li>
+            <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-mint" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span><strong class="block">Liquidity &amp; PSP Integrations</strong> Deep liquidity connectivity and instant payment processing.</span></li>
+            <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-mint" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span><strong class="block">Brokerage Website Design for Forex Companies</strong> Create stunning, conversion-driven websites with our <strong>forex broker web design services</strong>.</span></li>
+          </ul>
+          <p>When combined, these solutions form a powerful <strong>launch forex brokerage turnkey solution</strong> that’s scalable, automated, and fully brandable.</p>
+        </div>
+      </div>
+      <div class="rounded-xl p-[clamp(1.6rem,3vw,2.75rem)] bg-mint-pale">
+        <svg class="icon mb-5 text-[1.6rem] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#check" /></svg>
+        <h2 class="text-h2-small">Why Choose Forex Broker Technology Limited</h2>
+        <div class="mt-[1.1rem] space-y-4">
+          <p>As a leading <strong>forex brokerage technology provider</strong>, we help startups and established firms alike build robust infrastructures from the ground up. Whether you’re choosing between <strong>MT4 white label brokerage platforms</strong> or <strong>MT5 grey label forex broker</strong> setups, we ensure your technology foundation is built for performance, compliance, and growth.</p>
+          <p>Our clients benefit from:</p>
+          <ul>
+            <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span>End-to-end automation through <strong>forex CRM and back-office integration</strong>.</span></li>
+            <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span>24/7 monitoring and expert support.</span></li>
+            <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span>Custom development and <strong>forex trading platform customization for brokers</strong>.</span></li>
+            <li class="flex gap-3.5 py-3 leading-normal font-medium"><svg class="icon mt-[.05em] stroke-[2.4] text-emerald" aria-hidden="true"><use href="/assets/icons.svg#tick" /></svg><span>Transparent pricing and modular scalability.</span></li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Take Your Brokerage to the Next Level (next step) ===== -->
+<section class="py-section bg-paper">
+  <div class="wrap">
+    <div class="grid overflow-hidden rounded-xl bg-navy text-mist [--heading:#fff] md:grid-cols-[1.15fr_.85fr]">
+      <div class="p-[clamp(1.75rem,4.5vw,4rem)]">
+        <h2 class="text-h2">Take Your Brokerage to the Next Level</h2>
+        <div class="mt-[1.1rem] space-y-4">
+          <p>If you’re ready to deliver a professional-grade trading experience with <strong>real-time data</strong>, <strong>lightning-fast execution</strong>, and <strong>seamless scalability</strong>, we’ll make it happen. With <strong>Forex Broker Technology Limited</strong>, you get more than a data feed, you get a partner in innovation, compliance, and growth.</p>
+          <p><strong>Book a personalized demo today</strong> and experience how our <strong>MT5 data feed and integration solutions</strong> can transform your brokerage operations from the ground up.</p>
+          <p>Forex Broker Technology Limited – Powering the Next Generation of Smart, Scalable, and Reliable Forex Brokerages.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href="/get-quote/" class="btn">Get a Quote<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow" /></svg></a>
+        </div>
+      </div>
+      <div class="relative min-h-60 max-md:order-first md:min-h-72">
+        <img src="/assets/photos/smartphone-showing-live-currency-quotes-1000.webp" srcset="/assets/photos/smartphone-showing-live-currency-quotes-500.webp 500w, /assets/photos/smartphone-showing-live-currency-quotes-1000.webp 1000w" sizes="(max-width: 900px) 92vw, 620px" width="1000" height="750" alt="Smartphone showing live currency quotes" loading="lazy" class="absolute inset-0 size-full object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQs (questions) ===== -->
+<section class="py-section">
+  <div class="wrap">
+    <div class="grid items-start gap-x-20 gap-y-7 md:grid-cols-[.85fr_1.15fr]">
+      <div class="space-y-[1.1rem] md:sticky md:top-8">
+        <h2 class="text-h2">FAQs</h2>
+
+        <div class="flex flex-wrap gap-3 pt-4">
+          <a href="/get-quote/" class="btn btn-line">Ask your own question</a>
+        </div>
+      </div>
+      <div class="border-t-2 border-navy">
+        <details class="group border-b border-line">
+          <summary class="flex min-h-[4.4rem] list-none items-center justify-between gap-6 py-3.5 hover:[--heading:var(--color-emerald)] [&::-webkit-details-marker]:hidden">
+            <h3 class="text-h4">How does MT5 data feed integration benefit Forex brokers?</h3><svg class="icon text-emerald transition-transform group-open:rotate-45" aria-hidden="true"><use href="/assets/icons.svg#plus" /></svg>
+          </summary>
+          <div class="animate-rise space-y-4 pb-6 sm:pr-12">
+            <p>It improves execution speed, accuracy, and pricing transparency, helping brokers attract traders and reduce operational risks.</p>
+          </div>
+        </details>
+        <details class="group border-b border-line">
+          <summary class="flex min-h-[4.4rem] list-none items-center justify-between gap-6 py-3.5 hover:[--heading:var(--color-emerald)] [&::-webkit-details-marker]:hidden">
+            <h3 class="text-h4">Can I use your data feeds with my MT4 or grey label platform?</h3><svg class="icon text-emerald transition-transform group-open:rotate-45" aria-hidden="true"><use href="/assets/icons.svg#plus" /></svg>
+          </summary>
+          <div class="animate-rise space-y-4 pb-6 sm:pr-12">
+            <p>Yes. Our feeds support both MT4 white label and MT5 grey label forex broker setups, giving you flexibility to grow across platforms.</p>
+          </div>
+        </details>
+        <details class="group border-b border-line">
+          <summary class="flex min-h-[4.4rem] list-none items-center justify-between gap-6 py-3.5 hover:[--heading:var(--color-emerald)] [&::-webkit-details-marker]:hidden">
+            <h3 class="text-h4">Do I need my own license to use your MT5 feeds?</h3><svg class="icon text-emerald transition-transform group-open:rotate-45" aria-hidden="true"><use href="/assets/icons.svg#plus" /></svg>
+          </summary>
+          <div class="animate-rise space-y-4 pb-6 sm:pr-12">
+            <p>You can integrate our data feeds whether you have your own forex brokerage license or operate under a white label forex trading platform.</p>
+          </div>
+        </details>
+        <details class="group border-b border-line">
+          <summary class="flex min-h-[4.4rem] list-none items-center justify-between gap-6 py-3.5 hover:[--heading:var(--color-emerald)] [&::-webkit-details-marker]:hidden">
+            <h3 class="text-h4">How reliable are your MT5 data feeds?</h3><svg class="icon text-emerald transition-transform group-open:rotate-45" aria-hidden="true"><use href="/assets/icons.svg#plus" /></svg>
+          </summary>
+          <div class="animate-rise space-y-4 pb-6 sm:pr-12">
+            <p>Our feeds come from tier-1 liquidity providers and are supported by redundant hosting, ensuring 99.99% uptime and consistent performance.</p>
+          </div>
+        </details>
+        <details class="group border-b border-line">
+          <summary class="flex min-h-[4.4rem] list-none items-center justify-between gap-6 py-3.5 hover:[--heading:var(--color-emerald)] [&::-webkit-details-marker]:hidden">
+            <h3 class="text-h4">Can I customize symbols and spreads on my platform?</h3><svg class="icon text-emerald transition-transform group-open:rotate-45" aria-hidden="true"><use href="/assets/icons.svg#plus" /></svg>
+          </summary>
+          <div class="animate-rise space-y-4 pb-6 sm:pr-12">
+            <p>Yes. Through custom symbol mapping, you can adjust spreads, precision, and asset naming to reflect your brand identity.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>

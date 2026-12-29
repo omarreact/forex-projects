@@ -1,0 +1,112 @@
+<!--
+title: Get a Quote | Forex Broker Technology
+description: Tell us what your brokerage needs, from platform integrations to company formation. Our team will review your request and reply with a proposal for your setup.
+url: /get-quote/
+menu: Get a Quote
+band: no
+-->
+<!-- ===== Banner ===== -->
+<section class="relative isolate overflow-hidden bg-night pt-[clamp(7.5rem,10vw,9rem)] pb-[clamp(3rem,5vw,4.5rem)] text-haze [--heading:#fff]" data-waves>
+  <div class="absolute inset-x-0 top-0 -z-1 h-[46rem] md:h-full" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 900px)" srcset="/assets/photos/reflective-glass-skyscrapers-night-1280.webp">
+      <img src="/assets/photos/reflective-glass-skyscrapers-night-1920.webp" width="1920" height="1080" alt="" fetchpriority="high" class="size-full object-cover">
+    </picture>
+    <div class="shade-banner absolute inset-0"></div>
+  </div>
+  <div class="wrap grid items-center gap-x-20 gap-y-10">
+    <div class="min-w-0">
+      <p class="mb-[1.1rem] flex items-center gap-2 text-base"><a href="/" class="text-white underline underline-offset-4">Home</a><svg class="icon size-4" aria-hidden="true"><use href="/assets/icons.svg#arrow" /></svg>Get a Quote</p>
+      <h1 class="text-h1 wrap-break-word">Get a Quote</h1>
+      <p class="mt-[1.4rem] max-w-[34rem] text-[1.2rem] leading-[1.55]">Tell us what your brokerage needs, from platform integrations to company formation. Our team will review your request and reply with a proposal for your setup.</p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Quote form (sent with Web3Forms; the key is set in Vercel as WEB3FORMS_KEY) ===== -->
+<section class="bg-paper py-[clamp(3rem,5.5vw,5rem)]">
+  <div class="wrap grid items-start gap-x-20 gap-y-8 md:grid-cols-[.6fr_1.4fr]">
+    <div class="space-y-5">
+      <h2 class="text-h2">Request your quote</h2>
+      <p>Tell us about your plans. Fields marked * are required.</p>
+    </div>
+    <form class="rounded-xl border border-line bg-white p-[clamp(1.25rem,3vw,2.5rem)]" novalidate data-form data-key="{{WEB3FORMS_KEY}}" data-subject="Quote request from Forex Broker Technology website">
+      <div class="grid gap-x-5 gap-y-2.5 sm:grid-cols-2">
+        <div class="grid content-start gap-2.5">
+          <label for="quote-name" class="text-[.94rem] leading-snug font-semibold text-navy">Full name <span class="text-emerald" aria-hidden="true">*</span></label>
+          <input id="quote-name" name="name" type="text" class="w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error min-h-12" required autocomplete="name" aria-describedby="quote-name-error">
+          <p class="-mt-1.5 min-h-[1.1em] text-[.8rem] leading-snug text-error" id="quote-name-error" aria-live="polite"></p>
+        </div>
+        <div class="grid content-start gap-2.5">
+          <label for="quote-email" class="text-[.94rem] leading-snug font-semibold text-navy">Work email <span class="text-emerald" aria-hidden="true">*</span></label>
+          <input id="quote-email" name="email" type="email" class="w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error min-h-12" required autocomplete="email" aria-describedby="quote-email-error">
+          <p class="-mt-1.5 min-h-[1.1em] text-[.8rem] leading-snug text-error" id="quote-email-error" aria-live="polite"></p>
+        </div>
+        <div class="grid content-start gap-2.5">
+          <label for="quote-company" class="text-[.94rem] leading-snug font-semibold text-navy">Company <span class="text-[.8rem] font-normal text-ink">(optional)</span></label>
+          <input id="quote-company" name="company" type="text" class="w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error min-h-12" autocomplete="organization" aria-describedby="quote-company-error">
+          <p class="-mt-1.5 min-h-[1.1em] text-[.8rem] leading-snug text-error" id="quote-company-error" aria-live="polite"></p>
+        </div>
+        <div class="grid content-start gap-2.5">
+          <label for="quote-phone" class="text-[.94rem] leading-snug font-semibold text-navy">Phone or WhatsApp <span class="text-[.8rem] font-normal text-ink">(optional)</span></label>
+          <input id="quote-phone" name="phone" type="tel" class="w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error min-h-12" autocomplete="tel" aria-describedby="quote-phone-error">
+          <p class="-mt-1.5 min-h-[1.1em] text-[.8rem] leading-snug text-error" id="quote-phone-error" aria-live="polite"></p>
+        </div>
+        <div class="grid content-start gap-2.5">
+          <label for="quote-service" class="text-[.94rem] leading-snug font-semibold text-navy">What do you need? <span class="text-emerald" aria-hidden="true">*</span></label>
+          <select id="quote-service" name="service" class="w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error min-h-12" required aria-describedby="quote-service-error">
+            <option value="">Choose one</option>
+            <option>MT4/MT5 integrations</option>
+            <option>Data feeds</option>
+            <option>Liquidity and bridge</option>
+            <option>Risk management</option>
+            <option>Forex CRM and payments</option>
+            <option>Dedicated servers</option>
+            <option>Web, logo and marketing</option>
+            <option>Company formation</option>
+            <option>Other</option>
+          </select>
+          <p class="-mt-1.5 min-h-[1.1em] text-[.8rem] leading-snug text-error" id="quote-service-error" aria-live="polite"></p>
+        </div>
+        <div class="grid content-start gap-2.5">
+          <label for="quote-platform" class="text-[.94rem] leading-snug font-semibold text-navy">Platform <span class="text-[.8rem] font-normal text-ink">(optional)</span></label>
+          <select id="quote-platform" name="platform" class="w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error min-h-12" aria-describedby="quote-platform-error">
+            <option value="">Choose one</option>
+            <option>MT4</option>
+            <option>MT5</option>
+            <option>Both</option>
+            <option>Not sure yet</option>
+          </select>
+          <p class="-mt-1.5 min-h-[1.1em] text-[.8rem] leading-snug text-error" id="quote-platform-error" aria-live="polite"></p>
+        </div>
+        <div class="grid content-start gap-2.5 sm:col-span-2">
+          <label for="quote-timeline" class="text-[.94rem] leading-snug font-semibold text-navy">When do you want to launch? <span class="text-[.8rem] font-normal text-ink">(optional)</span></label>
+          <select id="quote-timeline" name="timeline" class="w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error min-h-12" aria-describedby="quote-timeline-error">
+            <option value="">Choose one</option>
+            <option>Within 1 month</option>
+            <option>1 to 3 months</option>
+            <option>3 to 6 months</option>
+            <option>Just researching</option>
+          </select>
+          <p class="-mt-1.5 min-h-[1.1em] text-[.8rem] leading-snug text-error" id="quote-timeline-error" aria-live="polite"></p>
+        </div>
+        <div class="grid content-start gap-2.5 sm:col-span-2">
+          <label for="quote-message" class="text-[.94rem] leading-snug font-semibold text-navy">Your plans <span class="text-emerald" aria-hidden="true">*</span></label>
+          <textarea id="quote-message" name="message" rows="5" class="w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error min-h-35 resize-y" required aria-describedby="quote-message-error"></textarea>
+          <p class="-mt-1.5 min-h-[1.1em] text-[.8rem] leading-snug text-error" id="quote-message-error" aria-live="polite"></p>
+        </div>
+      </div>
+      <!-- Hidden from people: only spam robots tick this -->
+      <input type="checkbox" name="botcheck" class="absolute -left-[999rem]" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="mt-4 flex items-start gap-2.5">
+        <input type="checkbox" id="quote-consent" name="consent" class="size-6 shrink-0 accent-emerald" required aria-describedby="quote-consent-error">
+        <label for="quote-consent" class="text-sm">I agree that Forex Broker Technology may use these details to reply to this enquiry.</label>
+      </div>
+      <p class="min-h-[1.1em] text-[.8rem] text-error" id="quote-consent-error" aria-live="polite"></p>
+      <button type="submit" class="btn mt-3 min-h-12 text-base disabled:cursor-progress disabled:opacity-70">Send quote request</button>
+      <p class="mt-3.5 text-[.94rem] text-navy data-[state=bad]:text-error data-[state=ok]:font-semibold data-[state=ok]:text-emerald" role="status" aria-live="polite" data-status></p>
+    </form>
+  </div>
+</section>

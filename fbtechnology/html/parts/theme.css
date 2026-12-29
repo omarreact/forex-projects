@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Design system of Forex Broker Technology. The Tailwind CDN script reads this.
+   Change a color, a font size or a space here and every page follows.
+   ========================================================================== */
+@theme {
+  /* Screen sizes: phone first, then sm (tablet), md (small laptop), lg (desktop) */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 901px;
+  --breakpoint-lg: 1101px;
+
+  /* Brand colors */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-navy: #0E1A3A;          /* headings, dark sections */
+  --color-navy-light: #1A294F;    /* boxes on navy */
+  --color-navy-line: #2B3A63;     /* lines on navy */
+  --color-night: #0A132C;         /* banner, footer */
+  --color-emerald: #087A50;       /* main brand color, buttons */
+  --color-emerald-dark: #06633F;  /* button hover */
+  --color-mint: #5FE0AA;          /* green on dark backgrounds */
+  --color-mint-pale: #E8F4EE;     /* light green boxes */
+  --color-royal: #2456E8;         /* second brand color */
+  --color-royal-pale: #EAF0FF;    /* light blue boxes */
+  --color-royal-line: #C6D3F7;
+  --color-amber: #A84300;         /* "something is happening" */
+  --color-amber-bright: #FF9A52;
+  --color-ink: #4A5264;           /* body text */
+  --color-mist: #C3CDE6;          /* body text on navy */
+  --color-haze: #D6DEF2;          /* body text on the banner */
+  --color-wire: #8FA1D4;          /* thin lines in the banner drawings */
+  --color-slate: #8D97AC;         /* borders of fields and buttons */
+  --color-line: #D5DBE6;          /* rules between rows */
+  --color-paper: #F4F6FA;         /* tinted sections */
+  --color-error: #C9302C;
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", Arial, sans-serif;
+  --text-*: initial;
+  --text-sm: .875rem;       --text-sm--line-height: 1.5;
+  --text-base: 1rem;        --text-base--line-height: 1.65;
+  --text-body: 1.0625rem;   --text-body--line-height: 1.65;
+  --text-lead: 1.125rem;    --text-lead--line-height: 1.65;
+  --text-h4: 1.18rem;       --text-h4--line-height: 1.3;
+  --text-h3: 1.4rem;        --text-h3--line-height: 1.25;  --text-h3--letter-spacing: -.012em;
+  --text-say: clamp(1.25rem, 2vw, 1.6rem);          --text-say--line-height: 1.48;
+  --text-h2-small: clamp(1.4rem, 2vw, 1.75rem);     --text-h2-small--line-height: 1.2;  --text-h2-small--letter-spacing: -.018em;
+  --text-h2: clamp(1.85rem, 3.1vw, 2.75rem);        --text-h2--line-height: 1.12;       --text-h2--letter-spacing: -.026em;
+  --text-h2-large: clamp(1.95rem, 3.6vw, 3.1rem);   --text-h2-large--line-height: 1.1;  --text-h2-large--letter-spacing: -.028em;
+  --text-h1: clamp(2.1rem, 3.9vw, 3.6rem);          --text-h1--line-height: 1.08;       --text-h1--letter-spacing: -.035em;
+  --text-h1-large: clamp(2.5rem, 4.8vw, 4.4rem);    --text-h1-large--line-height: 1.04; --text-h1-large--letter-spacing: -.035em;
+  --text-figure: clamp(3rem, 6vw, 5.2rem);          --text-figure--line-height: 1;      --text-figure--letter-spacing: -.04em;
+
+  /* Space above and below sections */
+  --spacing-section: clamp(3.5rem, 6.2vw, 6rem);
+  --spacing-section-large: clamp(4rem, 7.5vw, 7rem);
+
+  /* Animations */
+  --ease-spring: cubic-bezier(.3, 1.5, .5, 1);
+  --animate-slide-clock: slide-clock 7s linear both;
+  --animate-ping-ring: ping-ring 1.6s ease-out infinite;
+  --animate-flow: flow .9s linear infinite;
+  --animate-rise: rise .4s cubic-bezier(.2, .8, .2, 1);
+  --animate-ripple: ripple .6s ease-out both;
+  @keyframes slide-clock { from { transform: scaleX(0) } }
+  @keyframes ping-ring { from { opacity: 1 } to { opacity: 0; transform: scale(3.4) } }
+  @keyframes flow { to { stroke-dashoffset: -14 } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+  @keyframes ripple { from { transform: scale(0); opacity: .22 } to { transform: scale(1); opacity: 0 } }
+}
+
+/* on: / off:  site.js adds and removes the class "is-on" (open menu, active slide, current step ...) */
+@custom-variant on (&.is-on);
+@custom-variant off (&:not(.is-on));
+
+@layer base {
+  html { scroll-padding-top: 6rem }
+  body { @apply bg-white font-sans text-base text-ink sm:text-body }
+  /* Headings are navy. On dark sections set class [--heading:#fff]. */
+  h1, h2, h3, h4, strong { color: var(--heading, var(--color-navy)); font-weight: 600 }
+  h1, h2, h3, h4 { text-wrap: balance }
+  button, summary { cursor: pointer }
+  :focus-visible { outline: 3px solid var(--color-royal); outline-offset: 2px }
+}
+
+/* Small set of reused elements. Everything else is plain Tailwind classes in the pages. */
+@utility wrap { width: min(80rem, 100% - 2rem); margin-inline: auto; @variant sm { width: min(80rem, 100% - 2.5rem) } }
+@utility icon { display: inline-block; flex: none; width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+@utility btn { @apply inline-flex min-h-[3.35rem] items-center justify-center gap-2.5 rounded-md bg-emerald px-6 text-body leading-none font-semibold text-white transition-[background-color,translate] hover:bg-emerald-dark max-sm:w-full }
+@utility btn-line { @apply bg-white text-navy inset-ring inset-ring-slate hover:bg-royal-pale }
+@utility chip { @apply relative inline-flex min-h-[2.9rem] items-center justify-center rounded-md border border-navy/35 bg-white px-[1.1rem] text-base leading-tight font-semibold text-navy transition-colors aria-pressed:border-emerald aria-pressed:bg-emerald aria-pressed:text-white max-sm:grow }
+@utility shade-banner { background: linear-gradient(0deg, #0A132C, #0A132CAD 45%, #0A132CBD); @variant md { background: linear-gradient(0deg, #0A132CE6, #0A132C00 38%), linear-gradient(90deg, #0A132CE6, #0A132CB8 45%, #0A132C80) } }
+
+/* Pages fade into each other */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

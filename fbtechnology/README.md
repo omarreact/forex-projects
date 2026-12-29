@@ -1,39 +1,57 @@
 # Forex Broker Technology
 
-Website for **forexbrokertechnology.com**, live at [fbtechnology.vercel.app](https://fbtechnology.vercel.app/). 25 pages.
+Website for **forexbrokertechnology.com**, live at [fbtechnology.vercel.app](https://fbtechnology.vercel.app/). 25 pages and a "page not found" page.
 
-This folder is a complete project. It uses nothing outside itself, so you can copy it anywhere and it still builds.
-
-## Commands
-
-Run these inside this folder:
+Plain HTML with Tailwind CSS from the CDN. No packages to install, and nothing outside this folder is used.
 
 ```bash
-npm install
-npm run build     # makes the site in html/site/
-npm run check     # checks pages, links, titles and copy
-npm run preview   # opens the built site on your computer
+npm run build     # puts the finished website in html/site/
+npm run check     # checks links, titles, images and that no copy is lost
+npm run preview   # opens the finished website on your computer
 ```
 
-## Folders
+## Where to find things
 
-| Folder | What is in it |
+| To change | Open |
 |---|---|
-| `content/` | The page copy, one Markdown file per page in `content/pages/`. Edit text here. |
-| `scripts/build.js` | Joins the copy and the design into finished pages |
-| `scripts/layouts/` | The design of each page section |
-| `scripts/brand/` | Logo, colors, forms, and the browser styles and scripts |
-| `refarence/template/` | The original design this site is based on (`fundoro`) |
-| `refarence/brand/`, `refarence/photos/` | Logo, icons, fonts, videos and photos |
-| `html/site/` | The finished site. Generated, so do not edit it by hand. |
-| `wptheme/` | WordPress theme ZIP, and `tools/` to make a new one later |
-| `site.config.js` | Domain, addresses and menu |
-| `vercel.json` | Hosting settings |
+| Text or a section of a page | `html/pages/`, one file per page. Every section starts with a comment such as `<!-- ===== Questions ===== -->` |
+| Menu | `html/parts/header.html` |
+| Footer | `html/parts/footer.html` |
+| Green band above the footer | `html/parts/call-to-action.html` |
+| Colors, font sizes, spacing | `html/parts/theme.css` |
+| `<head>`, Tailwind, sharing image | `html/layout.html` |
+| Animations and interactive parts | `html/assets/js/site.js`, with a list of its blocks at the top |
+| Icons | `html/assets/icons.svg` |
+| Photos (WebP) | `html/assets/photos/` |
 
-## Media
+Other folders: `content/` holds the writer's original copy, `refarence/` the original design template, and `wptheme/` the WordPress notes and the last exported theme.
 
-All images are WebP, videos are MP4 or WebM, and vector icons are SVG. When you add a photo, put the WebP files in `refarence/photos/` and list them in `refarence/photos/catalog.json`.
+## How a page file works
 
-## Vercel
+The comment at the top holds the page settings. The sections follow.
 
-Root Directory: `fbtechnology`. Every other setting is in `vercel.json`. The site is only rebuilt when something in this folder changes.
+```html
+<!--
+title: Shown in the browser tab and in Google
+description: Shown under the title in Google
+url: /payment/
+menu: Payment
+parent: About Us | /about-us/
+-->
+<!-- ===== Banner ===== -->
+<section class="bg-night text-haze ..."> ... </section>
+```
+
+- Add `hidden: yes` to keep a page out of Google, and `band: no` to leave out the green band.
+- **New page:** copy a file in `html/pages/`, change its settings, and add a link in the header and footer.
+- **Icon:** `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>`
+
+## Tailwind notes
+
+- Screen sizes: no prefix = phone, `sm:` = tablet (641px), `md:` = small laptop (901px), `lg:` = desktop (1101px).
+- `on:` and `group-on:` style an element while `site.js` gives it the class `is-on`: an open menu, the active slide, the current step.
+- On dark sections, `[--heading:#fff]` turns headings and bold text white.
+
+## Hosting
+
+Vercel, Root Directory `fbtechnology`. The other settings are in `vercel.json`. The quote form sends through Web3Forms: add its access key in Vercel as the environment variable `WEB3FORMS_KEY`.
