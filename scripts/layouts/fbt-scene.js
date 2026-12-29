@@ -121,8 +121,8 @@ function floorLines(x0, x1, y0, y1) {
 }
 
 const at = (n) => P((n.c - 2) * S, (n.r - 2) * S);
-const UP = { crm: -156 }; // this label sits above its machine, clear of the server
-const VB = { x: -300, y: -350, w: 780, h: 660 };
+const UP = { pay: -160, rep: -138 }; // these labels sit above their machines, clear of the ones in front
+const VB = { x: -460, y: -268, w: 920, h: 568 }; // the server is the exact middle
 /** nodes: [id, label, short label, column, row]; wires: "a-b" pairs. */
 module.exports = function scene(nodes, wires) {
   const list = nodes.map(([id, label, short, ic, c, r]) => ({ id, label, short, ic, c, r }));
@@ -136,9 +136,8 @@ module.exports = function scene(nodes, wires) {
     const [x, y] = at(n);
     return `<g transform="translate(${x} ${y})"><g class="u" data-u="${n.id}" style="--o:${n.c + n.r - 2}"><ellipse class="glow" rx="150" ry="86" fill="url(#btg)"/>${pad}<g class="m">${MACHINES[n.id]()}</g></g></g>`;
   }).join("");
-  // Plain lines, not an SVG pattern or mask: WordPress strips those.
-  const floor = Array.from({ length: 58 }, (_, i) => { const y = i * 50 - 1425; return `M-900 ${f(y - 519.6)}L960 ${f(y + 554.3)}M-900 ${f(y + 519.6)}L960 ${f(y - 554.3)}`; }).join("");
-  const svg = `<svg class="bt-iso" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" aria-hidden="true" focusable="false"><defs><radialGradient id="btg"><stop offset="0" stop-color="#22D3EE" stop-opacity=".55"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient><radialGradient id="btf" gradientUnits="userSpaceOnUse" cx="60" cy="40" r="900" gradientTransform="matrix(1 0 0 .62 0 15)"><stop offset="0" stop-color="#4C8DFF" stop-opacity=".36"/><stop offset=".45" stop-color="#4C8DFF" stop-opacity=".2"/><stop offset="1" stop-color="#4C8DFF" stop-opacity="0"/></radialGradient></defs>` +
+  const floor = floorLines(-1000, 1000, -1400, 1400);
+  const svg = `<svg class="bt-iso" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" aria-hidden="true" focusable="false"><defs><radialGradient id="btg"><stop offset="0" stop-color="#22D3EE" stop-opacity=".55"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient><radialGradient id="btf" gradientUnits="userSpaceOnUse" cx="0" cy="20" r="1000" gradientTransform="matrix(1 0 0 .62 0 15)"><stop offset="0" stop-color="#4C8DFF" stop-opacity=".36"/><stop offset=".45" stop-color="#4C8DFF" stop-opacity=".2"/><stop offset="1" stop-color="#4C8DFF" stop-opacity="0"/></radialGradient></defs>` +
     `<path class="floor" d="${floor}" fill="none" stroke="url(#btf)"/>` +
     `<g class="wires">${runs.map((r, i) => `<path class="duct" d="${r.d}"/><path class="w" id="bw${i}" data-a="${r.a}" data-b="${r.b}" d="${r.d}"/><path class="fl" d="${r.d}" pathLength="100" style="--k:${i}"/>`).join("")}</g><g data-dots></g>${units}</svg>`;
   const tags = list.map((n) => {

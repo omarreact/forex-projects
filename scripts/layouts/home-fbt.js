@@ -11,14 +11,14 @@ const ph = (id, w, cls, opt) => deco(`<div class="in-ph${cls ? " " + cls : ""}">
 const WANT = [/Starting Model/, /Technology Stack/, /Two Day Setup/, /Pick Our Technology/, /Who We Work With/, /Start the Conversation/];
 // id, label, short label for phones, icon, column, row, what it does (from the stack list), page
 const NODES = [
-  ["apps", "Trader apps", "Apps", "mobile", 1, 2, "MT4 and MT5 on browser, phone and desktop under your brand", "/trading-platforms/"],
+  ["apps", "Trader apps", "Apps", "mobile", 2, 3, "MT4 and MT5 on browser, phone and desktop under your brand", "/trading-platforms/"],
   ["server", "MT4 / MT5 server", "Server", "servers", 2, 2, "Your branded trading environment, with groups and instruments loaded", "/forex-white-label/"],
   ["bridge", "Bridge", "Bridge", "bridge", 3, 2, "Links your server to tier 1 and prime of prime liquidity", "/forex-liquidity/liquidity-bridge/"],
-  ["liq", "Liquidity", "Liquidity", "drop", 4, 2, "Pricing and execution from tier 1 and prime of prime providers", "/forex-liquidity/"],
-  ["crm", "CRM and portals", "CRM", "crm", 1, 1, "Client portal, IB portal, back office and verification", "/forex-crm/"],
-  ["pay", "Payments", "Payments", "payments", 2, 1, "Automated deposits and withdrawals across multiple providers", "/forex-crm/payments-automation/"],
+  ["liq", "Liquidity", "Liquidity", "drop", 3, 1, "Pricing and execution from tier 1 and prime of prime providers", "/forex-liquidity/"],
+  ["crm", "CRM and portals", "CRM", "crm", 1, 3, "Client portal, IB portal, back office and verification", "/forex-crm/"],
+  ["pay", "Payments", "Payments", "payments", 1, 2, "Automated deposits and withdrawals across multiple providers", "/forex-crm/payments-automation/"],
   ["risk", "Risk monitoring", "Risk", "risk", 3, 3, "Server plugins and exposure monitoring", "/tools-for-brokers/risk-management/"],
-  ["rep", "Reports", "Reports", "report", 2, 3, "Business reports alongside your plugins and exposure monitoring", "/tools-for-brokers/reports/"],
+  ["rep", "Reports", "Reports", "report", 2, 1, "Business reports alongside your plugins and exposure monitoring", "/tools-for-brokers/reports/"],
 ];
 const WIRES = ["apps-server", "server-bridge", "bridge-liq", "apps-crm", "crm-pay", "pay-server", "server-rep", "bridge-risk"];
 const STORIES = [["trade", "grow", "Place a trade"], ["deposit", "payments", "Make a deposit"], ["risk", "risk", "Move the market"]];

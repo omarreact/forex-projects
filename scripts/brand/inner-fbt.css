@@ -19,6 +19,7 @@
 .bt-scene.in-scene{width:min(100%,38rem);min-width:0;aspect-ratio:600/366}
 .in-scene a.bt-node{translate:none;text-decoration:none;color:#E6EDF5!important}.in-scene a.bt-node:hover{background:#22D3EE;border-color:#22D3EE;color:#07131C!important}.in-scene a.bt-node:hover i{color:#07131C}
 .in-hero.is-low .bt-hero-g{grid-template-columns:minmax(0,1fr)}
+@media (min-width:901px){.bt.in .in-hero{background:radial-gradient(52rem 34rem at 74% 44%,rgba(46,123,255,.5),rgba(29,98,220,.16) 55%,transparent 78%),linear-gradient(180deg,#0A1322,#0B1016 92%)}}
 /* headings of a section */
 .in-head{max-width:46rem;margin-bottom:clamp(2rem,3.5vw,3rem)}.in-head p{margin-top:1rem!important}
 .in-big p{max-width:58rem;color:#E6EDF5;font:500 clamp(1.4rem,2.3vw,2rem)/1.35 'Space Grotesk',Arial,sans-serif}.bt.in .in-lead{padding-bottom:0}
