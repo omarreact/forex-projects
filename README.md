@@ -2,12 +2,12 @@
 
 Four separate websites. Each folder is a complete project with its own code, content, media and settings. **Nothing is shared between them.**
 
-| Folder | Website | Live |
-|---|---|---|
-| [`glbroker/`](./glbroker/) | Grey Label Broker (greylabelbroker.com) | [glbroker.vercel.app](https://glbroker.vercel.app/) |
-| [`glforex/`](./glforex/) | Grey Label Forex (greylabelforex.org) | [glforex.vercel.app](https://glforex.vercel.app/) |
-| [`fxbtech/`](./fxbtech/) | ForexBrokerTech (forexbrokertech.net) | [fxbtech.vercel.app](https://fxbtech.vercel.app/) |
-| [`fbtechnology/`](./fbtechnology/) | Forex Broker Technology (forexbrokertechnology.com) | [fbtechnology.vercel.app](https://fbtechnology.vercel.app/) |
+| Folder | Website | Live | WordPress Theme |
+|---|---|---|---|
+| [`glbroker/`](./glbroker/) | Grey Label Broker (greylabelbroker.com) | [glbroker.vercel.app](https://glbroker.vercel.app/) | [Download theme](./glbroker/wptheme/greylabelbroker-wordpress-theme.zip) |
+| [`glforex/`](./glforex/) | Grey Label Forex (greylabelforex.org) | [glforex.vercel.app](https://glforex.vercel.app/) | [Download theme](./glforex/wptheme/greylabelforexorg-wordpress-theme.zip) |
+| [`fxbtech/`](./fxbtech/) | ForexBrokerTech (forexbrokertech.net) | [fxbtech.vercel.app](https://fxbtech.vercel.app/) | [Download theme](./fxbtech/wptheme/forexbrokertech-wordpress-theme.zip) |
+| [`fbtechnology/`](./fbtechnology/) | Forex Broker Technology (forexbrokertechnology.com) | [fbtechnology.vercel.app](https://fbtechnology.vercel.app/) | [Download theme](./fbtechnology/wptheme/forexbrokertechnology-wordpress-theme.zip) |
 
 To work on a site, open its folder and read its `README.md`:
 
