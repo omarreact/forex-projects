@@ -1,0 +1,74 @@
+name: Import ForexGreyLabel.io as a standalone project
+
+on:
+  push:
+    branches:
+      - chore/add-forexgreylabelio-site
+    paths:
+      - .github/workflows/copy-forexgreylabelio.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the monorepo branch
+        uses: actions/checkout@v4
+        with:
+          ref: chore/add-forexgreylabelio-site
+          persist-credentials: true
+
+      - name: Copy the original static site without changing its files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          source_dir="$RUNNER_TEMP/ForexGreyLabel.io"
+          git clone --depth 1 --branch main https://github.com/omarreact/ForexGreyLabel.io.git "$source_dir"
+
+          mkdir -p forexgreylabelio
+          cp -a "$source_dir/." forexgreylabelio/
+          rm -rf forexgreylabelio/.git
+
+          cat > forexgreylabelio/README.md <<'EOF'
+          # ForexGreyLabel.io
+
+          This is the standalone ForexGreyLabel.io website, kept separate from the other four websites in this repository.
+
+          The original repository files are preserved under this directory, including the original HTML page paths, CSS, JavaScript, images, fonts, SEO files, and WordPress theme source. The visual design and page layout are not rebuilt or modified as part of this move.
+
+          ## Deployment
+
+          Vercel should use this directory as the project's Root Directory:
+
+          `forexgreylabelio`
+
+          The site is a static HTML export. Keep the root `index.html` and the existing relative asset paths intact.
+
+          ## Source
+
+          Original repository: https://github.com/omarreact/ForexGreyLabel.io
+          EOF
+
+          test -s forexgreylabelio/index.html
+          test -s forexgreylabelio/404.html
+          test -s forexgreylabelio/robots.txt
+          test -s forexgreylabelio/sitemap.xml
+          test -d forexgreylabelio/assets
+          test -d forexgreylabelio/wordpress-theme
+
+          echo "Copied files: $(find forexgreylabelio -type f ! -name README.md | wc -l)"
+          echo "Copied bytes: $(du -sb forexgreylabelio | cut -f1)"
+
+      - name: Commit imported project and remove this one-time workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forexgreylabelio
+          git rm .github/workflows/copy-forexgreylabelio.yml
+          git commit -m "Add ForexGreyLabel.io as a standalone fifth site"
+          git push origin HEAD:chore/add-forexgreylabelio-site
