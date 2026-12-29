@@ -8,8 +8,8 @@ Live: https://glbroker.vercel.app and https://glforex.vercel.app (deployed 22 De
 | --- | --- | --- |
 | Video renderer | `scripts/brand/render-hero-video.py` | Draws the seamless background loops and writes the geometry file the overlay uses |
 | Interactive layer | `scripts/brand/hero-motion.js` | One shared component for both sites: pointer parallax and perspective, plus a transparent canvas whose effects react to the cursor |
-| Page wiring and styles | `scripts/brand/index.js` (`heroVideo`) | Adds the video, canvas, shading, poster preload and geometry data to the home banner of any site that has `brand/hero-video.mp4` |
-| Assets | `sites/<site>/brand/hero-video*.{mp4,webm}`, `hero-video-poster*.webp`, `hero-motion.json` | Desktop 1600x900 and portrait mobile 540x960 loops, with posters |
+| Page wiring and styles | `scripts/brand/index.js` (`heroVideo`) | Adds the video, canvas, shading, poster preload and geometry data to the home banner of any site that has `refarence/brand/hero-video.mp4` |
+| Assets | `<site>/refarence/brand/hero-video*.{mp4,webm}`, `hero-video-poster*.webp`, `hero-motion.json` | Desktop 1600x900 and portrait mobile 540x960 loops, with posters |
 
 Re-render after a change: `python3 scripts/brand/render-hero-video.py glb` (or `glf`), then build. Needs `cairocffi`, `numpy`, `global-land-mask` and ffmpeg.
 
@@ -66,3 +66,6 @@ Mobile figures after the change are two runs each; Lighthouse varies a little be
 
 - `banner-videos-interactive.mp4`: both banners on desktop with a scripted pointer, then both on a phone
 - `before-after-glb.jpg`, `before-after-glf.jpg`: 1366 px and 390 px, before and after
+
+
+Source assets now live in `forexgl/refarence/brand/` and `glforex/refarence/brand/`; the generated deployable copies are written into each site's `html/site/brand/` during the static build.

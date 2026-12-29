@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Writes each brand's favicon PNGs, touch icon, 512 icon and 1200x630 social image
- * into sites/<site>/brand/. Needs a Chrome or Chromium (CHROME_PATH) and the
+ * into <site>/refarence/brand/. Needs a Chrome or Chromium (CHROME_PATH) and the
  * playwright-core package; run once after changing a logo. Output is committed.
  */
 const fs = require("fs");
@@ -10,6 +10,7 @@ const { chromium } = require("playwright-core");
 const { BRANDS, SYMBOL } = require("./brands");
 const art = require("./art");
 const ROOT = path.resolve(__dirname, "..", "..");
+const { getSiteDir } = require("../site-paths");
 
 const TAG = {
   "greylabelbroker-com": "Grey label, white label and turnkey brokerage technology",
@@ -22,7 +23,7 @@ const TAG = {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome" });
   const page = await browser.newPage();
   for (const [site, b] of Object.entries(BRANDS)) {
-    const out = path.join(ROOT, "sites", site, "brand");
+    const out = path.join(getSiteDir(site), "refarence", "brand");
     fs.mkdirSync(out, { recursive: true });
     const fontCss = fs.readFileSync(path.join(out, "fonts", "fonts.css"), "utf8").replace(/url\('\/brand\/fonts\/([^']+)'\)/g, (m, f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(out, "fonts", f)).toString("base64")})`);
     const dark = ["glb", "fbt"].includes(b.key);

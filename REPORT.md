@@ -7,13 +7,13 @@ This report documents the current verified state of `forex-projects/` after Pass
 ## 1. Template Pairings & Decisions Resolved in Pass 3
 
 - **Template pairings (approved):**
-  - `kovra-site` → [`greylabelbroker-com`](./sites/greylabelbroker-com/SITE.md)
-  - `sinora` → [`greylabelforex-org`](./sites/greylabelforex-org/SITE.md) (moved from `greylabelbroker-com/`)
-  - `introx1` → [`forexbrokertech-net`](./sites/forexbrokertech-net/SITE.md)
-  - `fundoro` → [`forexbrokertechnology-com`](./sites/forexbrokertechnology-com/SITE.md)
-- **Sinora fonts:** Template left untouched. All 7 failed resources in `template/sinora/EXPORT_REPORT.json` are remote Google Fonts URLs (`"This file type is not fetched"`). Noted in [`sites/greylabelforex-org/SITE.md`](./sites/greylabelforex-org/SITE.md) that they stay remote and can be self-hosted at build time.
-- **`forexbrokertech-net` Doc Link (`rowspan="58"`):** Corrected in [`MISSING-COPY.md`](./sites/forexbrokertech-net/content/MISSING-COPY.md), [`SITE.md`](./sites/forexbrokertech-net/SITE.md), and [`README.md`](./README.md). In `_archive/source-exports/forexbrokertech.net.html`, the Home row Doc Link cell has `rowspan="58"`, meaning that single Google Doc (`1fPtlwt_G9P7et856tCWF9GTRwf9FWw9Z`, ending in Home heading anchor `#heading=h.rj5bi71kaup7`) covers **all 58 site pages** — plus `15` separate blog topic Google Docs (`16` distinct links total). No Google Docs were fetched.
-- **`greylabelforex-org` keywords:** Kept `keywords: []` in front matter. Created [`sites/greylabelforex-org/content/keywords-needed.csv`](./sites/greylabelforex-org/content/keywords-needed.csv) (`58` rows, empty `keywords` column) and [`scripts/apply-keywords.py`](./scripts/apply-keywords.py) to write filled CSV values back into YAML front matter without modifying any body byte.
+  - `kovra-site` → [`greylabelbroker-com`](./forexgl/SITE.md)
+  - `sinora` → [`greylabelforex-org`](./glforex/SITE.md) (moved from `greylabelbroker-com/`)
+  - `introx1` → [`forexbrokertech-net`](./fxbtech/SITE.md)
+  - `fundoro` → [`forexbrokertechnology-com`](./fbtechnology/SITE.md)
+- **Sinora fonts:** Template left untouched. All 7 failed resources in `template/sinora/EXPORT_REPORT.json` are remote Google Fonts URLs (`"This file type is not fetched"`). Noted in [`glforex/SITE.md`](./glforex/SITE.md) that they stay remote and can be self-hosted at build time.
+- **`forexbrokertech-net` Doc Link (`rowspan="58"`):** Corrected in [`MISSING-COPY.md`](./fxbtech/content/MISSING-COPY.md), [`SITE.md`](./fxbtech/SITE.md), and [`README.md`](./README.md). In `_archive/source-exports/forexbrokertech.net.html`, the Home row Doc Link cell has `rowspan="58"`, meaning that single Google Doc (`1fPtlwt_G9P7et856tCWF9GTRwf9FWw9Z`, ending in Home heading anchor `#heading=h.rj5bi71kaup7`) covers **all 58 site pages** — plus `15` separate blog topic Google Docs (`16` distinct links total). No Google Docs were fetched.
+- **`greylabelforex-org` keywords:** Kept `keywords: []` in front matter. Created [`glforex/content/keywords-needed.csv`](./glforex/content/keywords-needed.csv) (`58` rows, empty `keywords` column) and [`scripts/apply-keywords.py`](./scripts/apply-keywords.py) to write filled CSV values back into YAML front matter without modifying any body byte.
 
 ---
 
@@ -96,4 +96,4 @@ This report documents the current verified state of `forex-projects/` after Pass
 - **Mapping approval:** Done. All rows in the 4 `mapping/page-map.csv` files are `approved` (2026-12-20, `status` column).
 - **Content writer / Doc exports:**
   - Keywords for `greylabelforex-org` are filled and applied (2026-12-20). Still open: confirm the inferred `level` values.
-  - Export copy from the Google Docs listed in [`sites/forexbrokertech-net/content/MISSING-COPY.md`](./sites/forexbrokertech-net/content/MISSING-COPY.md) (confirm the `rowspan="58"` master doc holds all 58 pages) and [`sites/forexbrokertechnology-com/content/MISSING-COPY.md`](./sites/forexbrokertechnology-com/content/MISSING-COPY.md).
+  - Export copy from the Google Docs listed in [`fxbtech/content/MISSING-COPY.md`](./fxbtech/content/MISSING-COPY.md) (confirm the `rowspan="58"` master doc holds all 58 pages) and [`fbtechnology/content/MISSING-COPY.md`](./fbtechnology/content/MISSING-COPY.md).

@@ -13,8 +13,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CSV = ROOT / "sites" / "greylabelforex-org" / "content" / "keywords-needed.csv"
-PAGES_DIR = ROOT / "sites" / "greylabelforex-org" / "content" / "pages"
+SITE_FOLDERS = json.loads((ROOT / "site-folders.json").read_text(encoding="utf-8"))
+GLFOREX = ROOT / SITE_FOLDERS["greylabelforex-org"]
+DEFAULT_CSV = GLFOREX / "content" / "keywords-needed.csv"
+PAGES_DIR = GLFOREX / "content" / "pages"
 
 
 def sha256_bytes(data: bytes) -> str:

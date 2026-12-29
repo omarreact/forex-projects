@@ -6,8 +6,10 @@ Usage:
 """
 from pathlib import Path
 import re
+import json
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE_FOLDERS = json.loads((ROOT / "site-folders.json").read_text(encoding="utf-8"))
 
 GREY_LABEL_SITES = [
     ("greylabelbroker-com", "greylabelbroker.com"),
@@ -41,7 +43,7 @@ def rewrite_combined_links(text: str) -> str:
 
 
 def build_site(site_slug: str, domain: str):
-    content_dir = ROOT / "sites" / site_slug / "content"
+    content_dir = ROOT / SITE_FOLDERS[site_slug] / "content"
     pages_dir = content_dir / "pages"
     combined_dir = content_dir / "_combined"
     combined_dir.mkdir(parents=True, exist_ok=True)
@@ -55,7 +57,7 @@ def build_site(site_slug: str, domain: str):
         raise ValueError(f"Expected 58 pages in {pages_dir}, found {len(page_files)}")
 
     parts = [
-        f"<!-- GENERATED FILE from sites/{site_slug}/content/pages/ - DO NOT EDIT DIRECTLY. Run scripts/build-combined.py to rebuild. -->",
+        f"<!-- GENERATED FILE from {SITE_FOLDERS[site_slug]}/content/pages/ - DO NOT EDIT DIRECTLY. Run scripts/build-combined.py to rebuild. -->",
         "",
         f"# {domain} - Complete Website Content (58 Pages)",
         "",

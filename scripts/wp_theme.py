@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate a WordPress block theme from a built site (sites/<site>/build).
+"""Generate a WordPress block theme from a built site (<site>/html/site).
 
-    python3 scripts/wp_theme.py <site-slug>            # theme folder + zip in sites/<site>/wordpress-theme/ and downloads/
+    python3 scripts/wp_theme.py <site-slug>            # theme folder + zip in <site>/wptheme/
     python3 scripts/wp_theme.py <site-slug> --no-zip
 
 Run `npm run build:<site>` first. The theme is generated, never hand-edited, so a rebuild always matches the HTML.
@@ -14,6 +14,8 @@ import json, os, posixpath, re, shutil, sys, zipfile
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(ROOT, 'site-folders.json'), encoding='utf-8') as _f:
+    SITE_FOLDERS = json.load(_f)
 SRC = os.path.join(ROOT, 'scripts', 'wp-theme-src')
 
 SITES = {
@@ -227,9 +229,9 @@ def main():
     if len(sys.argv) < 2 or sys.argv[1] not in SITES:
         sys.exit('usage: wp_theme.py <%s> [--no-zip]' % '|'.join(SITES))
     key = sys.argv[1]; cfg = SITES[key]; zipit = '--no-zip' not in sys.argv
-    site_dir = os.path.join(ROOT, 'sites', key); BUILD = os.path.join(site_dir, 'build')
+    site_dir = os.path.join(ROOT, SITE_FOLDERS[key]); BUILD = os.path.join(site_dir, 'html', 'site')
     if not os.path.isdir(BUILD): sys.exit('build first: npm run build:' + key)
-    OUT = os.path.join(site_dir, 'wordpress-theme', cfg['slug'])
+    OUT = os.path.join(site_dir, 'wptheme', 'build', cfg['slug'])
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'content', 'pages'))
     for item in ('style.css', 'theme.json', 'functions.php', 'blocks', 'inc', 'templates'):
@@ -362,7 +364,7 @@ def main():
         '== Notes ==\n* Forms are not connected to a mail service; replace the form block with your form plugin.\n* The Webflow template licence must cover this use before the site goes live.\n') % dict(name=cfg['name'], domain=cfg['domain'], n=len(plist), slug=cfg['slug'], ver=cfg.get('ver', '1.0.0')))
     print('%s: theme %s | pages %d | blocks %d | head differences %d | orphans %s' % (key, OUT, len(plist), nblocks, diff_heads, orphans or 'none'))
     if zipit:
-        zdir = os.path.join(ROOT, 'downloads'); os.makedirs(zdir, exist_ok=True)
+        zdir = os.path.join(site_dir, 'wptheme'); os.makedirs(zdir, exist_ok=True)
         zp = os.path.join(zdir, cfg['slug'] + '-wordpress-theme.zip')
         if os.path.exists(zp): os.remove(zp)
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:

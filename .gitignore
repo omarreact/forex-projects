@@ -3,9 +3,18 @@ node_modules/
 __pycache__/
 
 # Build output (regenerate with: npm run build:<site>)
-sites/*/build/
+/forexgl/html/site/
+/glforex/html/site/
+/fxbtech/html/site/
+/fbtechnology/html/site/
 
-# Duplicate Webflow template zips (unzipped copies live in sites/*/template/)
+# Generated WordPress theme workspaces (installable ZIPs remain committed)
+/forexgl/wptheme/build/
+/glforex/wptheme/build/
+/fxbtech/wptheme/build/
+/fbtechnology/wptheme/build/
+
+# Duplicate Webflow template zips (unzipped copies live in each site's refarence/template/)
 _archive/template-zips/
 
 # Local secrets and environment files
@@ -14,6 +23,3 @@ _archive/template-zips/
 *.pem
 *.key
 .claude/settings.local.json
-
-# Generated WordPress theme folders (the zips in downloads/ are committed)
-sites/*/wordpress-theme/

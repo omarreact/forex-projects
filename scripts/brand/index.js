@@ -26,6 +26,7 @@ const ORDER_PATH = [
 const orderPath = () => `<!--d--><section class="fbt-lbf" aria-label="Path of an order"><h2 class="fbt-lbf-title">Follow one order through the bridge</h2><p class="fbt-lbf-intro">Tap a step, or play the whole path.</p><div class="fbt-lbf-steps" role="group" aria-label="Steps">${ORDER_PATH.map(([t], i) => `<button type="button" class="fbt-lbf-step" aria-pressed="false"><span class="fbt-lbf-num">${i + 1}</span><span>${t}</span></button>`).join("")}</div><div class="fbt-lbf-track" aria-hidden="true"><i></i></div><div class="fbt-lbf-detail" aria-live="polite">${ORDER_PATH.map(([t, d]) => `<div data-note><strong>${t}</strong><p>${d}</p></div>`).join("")}</div><button type="button" class="fbt-lbf-play" hidden>Play the order</button></section><!--/d-->`;
 
 const ROOT = path.resolve(__dirname, "..", "..");
+const { getSiteDir } = require("../site-paths");
 const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const SERVICES = {
@@ -69,7 +70,7 @@ function load(site, cfg) {
   if (!b) return null;
   const p = b.palette;
   const symbol = (s) => SYMBOL[b.key](s);
-  const brandDir = path.join(ROOT, "sites", site, "brand");
+  const brandDir = path.join(getSiteDir(site), "refarence", "brand");
 
   function writeAssets(buildDir) {
     const out = path.join(buildDir, "brand");

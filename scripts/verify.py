@@ -21,6 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FP = Path(__file__).resolve().parent.parent
+SITE_FOLDERS = json.loads((FP / "site-folders.json").read_text(encoding="utf-8"))
 
 
 def find_orig_root() -> Path:
@@ -35,7 +36,7 @@ def find_orig_root() -> Path:
 
 ORIG_ROOT = find_orig_root()
 ARCHIVE = FP / "_archive"
-SITES = FP / "sites"
+SITES = FP
 
 
 def sha256_file(path: Path) -> str:
@@ -115,7 +116,7 @@ def check_manifest_and_hashes():
             if "/pages/" in rel and (rel.startswith("greylabelbroker-com/") or rel.startswith("greylabelforex-org/")):
                 site_slug = rel.split("/", 1)[0]
                 orig_p = ORIG_ROOT / rel
-                new_p = FP / "sites" / site_slug / "content" / rel.split("/", 1)[1]
+                new_p = FP / SITE_FOLDERS[site_slug] / "content" / rel.split("/", 1)[1]
                 if not orig_p.exists():
                     orig_not_found.append(rel)
                 elif new_p.exists():
@@ -191,7 +192,7 @@ def check_html_word_parity():
         ("greylabelforex-org", "greylabelforex.org.docx.html"),
     ):
         sections = extract_html_sections(ARCHIVE / "source-exports" / html_name)
-        pages_dir = SITES / site_slug / "content" / "pages"
+        pages_dir = SITES / SITE_FOLDERS[site_slug] / "content" / "pages"
         page_files = sorted(pages_dir.rglob("*.md"), key=lambda p: int(p.name.split("_")[0]))
         over_1pct = []
         missing_html_sec = []
@@ -296,7 +297,7 @@ def check_templates():
         ("forexbrokertech-net", "introx1"),
         ("forexbrokertechnology-com", "fundoro"),
     ):
-        tdir = SITES / site_slug / "template" / tpl_name
+        tdir = SITES / site_slug / "refarence" / "template" / tpl_name
         required = {
             "index.html": (tdir / "index.html").is_file(),
             "css/": (tdir / "css").is_dir(),
