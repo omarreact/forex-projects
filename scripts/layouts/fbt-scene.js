@@ -1,9 +1,9 @@
 /**
- * The banner drawing of forexbrokertech.net: the systems of a brokerage as small machines
- * on one floor, wired to each other. Drawn here in true isometric projection, so it stays sharp at
- * every size and needs no 3D library. Behaviour is in scripts/brand/home-fbt.js.
- * Inner pages use trio(): the page's own machine in front, two related pages wired behind it.
- * MACHINE_OF (fbt-inner.js) says which page shows which machine.
+ * Drawings for the inner pages of forexbrokertech.net: the systems of a brokerage as small machines
+ * on one floor, wired to each other. Drawn here in true isometric projection, so they stay sharp at
+ * every size and need no 3D library. trio(): the page's own machine in front, two related pages wired
+ * behind it. solo(): one machine, for the closing band. MACHINE_OF (fbt-inner.js) says which page
+ * shows which machine.
  */
 const { icon } = require("./icons");
 
@@ -120,33 +120,4 @@ function floorLines(x0, x1, y0, y1) {
   return d;
 }
 
-const at = (n) => P((n.c - 2) * S, (n.r - 2) * S);
-const UP = { pay: -160, risk: -112 }; // these labels sit above their machines, clear of the ones in front
-const VB = { x: -470, y: -276, w: 940, h: 482 }; // the server is the exact middle
-/** nodes: [id, label, short label, column, row]; wires: "a-b" pairs. */
-module.exports = function scene(nodes, wires) {
-  const list = nodes.map(([id, label, short, ic, c, r]) => ({ id, label, short, ic, c, r }));
-  const by = Object.fromEntries(list.map((n) => [n.id, n]));
-  const runs = wires.map((w) => {
-    const [a, b] = w.split("-").map((k) => by[k]), dx = Math.sign(b.c - a.c), dy = Math.sign(b.r - a.r), [ax, ay] = at(a), [bx, by2] = at(b), [ox, oy] = P(dx * PAD, dy * PAD);
-    return { a: a.id, b: b.id, d: `M${f(ax + ox)} ${f(ay + oy)}L${f(bx - ox)} ${f(by2 - oy)}` };
-  });
-  const pad = poly([P(-PAD, PAD, 0), P(PAD, PAD, 0), P(PAD, PAD, -10), P(-PAD, PAD, -10)], "#0C1420") + poly([P(PAD, PAD, 0), P(PAD, -PAD, 0), P(PAD, -PAD, -10), P(PAD, PAD, -10)], "#080E17") + poly([P(-PAD, -PAD), P(PAD, -PAD), P(PAD, PAD), P(-PAD, PAD)], "#16222F", 'class="pad"');
-  const units = [...list].sort((m, n) => m.c + m.r - n.c - n.r).map((n) => {
-    const [x, y] = at(n);
-    return `<g transform="translate(${x} ${y})"><g class="u" data-u="${n.id}" style="--o:${n.c + n.r - 2}"><ellipse class="glow" rx="150" ry="86" fill="url(#btg)"/>${pad}<g class="m">${MACHINES[n.id]()}</g></g></g>`;
-  }).join("");
-  const floor = floorLines(-1000, 1000, -1400, 1400);
-  const svg = `<svg class="bt-iso" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" aria-hidden="true" focusable="false"><defs><radialGradient id="btg"><stop offset="0" stop-color="#22D3EE" stop-opacity=".55"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient><radialGradient id="btf" gradientUnits="userSpaceOnUse" cx="0" cy="20" r="1000" gradientTransform="matrix(1 0 0 .62 0 15)"><stop offset="0" stop-color="#4C8DFF" stop-opacity=".36"/><stop offset=".45" stop-color="#4C8DFF" stop-opacity=".2"/><stop offset="1" stop-color="#4C8DFF" stop-opacity="0"/></radialGradient></defs>` +
-    `<path class="floor" d="${floor}" fill="none" stroke="url(#btf)"/>` +
-    `<g class="wires">${runs.map((r, i) => `<path class="duct" d="${r.d}"/><path class="w" id="bw${i}" data-a="${r.a}" data-b="${r.b}" d="${r.d}"/><path class="fl" d="${r.d}" pathLength="100" style="--k:${i}"/>`).join("")}</g><g data-dots></g>${units}</svg>`;
-  const tags = list.map((n) => {
-    const [x, y] = at(n);
-    return `<button type="button" class="bt-node" data-n="${n.id}" aria-pressed="${n.id === "server"}" style="left:${f(((x - VB.x) / VB.w) * 100)}%;top:${f(((y + (UP[n.id] || PAD + 4) - VB.y) / VB.h) * 100)}%"><i>${icon(n.ic)}</i><span class="lg">${n.label}</span><span class="sm" aria-hidden="true">${n.short}</span></button>`;
-  }).join("");
-  return `<div class="bt-scene">${svg}<div class="bt-tags" role="group" aria-label="System map">${tags}</div></div>`;
-};
-
-module.exports.trio = trio;
-module.exports.solo = solo;
-module.exports.MACHINES = MACHINES;
+module.exports = { trio, solo, MACHINES };

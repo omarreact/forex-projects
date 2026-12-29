@@ -1,30 +1,14 @@
 /**
  * Home page of forexbrokertech.net. The copy sells systems that are already connected, so the
- * page shows them: the systems as small wired machines in the banner (fbt-scene.js), and the stack drawn as an
+ * page shows them: a slider with the page's headline first (fbt-slider.js), and the stack drawn as an
  * equipment rack. All copy comes from the Markdown page; illustrations sit in art()/deco().
  */
 const { esc, deco, icon, html, blocksOf, listed, art, photo, link, matches } = require("./home-kit");
-const scene = require("./fbt-scene");
+const slider = require("./fbt-slider");
 const { FACE, HOME, shot } = require("./fbt-photos");
 const ph = (id, w, cls, opt) => deco(`<div class="in-ph${cls ? " " + cls : ""}">${shot(id, w, opt)}</div>`);
 
 const WANT = [/Starting Model/, /Technology Stack/, /Two Day Setup/, /Pick Our Technology/, /Who We Work With/, /Start the Conversation/];
-// id, label, short label for phones, icon, column, row, what it does (from the stack list), page
-const NODES = [
-  ["apps", "Trader apps", "Apps", "mobile", 2, 3, "MT4 and MT5 on browser, phone and desktop under your brand", "/trading-platforms/"],
-  ["server", "MT4 / MT5 server", "Server", "servers", 2, 2, "Your branded trading environment, with groups and instruments loaded", "/forex-white-label/"],
-  ["bridge", "Bridge", "Bridge", "bridge", 3, 2, "Links your server to tier 1 and prime of prime liquidity", "/forex-liquidity/liquidity-bridge/"],
-  ["liq", "Liquidity", "Liquidity", "drop", 3, 1, "Pricing and execution from tier 1 and prime of prime providers", "/forex-liquidity/"],
-  ["crm", "CRM and portals", "CRM", "crm", 1, 3, "Client portal, IB portal, back office and verification", "/forex-crm/"],
-  ["pay", "Payments", "Payments", "payments", 1, 2, "Automated deposits and withdrawals across multiple providers", "/forex-crm/payments-automation/"],
-  ["risk", "Risk and reports", "Risk", "risk", 2, 1, "Server plugins, exposure monitoring and business reports", "/tools-for-brokers/risk-management/"],
-];
-const WIRES = ["apps-server", "server-bridge", "bridge-liq", "apps-crm", "crm-pay", "pay-server", "server-risk", "risk-liq"];
-const STORIES = [["trade", "grow", "Place a trade"], ["deposit", "payments", "Make a deposit"], ["risk", "risk", "Move the market"]];
-const map = deco(scene(NODES, WIRES));
-// The console under the drawing: pick a story, read what each system does.
-const desk = deco(`<div class="bt-desk" data-desk><i class="bt-desk-bar" aria-hidden="true"></i><div class="mo-chips" data-story hidden>${STORIES.map(([k, ic, t]) => `<button type="button" class="mo-chip" data-tell="${k}" aria-pressed="false">${icon(ic)}${t}</button>`).join("")}</div><div class="bt-read">${NODES.map(([id, t, , ic, , , d, href]) => `<p data-for="${id}"${id === "server" ? "" : " hidden"}><i>${icon(ic)}</i><span><b>${t}</b><span data-say>${d}</span></span><a href="${href}" aria-label="${t}: details">Details${icon("arrow")}</a></p>`).join("")}</div></div>`);
-
 const COVERS = ["Your brand", "Pricing and execution control", "Own server and license", "Company and banking", "Website and branding"];
 const MODEL = [["tune", "/forex-white-label/", [0, 1]], ["launch", "/forex-grey-label/", [0]], ["servers", "/mt-admin-license/", [0, 1, 2]], ["layers", "/forex-broker-turnkey/", [0, 1, 3, 4]]];
 const RACK = [["platform", "/trading-platforms/"], ["bridge", "/forex-liquidity/liquidity-bridge/"], ["crm", "/forex-crm/"], ["payments", "/forex-crm/payments-automation/"], ["plug", "/tools-for-brokers/mt-plugins/"], ["copy", "/tools-for-brokers/copy-trading/"], ["building", "/forex-company-license/"], ["megaphone", "/branding-marketing/"]];
@@ -46,7 +30,7 @@ module.exports = function homeFbt(ctx, h1, intro, sections) {
   const [first, ...more] = intro.rest;
 
   return `<div class="bt">
-<section class="bt-hero"><div class="bt-w bt-hero-g"><div class="bt-hero-t"><h1>${esc(h1)}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="bt-btns"><a class="bt-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="bt-btn is-line" href="/forex-broker-turnkey/how-it-works/">${icon("clock")}Launch in 2 days</a></div>`)}</div><div class="bt-stage">${map}${desk}</div></div></section>
+${slider(h1, intro.lead)}
 
 <section class="bt-lead"><div class="bt-w bt-lead-g"><div class="bt-lead-ph">${deco(photo("1762163516269-3c143e04175c", "", "(max-width: 900px) 92vw, 520px"))}</div><div><div class="bt-say">${html([first])}</div>${html(more)}</div></div></section>
 

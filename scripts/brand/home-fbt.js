@@ -2,70 +2,42 @@
 (function () {
   var B = window.BF; if (!B) return;
   var $ = B.$, calm = B.calm;
-  // ---------- banner: pick a system, or follow one trade, deposit or alert through them ----------
-  var map = document.querySelector(".bt-scene"), desk = document.querySelector("[data-desk]");
-  if (map && desk) {
-    var svg = map.querySelector("svg"), dots = svg.querySelector("[data-dots]"), story = desk.querySelector("[data-story]"), pills = $("button", story), read = desk.querySelector(".bt-read"), bar = desk.querySelector(".bt-desk-bar");
-    var nodes = {}, rigs = {}, notes = {}, plain = {}, token = 0;
-    $("[data-n]", map).forEach(function (n) { nodes[n.getAttribute("data-n")] = n; });
-    $("[data-u]", svg).forEach(function (u) { rigs[u.getAttribute("data-u")] = u; });
-    $("[data-for]", desk).forEach(function (p) { var k = p.getAttribute("data-for"); notes[k] = p; plain[k] = p.querySelector("[data-say]").textContent; });
-    var STORY = {
-      trade: [["apps", "A trader taps Buy in your branded app"], ["server", "The MT4 or MT5 server checks margin and accepts the order"], ["bridge", "The bridge picks a route and passes it on"], ["liq", "The liquidity provider fills it, and the price returns to the trader"]],
-      deposit: [["apps", "A trader opens the deposit screen"], ["crm", "The client portal confirms who they are"], ["pay", "The payment provider approves the money"], ["server", "The trading account is credited, with no manual step"]],
-      risk: [["liq", "The market moves quickly"], ["bridge", "The bridge passes the new prices on"], ["server", "Open positions on your server change in value"], ["risk", "Risk monitoring flags the exposure to your dealing team"]],
+  // ---------- banner slider: tabs, arrows, keys, swipe; moves on by itself until paused ----------
+  var hs = document.querySelector("[data-hs]");
+  if (hs) {
+    var slides = $(".hs-s", hs), pics = $(".hs-ph", hs), tabs = $(".hs-tab", hs), stop = hs.querySelector(".hs-stop"), wrap = hs.querySelector(".hs-w"), now = 0, startX = null, moved = 0;
+    var show = function (n, byHand) {
+      n = (n + slides.length) % slides.length;
+      if (n === now) return;
+      var back = n < now && !(now === slides.length - 1 && n === 0) || (now === 0 && n === slides.length - 1);
+      hs.style.setProperty("--dir", back ? -1 : 1);
+      [slides, pics, tabs].forEach(function (set) { set[now].classList.remove("on"); set[n].classList.add("on"); });
+      slides.forEach(function (s, i) { s.inert = i !== n; });
+      tabs[now].removeAttribute("aria-current"); tabs[n].setAttribute("aria-current", "true");
+      if (byHand) wrap.setAttribute("aria-live", "polite"); else wrap.removeAttribute("aria-live");
+      now = n;
     };
-    var show = function (k, line) {
-      for (var n in nodes) {
-        nodes[n].setAttribute("aria-pressed", n === k ? "true" : "false"); rigs[n].classList.toggle("on", n === k); notes[n].hidden = n !== k;
-        notes[n].querySelector("[data-say]").textContent = n === k && line ? line : plain[n];
-      }
-      $(".w", svg).forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-a") === k || p.getAttribute("data-b") === k); });
-    };
-    var wireOf = function (a, b) { return $(".w", svg).filter(function (p) { var x = p.getAttribute("data-a"), y = p.getAttribute("data-b"); return (x === a && y === b) || (x === b && y === a); })[0]; };
-    var travel = function (a, b, mine, done) {
-      var w = wireOf(a, b); if (!w || calm) return done();
-      var len = w.getTotalLength(), back = w.getAttribute("data-a") !== a, dot = document.createElementNS("http://www.w3.org/2000/svg", "ellipse"), t0 = 0;
-      dot.setAttribute("rx", "13"); dot.setAttribute("ry", "8"); dot.setAttribute("class", "packet"); dots.appendChild(dot); w.classList.add("hot");
-      (function go(t) {
-        if (mine !== token) return dot.remove();
-        t0 = t0 || t || performance.now(); var p = Math.min(1, ((t || t0) - t0) / 620), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, q = w.getPointAtLength((back ? 1 - e : e) * len);
-        dot.setAttribute("cx", q.x); dot.setAttribute("cy", q.y);
-        if (p < 1) requestAnimationFrame(go); else { dot.remove(); done(); }
-      })();
-    };
-    var clear = function () {
-      token++; map.classList.remove("telling"); bar.style.transform = "";
-      $(".hot", svg).forEach(function (w) { w.classList.remove("hot"); }); for (var k in rigs) rigs[k].classList.remove("hit");
-      pills.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-    };
-    var tell = function (name, btn) {
-      clear(); var mine = token, steps = STORY[name], i = 0; map.classList.add("telling"); btn.setAttribute("aria-pressed", "true");
-      (function next() {
-        if (mine !== token) return;
-        var s = steps[i++]; rigs[s[0]].classList.add("hit"); show(s[0], s[1]); bar.style.transform = "scaleX(" + i / steps.length + ")";
-        setTimeout(function () {
-          if (mine !== token) return;
-          if (i < steps.length) travel(s[0], steps[i][0], mine, next);
-          else { map.classList.remove("telling"); btn.setAttribute("aria-pressed", "false"); }
-        }, i < steps.length ? 1500 : 2600);
-      })();
-    };
-    // Speak the text only once the visitor has asked for something, not during the opening run.
-    var asked = function () { read.setAttribute("aria-live", "polite"); };
-    pills.forEach(function (b) { b.addEventListener("click", function () { asked(); tell(b.getAttribute("data-tell"), b); }); });
-    Object.keys(nodes).forEach(function (k) {
-      var pick = function () { asked(); clear(); show(k); };
-      nodes[k].addEventListener("click", pick); rigs[k].addEventListener("click", pick);
-      rigs[k].addEventListener("pointerenter", function () { nodes[k].classList.add("over"); }); rigs[k].addEventListener("pointerleave", function () { nodes[k].classList.remove("over"); });
+    slides.forEach(function (s, i) { s.inert = i !== 0; });
+    var pause = function (on) { hs.classList.toggle("is-paused", on); stop.setAttribute("aria-label", on ? "Play the slider" : "Pause the slider"); };
+    hs.classList.add("is-live"); pause(calm);
+    // The line on the open tab fills up; when it is full the next slide comes.
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(i, true); });
+      t.querySelector("u").addEventListener("animationend", function () { if (i === now) show(now + 1); });
     });
-    story.hidden = false; show("server");
-    B.watch(map, function (on) { map.classList.toggle("rest", !on); });
-    if (!calm) {
-      B.once(map, function () { var was = token; setTimeout(function () { if (token === was) tell("trade", pills[0]); }, 2300); }, { threshold: 0.35 });
-      // The floor shifts a little under the pointer.
-      if (B.fine) { var hero = map.closest(".bt-hero"); hero.addEventListener("pointermove", function (e) { map.style.setProperty("--px", ((e.clientX / innerWidth - 0.5) * -18).toFixed(1) + "px"); map.style.setProperty("--py", ((e.clientY / innerHeight - 0.5) * -12).toFixed(1) + "px"); }, { passive: true }); }
-    }
+    stop.addEventListener("click", function () { pause(!hs.classList.contains("is-paused")); });
+    hs.querySelector(".is-prev").addEventListener("click", function () { show(now - 1, true); });
+    hs.querySelector(".is-next").addEventListener("click", function () { show(now + 1, true); });
+    hs.addEventListener("keydown", function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(now + d, true); if (tabs.indexOf(document.activeElement) > -1) tabs[now].focus(); } });
+    // Swipe or drag: the words follow the hand, then the slide changes.
+    hs.addEventListener("pointerdown", function (e) { if (e.button || e.target.closest("button")) return; startX = e.clientX; moved = 0; });
+    addEventListener("pointermove", function (e) { if (startX === null) return; moved = e.clientX - startX; if (Math.abs(moved) > 6) { hs.classList.add("is-drag"); wrap.style.transform = "translateX(" + moved * 0.35 + "px)"; } }, { passive: true });
+    var drop = function (e) { if (startX === null) return; startX = null; hs.classList.remove("is-drag"); wrap.style.transform = ""; if (e.type === "pointerup" && Math.abs(moved) > 60) show(now + (moved < 0 ? 1 : -1), true); };
+    addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+    hs.addEventListener("click", function (e) { if (Math.abs(moved) > 10 && e.target.closest("a")) e.preventDefault(); moved = 0; }, true);
+    hs.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    B.watch(hs, function (on) { hs.classList.toggle("is-away", !on); });
+    if (B.fine && !calm) hs.addEventListener("pointermove", function (e) { hs.style.setProperty("--px", ((e.clientX / innerWidth - 0.5) * -26).toFixed(1) + "px"); hs.style.setProperty("--py", ((e.clientY / innerHeight - 0.5) * -16).toFixed(1) + "px"); }, { passive: true });
   }
 
   // ---------- the opening statement lights up as it is read ----------
