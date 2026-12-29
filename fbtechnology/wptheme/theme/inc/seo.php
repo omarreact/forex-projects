@@ -61,6 +61,7 @@ function fbt_full($url) {
 }
 
 add_action('wp_head', function () {
+    printf('  <link rel="preconnect" href="%s">' . "\n", esc_url(FBT_MEDIA));
     $brand = fbt_get('brand');
     if (!has_site_icon() && !$brand['icon']) {
         foreach ([48, 192] as $size) printf('  <link rel="icon" type="image/webp" sizes="%1$dx%1$d" href="%2$s">' . "\n", $size, esc_url(FBT_URI . "/assets/brand/icon-$size.webp"));
@@ -83,7 +84,7 @@ add_action('wp_head', function () {
     echo '  <meta name="twitter:card" content="summary_large_image">' . "\n";
 
     if (is_front_page()) {
-        fbt_json_ld(['@type' => 'Organization', 'name' => get_bloginfo('name'), 'url' => home_url('/'), 'logo' => fbt_full($brand['image'] ?: '/assets/brand/icon-512.webp')]);
+        fbt_json_ld(['@type' => 'Organization', 'name' => get_bloginfo('name'), 'url' => home_url('/'), 'logo' => fbt_full($brand['image'] && strpos($brand['image'], '/assets/') !== 0 ? $brand['image'] : '/assets/brand/icon-512.webp')]);
     } elseif (is_singular() && !fbt_page_meta('fbt_noindex')) {
         $trail = [['Home', home_url('/')]];
         if (is_singular('post') && ($blog = (int) get_option('page_for_posts'))) $trail[] = [get_the_title($blog), get_permalink($blog)];

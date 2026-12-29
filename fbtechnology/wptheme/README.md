@@ -1,13 +1,13 @@
 # WordPress theme
 
-`forexbrokertechnology-theme.zip` is the WordPress theme of this website. It needs no plugins and loads nothing from other servers.
+`forexbrokertechnology-theme.zip` is the WordPress theme of this website. It needs no plugins. Only its photos and films come from another address, see below.
 `forexbrokertechnology-wordpress-theme.zip` is the last theme of the **old** design, kept as a record. Both use the same folder name, so installing the new one replaces the old one.
 
 ## Install
 
-1. WordPress 6.7 or newer, PHP 8.0 or newer (tested with WordPress 7.2 and PHP 8.4). The upload limit of the hosting must be above 14 MB.
+1. WordPress 6.7 or newer, PHP 8.0 or newer (tested with WordPress 7.2 and PHP 8.4). The ZIP is smaller than 1 MB.
 2. Appearance > Themes > Add Theme > Upload Theme, choose the ZIP, activate.
-3. The pages, photos, menu, home page and addresses are made by themselves. Pages that exist already are never changed.
+3. The pages, menu, home page and addresses are made by themselves. Pages that exist already are never changed.
 4. Site Panel > Forms: fill in who gets the enquiries and the mail server, then "Send a test email".
 
 ## Where the client changes things
@@ -18,6 +18,16 @@
 | A new page | Site Panel > Pages > Add a page, from a ready layout or a copy of a page |
 | Logo, header, menu, footer, colors, fonts, forms, blog, speed | Site Panel. Save is always at the top |
 | Received enquiries | Site Panel > Enquiries |
+
+## Photos and films
+
+They are not in the theme. The theme loads them from `https://fbtechnology.vercel.app`, so a photo that is renamed or removed there also disappears in WordPress. To use another address, put the same files there and add this to `wp-config.php`:
+
+```php
+define('FBT_MEDIA', 'https://media.example.com');
+```
+
+Photos added in WordPress go to its Media Library as usual.
 
 ## For developers
 

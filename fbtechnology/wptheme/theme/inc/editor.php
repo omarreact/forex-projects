@@ -12,7 +12,7 @@ add_action('init', function () {
     $library = fbt_json('library');
     foreach (['fbt-top' => 'Site: top of the page', 'fbt-text' => 'Site: text and photos', 'fbt-cards' => 'Site: cards and features', 'fbt-data' => 'Site: steps, tables, figures', 'fbt-action' => 'Site: next step and forms', 'fbt-pages' => 'Site: whole pages'] as $slug => $label) register_block_pattern_category($slug, ['label' => $label]);
     foreach ($library['layouts'] as $page) {
-        register_block_pattern("fbt/page-{$page['slug']}", ['title' => $page['title'], 'description' => $page['about'], 'categories' => ['fbt-pages'], 'blockTypes' => ['core/post-content'], 'postTypes' => ['page'], 'viewportWidth' => 1280, 'content' => fbt_use_photos($page['content'])]);
+        register_block_pattern("fbt/page-{$page['slug']}", ['title' => $page['title'], 'description' => $page['about'], 'categories' => ['fbt-pages'], 'blockTypes' => ['core/post-content'], 'postTypes' => ['page'], 'viewportWidth' => 1280, 'content' => $page['content']]);
     }
 });
 
@@ -28,11 +28,10 @@ add_action('enqueue_block_editor_assets', function () {
     wp_enqueue_style('fbt-ui', FBT_URI . '/editor/ui.css', [], fbt_stamp('editor/ui.css'));
     wp_enqueue_script('fbt-page', FBT_URI . '/editor/page.js', $need, fbt_stamp('editor/page.js'), true);
     $library = fbt_json('library')['sections'];
-    foreach ($library as &$section) $section['html'] = fbt_use_photos($section['html']);
     $forms = [];
     foreach (fbt_get('forms.list') as $form) $forms[$form['id']] = ['name' => $form['name'], 'html' => fbt_form($form['id'])];
     wp_add_inline_script('fbt-section', 'window.FBT=' . wp_json_encode([
-        'theme' => FBT_URI, 'base' => fbt_base(), 'home' => home_url(), 'version' => FBT_VERSION, 'icons' => fbt_json('icons'), 'library' => $library, 'forms' => $forms,
+        'theme' => FBT_URI, 'media' => FBT_MEDIA, 'base' => fbt_base(), 'home' => home_url(), 'version' => FBT_VERSION, 'icons' => fbt_json('icons'), 'library' => $library, 'forms' => $forms,
         'panel' => admin_url('admin.php?page=fbt-panel'), 'isBlog' => (int) get_option('page_for_posts') === (int) get_the_ID(),
     ]) . ';', 'before');
 });

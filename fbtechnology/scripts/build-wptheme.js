@@ -33,7 +33,8 @@ const slugOf = (name) => name.toLowerCase().replace(/&\w+;/g, "").replace(/[^a-z
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(CODE, OUT, { recursive: true });
 fs.cpSync(path.join(HTML, "assets"), path.join(OUT, "assets"), { recursive: true });
-fs.rmSync(path.join(OUT, "assets", "js"), { recursive: true });
+// Photos and films stay on the live website: the theme loads them from FBT_MEDIA (functions.php)
+["js", "photos", "video"].forEach((folder) => fs.rmSync(path.join(OUT, "assets", folder), { recursive: true, force: true }));
 
 /* ---------- 2 Pages and sections ---------- */
 

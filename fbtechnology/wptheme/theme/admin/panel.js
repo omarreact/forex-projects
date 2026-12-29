@@ -20,7 +20,7 @@
     copy[key] = rest.length ? put(copy[key] ?? {}, rest, value) : value;
     return copy;
   };
-  const show = (url) => (/^\/assets\//.test(url) ? FBT.theme + url : /^\/(?!\/)/.test(url) ? FBT.base + url : url);
+  const show = (url) => (/^\/assets\/(photos|video)\//.test(url) ? FBT.media + url : /^\/assets\//.test(url) ? FBT.theme + url : /^\/(?!\/)/.test(url) ? FBT.base + url : url);
   const store = (url) => { for (const start of [FBT.theme, FBT.home.replace(/\/$/, "")]) if (url.startsWith(start + "/")) return url.slice(start.length); return url; };
   const useField = (path) => { const { settings, set } = useContext(Panel); return [pick(settings, path), (value) => set(path, value)]; };
 
@@ -181,7 +181,7 @@
     const { settings } = useContext(Panel);
     return el(Fragment, null,
       el(Box, { title: "Logo", about: "Used in the header and the footer. Its size per device is under Header and Footer." },
-        el(Choice, { path: "brand.type", label: "Kind of logo", options: [["symbol", "Symbol with text"], ["image", "My own picture"]] }),
+        el(Choice, { path: "brand.type", label: "Kind of logo", options: [["symbol", "Symbol with text"], ["image", "Picture"]] }),
         settings.brand.type === "image" ? el(Pair, null,
           el(Picture, { path: "brand.image", label: "Logo for the header", help: "SVG, PNG or WebP on a transparent background. At least 80 px high.", width: "brand.image_w", height: "brand.image_h" }),
           el(Picture, { path: "brand.dark", label: "Logo for the footer (light version)", help: "For the dark footer. Empty: the header logo.", width: "brand.dark_w", height: "brand.dark_h" }))
@@ -213,7 +213,7 @@
       el(Box, { title: "Button" }, el(Pair, null, el(Text, { path: "header.button.label", label: "Text (empty: no button)" }), el(Link, { path: "header.button.url" }))),
       el(Box, { title: "Help box in the panels", open: false }, el(Pair, null, el(Text, { path: "header.help.title", label: "Title" }), el(Text, { path: "header.help.text", label: "Text" }), el(Text, { path: "header.help.label", label: "Button text" }), el(Link, { path: "header.help.url", label: "Button goes to" }))),
       el(Devices, { title: "Size, place and visibility per device", about: "Empty fields keep the design." }, (d) => { const p = `header.devices.${d}`; return el(Fragment, null,
-        el(Pair, null, image ? el(Size, { path: `${p}.height`, label: "Logo height", hint: 36 }) : el(Fragment, null, el(Size, { path: `${p}.icon`, label: "Logo symbol", hint: 30 }), el(Size, { path: `${p}.text`, label: "Logo text", hint: 17 })),
+        el(Pair, null, image ? el(Size, { path: `${p}.height`, label: "Logo height", hint: 44 }) : el(Fragment, null, el(Size, { path: `${p}.icon`, label: "Logo symbol", hint: 30 }), el(Size, { path: `${p}.text`, label: "Logo text", hint: 17 })),
           el(Size, { path: `${p}.pad`, label: "Space above and below", hint: 14 }), el(Size, { path: `${p}.menu`, label: "Menu text", hint: d === "d" ? 16 : 17 }), el(Size, { path: `${p}.gap`, label: d === "d" ? "Space between menu items" : "Height of menu rows, extra", hint: d === "d" ? 6 : 20 }), el(Size, { path: `${p}.button`, label: "Button text", hint: 14 })),
         el(Pair, null, el(Color, { path: `${p}.bg`, label: "Background", start: "#ffffff" }), el(Color, { path: `${p}.color`, label: "Logo and menu text", start: "#0E1A3A" })),
         el(Pair, null, el(Choice, { path: `${p}.stick`, label: "While scrolling", options: [["", "As designed"], ["fixed", "Stay on top"], ["static", "Scroll away"]] }), d === "d" && el(Choice, { path: `${p}.place`, label: "Menu place", options: [["", "As designed"], ["left", "Next to the logo"], ["center", "Center"], ["right", "Next to the button"]] })),
@@ -230,7 +230,7 @@
       el(Box, { title: "Links in the last line", open: false }, links("footer.links")),
       el(Box, { title: "Social media", open: false, about: "Shown under the text. Nothing is shown while the list is empty." }, el(Items, { path: "footer.social", name: "profile", title: (l) => l.label, fresh: { label: "LinkedIn", url: "https://" } }, (link) => el(Pair, null, el(Text, { path: `${link}.label`, label: "Name" }), el(Link, { path: `${link}.url`, label: "Address" })))),
       el(Devices, { title: "Size, place and visibility per device", about: "Empty fields keep the design." }, (d) => { const p = `footer.devices.${d}`; return el(Fragment, null,
-        el(Pair, null, image ? el(Size, { path: `${p}.height`, label: "Logo height", hint: 36 }) : el(Fragment, null, el(Size, { path: `${p}.icon`, label: "Logo symbol", hint: 30 }), el(Size, { path: `${p}.text`, label: "Logo text", hint: 17 })),
+        el(Pair, null, image ? el(Size, { path: `${p}.height`, label: "Logo height", hint: 44 }) : el(Fragment, null, el(Size, { path: `${p}.icon`, label: "Logo symbol", hint: 30 }), el(Size, { path: `${p}.text`, label: "Logo text", hint: 17 })),
           el(Size, { path: `${p}.size`, label: "Text", hint: 14 }), el(Size, { path: `${p}.columns`, label: "Groups next to each other", unit: "number", hint: { d: 5, t: 3, m: 1 }[d] }), el(Size, { path: `${p}.top`, label: "Space above", hint: d === "m" ? 60 : 100 }), el(Size, { path: `${p}.bottom`, label: "Space below", hint: d === "m" ? 30 : 50 })),
         el(Pair, null, el(Color, { path: `${p}.bg`, label: "Background", start: "#0A132C" }), el(Color, { path: `${p}.color`, label: "Text", start: "#C3CDE6" })),
         el(Choice, { path: `${p}.align`, label: "Align", options: [["", "Left"], ["center", "Center"]] }),

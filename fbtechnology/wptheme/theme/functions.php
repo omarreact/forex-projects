@@ -16,6 +16,8 @@ defined('ABSPATH') || exit;
 define('FBT_VERSION', wp_get_theme(get_template())->get('Version'));
 define('FBT_DIR', get_template_directory());
 define('FBT_URI', get_template_directory_uri());
+// Photos and films are loaded from this address, the theme does not carry them. To use another one, define it in wp-config.php
+defined('FBT_MEDIA') || define('FBT_MEDIA', 'https://fbtechnology.vercel.app');
 
 foreach (['settings', 'render', 'editor', 'setup', 'forms', 'seo', 'speed', 'panel'] as $file) {
     require FBT_DIR . "/inc/$file.php";

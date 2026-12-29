@@ -18,7 +18,7 @@
   const SVG = "http://www.w3.org/2000/svg";
 
   /* ---------- 1 Addresses ---------- */
-  const show = (url) => (/^\/assets\//.test(url) ? FBT.theme + url : /^\/(?!\/)/.test(url) ? FBT.base + url : url);
+  const show = (url) => (/^\/assets\/(photos|video)\//.test(url) ? FBT.media + url : /^\/assets\//.test(url) ? FBT.theme + url : /^\/(?!\/)/.test(url) ? FBT.base + url : url);
   const showSet = (set) => set.split(/,\s+/).map(show).join(", ");
   const store = (url) => { // the address without the domain, so the site can move
     for (const start of [FBT.theme, FBT.home]) if (url.startsWith(start + "/")) return url.slice(start.length);

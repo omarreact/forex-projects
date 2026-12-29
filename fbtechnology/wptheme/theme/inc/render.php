@@ -11,13 +11,15 @@ function fbt_base() {
 /** Saved address -> address on this site. Addresses are saved without the domain, so the site can move. */
 function fbt_url($url) {
     $url = (string) $url;
+    if ($url === '/assets/brand/symbol.svg') $url = '/assets/brand/symbol.webp'; // pages made by version 2.0
+    if (preg_match('#^/assets/(photos|video)/#', $url)) return FBT_MEDIA . $url;
     if (strncmp($url, '/assets/', 8) === 0) return FBT_URI . $url;
     return isset($url[0]) && $url[0] === '/' && ($url[1] ?? '') !== '/' ? fbt_base() . $url : $url;
 }
 
 /** Address on this site -> address to save. */
 function fbt_local($url) {
-    foreach ([FBT_URI => '', home_url() => '', site_url() => ''] as $start => $new) {
+    foreach ([FBT_URI => '', FBT_MEDIA => '', home_url() => '', site_url() => ''] as $start => $new) {
         if (strncmp($url, $start . '/', strlen($start) + 1) === 0) return $new . substr($url, strlen($start));
     }
     return $url;
@@ -108,14 +110,14 @@ function fbt_panel_css($for_editor = false) {
 function fbt_frame_css($h, $f, $device, $px, $set, $off) {
     $places = ['left' => 'margin-right:auto', 'center' => 'margin-inline:auto', 'right' => 'margin-left:auto'];
     $wide = $device === 'd';
-    return $px('[data-part=logo] svg', 'width:#;height:#', $h['icon']) . $px('[data-part=logo]', 'font-size:#', $h['text']) . $px('[data-part=logo] img', 'height:#;width:auto', $h['height'])
+    return $px('[data-part=logo] [data-symbol]', 'width:#;height:#', $h['icon']) . $px('[data-part=logo]', 'font-size:#', $h['text']) . $px('[data-part=logo] img:not([data-symbol])', 'height:#;width:auto', $h['height'])
         . $px('[data-menu]', 'padding-block:#', $h['pad']) . $px('#menu [data-group]>a', 'font-size:#', $h['menu'])
         . $px($wide ? '#menu' : '#menu [data-group]>a', $wide ? 'gap:#' : 'min-height:calc(1.5em + #)', $h['gap']) . $px('[data-part=button]', 'font-size:#', $h['button'])
         . $set('[data-part=header]', 'background:#', fbt_color($h['bg'])) . $set('[data-part=logo],[data-part=logo] span,#menu [data-group]>:is(a,button),[data-menu]>button', 'color:#', fbt_color($h['color']))
         . ($h['stick'] === 'fixed' ? '[data-part=header]{position:fixed;box-shadow:0 1px 0 #E3E7EE,0 6px 18px #0E1A3A0F}' : ($h['stick'] === 'static' ? '[data-part=header]{position:absolute}' : ''))
         . ($wide && isset($places[$h['place']]) ? '#menu{' . $places[$h['place']] . '}' : '')
-        . $off('[data-part=logo] :is(svg,img)', $h['hide_icon']) . $off('[data-part=logo]>span', $h['hide_text']) . $off('[data-part=button]', $h['hide_button']) . $off($wide ? '#menu' : '[data-menu]>button', $h['hide_menu'])
-        . $px('[data-part=foot-logo] svg', 'width:#;height:#', $f['icon']) . $px('[data-part=foot-logo]', 'font-size:#', $f['text']) . $px('[data-part=foot-logo] img', 'height:#;width:auto', $f['height'])
+        . $off('[data-part=logo] img', $h['hide_icon']) . $off('[data-part=logo]>span', $h['hide_text']) . $off('[data-part=button]', $h['hide_button']) . $off($wide ? '#menu' : '[data-menu]>button', $h['hide_menu'])
+        . $px('[data-part=foot-logo] [data-symbol]', 'width:#;height:#', $f['icon']) . $px('[data-part=foot-logo]', 'font-size:#', $f['text']) . $px('[data-part=foot-logo] img:not([data-symbol])', 'height:#;width:auto', $f['height'])
         . $px('[data-part=footer]', 'padding-top:#', $f['top']) . $px('[data-part=footer]', 'padding-bottom:#', $f['bottom'])
         . $px('[data-part=footer],[data-part=footer] summary', 'font-size:#', $f['size'])
         . (fbt_number($f['columns']) ? '[data-footer-links]{grid-template-columns:repeat(' . (int) $f['columns'] . ',minmax(0,1fr))}' : '')

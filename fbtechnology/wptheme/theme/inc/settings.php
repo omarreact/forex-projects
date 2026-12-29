@@ -32,9 +32,9 @@ function fbt_defaults() {
     $devices = fn($values) => array_fill_keys(['d', 't', 'm'], $values);
     $all = [
         'brand' => [
-            'type' => 'symbol', // symbol: drawn logo and text; image: uploaded logo
+            'type' => 'image', // image: a picture; symbol: the symbol with text beside it
             'first' => 'Forex Broker', 'second' => 'Technology',
-            'image' => '', 'image_w' => 0, 'image_h' => 0, 'dark' => '', 'dark_w' => 0, 'dark_h' => 0,
+            'image' => '/assets/brand/logo.webp', 'image_w' => 536, 'image_h' => 120, 'dark' => '/assets/brand/logo-light.webp', 'dark_w' => 536, 'dark_h' => 120,
             'alt' => 'Forex Broker Technology', 'icon' => '', 'share' => '',
         ],
         'header' => $made['header'] + [
