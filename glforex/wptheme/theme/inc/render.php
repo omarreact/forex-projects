@@ -11,13 +11,15 @@ function glf_base() {
 /** Saved address -> address on this site. Addresses are saved without the domain, so the site can move. */
 function glf_url($url) {
     $url = (string) $url;
+    if ($url === '/assets/brand/symbol.svg') $url = '/assets/brand/symbol.webp'; // pages made by version 2.0
+    if (preg_match('#^/assets/(photos|video)/#', $url)) return GLF_MEDIA . $url;
     if (strncmp($url, '/assets/', 8) === 0) return GLF_URI . $url;
     return isset($url[0]) && $url[0] === '/' && ($url[1] ?? '') !== '/' ? glf_base() . $url : $url;
 }
 
 /** Address on this site -> address to save. */
 function glf_local($url) {
-    foreach ([GLF_URI => '', home_url() => '', site_url() => ''] as $start => $new) {
+    foreach ([GLF_URI => '', GLF_MEDIA => '', home_url() => '', site_url() => ''] as $start => $new) {
         if (strncmp($url, $start . '/', strlen($start) + 1) === 0) return $new . substr($url, strlen($start));
     }
     return $url;
@@ -120,14 +122,14 @@ function glf_frame_css($h, $f, $device, $px, $set, $off) {
     $places = ['left' => 'margin-right:auto', 'center' => 'margin-inline:auto', 'right' => 'margin-left:auto'];
     $wide = $device === 'd';
     $names = '#menu :is([data-menu-group],[data-menu-item])>:first-child';
-    return $px('[data-part=logo] svg', 'width:#;height:#', $h['icon']) . $px('[data-part=logo] [data-logo-text]', 'font-size:#', $h['text']) . $px('[data-part=logo] img', 'height:#;width:auto', $h['height'])
+    return $px('[data-part=logo] [data-symbol]', 'width:#;height:#', $h['icon']) . $px('[data-part=logo] [data-logo-text]', 'font-size:#', $h['text']) . $px('[data-part=logo] img:not([data-symbol])', 'height:#;width:auto', $h['height'])
         . $px('[data-bar]', 'padding-block:#', $h['pad']) . $px("$names>span", 'font-size:#', $h['menu'])
         . $px($wide ? '#menu' : $names, $wide ? 'gap:#' : 'min-height:calc(3rem + #)', $h['gap']) . $px('[data-part=button]>:first-child', 'font-size:#', $h['button'])
         . $set('[data-bar]', 'background:#', glf_color($h['bg'])) . $set("[data-part=logo],$names>span" . ($wide ? ',#menu [data-menu-group]>button' : ''), 'color:#', glf_color($h['color']))
         . ($h['stick'] === 'static' ? '[data-part=header]{position:absolute}' : '')
         . ($wide && isset($places[$h['place']]) ? '#menu{' . $places[$h['place']] . '}' : '')
-        . $off('[data-part=logo] :is(svg,img)', $h['hide_icon']) . $off('[data-logo-text]', $h['hide_text']) . $off('[data-part=button],[data-part=menu-button]', $h['hide_button']) . $off($wide ? '#menu' : '[data-burger]', $h['hide_menu'])
-        . $px('[data-part=foot-logo] svg', 'width:#;height:#', $f['icon']) . $px('[data-part=foot-logo] [data-logo-text]', 'font-size:#', $f['text']) . $px('[data-part=foot-logo] img', 'height:#;width:auto', $f['height'])
+        . $off('[data-part=logo] img', $h['hide_icon']) . $off('[data-logo-text]', $h['hide_text']) . $off('[data-part=button],[data-part=menu-button]', $h['hide_button']) . $off($wide ? '#menu' : '[data-burger]', $h['hide_menu'])
+        . $px('[data-part=foot-logo] [data-symbol]', 'width:#;height:#', $f['icon']) . $px('[data-part=foot-logo] [data-logo-text]', 'font-size:#', $f['text']) . $px('[data-part=foot-logo] img:not([data-symbol])', 'height:#;width:auto', $f['height'])
         . $px('[data-part=footer]', 'padding-top:#', $f['top']) . $px('[data-part=footer]', 'padding-bottom:#', $f['bottom'])
         . $px('[data-part=footer],[data-part=footer] :is(summary,.footer-link)', 'font-size:#', $f['size'])
         . (glf_number($f['columns']) ? '[data-footer-links]{grid-template-columns:repeat(' . (int) $f['columns'] . ',minmax(0,1fr))}' : '')

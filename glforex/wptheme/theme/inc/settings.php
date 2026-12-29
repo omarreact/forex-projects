@@ -32,9 +32,9 @@ function glf_defaults() {
     $devices = fn($values) => array_fill_keys(['d', 't', 'm'], $values);
     $all = [
         'brand' => [
-            'type' => 'symbol', // symbol: drawn logo and text; image: uploaded logo
+            'type' => 'image', // image: a picture; symbol: the symbol with text beside it
             'first' => 'Grey Label', 'second' => 'Forex',
-            'image' => '', 'image_w' => 0, 'image_h' => 0, 'dark' => '', 'dark_w' => 0, 'dark_h' => 0,
+            'image' => '/assets/brand/logo.webp', 'image_w' => 481, 'image_h' => 132, 'dark' => '/assets/brand/logo-light.webp', 'dark_w' => 481, 'dark_h' => 132,
             'alt' => 'Grey Label Forex', 'icon' => '', 'share' => '',
         ],
         'header' => $made['header'] + [

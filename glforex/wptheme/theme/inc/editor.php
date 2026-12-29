@@ -12,7 +12,7 @@ add_action('init', function () {
     $library = glf_json('library');
     foreach (['glf-top' => 'Site: top of the page', 'glf-text' => 'Site: text and photos', 'glf-cards' => 'Site: cards and features', 'glf-data' => 'Site: steps, tables, figures', 'glf-action' => 'Site: next step and forms', 'glf-pages' => 'Site: whole pages'] as $slug => $label) register_block_pattern_category($slug, ['label' => $label]);
     foreach ($library['layouts'] as $page) {
-        register_block_pattern("glf/page-{$page['slug']}", ['title' => $page['title'], 'description' => $page['about'], 'categories' => ['glf-pages'], 'blockTypes' => ['core/post-content'], 'postTypes' => ['page'], 'viewportWidth' => 1280, 'content' => glf_use_photos($page['content'])]);
+        register_block_pattern("glf/page-{$page['slug']}", ['title' => $page['title'], 'description' => $page['about'], 'categories' => ['glf-pages'], 'blockTypes' => ['core/post-content'], 'postTypes' => ['page'], 'viewportWidth' => 1280, 'content' => $page['content']]);
     }
 });
 
@@ -28,11 +28,10 @@ add_action('enqueue_block_editor_assets', function () {
     wp_enqueue_style('glf-ui', GLF_URI . '/editor/ui.css', [], glf_stamp('editor/ui.css'));
     wp_enqueue_script('glf-page', GLF_URI . '/editor/page.js', $need, glf_stamp('editor/page.js'), true);
     $library = glf_json('library')['sections'];
-    foreach ($library as &$section) $section['html'] = glf_use_photos($section['html']);
     $forms = [];
     foreach (glf_get('forms.list') as $form) $forms[$form['id']] = ['name' => $form['name'], 'html' => glf_form($form['id'])];
     wp_add_inline_script('glf-section', 'window.GLF=' . wp_json_encode([
-        'theme' => GLF_URI, 'base' => glf_base(), 'home' => home_url(), 'version' => GLF_VERSION, 'icons' => glf_json('icons'), 'library' => $library, 'forms' => $forms,
+        'theme' => GLF_URI, 'media' => GLF_MEDIA, 'base' => glf_base(), 'home' => home_url(), 'version' => GLF_VERSION, 'icons' => glf_json('icons'), 'library' => $library, 'forms' => $forms,
         'panel' => admin_url('admin.php?page=glf-panel'), 'isBlog' => (int) get_option('page_for_posts') === (int) get_the_ID(),
     ]) . ';', 'before');
 });

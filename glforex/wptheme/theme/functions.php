@@ -16,6 +16,8 @@ defined('ABSPATH') || exit;
 define('GLF_VERSION', wp_get_theme(get_template())->get('Version'));
 define('GLF_DIR', get_template_directory());
 define('GLF_URI', get_template_directory_uri());
+// Photos and films are loaded from this address, the theme does not carry them. To use another one, define it in wp-config.php
+defined('GLF_MEDIA') || define('GLF_MEDIA', 'https://glforex.vercel.app');
 
 foreach (['settings', 'render', 'editor', 'setup', 'forms', 'seo', 'speed', 'panel'] as $file) {
     require GLF_DIR . "/inc/$file.php";

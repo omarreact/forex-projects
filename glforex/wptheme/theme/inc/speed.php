@@ -17,6 +17,7 @@ function glf_only_sections() {
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('glf-site', GLF_URI . '/assets/site.js', [], GLF_VERSION, ['strategy' => 'defer', 'in_footer' => false]);
     wp_register_script('glf-hero', GLF_URI . '/assets/hero.js', ['glf-site'], GLF_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
+    wp_add_inline_script('glf-hero', 'window.GLF_MEDIA=' . wp_json_encode(GLF_MEDIA) . ';', 'before');
     wp_dequeue_style('classic-theme-styles');
     if (glf_only_sections()) foreach (['wp-block-library', 'wp-block-library-theme', 'core-block-supports'] as $style) wp_dequeue_style($style);
 }, 100);

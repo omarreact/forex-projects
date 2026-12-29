@@ -1,5 +1,5 @@
 <?php
-/** First run: pages, photos, home page and addresses. Pages that exist are never changed. */
+/** First run: pages, home page and addresses. Pages that exist are never changed. */
 defined('ABSPATH') || exit;
 
 add_action('after_switch_theme', 'glf_setup');
@@ -28,7 +28,6 @@ function glf_setup() {
     wp_cache_delete('glf_pages', 'options');
     wp_cache_delete('notoptions', 'options');
     wp_cache_delete('alloptions', 'options');
-    glf_photos();
     $made = (array) get_option('glf_pages', []);
     foreach (glf_json('pages') as $page) {
         if (isset($made[$page['key']])) continue; // made before: also when the client deleted it since
@@ -94,49 +93,10 @@ function glf_make_page($page, $id = 0) {
     if ($filtered) kses_remove_filters();
     $id = wp_insert_post(wp_slash([
         'ID' => $id, 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $page['title'], 'post_name' => basename($page['slug']), 'post_parent' => glf_page_above($page['slug']),
-        'post_content' => glf_use_photos($page['content']), 'comment_status' => 'closed', 'ping_status' => 'closed',
+        'post_content' => $page['content'], 'comment_status' => 'closed', 'ping_status' => 'closed',
         'meta_input' => ['glf_key' => $page['key'], 'glf_seo_title' => $page['seo_title'], 'glf_description' => $page['description'], 'glf_parent' => $page['parent'], 'glf_noindex' => $page['noindex']],
     ]));
     if ($filtered) kses_init_filters();
     if ($id) delete_post_meta($id, 'glf_foreign');
     return $id;
-}
-
-/* ---------- Photos of the design go to the Media Library, sizes included ---------- */
-function glf_photos() {
-    $map = (array) get_option('glf_photos', []);
-    $uploads = wp_upload_dir(null, false);
-    $folder = $uploads['basedir'] . '/glf';
-    if (!wp_mkdir_p($folder)) return;
-    $sets = [];
-    foreach (glob(GLF_DIR . '/assets/photos/*.webp') as $file) {
-        if (preg_match('/^(.+)-(\d+)\.webp$/', basename($file), $m)) $sets[$m[1]][(int) $m[2]] = $file;
-    }
-    foreach ($sets as $name => $files) {
-        if (isset($map[$name])) continue;
-        krsort($files);
-        $sizes = [];
-        foreach ($files as $width => $file) {
-            $to = "$folder/" . basename($file);
-            if (!file_exists($to) && !copy($file, $to)) continue 2;
-            [$w, $h] = getimagesize($to);
-            $sizes[] = ['file' => basename($to), 'width' => $w, 'height' => $h, 'mime-type' => 'image/webp', 'filesize' => filesize($to)];
-        }
-        $full = $sizes[0];
-        $id = wp_insert_attachment(['post_title' => ucfirst(str_replace('-', ' ', $name)), 'post_mime_type' => 'image/webp', 'post_status' => 'inherit', 'guid' => $uploads['baseurl'] . '/glf/' . $full['file']], 'glf/' . $full['file']);
-        if (!$id) continue;
-        update_post_meta($id, '_wp_attachment_image_alt', ucfirst(str_replace('-', ' ', $name)));
-        $small = array_slice($sizes, 1);
-        wp_update_attachment_metadata($id, ['width' => $full['width'], 'height' => $full['height'], 'file' => 'glf/' . $full['file'], 'filesize' => $full['filesize'],
-            'sizes' => ($small ? ['medium' => end($small)] : []) + (count($small) > 1 ? ['large' => $small[0]] : []), 'image_meta' => []]);
-        $map[$name] = $id;
-    }
-    update_option('glf_photos', $map, false);
-}
-
-/** Points the photos in a page to the Media Library. */
-function glf_use_photos($content) {
-    $uploads = wp_upload_dir(null, false);
-    $address = glf_local($uploads['baseurl']) . '/glf/';
-    return preg_replace_callback('#/assets/photos/([\w.-]+\.webp)#', fn($m) => file_exists($uploads['basedir'] . '/glf/' . $m[1]) ? $address . $m[1] : $m[0], $content);
 }

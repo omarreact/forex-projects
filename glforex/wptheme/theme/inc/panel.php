@@ -27,7 +27,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
     wp_enqueue_script('glf-panel', GLF_URI . '/admin/panel.js', ['wp-element', 'wp-components', 'wp-api-fetch', 'media-editor'], glf_stamp('admin/panel.js'), true);
     $layouts = array_map(fn($page) => ['slug' => $page['slug'], 'title' => $page['title'], 'about' => $page['about']], glf_json('library')['layouts']);
     wp_add_inline_script('glf-panel', 'window.GLF=' . wp_json_encode([
-        'settings' => glf_settings(), 'defaults' => glf_defaults(), 'colors' => GLF_COLORS, 'icons' => glf_json('icons'), 'layouts' => $layouts, 'theme' => GLF_URI, 'base' => glf_base(), 'home' => home_url('/'),
+        'settings' => glf_settings(), 'defaults' => glf_defaults(), 'colors' => GLF_COLORS, 'icons' => glf_json('icons'), 'layouts' => $layouts, 'theme' => GLF_URI, 'media' => GLF_MEDIA, 'base' => glf_base(), 'home' => home_url('/'),
         'admin' => admin_url(), 'version' => GLF_VERSION, 'adminEmail' => get_option('admin_email'), 'hasPassword' => glf_secret() !== '', 'front' => (int) get_option('page_on_front'), 'posts' => (int) get_option('page_for_posts'),
         'preview' => add_query_arg('glf_preview', wp_create_nonce('glf_preview'), home_url('/')), 'blog' => get_option('page_for_posts') ? get_permalink(get_option('page_for_posts')) : '',
     ]) . ';', 'before');
@@ -96,7 +96,7 @@ add_action('rest_api_init', function () {
     $route('/pages', 'POST', function ($request) {
         $title = sanitize_text_field((string) $request['title']) ?: 'New page';
         $content = '';
-        foreach (glf_json('library')['layouts'] as $layout) if ($layout['slug'] === $request['layout']) $content = glf_use_photos($layout['content']);
+        foreach (glf_json('library')['layouts'] as $layout) if ($layout['slug'] === $request['layout']) $content = $layout['content'];
         // Copying a page: same sections, new address
         if ($request['copy'] && ($from = get_post((int) $request['copy'])) && current_user_can('edit_post', $from->ID)) $content = $from->post_content;
         $filtered = has_filter('content_save_pre', 'wp_filter_post_kses');

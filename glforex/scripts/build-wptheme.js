@@ -33,7 +33,8 @@ const slugOf = (name) => name.toLowerCase().replace(/&\w+;/g, "").replace(/[^a-z
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(CODE, OUT, { recursive: true });
 fs.cpSync(path.join(HTML, "assets"), path.join(OUT, "assets"), { recursive: true });
-fs.rmSync(path.join(OUT, "assets", "js"), { recursive: true });
+// Photos and films stay on the live website: the theme loads them from GLF_MEDIA (functions.php)
+["js", "photos", "video"].forEach((folder) => fs.rmSync(path.join(OUT, "assets", folder), { recursive: true, force: true }));
 
 /* ---------- 2 Pages and sections ---------- */
 
@@ -207,8 +208,7 @@ const script = change("site.js", [
 ]);
 write("assets/site.js", small(script));
 write("assets/hero.js", small(change("hero.js", [
-  ['  const LOOP = 24; // seconds\n', '  const LOOP = 24, folder = (document.currentScript || one(\'script[src*="hero.js"]\')).src.replace(/[^/]*$/, "");\n'],
-  ['"/assets/video/', 'folder + "video/'],
+  ['"/assets/video/', 'GLF_MEDIA + "/assets/video/'],
 ])));
 
 /* ---------- 5 CSS: Tailwind, then cut in pieces so that a page gets only what it uses ---------- */
