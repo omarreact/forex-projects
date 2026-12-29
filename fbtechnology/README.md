@@ -1,6 +1,6 @@
 # Forex Broker Technology
 
-Website for **forexbrokertechnology.com**, live at [fbtechnology.vercel.app](https://fbtechnology.vercel.app/). 25 pages and a "page not found" page.
+Website for **forexbrokertechnology.com**, live at [fbtechnology.vercel.app](https://fbtechnology.vercel.app/). 26 pages and a "page not found" page.
 
 Plain HTML with Tailwind CSS, made into one file during the build. Nothing outside this folder is used.
 
