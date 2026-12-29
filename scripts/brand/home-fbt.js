@@ -13,7 +13,7 @@
     var STORY = {
       trade: [["apps", "A trader taps Buy in your branded app"], ["server", "The MT4 or MT5 server checks margin and accepts the order"], ["bridge", "The bridge picks a route and passes it on"], ["liq", "The liquidity provider fills it, and the price returns to the trader"]],
       deposit: [["apps", "A trader opens the deposit screen"], ["crm", "The client portal confirms who they are"], ["pay", "The payment provider approves the money"], ["server", "The trading account is credited, with no manual step"]],
-      risk: [["liq", "The market moves quickly"], ["bridge", "The bridge sees positions building on one side"], ["risk", "Risk monitoring flags the exposure to your dealing team"]],
+      risk: [["liq", "The market moves quickly"], ["bridge", "The bridge passes the new prices on"], ["server", "Open positions on your server change in value"], ["risk", "Risk monitoring flags the exposure to your dealing team"]],
     };
     var show = function (k, line) {
       for (var n in nodes) {

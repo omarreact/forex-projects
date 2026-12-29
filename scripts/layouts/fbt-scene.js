@@ -1,5 +1,5 @@
 /**
- * The banner drawing of forexbrokertech.net: the eight systems of a brokerage as small machines
+ * The banner drawing of forexbrokertech.net: the systems of a brokerage as small machines
  * on one floor, wired to each other. Drawn here in true isometric projection, so it stays sharp at
  * every size and needs no 3D library. Behaviour is in scripts/brand/home-fbt.js.
  * Inner pages use trio(): the page's own machine in front, two related pages wired behind it.
@@ -121,8 +121,8 @@ function floorLines(x0, x1, y0, y1) {
 }
 
 const at = (n) => P((n.c - 2) * S, (n.r - 2) * S);
-const UP = { pay: -160, rep: -138 }; // these labels sit above their machines, clear of the ones in front
-const VB = { x: -460, y: -268, w: 920, h: 568 }; // the server is the exact middle
+const UP = { pay: -160, risk: -112 }; // these labels sit above their machines, clear of the ones in front
+const VB = { x: -470, y: -276, w: 940, h: 482 }; // the server is the exact middle
 /** nodes: [id, label, short label, column, row]; wires: "a-b" pairs. */
 module.exports = function scene(nodes, wires) {
   const list = nodes.map(([id, label, short, ic, c, r]) => ({ id, label, short, ic, c, r }));

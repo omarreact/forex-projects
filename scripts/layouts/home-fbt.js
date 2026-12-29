@@ -17,10 +17,9 @@ const NODES = [
   ["liq", "Liquidity", "Liquidity", "drop", 3, 1, "Pricing and execution from tier 1 and prime of prime providers", "/forex-liquidity/"],
   ["crm", "CRM and portals", "CRM", "crm", 1, 3, "Client portal, IB portal, back office and verification", "/forex-crm/"],
   ["pay", "Payments", "Payments", "payments", 1, 2, "Automated deposits and withdrawals across multiple providers", "/forex-crm/payments-automation/"],
-  ["risk", "Risk monitoring", "Risk", "risk", 3, 3, "Server plugins and exposure monitoring", "/tools-for-brokers/risk-management/"],
-  ["rep", "Reports", "Reports", "report", 2, 1, "Business reports alongside your plugins and exposure monitoring", "/tools-for-brokers/reports/"],
+  ["risk", "Risk and reports", "Risk", "risk", 2, 1, "Server plugins, exposure monitoring and business reports", "/tools-for-brokers/risk-management/"],
 ];
-const WIRES = ["apps-server", "server-bridge", "bridge-liq", "apps-crm", "crm-pay", "pay-server", "server-rep", "bridge-risk"];
+const WIRES = ["apps-server", "server-bridge", "bridge-liq", "apps-crm", "crm-pay", "pay-server", "server-risk", "risk-liq"];
 const STORIES = [["trade", "grow", "Place a trade"], ["deposit", "payments", "Make a deposit"], ["risk", "risk", "Move the market"]];
 const map = deco(scene(NODES, WIRES));
 // The console under the drawing: pick a story, read what each system does.
@@ -47,7 +46,7 @@ module.exports = function homeFbt(ctx, h1, intro, sections) {
   const [first, ...more] = intro.rest;
 
   return `<div class="bt">
-<section class="bt-hero"><div class="bt-w bt-hero-g"><div class="bt-hero-t"><h1>${esc(h1)}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="bt-btns"><a class="bt-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="bt-btn is-line" href="/forex-broker-turnkey/how-it-works/">${icon("clock")}Launch in 2 days</a></div><ul class="bt-have"><li>${icon("platform")}MT4 and MT5</li><li>${icon("coins")}Itemized quotes</li><li>${icon("play")}Live demo</li></ul>`)}</div>${map}</div><div class="bt-w">${desk}</div></section>
+<section class="bt-hero"><div class="bt-w bt-hero-g"><div class="bt-hero-t"><h1>${esc(h1)}</h1>${intro.lead ? `<p>${intro.lead}</p>` : ""}${deco(`<div class="bt-btns"><a class="bt-btn" href="${quote}">${icon("legal")}Get a Quote</a><a class="bt-btn is-line" href="/forex-broker-turnkey/how-it-works/">${icon("clock")}Launch in 2 days</a></div>`)}</div><div class="bt-stage">${map}${desk}</div></div></section>
 
 <section class="bt-lead"><div class="bt-w bt-lead-g"><div class="bt-lead-ph">${deco(photo("1762163516269-3c143e04175c", "", "(max-width: 900px) 92vw, 520px"))}</div><div><div class="bt-say">${html([first])}</div>${html(more)}</div></div></section>
 
