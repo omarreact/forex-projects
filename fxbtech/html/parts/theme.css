@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Design system of ForexBrokerTech. The Tailwind CDN script reads this.
+   Change a color, a font size or a space here and every page follows.
+   ========================================================================== */
+@theme {
+  /* Screen sizes. "sm:" = from this width up, "max-sm:" = below it. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 901px;
+  --breakpoint-lg: 1101px;
+  --breakpoint-xl: 1200px;
+
+  /* Colors */
+  --color-*: initial;
+  --color-night: #0B1016;         /* page background */
+  --color-panel: #121A24;
+  --color-raised: #1A2330;
+  --color-alt: #101924;           /* every second section */
+  --color-footer: #080D15;        /* footer */
+  --color-menu: #111A28;          /* menu bar and panels */
+  --color-card: #152133;          /* cards */
+  --color-menu-foot: #0D1522;
+  --color-line: #2A3646;
+  --color-card-line: #2A3E5C;     /* card borders */
+  --color-rule: #1E2C41;
+  --color-menu-rule: #24344D;
+  --color-menu-line: #2F4566;
+  --color-slate: #46566B;
+  --color-track: #34465C;
+  --color-wire: #33527E;
+  --color-frost: #E6EDF5;         /* headings, bright text */
+  --color-steel: #A3B0C0;         /* quiet text */
+  --color-mist: #B7C4D4;          /* body text */
+  --color-pale: #D3DDE9;
+  --color-soft: #C6D3E3;
+  --color-cloud: #D5DFEB;
+  --color-dim: #7F8EA1;
+  --color-ice: #EAF1FF;
+  --color-ice-soft: #DCE8FF;
+  --color-electric: #2E7BFF;      /* second accent */
+  --color-blue: #1D62DC;          /* filled cards */
+  --color-cyan: #22D3EE;          /* buttons, links, active things */
+  --color-cyan-light: #6BE5F7;
+  --color-cyan-pale: #8CF0FC;
+  --color-sky: #7FB0FF;
+  --color-navy: #0B1F47;
+  --color-navy-soft: #2B3D60;
+  --color-navy-line: #9DB4D9;
+  --color-ink: #07131C;
+  --color-tile: #1C2B42;
+  --color-green: #3BD98B;
+  --color-white: #FFFFFF;
+  --color-ice-blue: #EAF2FD;
+  --color-menu-hover: #1D2C44;
+  --color-menu-hover-light: #20314C;
+  --color-menu-post: #162234;
+  --color-led-off: #2F3D4F;
+  --color-tag-line: #3A5684;
+  --color-tag-bg: #09101B;
+  --color-ash: #8A97A8;
+  --color-error: #C9302C;
+  --color-fit: #0F2436;
+  --color-tag-icon: #8FBAFF;
+  --color-card-hover: #1A2A42;
+  --color-deep: #0E2C66;
+  --color-royal: #1650BE;
+  --color-crumb: #5F7BA3;
+  --color-order-now: #0F2A4F;
+  --color-step-low: #27405F;
+  --color-step-mid: #2B5C9E;
+  --color-socket: #0A0F15;
+  --color-power: #12805A;
+  --color-rack: #06090D;
+  --color-rack-frame: #1C2733;
+  --color-unit-off: #8D9BAD;
+  --color-unit-line: #3B5370;
+  --color-unit-hover: #24374F;
+  --color-col-hover: #0F1721;
+
+  /* Type */
+  --font-sans: Inter, Arial, sans-serif;
+  --font-heading: "Space Grotesk", Arial, sans-serif;
+  --text-*: initial;
+  --text-sm: .9rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-body: 1.0938rem;
+  --text-lg: 1.125rem;
+  --text-lead: 1.1875rem;
+  --text-xl: 1.25rem;
+  --text-h3: 1.3rem;
+  --text-h3-lg: 1.35rem;
+  --text-2xl: 1.5rem;
+  --text-h2-card: clamp(1.5rem, 2.1vw, 1.95rem);
+  --text-h2-text: clamp(1.55rem, 2.2vw, 2rem);
+  --text-h2: clamp(1.8rem, 3vw, 2.75rem);
+  --text-h2-band: clamp(1.9rem, 3.4vw, 3rem);
+  --text-h2-home: clamp(2rem, 4vw, 3.4rem);
+  --text-h1: clamp(2.2rem, 3.55vw, 3.5rem);
+  --text-h1-post: clamp(2rem, 3.2vw, 3.1rem);
+  --text-h1-home: clamp(2.35rem, 5.6vw, 4.75rem);
+
+  /* Space and corners */
+  --spacing-section: clamp(3.75rem, 6.5vw, 6.25rem);
+  --spacing-section-home: clamp(4rem, 8vw, 7.5rem);
+  --spacing-gutter: clamp(2rem, 5vw, 5rem);
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+
+  /* Movement */
+  --ease-glide: cubic-bezier(.2,.8,.2,1);
+  --ease-spring: cubic-bezier(.3,1.5,.5,1);
+  --default-transition-duration: .2s;
+  --default-transition-timing-function: ease;
+}
+
+/* State names. site.js adds the class "is-on", "is-idle" ... and these variants react to it:
+   on: the element itself, in-on: anything inside it, group-not-on: inside, while it is off. */
+@custom-variant menu (&.is-menu);
+@custom-variant on (&.is-on);
+@custom-variant idle (&.is-idle);
+@custom-variant live (&.is-live);
+@custom-variant paused (&.is-paused);
+@custom-variant drag (&.is-drag);
+@custom-variant held (&.is-held);
+@custom-variant ready (&.is-ready);
+@custom-variant ok (&.is-ok);
+@custom-variant wait (&.is-wait);
+@custom-variant fit (&.is-fit);
+@custom-variant dim (&.is-dim);
+@custom-variant now (&.is-now);
+@custom-variant done (&.is-done);
+@custom-variant raised (&.is-raised);
+@custom-variant swap (&.is-swap);
+@custom-variant here (&.is-here);
+@custom-variant good (&.is-good);
+
+@layer base {
+  html { scroll-padding-top: 7rem }
+  @variant max-xl { html { scroll-padding-top: 6rem } }
+  body { @apply bg-night font-sans text-body leading-[1.65] text-mist max-sm:text-md }
+  h1, h2, h3 { @apply font-heading font-medium text-balance text-frost }
+  h1 { line-height: 1.08; letter-spacing: -.04em }
+  h2 { line-height: 1.12; letter-spacing: -.03em }
+  h3 { line-height: 1.2; letter-spacing: -.015em }
+  p { line-height: 1.5 }
+  i, em { font-style: normal }
+  main section { position: relative; overflow-x: clip }
+  button, summary { cursor: pointer }
+  :focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 2px }
+}
+
+/* Elements that come back on every page. Everything else is plain Tailwind classes in the pages. */
+/* 24 x 24 line icon from icons.svg */
+@utility icon { @apply shrink-0 fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round] }
+/* Page width */
+@utility wrap { @apply mx-auto w-[min(80rem,100%_-_2.5rem)] max-sm:w-[calc(100%_-_2rem)] }
+@utility btn { @apply inline-flex min-h-[3.35rem] items-center justify-center gap-[.6rem] rounded-md px-6 font-heading text-md font-medium leading-none text-white transition-colors }
+/* Photo that fills its frame */
+@utility photo { @apply size-full max-w-none max-h-full object-cover }
+/* Rounded photo frame */
+@utility frame { @apply relative overflow-hidden }
+/* Dark blue page banner */
+@utility banner { @apply mt-[-98px] overflow-hidden bg-[radial-gradient(52rem_34rem_at_74%_44%,#2E7BFF80,#1D62DC29_55%,transparent_78%),linear-gradient(#0A1322,#0B1016_92%)] pt-[clamp(7.5rem,9.5vw,8.75rem)] pb-[clamp(2.5rem,4vw,4rem)] text-body font-normal leading-[1.65] text-mist isolate max-md:-mt-21 max-md:bg-[radial-gradient(36rem_30rem_at_55%_62%,#2E7BFF7A,#1D62DC24_60%,transparent_80%),linear-gradient(#0A1322,#0B1016_92%)] max-md:pt-32 max-sm:text-md }
+/* Menu: page link */
+@utility menu-item { @apply flex min-h-[2.6rem] items-center gap-[.65rem] rounded-sm px-[.6rem] py-[.4rem] text-[.9688rem] leading-[1.3] text-cloud transition-colors duration-150 hover:bg-tile hover:text-white aria-[current]:text-cyan max-xl:min-h-11.5 max-xl:py-[.35rem] max-xl:text-base }
+/* Menu: main service */
+@utility menu-service { @apply relative grid text-frost xl:px-[.6rem] xl:pb-[.9rem] xl:z-1 max-xl:grid-cols-[2.75rem_1fr] max-xl:items-center max-xl:gap-y-0 max-xl:gap-x-[.9rem] }
+/* Menu: name of a group */
+@utility menu-name { @apply flex min-h-12 items-center gap-[.55rem] px-[.95rem] text-base font-medium text-left text-frost cursor-pointer max-xl:in-on:text-cyan xl:in-here:text-cyan! xl:in-on:bg-menu-hover xl:in-on:text-white xl:group-hover/menu:bg-menu-hover xl:group-hover/menu:text-white max-xl:w-full max-xl:min-h-14.5 max-xl:gap-[.9rem] max-xl:pr-4 max-xl:pl-3 max-xl:font-heading max-xl:text-lg max-xl:leading-[1.2] xl:rounded-[9px] xl:transition-colors after:size-[.45rem] after:shrink-0 after:border-r-[1.8px] after:border-b-[1.8px] after:transform-[translateY(-.13rem)_rotate(45deg)] after:transition-transform after:duration-250 after:box-content in-on:after:transform-[translateY(.1rem)_rotate(225deg)] }
+/* Menu: the panel that opens */
+@utility menu-panel { @apply absolute hidden top-[calc(100%_+_.6rem)] -left-4 min-w-64 max-h-[calc(100dvh_-_8rem)] overflow-auto border border-menu-line rounded-[1rem] bg-menu p-2 shadow-[0_34px_70px_#02060DB3] z-200 xl:block xl:-inset-x-0.25 xl:top-[calc(100%_+_8px)] xl:min-w-0 xl:rounded-xl xl:p-0 xl:opacity-0 xl:invisible xl:transform-[translateY(-8px)] xl:[transition:opacity_.16s,transform_.22s,visibility_0s_.2s] max-xl:in-on:block max-xl:in-on:px-3 max-xl:in-on:pt-[.35rem] max-xl:in-on:pb-5 max-xl:in-on:animate-[menu-in_.25s_ease-out] max-xl:static max-xl:w-full max-xl:max-h-none max-xl:flex-[1_0_100%] max-xl:border-0 max-xl:border-current max-xl:bg-transparent max-xl:shadow-none xl:in-on:opacity-100 xl:in-on:visible xl:in-on:transform-none xl:in-on:[transition:opacity_.18s,transform_.24s_var(--ease-glide)] xl:in-swap:transition-none }
+/* Menu: one service and its pages, with the wire to the next one */
+@utility menu-column { @apply xl:relative xl:before:absolute xl:before:top-[1.4rem] xl:before:left-[3.6rem] xl:before:w-[calc(100%_-_2rem)] xl:before:h-0.5 xl:before:bg-wire xl:after:absolute xl:after:top-[1.4rem] xl:after:left-[3.6rem] xl:after:w-[calc(100%_-_2rem)] xl:after:h-0.5 xl:after:bg-cyan xl:after:transform-[scaleX(0)] xl:after:origin-left xl:in-on:after:animate-[wire-run_.75s_ease-in-out_backwards] }
+/* Menu: icon of a service */
+@utility menu-tile { @apply grid size-12 place-items-center rounded-lg bg-blue text-white transition-[background,color,box-shadow] group-aria-[current]/service:bg-cyan group-aria-[current]/service:text-ink group-focus-visible/service:bg-cyan group-focus-visible/service:text-ink group-hover/service:bg-cyan group-hover/service:text-ink max-xl:row-span-2 max-xl:size-11 xl:mb-[.9rem] xl:ring-6 xl:ring-menu }
+/* Menu: icon of a page link */
+@utility menu-icon { @apply size-[1.15rem] shrink-0 text-sky fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round] group-aria-[current]/link:text-cyan group-hover/link:text-cyan }
+/* Icon in a colored tile */
+@utility badge { @apply inline-grid size-12 place-items-center rounded-md bg-blue text-[1.05rem] text-white }
+/* Comes in from below when its box is first seen */
+@utility rise { @apply in-idle:opacity-0 }
+/* Small label on the machine drawing */
+@utility tag { @apply absolute inline-flex min-h-8 items-center gap-[.45rem] border border-tag-line rounded-full bg-tag-bg/92 py-1 pr-3 pl-[.6rem] text-[.9375rem] font-semibold leading-[1.2] whitespace-nowrap text-frost pointer-events-auto transition-colors duration-250 animate-[tag-in_.4s_ease-out_1.15s_backwards] hover:border-cyan hover:bg-cyan hover:text-ink aria-pressed:border-cyan aria-pressed:bg-cyan max-[351px]:px-2 max-[351px]:py-[.2rem] max-[351px]:text-[.7rem] max-sm:min-h-[1.9rem] max-sm:px-[.65rem] max-sm:text-[.8125rem] after:absolute after:-inset-x-1 after:-inset-y-1.75 max-sm:after:-inset-y-2.5 }
+/* Large photo card */
+@utility card { @apply flex flex-col gap-0 overflow-hidden border border-card-line rounded-xl bg-card }
+/* Small photo card that links to a page */
+@utility link-card { @apply flex min-h-[4.6rem] flex-wrap items-center gap-y-0 gap-x-3 overflow-hidden border border-card-line rounded-lg pb-[.9rem] text-base font-semibold leading-[1.3] text-frost transition-colors content-start hover:border-cyan hover:bg-card }
+/* Step with a wire to the next one */
+@utility wire-step { @apply relative max-sm:pb-7 max-sm:pl-17 before:absolute before:top-[1.45rem] before:right-[-.85rem] before:left-[3.9rem] before:h-0.5 before:bg-cyan before:origin-left before:transition-transform before:duration-500 before:ease-out before:delay-[calc(var(--k)*.35s_+_.2s)] max-sm:before:top-[3.4rem] max-sm:before:right-auto max-sm:before:bottom-[.4rem] max-sm:before:left-[1.45rem] max-sm:before:w-0.5 max-sm:before:h-auto max-sm:before:origin-top in-idle:before:transition-none in-idle:before:transform-[scaleX(0)] max-sm:in-idle:before:transform-[scaleY(0)] }
+/* Link in a list of contents */
+@utility contents-link { @apply -ml-0.5 border-l-2 border-transparent py-2 pl-[1.1rem] text-base leading-[1.4] text-steel transition-colors on:border-cyan on:text-white hover:border-cyan hover:text-white }
+/* Photo card in a grid */
+@utility tile { @apply flex flex-col gap-0 overflow-hidden border rounded-xl transition-colors }
+/* Form field */
+@utility field { @apply w-full min-h-12 border border-line rounded-md bg-night px-[.85rem] py-[.7rem] text-base text-frost aria-invalid:border-error aria-invalid:ring aria-invalid:ring-error }
+/* Choice button */
+@utility chip { @apply relative inline-flex min-h-[2.9rem] items-center gap-[.55rem] border border-[color-mix(in_srgb,currentcolor_35%,transparent_65%)] rounded-md px-[1.1rem] cursor-pointer transition-colors aria-pressed:border-cyan aria-pressed:bg-cyan aria-pressed:text-night }
+
+/* Isometric machines (parts/drawings/). Colors that react and small movements. */
+.drawing {
+  .floor, .glow, .fl { pointer-events: none }
+  .duct { fill: none; stroke: #0A1420; stroke-width: 13 }
+  .w { fill: none; stroke: #3E5F8F; stroke-width: 3.4 }
+  .w.on { stroke: var(--color-cyan) }
+  .fl { fill: none; stroke: #9BE9F7; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 10 190; stroke-dashoffset: 12; animation: wire 4.2s linear infinite; animation-delay: calc(var(--k) * -.9s) }
+  .glow { opacity: 0; transition: opacity .35s }
+  .on .glow { opacity: 1 }
+  .pad { stroke: #33527E; stroke-width: 1.6; transition: fill .3s, stroke .3s; @variant max-sm { stroke-width: 2.6 } }
+  .on .pad { fill: #12467F; stroke: var(--color-cyan); stroke-width: 3 }
+  .pad.lit { fill: #0E2C66; stroke: #8CF0FC }
+  .m { transition: transform .45s var(--ease-spring) }
+  .u { cursor: pointer; animation: land .8s cubic-bezier(.2,.9,.3,1.1) backwards; animation-delay: calc(.25s + var(--o) * .13s) }
+  .u:hover .pad { stroke: var(--color-cyan) }
+  .u:hover .m, .u.on .m { transform: translateY(-9px) }
+  .floor { animation: fade 1.2s ease-out backwards }
+  .wires { animation: fade .7s ease-out 1.1s backwards }
+  .led { animation: blink 1.3s steps(2) infinite; animation-delay: calc(var(--k) * -.31s) }
+  .sweep { animation: spin-slow 4s linear infinite }
+  .blip { animation: blip 4s ease-out -3.5s infinite }
+  .b2 { animation-delay: -1.1s }
+  .hover { animation: bob 4.5s ease-in-out infinite alternate }
+  .lane { animation: lane 1.1s linear infinite }
+  .ripple { animation: ring-out 3.6s ease-out infinite; transform-box: fill-box; transform-origin: center }
+  .r2 { animation-delay: -1.8s }
+}
+.is-rest .drawing * { animation-play-state: paused }
+
+/* Slider of the two-day timeline */
+.range {
+  &::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--color-cyan), var(--color-cyan)) 0/var(--f, 0%) 100% no-repeat, var(--color-track) }
+  &::-webkit-slider-thumb { appearance: none; width: 1.6rem; height: 1.6rem; margin-top: -.62rem; border: 5px solid var(--color-cyan); border-radius: 50%; background: #fff; box-shadow: 0 2px 8px #00000040; transition: transform .15s }
+  &:active::-webkit-slider-thumb { transform: scale(1.2) }
+  &::-moz-range-track { height: 6px; border-radius: 3px; background: var(--color-track) }
+  &::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--color-cyan) }
+  &::-moz-range-thumb { width: 1rem; height: 1rem; border: 5px solid var(--color-cyan); border-radius: 50%; background: #fff }
+}
+
+/* Animations */
+@keyframes ripple { from { transform: scale(0) } to { transform: scale(1); opacity: 0 } }
+@keyframes wire-run { 0% { transform: scaleX(0); transform-origin: left } 50% { transform: scaleX(1); transform-origin: left } 51% { transform: scaleX(1); transform-origin: right } 100% { transform: scaleX(0); transform-origin: right } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px) } }
+@keyframes slide-clock { to { transform: scaleX(1) } }
+@keyframes slow-zoom { from { transform: scale(1.09) } to { transform: none } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(calc(var(--dir)*56px)) } }
+@keyframes land { from { opacity: 0; transform: translateY(-70px) } }
+@keyframes tag-in { from { opacity: 0; transform: translateY(8px) } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes wire { to { stroke-dashoffset: -188 } }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+@keyframes blip { 0% { opacity: 1 } 70%, 100% { opacity: .15 } }
+@keyframes bob { to { transform: translateY(-10px) } }
+@keyframes lane { to { stroke-dashoffset: -16 } }
+@keyframes ring-out { from { transform: scale(.15); opacity: .95 } to { transform: scale(1); opacity: 0 } }
+@keyframes press { 50% { fill: #fff } }
+@keyframes tick { from { stroke-dashoffset: 16 } }
+@keyframes flow { to { background-position: 14px 0 } }
+@keyframes led-glow { to { box-shadow: 0 0 18px 3px rgba(34, 211, 238, .9) } }
+@keyframes blink { 0% { opacity: 1 } 100% { opacity: .15 } }
+
+/* Pages fade into each other; visitors who asked for less movement get none */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } ::view-transition-old(root) { animation: page-out .18s ease-in both } ::view-transition-new(root) { animation: page-in .32s ease-out both } }
+@keyframes page-out { to { opacity: 0 } }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px) } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important } }

@@ -1,0 +1,225 @@
+<!--
+title: Get a Quote for Forex Brokerage Technology | ForexBrokerTech
+description: Tell us about your plans and receive an itemized quote, with no obligation. Name, company and contact details.
+url: /get-quote/
+menu: Get a Quote
+-->
+<!-- ===== Get a Quote for Forex Brokerage Technology (page banner) ===== -->
+<section class="banner">
+  <div class="wrap grid grid-cols-[minmax(0,.95fr)_minmax(0,1fr)] items-center gap-8 max-md:grid-cols-1">
+    <div class="relative z-2">
+      <nav aria-label="Breadcrumb" class="flex mb-[1.4rem] flex-wrap items-center gap-y-[.35rem] gap-x-[.7rem] text-base text-steel">
+        <a href="/" class="inline-flex min-h-8 items-center text-pale hover:text-cyan">Home</a>
+        <i class="size-[.4rem] border-t-[1.6px] border-r-[1.6px] border-crumb transform-[rotate(45deg)]"></i>
+        <span>Get a Quote</span>
+      </nav>
+      <h1 class="text-h1">Get a Quote for Forex Brokerage Technology</h1>
+      <p class="mt-6 max-w-144 text-lg leading-[1.6] text-pale max-sm:text-md">Tell us about your plans and receive an itemized quote, with no obligation.</p>
+    </div>
+    <div data-scene class="relative w-[min(100%,38rem)] aspect-600/366 justify-self-center [translate:var(--px,0)_var(--py,0)] transition-transform duration-500 ease-glide max-md:mt-2 max-md:w-[min(100%,36rem)]"><svg class="drawing absolute inset-0 size-full overflow-visible" viewBox="-300 -262 600 366" aria-hidden="true" focusable="false">
+        {{> drawings/floor.svg}}
+        <g class="wires">
+          <path class="duct" d="M-124.7 -72L-63 -36.4"/>
+          <path class="w on" d="M-124.7 -72L-63 -36.4"/>
+          <path class="fl" d="M-124.7 -72L-63 -36.4" pathLength="100" style="--k:0"/>
+          <path class="duct" d="M124.7 -72L63 -36.4"/>
+          <path class="w on" d="M124.7 -72L63 -36.4"/>
+          <path class="fl" d="M124.7 -72L63 -36.4" pathLength="100" style="--k:2"/>
+        </g>
+        <g transform="translate(-173.2 -100)">
+          <g class="u" style="--o:1">
+            <ellipse class="glow" rx="170" ry="98" fill="url(#ing)"/>
+            {{> drawings/pad.svg}}
+            <g class="m">
+              {{> drawings/coins.svg}}
+            </g>
+          </g>
+        </g>
+        <g transform="translate(173.2 -100)">
+          <g class="u" style="--o:2">
+            <ellipse class="glow" rx="170" ry="98" fill="url(#ing)"/>
+            {{> drawings/pad.svg}}
+            <g class="m">
+              {{> drawings/days.svg}}
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0 0) scale(1.3)">
+          <g class="u on" style="--o:0">
+            <ellipse class="glow" rx="170" ry="98" fill="url(#ing)"/>
+            {{> drawings/pad.svg}}
+            <g class="m">
+              {{> drawings/doc.svg}}
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="absolute inset-0 pointer-events-none">
+        <a href="/pricing/" style="left:1%;top:61.2%" class="group tag">
+          <i class="text-[.78rem] leading-[0] text-tag-icon group-hover:text-ink group-aria-pressed:text-ink max-sm:hidden"><svg aria-hidden="true" class="icon inline size-[1.4em]"><use href="/assets/icons.svg#coins"/></svg></i>
+          <span>All Packages</span>
+        </a>
+        <a href="/forex-broker-turnkey/how-it-works/" style="right:1%;top:61.2%" class="group tag">
+          <i class="text-[.78rem] leading-[0] text-tag-icon group-hover:text-ink group-aria-pressed:text-ink max-sm:hidden"><svg aria-hidden="true" class="icon inline size-[1.4em]"><use href="/assets/icons.svg#clock"/></svg></i>
+          <span>Launch in 2 Days</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Request your quote (form) ===== -->
+<section class="py-section">
+  <div class="wrap grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-start gap-y-8 gap-x-[clamp(2rem,4vw,4rem)] max-md:grid-cols-1">
+    <section aria-labelledby="bf-quote-title">
+      <div class="grid mx-auto gap-[1.4rem]">
+        <div>
+          <h2 id="bf-quote-title" class="mb-2 text-h2">Request your quote</h2>
+          <p>Tell us about your plans. Fields marked * are required.</p>
+        </div>
+        <form id="bf-quote" novalidate data-key="{{WEB3FORMS_KEY}}" data-subject="Quote request from ForexBrokerTech website" data-from="ForexBrokerTech website" data-form class="border border-card-line rounded-xl bg-card p-[clamp(1.25rem,3vw,2.25rem)]">
+          <div class="grid grid-cols-2 gap-y-4 gap-x-5 max-sm:grid-cols-[1fr]">
+            <div class="flex flex-col gap-[.35rem]">
+              <label for="bf-quote-name" class="mb-1.25 text-base font-semibold text-frost">Full name <span aria-hidden="true" class="text-cyan">*</span></label>
+              <input id="bf-quote-name" name="name" type="text" required autocomplete="name" aria-describedby="bf-quote-name-err" class="field">
+              <p id="bf-quote-name-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+            </div>
+            <div class="flex flex-col gap-[.35rem]">
+              <label for="bf-quote-email" class="mb-1.25 text-base font-semibold text-frost">Work email <span aria-hidden="true" class="text-cyan">*</span></label>
+              <input id="bf-quote-email" name="email" type="email" required autocomplete="email" aria-describedby="bf-quote-email-err" class="field">
+              <p id="bf-quote-email-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+            </div>
+            <div class="flex flex-col gap-[.35rem]">
+              <label for="bf-quote-company" class="mb-1.25 text-base font-semibold text-frost">Company <span class="font-normal text-ash">(optional)</span></label>
+              <input id="bf-quote-company" name="company" type="text" autocomplete="organization" aria-describedby="bf-quote-company-err" class="field">
+              <p id="bf-quote-company-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+            </div>
+            <div class="flex flex-col gap-[.35rem]">
+              <label for="bf-quote-phone" class="mb-1.25 text-base font-semibold text-frost">Phone or WhatsApp <span class="font-normal text-ash">(optional)</span></label>
+              <input id="bf-quote-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="bf-quote-phone-err" class="field">
+              <p id="bf-quote-phone-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+            </div>
+            <div class="flex flex-col gap-[.35rem]">
+              <label for="bf-quote-service" class="mb-1.25 text-base font-semibold text-frost">What do you need? <span aria-hidden="true" class="text-cyan">*</span></label>
+              <select id="bf-quote-service" name="service" required aria-describedby="bf-quote-service-err" class="field">
+                <option value class="px-[.1em] pb-[.05em]">Choose one</option>
+                <option class="px-[.1em] pb-[.05em]">Grey label</option>
+                <option class="px-[.1em] pb-[.05em]">White label</option>
+                <option class="px-[.1em] pb-[.05em]">MT4/MT5 admin licence</option>
+                <option class="px-[.1em] pb-[.05em]">Turnkey brokerage</option>
+                <option class="px-[.1em] pb-[.05em]">Liquidity and bridge</option>
+                <option class="px-[.1em] pb-[.05em]">CRM and client portal</option>
+                <option class="px-[.1em] pb-[.05em]">Company and licence</option>
+                <option class="px-[.1em] pb-[.05em]">Other</option>
+              </select>
+              <p id="bf-quote-service-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+            </div>
+            <div class="flex flex-col gap-[.35rem]">
+              <label for="bf-quote-platform" class="mb-1.25 text-base font-semibold text-frost">Platform <span class="font-normal text-ash">(optional)</span></label>
+              <select id="bf-quote-platform" name="platform" aria-describedby="bf-quote-platform-err" class="field">
+                <option value class="px-[.1em] pb-[.05em]">Choose one</option>
+                <option class="px-[.1em] pb-[.05em]">MT4</option>
+                <option class="px-[.1em] pb-[.05em]">MT5</option>
+                <option class="px-[.1em] pb-[.05em]">Both</option>
+                <option class="px-[.1em] pb-[.05em]">Not sure yet</option>
+              </select>
+              <p id="bf-quote-platform-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+            </div>
+            <div class="flex col-span-full flex-col gap-[.35rem]">
+              <label for="bf-quote-timeline" class="mb-1.25 text-base font-semibold text-frost">When do you want to launch? <span class="font-normal text-ash">(optional)</span></label>
+              <select id="bf-quote-timeline" name="timeline" aria-describedby="bf-quote-timeline-err" class="field">
+                <option value class="px-[.1em] pb-[.05em]">Choose one</option>
+                <option class="px-[.1em] pb-[.05em]">Within 1 month</option>
+                <option class="px-[.1em] pb-[.05em]">1 to 3 months</option>
+                <option class="px-[.1em] pb-[.05em]">3 to 6 months</option>
+                <option class="px-[.1em] pb-[.05em]">Just researching</option>
+              </select>
+              <p id="bf-quote-timeline-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+            </div>
+            <div class="flex col-span-full flex-col gap-[.35rem]">
+              <label for="bf-quote-message" class="mb-1.25 text-base font-semibold text-frost">Your plans <span aria-hidden="true" class="text-cyan">*</span></label>
+              <textarea id="bf-quote-message" name="message" rows="5" required aria-describedby="bf-quote-message-err" class="field min-h-35"></textarea>
+              <p id="bf-quote-message-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+            </div>
+          </div>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute left-[-9999px] size-0.25 leading-[normal] opacity-0">
+          <div class="flex mt-5 items-start gap-[.6rem]">
+            <input type="checkbox" id="bf-quote-consent" name="consent" required aria-describedby="bf-quote-consent-err" class="mt-[.15rem] size-6 shrink-0 leading-[normal] accent-cyan">
+            <label for="bf-quote-consent" class="mb-1.25 pt-[.15rem] pb-2 text-base leading-[1.5] text-ash">I agree that ForexBrokerTech may use these details to reply to this enquiry, as set out in the <a href="/privacy-policy/" class="text-cyan underline">privacy policy</a>.</label>
+          </div>
+          <p id="bf-quote-consent-err" aria-live="polite" class="min-h-[1.1em] text-[13px]"></p>
+          <button type="submit" class="mt-3 min-h-12 rounded-md bg-cyan px-6 py-[.8rem] text-base font-semibold text-night cursor-pointer hover:[filter:brightness(1.07)]">Send quote request</button>
+          <p role="status" aria-live="polite" data-status class="text-[15px] good:font-semibold"></p>
+        </form>
+      </div>
+    </section>
+    <div class="sticky top-32 max-md:static">
+      <h2 class="mb-3 text-h2">What We'll Ask</h2>
+      <div class="grid grid-cols-[3rem_1fr] items-center gap-[1.1rem] border-b border-card-line py-5">
+        <i aria-hidden="true" class="badge bg-electric/16 text-sky">
+          <svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#team"/></svg>
+        </i>
+        <div>
+          <h3 class="text-h3">About You</h3>
+          <p class="mt-[.15rem]">Name, company and contact details.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-[3rem_1fr] items-center gap-[1.1rem] border-b border-card-line py-5">
+        <i aria-hidden="true" class="badge bg-electric/16 text-sky">
+          <svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#target"/></svg>
+        </i>
+        <div>
+          <h3 class="text-h3">Your Plans</h3>
+          <p class="mt-[.15rem]">Markets, client numbers and timing.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-[3rem_1fr] items-center gap-[1.1rem] border-b border-card-line py-5">
+        <i aria-hidden="true" class="badge bg-electric/16 text-sky">
+          <svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#layers"/></svg>
+        </i>
+        <div>
+          <h3 class="text-h3">Your Setup</h3>
+          <p class="mt-[.15rem]">Platform route and version.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-[3rem_1fr] items-center gap-[1.1rem] border-b border-card-line py-5">
+        <i aria-hidden="true" class="badge bg-electric/16 text-sky">
+          <svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#check"/></svg>
+        </i>
+        <div>
+          <h3 class="text-h3">Extras</h3>
+          <p class="mt-[.15rem]">Liquidity, CRM modules, payments, licensing, website and marketing.</p>
+        </div>
+      </div>
+      <div class="frame mt-7 grid-cols-[3rem_1fr] items-center gap-[1.1rem] rounded-xl aspect-4/3 max-md:aspect-16/9"><img src="/assets/photos/two-colleagues-reviewing-documents-500.webp" srcset="/assets/photos/two-colleagues-reviewing-documents-500.webp 500w, /assets/photos/two-colleagues-reviewing-documents-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 420px" width="1000" height="750" alt="Two colleagues reviewing documents" loading="lazy" decoding="async" class="photo transition-transform duration-700 ease-glide"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== What Happens Next (two cards) ===== -->
+<section class="bg-alt py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-4 max-sm:grid-cols-1">
+      <div class="group card border-blue bg-blue text-ice">
+        <div class="frame h-60 max-sm:h-auto max-sm:aspect-16/9"><img src="/assets/photos/whiteboard-sticky-notes-500.webp" srcset="/assets/photos/whiteboard-sticky-notes-500.webp 500w, /assets/photos/whiteboard-sticky-notes-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 640px" width="1000" height="750" alt="Whiteboard with sticky notes" loading="lazy" decoding="async" class="photo transition-transform duration-700 ease-glide group-hover:transform-[scale(1.05)]"></div>
+        <i aria-hidden="true" class="badge relative -mt-6 ml-7 bg-white text-blue z-1 ring-5 ring-blue">
+          <svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#layers"/></svg>
+        </i>
+        <div class="px-7 pt-5 pb-8">
+          <h2 class="text-h2-card leading-[1.2]">What Happens Next</h2>
+          <p class="mt-[.8rem]">We reply with a quote, usually within one business day.</p>
+        </div>
+      </div>
+      <div class="group card">
+        <div class="frame h-60 max-sm:h-auto max-sm:aspect-16/9"><img src="/assets/photos/laptop-performance-charts-500.webp" srcset="/assets/photos/laptop-performance-charts-500.webp 500w, /assets/photos/laptop-performance-charts-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 640px" width="1000" height="750" alt="Laptop with performance charts" loading="lazy" decoding="async" class="photo transition-transform duration-700 ease-glide group-hover:transform-[scale(1.05)]"></div>
+        <i aria-hidden="true" class="badge relative -mt-6 ml-7 z-1 ring-5 ring-card">
+          <svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#chat"/></svg>
+        </i>
+        <div class="px-7 pt-5 pb-8">
+          <h2 class="text-h2-card leading-[1.2]">Request a Forex Broker Demo</h2>
+          <p class="mt-[.8rem]">See the platform, CRM and trader's room live before deciding.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

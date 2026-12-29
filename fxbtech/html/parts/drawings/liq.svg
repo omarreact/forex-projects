@@ -1,0 +1,14 @@
+<g><path d="M-58.8 -10V0A58.8 33.9 0 0 0 0 33.9V23.9A58.8 33.9 0 0 1 -58.8 -10Z" fill="#2C4060"/>
+<path d="M58.8 -10V0A58.8 33.9 0 0 1 0 33.9V23.9A58.8 33.9 0 0 0 58.8 -10Z" fill="#1C2B42"/>
+<ellipse cx="0" cy="-10" rx="58.8" ry="33.9" fill="#4A648A"/>
+</g>
+<g><path d="M-53.9 -58V-10A53.9 31.1 0 0 0 0 21.1V-26.9A53.9 31.1 0 0 1 -53.9 -58Z" fill="#22D3EE"/>
+<path d="M53.9 -58V-10A53.9 31.1 0 0 1 0 21.1V-26.9A53.9 31.1 0 0 0 53.9 -58Z" fill="#1290A8"/>
+<ellipse cx="0" cy="-58" rx="53.9" ry="31.1" fill="#8CF0FC"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="1.8"><ellipse cx="0" cy="-58" rx="53.9" ry="31.1" class="ripple"/>
+<ellipse cx="0" cy="-58" rx="53.9" ry="31.1" class="ripple r2"/>
+</g>
+<path d="M-53.9 -58V-92A53.9 31.1 0 0 1 53.9 -92V-58A53.9 31.1 0 0 1 -53.9 -58Z" fill="#BFEFFF" opacity=".16"/>
+<ellipse cx="0" cy="-92" rx="53.9" ry="31.1" fill="none" stroke="#C9F6FF" stroke-width="2.4" opacity=".85"/>
+<path d="M-38.8 -66v46" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>

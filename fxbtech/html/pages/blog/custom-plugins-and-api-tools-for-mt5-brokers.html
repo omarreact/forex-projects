@@ -1,0 +1,131 @@
+<!--
+title: Custom Plugins and API Tools for MT5 Brokers
+description: Most MT5 brokers reach a point where the standard setup feels slightly too standard.
+url: /blog/custom-plugins-and-api-tools-for-mt5-brokers/
+menu: Custom Plugins and API Tools for MT5 Brokers
+parent: Blog > /blog/
+type: article
+-->
+<!-- ===== Custom Plugins and API Tools for MT5 Brokers (article banner) ===== -->
+<section class="banner">
+  <div class="wrap grid grid-cols-[minmax(0,.95fr)_minmax(0,1fr)] items-center gap-8 max-md:grid-cols-1">
+    <div class="relative z-2">
+      <nav aria-label="Breadcrumb" class="flex mb-[1.4rem] flex-wrap items-center gap-y-[.35rem] gap-x-[.7rem] text-base text-steel">
+        <a href="/" class="inline-flex min-h-8 items-center text-pale hover:text-cyan">Home</a>
+        <i class="size-[.4rem] border-t-[1.6px] border-r-[1.6px] border-crumb transform-[rotate(45deg)]"></i>
+        <a href="/blog/" class="inline-flex min-h-8 items-center text-pale hover:text-cyan">Blog</a>
+      </nav>
+      <h1 class="text-h1-post">Custom Plugins and API Tools for MT5 Brokers</h1>
+      <p class="mt-6 max-w-144 text-lg leading-[1.6] text-pale max-sm:text-md">Most MT5 brokers reach a point where the standard setup feels slightly too standard. The platform works and the off-the-shelf add-ons cover the basics, but there’s always one process that still needs a spreadsheet, a manual check or a workaround. That’s usually where custom <strong class="font-bold">MT5 plugins</strong> and tools built on the <strong class="font-bold">MT5 API</strong> start paying for themselves.</p>
+      <p class="inline-flex mt-4 max-w-144 items-center gap-2 text-base leading-[1.6] text-steel"><svg aria-hidden="true" class="icon size-[1.4em] text-cyan"><use href="/assets/icons.svg#clock"/></svg>4 min read</p>
+    </div>
+    <div class="overflow-hidden rounded-2xl aspect-4/3"><img src="/assets/photos/code-editor-source-code-500.webp" srcset="/assets/photos/code-editor-source-code-500.webp 500w, /assets/photos/code-editor-source-code-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 640px" width="1000" height="750" alt="Code editor with source code" fetchpriority="high" class="photo"></div>
+  </div>
+</section>
+
+<!-- ===== Five Common Problems and the Tools That Solve Them (long text with contents list) ===== -->
+<section class="py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-[17rem_minmax(0,46rem)] gap-y-8 gap-x-[clamp(2rem,6vw,6rem)] max-md:grid-cols-1">
+      <nav aria-label="On this page" data-contents class="sticky grid top-32 max-h-[calc(100dvh_-_10rem)] overflow-auto border-l-2 border-card-line self-start max-md:static max-md:hidden max-md:max-h-none max-md:pb-1">
+        <b class="pb-[.6rem] pl-[1.1rem] font-heading text-[1.1rem] font-medium text-frost">On this page</b>
+        <a href="#five-common-problems-and-the-tools-that-solve-them" class="contents-link">Five Common Problems and the Tools That Solve Them</a>
+        <a href="#choosing-where-the-logic-should-live" class="contents-link">Choosing Where the Logic Should Live</a>
+        <a href="#writing-a-good-requirements-brief" class="contents-link">Writing a Good Requirements Brief</a>
+        <a href="#keeping-custom-tools-under-control" class="contents-link">Keeping Custom Tools Under Control</a>
+        <a href="#measuring-whether-it-worked" class="contents-link">Measuring Whether It Worked</a>
+        <a href="#faqs" class="contents-link">FAQs</a>
+      </nav>
+      <div class="text-lg leading-[1.75] text-soft">
+        <p>Rather than listing every possible feature, this guide looks at common broker problems, the kind of custom tool that solves each one, and how to run a development project without putting your live platform at risk.</p>
+        <h2 id="five-common-problems-and-the-tools-that-solve-them" class="mt-11 mb-[.9rem] text-h2-text [scroll-margin-top:8rem]">Five Common Problems and the Tools That Solve Them</h2>
+        <h3 class="mt-7 mb-2 text-h3">Problem: Bonus Rules Are Managed by Hand</h3>
+        <p>A broker runs promotions with conditions that change by region and campaign. Staff track trading volume in spreadsheets and remove bonuses by hand when the conditions aren’t met.</p>
+        <p class="mt-4">Solution: a server plugin that applies the bonus rules automatically, tracks the required trading volume in real time and removes the credit when the terms are broken, with every action logged.</p>
+        <h3 class="mt-7 mb-2 text-h3">Problem: Profitable Clients Aren’t Spotted Quickly</h3>
+        <p>The dealing team only finds out that a client is consistently profitable after weeks of losses on the trades the broker kept in-house.</p>
+        <p class="mt-4">Solution: a monitoring tool that scores clients continuously and automatically moves them to a group with different routing once they pass agreed limits.</p>
+        <h3 class="mt-7 mb-2 text-h3">Problem: Partner Payouts Cause Disputes</h3>
+        <p>A complex partner programme with payouts across several levels is calculated by hand every month, and partners regularly question the numbers.</p>
+        <p class="mt-4">Solution: a commission system connected through the Manager API that calculates rebates as trades close and shows partners a live breakdown in their portal.</p>
+        <h3 class="mt-7 mb-2 text-h3">Problem: The CRM Is Always Out of Date</h3>
+        <p>Balances and trading activity in the CRM lag behind the platform, so sales and support teams work with old information.</p>
+        <p class="mt-4">Solution: an integration that keeps account data in sync in real time through the Manager API, so every team sees the same numbers.</p>
+        <h3 class="mt-7 mb-2 text-h3">Problem: Risk Alerts Arrive Too Late</h3>
+        <p>Large exposure or unusual trading only shows up in end-of-day reports.</p>
+        <p class="mt-4">Solution: a simple alerting tool that watches exposure and specific events, and sends instant messages to the dealing team by email, Slack or Telegram.</p>
+        <h2 id="choosing-where-the-logic-should-live" class="mt-11 mb-[.9rem] text-h2-text [scroll-margin-top:8rem]">Choosing Where the Logic Should Live</h2>
+        <h3 class="mt-7 mb-2 text-h3">Inside the Server</h3>
+        <p>Server plugins, built with the Server API from MetaQuotes (the company behind MetaTrader), are best for rules that must act instantly on every trade or price change, such as enforcing bonus rules, prop firm rules or custom margin rules. They’re powerful, but they need careful engineering, since a problem can affect the whole platform.</p>
+        <h3 class="mt-7 mb-2 text-h3">Outside the Server</h3>
+        <p>Tools built on the Manager API or Web API are better for integrations, reporting, automation and dashboards. They don’t run inside the server, so they pose less risk to the platform’s stability and are easier to update.</p>
+        <h3 class="mt-7 mb-2 text-h3">On the Client Side</h3>
+        <p>MQL5 tools, such as indicators and Expert Advisors, run in the trader’s own terminal. Some brokers build branded tools here to give clients something extra.</p>
+        <div class="frame mt-11 rounded-xl aspect-21/9 max-sm:aspect-16/9"><img src="/assets/photos/global-network-lights-over-earth-500.webp" srcset="/assets/photos/global-network-lights-over-earth-500.webp 500w, /assets/photos/global-network-lights-over-earth-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 740px" width="1000" height="750" alt="Global network of lights over the earth" loading="lazy" decoding="async" class="photo transition-transform duration-700 ease-glide"></div>
+        <h2 id="writing-a-good-requirements-brief" class="mt-7 mb-[.9rem] text-h2-text [scroll-margin-top:8rem]">Writing a Good Requirements Brief</h2>
+        <p>Most custom projects that go wrong do so because the brief was vague. A useful brief covers the problem the tool solves, which groups or accounts it applies to, the exact rules and calculations, what should happen in unusual cases, which systems it needs to connect with, what data must be logged, and how you’ll know it’s working. Include real examples wherever you can.</p>
+        <h2 id="keeping-custom-tools-under-control" class="mt-11 mb-[.9rem] text-h2-text [scroll-margin-top:8rem]">Keeping Custom Tools Under Control</h2>
+        <h3 class="mt-7 mb-2 text-h3">Test on a Separate Server</h3>
+        <p>Test every new tool or update on a demo server first, including under heavy load and during simulated news events.</p>
+        <h3 class="mt-7 mb-2 text-h3">Use Change Control</h3>
+        <p>Keep a record of every version, what changed and who approved it. Install updates outside busy trading hours, and have a plan ready to roll back if something goes wrong.</p>
+        <h3 class="mt-7 mb-2 text-h3">Own the Code and the Documentation</h3>
+        <p>Agree upfront who owns the source code, and insist on clear documentation. If your developer disappears, you need to be able to keep the tool running.</p>
+        <h3 class="mt-7 mb-2 text-h3">Plan for Platform Updates</h3>
+        <p>MetaQuotes releases new versions of the MT5 server regularly. Custom tools need checking with each one, so budget for ongoing maintenance, not just the initial build.</p>
+        <div class="frame mt-11 rounded-xl aspect-21/9 max-sm:aspect-16/9"><img src="/assets/photos/glasses-resting-laptop-500.webp" srcset="/assets/photos/glasses-resting-laptop-500.webp 500w, /assets/photos/glasses-resting-laptop-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 740px" width="1000" height="750" alt="Glasses resting on a laptop" loading="lazy" decoding="async" class="photo transition-transform duration-700 ease-glide"></div>
+        <h2 id="measuring-whether-it-worked" class="mt-7 mb-[.9rem] text-h2-text [scroll-margin-top:8rem]">Measuring Whether It Worked</h2>
+        <p>Before you launch a custom tool, decide what success looks like. It might be fewer hours of manual work, faster alerts, fewer disputes with partners, fewer support tickets or smaller losses from toxic flow. Measure before and after, and review the results after a few months. If a tool isn’t delivering, it’s better to change it or retire it than to keep paying to maintain it.</p>
+        <h2 id="faqs" class="mt-11 mb-[.9rem] text-h2-text [scroll-margin-top:8rem]">FAQs</h2>
+        <div class="grid">
+          <div class="border-t border-card-line py-[1.4rem]">
+            <h3 class="flex items-start gap-[.8rem] text-xl"><svg aria-hidden="true" class="icon mt-[.02em] size-[1.4em] text-cyan"><use href="/assets/icons.svg#question"/></svg>What kinds of MT5 plugins do brokers usually build?</h3>
+            <p class="mt-2 ml-[2.65rem]">Bonus rules, risk rules, prop firm rules, custom swaps and fees, and real-time alerts are among the most common. The right choice depends on which manual process is costing your team the most time or money.</p>
+          </div>
+          <div class="border-t border-card-line py-[1.4rem]">
+            <h3 class="flex items-start gap-[.8rem] text-xl"><svg aria-hidden="true" class="icon mt-[.02em] size-[1.4em] text-cyan"><use href="/assets/icons.svg#question"/></svg>What is the MT5 API mainly used for?</h3>
+            <p class="mt-2 ml-[2.65rem]">Integrations, automation and reporting, especially connecting MT5 to CRMs, client portals, payment systems and analytics. It lets the rest of your business work from the same live data as the trading platform.</p>
+          </div>
+          <div class="border-t border-card-line py-[1.4rem]">
+            <h3 class="flex items-start gap-[.8rem] text-xl"><svg aria-hidden="true" class="icon mt-[.02em] size-[1.4em] text-cyan"><use href="/assets/icons.svg#question"/></svg>Are custom tools safe for live servers?</h3>
+            <p class="mt-2 ml-[2.65rem]">They can be, with careful testing, change control and experienced developers. Starting with tools that run outside the server is a sensible way to build confidence before moving on to server plugins.</p>
+          </div>
+          <div class="border-y border-card-line py-[1.4rem]">
+            <h3 class="flex items-start gap-[.8rem] text-xl"><svg aria-hidden="true" class="icon mt-[.02em] size-[1.4em] text-cyan"><use href="/assets/icons.svg#question"/></svg>Can white label brokers use custom tools?</h3>
+            <p class="mt-2 ml-[2.65rem]">Usually, with their provider’s approval. Manager API tools are often easier to get approved than server plugins, since they don’t change anything inside the provider’s server. Ask your provider early what they will and won’t allow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== More articles (article cards) ===== -->
+<section aria-label="Articles" class="bg-alt py-[clamp(3.5rem,6vw,5.5rem)]">
+  <div class="wrap">
+    <h2 class="mb-8 text-h2">More articles</h2>
+    <div class="grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1">
+      <a href="/blog/how-much-does-forex-brokerage-technology-cost-pricing-models-explained/" class="group flex flex-col overflow-hidden border border-card-line rounded-xl bg-card transition-colors hover:border-cyan">
+        <span class="overflow-hidden aspect-16/9"><img src="/assets/photos/person-holding-paper-near-pen-500.webp" srcset="/assets/photos/person-holding-paper-near-pen-500.webp 500w, /assets/photos/person-holding-paper-near-pen-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 860px" width="1000" height="750" alt="" loading="lazy" decoding="async" class="photo transition-transform duration-600 ease-glide group-hover:transform-[scale(1.05)]"></span>
+        <span class="flex flex-1 flex-col justify-between gap-[1.1rem] px-[1.4rem] pt-[1.3rem] pb-[1.4rem]">
+          <b class="font-heading text-xl font-medium leading-[1.3] text-frost">How Much Does Forex Brokerage Technology Cost? Pricing Models Explained</b>
+          <small class="inline-flex items-center gap-2 text-base text-steel"><svg aria-hidden="true" class="icon size-[1.15rem] text-cyan"><use href="/assets/icons.svg#clock"/></svg>4 min read</small>
+        </span>
+      </a>
+      <a href="/blog/launching-a-brokerage-fast-the-technology-checklist/" class="group flex flex-col overflow-hidden border border-card-line rounded-xl bg-card transition-colors hover:border-cyan">
+        <span class="overflow-hidden aspect-16/9"><img src="/assets/photos/whiteboard-sticky-notes-500.webp" srcset="/assets/photos/whiteboard-sticky-notes-500.webp 500w, /assets/photos/whiteboard-sticky-notes-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 420px" width="1000" height="750" alt="" loading="lazy" decoding="async" class="photo transition-transform duration-600 ease-glide group-hover:transform-[scale(1.05)]"></span>
+        <span class="flex flex-1 flex-col justify-between gap-[1.1rem] px-[1.4rem] pt-[1.3rem] pb-[1.4rem]">
+          <b class="font-heading text-xl font-medium leading-[1.3] text-frost">Launching a Brokerage Fast: The Technology Checklist</b>
+          <small class="inline-flex items-center gap-2 text-base text-steel"><svg aria-hidden="true" class="icon size-[1.15rem] text-cyan"><use href="/assets/icons.svg#clock"/></svg>4 min read</small>
+        </span>
+      </a>
+      <a href="/blog/scalability-preparing-your-platform-for-10-000-traders/" class="group flex flex-col overflow-hidden border border-card-line rounded-xl bg-card transition-colors hover:border-cyan">
+        <span class="overflow-hidden aspect-16/9"><img src="/assets/photos/long-hallway-glass-doors-500.webp" srcset="/assets/photos/long-hallway-glass-doors-500.webp 500w, /assets/photos/long-hallway-glass-doors-1000.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 900px) 92vw, 420px" width="1000" height="750" alt="" loading="lazy" decoding="async" class="photo transition-transform duration-600 ease-glide group-hover:transform-[scale(1.05)]"></span>
+        <span class="flex flex-1 flex-col justify-between gap-[1.1rem] px-[1.4rem] pt-[1.3rem] pb-[1.4rem]">
+          <b class="font-heading text-xl font-medium leading-[1.3] text-frost">Scalability: Preparing Your Platform for 10,000+ Traders</b>
+          <small class="inline-flex items-center gap-2 text-base text-steel"><svg aria-hidden="true" class="icon size-[1.15rem] text-cyan"><use href="/assets/icons.svg#clock"/></svg>5 min read</small>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<path d="M-65.8 -10L6.9 32L6.9 38L-65.8 -4Z" fill="#2C4060"/>
+<path d="M6.9 32L41.6 12L41.6 18L6.9 38Z" fill="#1C2B42"/>
+<path d="M-31.2 -30L41.6 12L6.9 32L-65.8 -10Z" fill="#4A648A"/>
+<g class="hover"><path d="M-55.9 -124.8L49.8 -63.8L49.8 16.3L-55.9 -44.8Z" fill="#2E7BFF"/>
+<path d="M49.8 -63.8L55.9 -67.3L55.9 12.8L49.8 16.3Z" fill="#1A50B8"/>
+<path d="M-49.8 -128.3L55.9 -67.3L49.8 -63.8L-55.9 -124.8Z" fill="#7DB0FF"/>
+<g transform="matrix(.866 .5 0 1 -55.9 -124.8)"><rect x="8" y="9" width="38" height="48" fill="#0E2C66" rx="4"/>
+<circle cx="27" cy="27" r="8" fill="#8CF0FC"/>
+<path d="M13 53c1-12 7-16 14-16s13 4 14 16z" fill="#8CF0FC"/>
+<rect x="55" y="12" width="52" height="6" fill="#fff" rx="3"/>
+<rect x="55" y="26" width="38" height="4" fill="#BFD6FF" rx="2"/>
+<rect x="55" y="36" width="44" height="4" fill="#BFD6FF" rx="2"/>
+<circle cx="101" cy="62" r="10" fill="#5CF2B0"/>
+<path d="m96 62 3.6 3.6 7-7" fill="none" stroke="#07131C" stroke-width="3" class="tick" style="--k:1"/>
+<rect x="8" y="66" width="60" height="4" fill="#7DB0FF" rx="2"/>
+</g>
+</g>

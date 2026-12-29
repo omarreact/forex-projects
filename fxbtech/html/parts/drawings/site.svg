@@ -1,0 +1,18 @@
+<path d="M-57.2 -7L3.5 28L3.5 33L-57.2 -2Z" fill="#2C4060"/>
+<path d="M3.5 28L32.9 11L32.9 16L3.5 33Z" fill="#1C2B42"/>
+<path d="M-27.7 -24L32.9 11L3.5 28L-57.2 -7Z" fill="#4A648A"/>
+<path d="M-55.4 -125L48.5 -65L48.5 27L-55.4 -33Z" fill="#DCE7F5"/>
+<path d="M48.5 -65L55.4 -69L55.4 23L48.5 27Z" fill="#A6B8D0"/>
+<path d="M-48.5 -129L55.4 -69L48.5 -65L-55.4 -125Z" fill="#FFFFFF"/>
+<g transform="matrix(.866 .5 0 1 -55.4 -125)"><rect x="5" y="16" width="110" height="71" fill="#0B1A30" rx="2"/>
+<circle cx="11" cy="9" r="2.6" fill="#FF7A7A"/>
+<circle cx="19" cy="9" r="2.6" fill="#FFC857"/>
+<circle cx="27" cy="9" r="2.6" fill="#5CF2B0"/>
+<rect x="12" y="25" width="50" height="6" fill="#fff" rx="2"/>
+<rect x="12" y="36" width="40" height="4" fill="#5F7BA3" rx="2"/>
+<rect x="12" y="46" width="26" height="10" fill="#22D3EE" rx="2"/>
+<rect x="70" y="25" width="38" height="31" fill="#2E7BFF" rx="3"/>
+<rect x="12" y="64" width="29" height="16" fill="#1C2F4D" rx="2"/>
+<rect x="45" y="64" width="29" height="16" fill="#1C2F4D" rx="2"/>
+<rect x="78" y="64" width="29" height="16" fill="#1C2F4D" rx="2"/>
+</g>

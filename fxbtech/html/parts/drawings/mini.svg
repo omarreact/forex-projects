@@ -1,0 +1,28 @@
+<path d="M-57.2 -116L-3.5 -85L-3.5 33L-57.2 2Z" fill="#2C4060"/>
+<path d="M-3.5 -85L57.2 -120L57.2 -2L-3.5 33Z" fill="#1C2B42"/>
+<path d="M3.5 -151L57.2 -120L-3.5 -85L-57.2 -116Z" fill="#4A648A"/>
+<g transform="matrix(.866 .5 0 1 -57.2 -116)"><rect x="6" y="8" width="50" height="13" fill="#101A28" rx="2"/>
+<rect x="11" y="13" width="20" height="2.6" fill="#7DB0FF" rx="1"/>
+<circle cx="42" cy="14.4" r="2.3" fill="#5CF2B0" class="led" style="--k:0"/>
+<circle cx="49" cy="14.4" r="2.3" fill="#22D3EE" class="led" style="--k:3"/>
+<rect x="6" y="26" width="50" height="13" fill="#101A28" rx="2"/>
+<rect x="11" y="31" width="20" height="2.6" fill="#7DB0FF" rx="1"/>
+<circle cx="42" cy="32.4" r="2.3" fill="#5CF2B0" class="led" style="--k:1"/>
+<circle cx="49" cy="32.4" r="2.3" fill="#22D3EE" class="led" style="--k:4"/>
+<rect x="6" y="44" width="50" height="13" fill="#101A28" rx="2"/>
+<rect x="11" y="49" width="20" height="2.6" fill="#7DB0FF" rx="1"/>
+<circle cx="42" cy="50.4" r="2.3" fill="#5CF2B0" class="led" style="--k:2"/>
+<circle cx="49" cy="50.4" r="2.3" fill="#22D3EE" class="led" style="--k:5"/>
+<rect x="6" y="62" width="50" height="13" fill="#101A28" rx="2"/>
+<rect x="11" y="67" width="20" height="2.6" fill="#7DB0FF" rx="1"/>
+<circle cx="42" cy="68.4" r="2.3" fill="#5CF2B0" class="led" style="--k:3"/>
+<circle cx="49" cy="68.4" r="2.3" fill="#22D3EE" class="led" style="--k:6"/>
+<rect x="6" y="80" width="50" height="13" fill="#101A28" rx="2"/>
+<rect x="11" y="85" width="20" height="2.6" fill="#7DB0FF" rx="1"/>
+<circle cx="42" cy="86.4" r="2.3" fill="#5CF2B0" class="led" style="--k:4"/>
+<circle cx="49" cy="86.4" r="2.3" fill="#22D3EE" class="led" style="--k:7"/>
+<rect x="6" y="98" width="50" height="13" fill="#101A28" rx="2"/>
+<rect x="11" y="103" width="20" height="2.6" fill="#7DB0FF" rx="1"/>
+<circle cx="42" cy="104.4" r="2.3" fill="#5CF2B0" class="led" style="--k:5"/>
+<circle cx="49" cy="104.4" r="2.3" fill="#22D3EE" class="led" style="--k:8"/>
+</g>

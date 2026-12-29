@@ -1,0 +1,19 @@
+<g><path d="M-63.7 -14V0A63.7 36.8 0 0 0 0 36.8V22.8A63.7 36.8 0 0 1 -63.7 -14Z" fill="#2C4060"/>
+<path d="M63.7 -14V0A63.7 36.8 0 0 1 0 36.8V22.8A63.7 36.8 0 0 0 63.7 -14Z" fill="#1C2B42"/>
+<ellipse cx="0" cy="-14" rx="63.7" ry="36.8" fill="#4A648A"/>
+</g>
+<g><path d="M-55.1 -21V-14A55.1 31.8 0 0 0 0 17.8V10.8A55.1 31.8 0 0 1 -55.1 -21Z" fill="#182537"/>
+<path d="M55.1 -21V-14A55.1 31.8 0 0 1 0 17.8V10.8A55.1 31.8 0 0 0 55.1 -21Z" fill="#101A28"/>
+<ellipse cx="0" cy="-21" rx="55.1" ry="31.8" fill="#2A3C57"/>
+</g>
+<g transform="matrix(.866 .5 -.866 .5 0 -21)"><g fill="none" stroke="#2E7BFF" stroke-width="1.6"><circle r="41"/>
+<circle r="27"/>
+<circle r="13"/>
+<path d="M-41 0H41M0-41V41"/>
+</g>
+<g class="sweep"><path d="M0 0V-41A41 41 0 0 1 35.5-20.5Z" fill="#22D3EE" opacity=".42"/>
+<path d="M0 0 35.5-20.5" stroke="#8CF0FC" stroke-width="2.4"/>
+</g>
+<circle cx="17" cy="-22" r="4" fill="#FFC857" class="blip"/>
+<circle cx="-24" cy="9" r="3.4" fill="#5CF2B0" class="blip b2"/>
+</g>

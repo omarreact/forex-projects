@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Search engines and social sharing -->
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  {{robots}}
+  <meta property="og:type" content="{{type}}">
+  <meta property="og:site_name" content="ForexBrokerTech">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{address}}">
+  <meta property="og:image" content="https://fxbtech.vercel.app/assets/brand/og.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {{breadcrumbs}}
+  {{article}}
+
+  <!-- Icons -->
+  <link rel="icon" type="image/webp" sizes="48x48" href="/assets/brand/icon-48.webp">
+  <link rel="icon" type="image/webp" sizes="192x192" href="/assets/brand/icon-192.webp">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-180.webp">
+  <meta name="theme-color" content="#0B1016">
+
+  <!-- Fonts, and a blank page until Tailwind is ready (2 seconds at most) -->
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter.woff2) format("woff2") }
+    @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter.woff2) format("woff2") }
+    @font-face { font-family: "Space Grotesk"; font-weight: 500; font-display: swap; src: url(/assets/fonts/space-grotesk.woff2) format("woff2") }
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url(/assets/fonts/space-grotesk.woff2) format("woff2") }
+    html { background: #0B1016 }
+    @layer first { body { visibility: hidden; animation: show 0s 2s forwards } }
+    @keyframes show { to { visibility: visible } }
+  </style>
+
+  <!-- Tailwind CSS from the CDN, with the design system of this site -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js" integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j" crossorigin="anonymous"></script>
+  <style type="text/tailwindcss">
+{{> theme.css}}
+  </style>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body class="visible">
+
+{{> header.html}}
+
+<main>
+{{content}}
+</main>
+
+{{> footer.html}}
+
+</body>
+</html>

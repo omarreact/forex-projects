@@ -1,0 +1,58 @@
+<!--
+title: Page not found
+description: The page you are looking for does not exist or has moved.
+url: /404.html
+menu: Page not found
+hidden: yes
+-->
+<!-- ===== Page not found (page banner) ===== -->
+<section class="banner">
+  <div class="wrap grid grid-cols-[minmax(0,.95fr)_minmax(0,1fr)] items-center gap-8 max-md:grid-cols-1">
+    <div class="relative z-2">
+      <nav aria-label="Breadcrumb" class="flex mb-[1.4rem] flex-wrap items-center gap-y-[.35rem] gap-x-[.7rem] text-base text-steel">
+        <a href="/" class="inline-flex min-h-8 items-center text-pale hover:text-cyan">Home</a>
+        <i class="size-[.4rem] border-t-[1.6px] border-r-[1.6px] border-crumb transform-[rotate(45deg)]"></i>
+        <span>Page not found</span>
+      </nav>
+      <h1 class="text-h1">Page not found</h1>
+      <p class="mt-6 max-w-144 text-lg leading-[1.6] text-pale max-sm:text-md">The page you are looking for does not exist or has moved.</p>
+      <div class="flex mt-7 flex-wrap gap-3">
+        <a href="/get-quote/" class="btn bg-cyan text-night hover:bg-cyan-light max-sm:grow max-sm:basis-full"><svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#legal"/></svg>Get a Quote</a>
+        <a href="/contact/" class="btn inset-ring inset-ring-slate hover:bg-raised max-sm:grow max-sm:basis-full"><svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#play"/></svg>Ask for a live demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Statement ===== -->
+<section class="pt-section">
+  <div class="wrap">
+    <div>
+      <p class="max-w-232 font-heading text-[clamp(1.4rem,2.3vw,2rem)] font-medium leading-[1.35]">Try one of these pages instead: <a href="/" class="font-sans">Home</a>, <a href="/get-quote/" class="font-sans">Get a Quote</a>, <a href="/contact/" class="font-sans">Contact</a>, <a href="/sitemap/" class="font-sans">Sitemap</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== See it running before you decide (closing band) ===== -->
+<section class="pt-[clamp(1rem,2vw,1.5rem)] pb-[clamp(4rem,7vw,6.5rem)]">
+  <div class="wrap">
+    <div class="relative grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-center overflow-hidden rounded-3xl bg-[radial-gradient(38rem_26rem_at_88%_40%,#2E7BFF,transparent_72%)] bg-royal p-[clamp(1.75rem,4.5vw,4rem)] text-ice before:absolute before:inset-0 before:bg-[repeating-linear-gradient(30deg,#FFFFFF_0px,#FFFFFF_1px,transparent_1px,transparent_43px),repeating-linear-gradient(-30deg,#FFFFFF_0px,#FFFFFF_1px,transparent_1px,transparent_43px)] before:opacity-20 before:[mask:linear-gradient(90deg,transparent_35%,#000)] max-sm:grid-cols-1 max-sm:before:opacity-12 max-sm:before:[mask:none]">
+      <div class="relative">
+        <h2 class="max-w-160 text-h2-band">See it running before you decide</h2>
+        <p class="mt-4 max-w-136 text-lead">Ask for a live demo, or get an itemized quote with no obligation.</p>
+        <div class="flex mt-7 flex-wrap gap-3">
+          <a href="/get-quote/" class="btn bg-white text-deep hover:bg-ice-soft max-sm:grow max-sm:basis-full"><svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#legal"/></svg>Get a Quote</a>
+          <a href="/contact/" class="btn inset-ring inset-ring-white/65 hover:bg-raised max-sm:grow max-sm:basis-full"><svg aria-hidden="true" class="icon size-[1.4em]"><use href="/assets/icons.svg#chat"/></svg>Contact us</a>
+        </div>
+      </div>
+      <div aria-hidden="true" data-scene class="relative -my-12 h-76 max-sm:mt-6 max-sm:-mb-4 max-sm:h-44"><svg class="drawing relative inset-0 mx-auto h-full overflow-visible" viewBox="-130 -190 260 270" aria-hidden="true" focusable="false">
+          <g class="u">
+            {{> drawings/pad-lit.svg}}
+            <g class="m">
+              {{> drawings/server.svg}}
+            </g>
+          </g>
+        </svg></div>
+    </div>
+  </div>
+</section>
