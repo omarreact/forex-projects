@@ -8,7 +8,7 @@ Usage:
 
 Needs: pip install cairocffi numpy global-land-mask ; ffmpeg (libx264, libvpx-vp9).
 
-Writes to sites/<site>/brand/:
+Writes to <site>/refarence/brand/:
   hero-video.mp4 / .webm            desktop, 1600x900
   hero-video-m.mp4 / .webm          mobile portrait, 540x960
   hero-video-poster.webp / -m.webp  first frame of each, shown while loading
@@ -25,6 +25,8 @@ import numpy as np
 import cairocffi as cairo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+with open(os.path.join(ROOT, "site-folders.json"), encoding="utf-8") as _f:
+    SITE_FOLDERS = json.load(_f)
 SITES = {"glb": "greylabelbroker-com", "glf": "greylabelforex-org"}
 TAU = math.tau
 VARIANTS = {
@@ -483,7 +485,7 @@ def render(key, variant, out_dir):
 def main():
     key = sys.argv[1]
     variant = sys.argv[sys.argv.index("--variant") + 1] if "--variant" in sys.argv else None
-    out_dir = os.path.join(ROOT, "sites", SITES[key], "brand")
+    out_dir = os.path.join(ROOT, SITE_FOLDERS[SITES[key]], "refarence", "brand")
     if "--still" in sys.argv:
         t = float(sys.argv[sys.argv.index("--still") + 1])
         for vname in ([variant] if variant else list(VARIANTS)):

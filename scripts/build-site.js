@@ -9,6 +9,7 @@ const { execFileSync } = require("child_process");
 const matter = require("gray-matter");
 
 const ROOT = path.resolve(__dirname, "..");
+const { getSiteDir } = require("./site-paths");
 // Custom home pages. Each returns null when its copy no longer has the expected sections;
 // the page then falls back to the template layout.
 const fsHome = (f) => (fs.existsSync(path.join(__dirname, "layouts", f + ".js")) ? require("./layouts/" + f) : null);
@@ -32,7 +33,7 @@ const LAYOUTS = {
 
 const SITES = {
   "greylabelbroker-com": {
-    template: path.join(ROOT, "sites", "greylabelbroker-com", "template", "kovra-site"),
+    template: path.join(getSiteDir("greylabelbroker-com"), "refarence", "template", "kovra-site"),
     family: "kovra",
     domain: "greylabelbroker.com",
     tidySeo: true,
@@ -41,14 +42,14 @@ const SITES = {
     publicOrigin: "https://glbroker.vercel.app",
   },
   "greylabelforex-org": {
-    template: path.join(ROOT, "sites", "greylabelforex-org", "template", "sinora"),
+    template: path.join(getSiteDir("greylabelforex-org"), "refarence", "template", "sinora"),
     family: "sinora",
     domain: "greylabelforex.org",
     origin: "https://www.greylabelforex.org",
     publicOrigin: "https://glforex.vercel.app",
   },
   "forexbrokertech-net": {
-    template: path.join(ROOT, "sites", "forexbrokertech-net", "template", "introx1"),
+    template: path.join(getSiteDir("forexbrokertech-net"), "refarence", "template", "introx1"),
     family: "introx",
     domain: "forexbrokertech.net",
     origin: "https://www.forexbrokertech.net",
@@ -71,7 +72,7 @@ const SITES = {
     ],
   },
   "forexbrokertechnology-com": {
-    template: path.join(ROOT, "sites", "forexbrokertechnology-com", "template", "fundoro"),
+    template: path.join(getSiteDir("forexbrokertechnology-com"), "refarence", "template", "fundoro"),
     family: "fundoro",
     domain: "forexbrokertechnology.com",
     origin: "https://www.forexbrokertechnology.com",
@@ -789,8 +790,8 @@ function main() {
     console.error("Unknown site. Use one of: " + Object.keys(SITES).join(", "));
     process.exit(1);
   }
-  const siteDir = path.join(ROOT, "sites", site);
-  const buildDir = path.join(siteDir, "build");
+  const siteDir = getSiteDir(site);
+  const buildDir = path.join(siteDir, "html", "site");
   fs.rmSync(buildDir, { recursive: true, force: true });
   fs.mkdirSync(buildDir, { recursive: true });
   for (const dir of ["css", "js", "images", "fonts"]) {
@@ -804,7 +805,7 @@ function main() {
   brand.writeAssets(buildDir);
   if (L.siteJs) fs.writeFileSync(path.join(buildDir, "brand", "glb-site.js"), L.siteJs);
 
-  const mapRows = parseCsv(fs.readFileSync(path.join(siteDir, "mapping", "page-map.csv"), "utf8"));
+  const mapRows = parseCsv(fs.readFileSync(path.join(siteDir, "content", "mapping", "page-map.csv"), "utf8"));
   const mdFiles = walkMarkdown(path.join(siteDir, "content", "pages"));
   const byOrder = new Map();
   for (const file of mdFiles) {

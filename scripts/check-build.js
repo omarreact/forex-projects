@@ -8,6 +8,7 @@ const path = require("path");
 const matter = require("gray-matter");
 
 const ROOT = path.resolve(__dirname, "..");
+const { getSiteDir } = require("./site-paths");
 const BRANDS = ["kovra", "sinora", "introx", "fundoro"];
 const DEMO_WORDS = ["agent", "logistics"];
 
@@ -88,8 +89,8 @@ function main() {
     console.error("Usage: node scripts/check-build.js <site-slug>");
     process.exit(1);
   }
-  const siteDir = path.join(ROOT, "sites", site);
-  const buildDir = path.join(siteDir, "build");
+  const siteDir = getSiteDir(site);
+  const buildDir = path.join(siteDir, "html", "site");
   const mdFiles = walkMarkdown(path.join(siteDir, "content", "pages"));
   const pages = mdFiles.map((file) => {
     const parsed = matter(fs.readFileSync(file, "utf8"));

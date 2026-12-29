@@ -14,9 +14,9 @@ Files:
 - `brands.js`: names, logo symbols, art palettes, template-image remaps and each brand's CSS layer (it re-themes the template through its own CSS variables).
 - `photos.js`: picks a real photo for each section from `shared/photos/` by topic (liquidity, payments, risk, CRM, servers, launch, licensing, platform...), offset per brand and never repeated on a page. Same approach and library as ForexGreyLabel.io.
 - `art.js`: original SVG diagrams (used as the floating card on each homepage hero, blog covers fallback) (terminal, CRM, liquidity flow, payments, risk, servers, launch track, sessions ring, architecture, stack, blog covers). Every mock-up is tagged "Illustrative" and holds no names, prices or market data.
-- `index.js`: writes the art into `build/brand/`, swaps template logos, favicons and demo images, adds the quote and contact forms, the legal footer row and the head tags (favicons, Open Graph image, Twitter card, Organization JSON-LD).
-- `render-assets.js`: renders favicons, touch icons and the 1200 x 630 social image into `sites/<site>/brand/` (committed). Run it after changing a logo: `NODE_PATH=<dir with playwright-core> node scripts/brand/render-assets.js`.
-- `sites/<site>/brand/fonts/`: self-hosted latin `woff2` files (SIL Open Font License, from Google Fonts).
+- `index.js`: writes the art into `html/site/brand/`, swaps template logos, favicons and demo images, adds the quote and contact forms, the legal footer row and the head tags (favicons, Open Graph image, Twitter card, Organization JSON-LD).
+- `render-assets.js`: renders favicons, touch icons and the 1200 x 630 social image into `<site>/refarence/brand/` (committed). Run it after changing a logo: `NODE_PATH=<dir with playwright-core> node scripts/brand/render-assets.js`.
+- `<site>/refarence/brand/fonts/`: self-hosted latin `woff2` files (SIL Open Font License, from Google Fonts).
 
 ## Custom home pages and finishing pass (greylabelforex.org, forexbrokertech.net, forexbrokertechnology.com)
 
@@ -52,7 +52,7 @@ Until a key is set, the form validates and then tells the visitor that online se
 
 ## Supplied logo (greylabelbroker-com)
 
-Since 2026-12-23 greylabelbroker.com uses the client's own logo (`sites/greylabelbroker-com/brand/logo-source.png`):
+Since 2026-12-23 greylabelbroker.com uses the client's own logo (`forexgl/refarence/brand/logo-source.png`):
 `logo-icon-128.png` (icon), `logo-word.webp` / `logo-word-light.webp` (wordmark for light and dark backgrounds),
 and favicons, touch icon, `icon-512.png` and `og.png` cut from it. `index.js` uses these images whenever
 `logo-icon-128.png` and `logo-word.webp` exist. Do not run `render-assets.js` for this site: it would replace those icons with the old symbol.

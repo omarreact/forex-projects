@@ -52,27 +52,27 @@ $reserved = [System.Collections.Generic.HashSet[int]]::new()
 
 $templates = @(
     @{
-        Site          = "greylabelbroker-com"
+        Site          = "forexgl"
         Template      = "kovra-site"
-        Relative      = "sites\greylabelbroker-com\template\kovra-site"
+        Relative      = "forexgl\refarence\template\kovra-site"
         PreferredPort = 3001
     },
     @{
-        Site          = "greylabelforex-org"
+        Site          = "glforex"
         Template      = "sinora"
-        Relative      = "sites\greylabelforex-org\template\sinora"
+        Relative      = "glforex\refarence\template\sinora"
         PreferredPort = 3002
     },
     @{
-        Site          = "forexbrokertech-net"
+        Site          = "fxbtech"
         Template      = "introx1"
-        Relative      = "sites\forexbrokertech-net\template\introx1"
+        Relative      = "fxbtech\refarence\template\introx1"
         PreferredPort = 3003
     },
     @{
-        Site          = "forexbrokertechnology-com"
+        Site          = "fbtechnology"
         Template      = "fundoro"
-        Relative      = "sites\forexbrokertechnology-com\template\fundoro"
+        Relative      = "fbtechnology\refarence\template\fundoro"
         PreferredPort = 3004
     }
 )

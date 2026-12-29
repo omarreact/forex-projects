@@ -15,22 +15,31 @@ git cat-file -e "$prev^{commit}" 2>/dev/null || exit 1
 # (minus files that belong to greylabelbroker.com only) and the repo config.
 common=(
   scripts/build-site.js scripts/layouts/shared.js scripts/layouts/plan.js
-  scripts/brand ':!scripts/brand/*glb*'
-  scripts/layouts/icons.js scripts/layouts/home-kit.js
+  scripts/brand
+  scripts/layouts/icons.js scripts/layouts/home-kit.js scripts/site-paths.js site-folders.json
   package.json package-lock.json vercel.json
 )
 
 case "$site" in
-  greylabelbroker-com)
-    # Its own design files live in scripts/brand too, so it takes the whole folder (no exclusion).
-    paths=(sites/greylabelbroker-com scripts/layouts/kovra.js scripts/layouts/kovra-mega.js
-           scripts/layouts/kovra-post.js scripts/layouts/home-glb.js scripts/brand shared/photos
-           scripts/build-site.js scripts/layouts/shared.js scripts/layouts/plan.js
-           package.json package-lock.json vercel.json) ;;
-  greylabelforex-org)        paths=(sites/greylabelforex-org scripts/layouts/sinora.js scripts/layouts/glf-inner.js scripts/layouts/glf-panels.js scripts/layouts/glf-photos.js scripts/layouts/glf-mega.js scripts/layouts/home-glf.js "${common[@]}") ;;
-  forexbrokertech-net)       paths=(sites/forexbrokertech-net scripts/layouts/introx.js scripts/layouts/fbt-mega.js scripts/layouts/fbt-inner.js scripts/layouts/fbt-photos.js shared/photos scripts/layouts/fbt-scene.js scripts/layouts/fbt-slider.js scripts/layouts/home-fbt.js "${common[@]}") ;;
-  forexbrokertechnology-com) paths=(sites/forexbrokertechnology-com scripts/layouts/fundoro.js scripts/layouts/fbtc-mega.js scripts/layouts/home-fbtc.js
-           scripts/layouts/inner-fbtc.js scripts/layouts/draw-fbtc.js "${common[@]}") ;;
+  greylabelbroker-com|forexgl)
+    folder=forexgl
+    paths=("$folder/content" "$folder/refarence" scripts/layouts/kovra.js scripts/layouts/kovra-mega.js
+           scripts/layouts/kovra-post.js scripts/layouts/home-glb.js scripts/brand shared/photos "${common[@]}") ;;
+  greylabelforex-org|glforex)
+    folder=glforex
+    paths=("$folder/content" "$folder/refarence" ':!scripts/brand/*glb*' scripts/layouts/sinora.js scripts/layouts/glf-inner.js
+           scripts/layouts/glf-panels.js scripts/layouts/glf-photos.js scripts/layouts/glf-mega.js
+           scripts/layouts/home-glf.js shared/photos "${common[@]}") ;;
+  forexbrokertech-net|fxbtech)
+    folder=fxbtech
+    paths=("$folder/content" "$folder/refarence" ':!scripts/brand/*glb*' scripts/layouts/introx.js scripts/layouts/fbt-mega.js
+           scripts/layouts/fbt-inner.js scripts/layouts/fbt-photos.js scripts/layouts/fbt-scene.js
+           scripts/layouts/fbt-slider.js scripts/layouts/home-fbt.js shared/photos "${common[@]}") ;;
+  forexbrokertechnology-com|fbtechnology)
+    folder=fbtechnology
+    paths=("$folder/content" "$folder/refarence" ':!scripts/brand/*glb*' scripts/layouts/fundoro.js scripts/layouts/fbtc-mega.js
+           scripts/layouts/home-fbtc.js scripts/layouts/inner-fbtc.js scripts/layouts/draw-fbtc.js
+           shared/photos "${common[@]}") ;;
   *) exit 1 ;;
 esac
 

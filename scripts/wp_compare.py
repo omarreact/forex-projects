@@ -6,7 +6,8 @@ import collections, json, os, re, sys, urllib.request
 from bs4 import BeautifulSoup
 key = sys.argv[1]; BASE = sys.argv[2] if len(sys.argv) > 2 else 'http://127.0.0.1:8080'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BUILD = os.path.join(ROOT, 'sites', key, 'build')
+SITE_FOLDERS = json.load(open(os.path.join(ROOT, 'site-folders.json'), encoding='utf-8'))
+BUILD = os.path.join(ROOT, SITE_FOLDERS[key], 'html', 'site')
 urls = re.findall(r'<loc>https?://[^/]+(/[^<]*)</loc>', open(os.path.join(BUILD, 'sitemap.xml')).read())
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
 def wrapper(soup): return soup.find('div', class_='page-wrapper')
