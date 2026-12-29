@@ -2,9 +2,10 @@
 
 Website for **forexbrokertech.net**, live at [fxbtech.vercel.app](https://fxbtech.vercel.app/). 73 pages and a "page not found" page.
 
-Plain HTML with Tailwind CSS from the CDN. No packages to install, and nothing outside this folder is used.
+Plain HTML with Tailwind CSS, made into one file during the build. Nothing outside this folder is used.
 
 ```bash
+npm install       # once, to get Tailwind CSS
 npm run build     # puts the finished website in html/site/
 npm run check     # checks links, titles, images and that no copy is lost
 npm run preview   # opens the finished website on your computer
@@ -48,6 +49,7 @@ parent: Forex CRM > /forex-crm/
 
 ## Tailwind notes
 
+- The build reads `theme.css`, `html/pages/`, `html/parts/` and `html/assets/js/` and writes only the classes in use to `html/site/assets/site.css`. Write class names in full: a name put together in a script is not found.
 - Screen sizes are at the top of `theme.css`. `max-sm:` means "on screens smaller than sm", `sm:` means "from sm up".
 - Classes that come back everywhere have a name in `theme.css`: `wrap`, `btn`, `badge`, `icon`, `frame`, `photo`, `tile`, `card`, `link-card`, `banner`, `rise`.
 - `on:`, `in-on:`, `in-idle:` and similar style an element while `site.js` gives it, or something around it, the class `is-on`, `is-idle` and so on: an open menu, the active slide, a drawing that has not played yet.

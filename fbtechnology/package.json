@@ -3,8 +3,12 @@
   "private": true,
   "description": "Forex Broker Technology website",
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js && tailwindcss -i html/parts/theme.css -o html/site/assets/site.css --minify",
     "check": "node scripts/check.js",
     "preview": "npx serve html/site"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
   }
 }

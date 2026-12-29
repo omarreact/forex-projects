@@ -1,5 +1,12 @@
+/* Tailwind CSS, and the files it reads to find the classes in use */
+@import "tailwindcss" source(none);
+@source "../layout.html";
+@source "../pages";
+@source "../parts/**/*.html";
+@source "../assets/js";
+
 /* ==========================================================================
-   Design system of Forex Broker Technology. The Tailwind CDN script reads this.
+   Design system of Forex Broker Technology. The build reads this (npm run build).
    Change a color, a font size or a space here and every page follows.
    ========================================================================== */
 @theme {

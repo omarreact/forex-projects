@@ -19,7 +19,7 @@
 
 - Copy pulled from Google Docs on 2026-12-20. `level` and `keywords` come from `01-page-structure.csv`; blog keywords from `02-blog-topics.md`.
 - Blog post URLs were not in the sources; they are `/blog/<title-slug>/`. The blog index page lists all 15 posts.
-- Built from plain HTML pages with Tailwind CSS (CDN) since 2026-12-29: see [`README.md`](./README.md). Live on Vercel as project `forexbrokertech-net`.
+- Built from plain HTML pages with Tailwind CSS since 2026-12-29: see [`README.md`](./README.md). Live on Vercel as project `forexbrokertech-net`.
 - The master Doc held all 58 pages; every page URL in it matched the page map.
 - Template pairing (`introx1`) is approved; every row in `mapping/page-map.csv` is `approved` (2026-12-20).
 - Demo blog/integration content in `introx1` is AI-logistics/CMS themed and must be replaced.

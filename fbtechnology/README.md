@@ -2,9 +2,10 @@
 
 Website for **forexbrokertechnology.com**, live at [fbtechnology.vercel.app](https://fbtechnology.vercel.app/). 25 pages and a "page not found" page.
 
-Plain HTML with Tailwind CSS from the CDN. No packages to install, and nothing outside this folder is used.
+Plain HTML with Tailwind CSS, made into one file during the build. Nothing outside this folder is used.
 
 ```bash
+npm install       # once, to get Tailwind CSS
 npm run build     # puts the finished website in html/site/
 npm run check     # checks links, titles, images and that no copy is lost
 npm run preview   # opens the finished website on your computer
@@ -48,6 +49,7 @@ parent: About Us | /about-us/
 
 ## Tailwind notes
 
+- The build reads `theme.css`, `html/pages/`, `html/parts/` and `html/assets/js/` and writes only the classes in use to `html/site/assets/site.css`. Write class names in full: a name put together in a script is not found.
 - Screen sizes: no prefix = phone, `sm:` = tablet (641px), `md:` = small laptop (901px), `lg:` = desktop (1101px).
 - `on:` and `group-on:` style an element while `site.js` gives it the class `is-on`: an open menu, the active slide, the current step.
 - On dark sections, `[--heading:#fff]` turns headings and bold text white.
