@@ -1,0 +1,240 @@
+<!-- ===== Header: logo, menu and quote button ===== -->
+<header data-header class="group/navbar fixed inset-x-0 top-[.9rem] text-base leading-[1.5rem] z-300 pointer-events-none max-lg:top-[.65rem] is-clear">
+  <div class="mx-auto w-[min(84rem,100%_-_2rem)] max-lg:w-[calc(100%_-_1.25rem)]">
+    <div class="relative border border-white/75 rounded-4xl bg-white/70 py-[.55rem] pr-[.6rem] pl-[1.15rem] pointer-events-auto [backdrop-filter:blur(18px)_saturate(1.7)] shadow-[0_0_0_1px_#0A103312,0_14px_36px_#0A103324,inset_0_1px_0_#FFFFFFE6] transition-[background,border-color,box-shadow] duration-350 in-clear:border-white/30 in-clear:bg-white/12 in-clear:shadow-[0_14px_36px_#04081E47,inset_0_1px_0_#FFFFFF47] max-lg:in-menu:bg-white/94">
+      <div class="flex items-center justify-between gap-[1.2rem] will-change-[transform,opacity] lg:will-change-auto">
+        <a href="/" aria-label="Grey Label Forex home" class="inline-flex shrink-0 items-center gap-[.55rem] whitespace-nowrap text-midnight transition-colors duration-300 in-clear:text-white">
+          <span class="inline-flex shrink-0 in-clear:[filter:brightness(0)_invert(1)]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+              <rect x="3" y="5" width="17" height="7" rx="1.5" fill="#1438F5"/>
+              <rect x="12" y="14" width="17" height="7" rx="1.5" fill="none" stroke="#1438F5" stroke-width="2"/>
+              <rect x="3" y="23" width="17" height="4" rx="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="text-[1.05rem] font-semibold leading-none tracking-[-.01em]">Grey Label <em class="font-serif italic">Forex</em></span>
+        </a>
+        <nav aria-label="Main" id="menu" class="flex items-center gap-[clamp(1.1rem,2.4vw,2.4rem)] max-lg:in-menu:flex max-lg:absolute max-lg:hidden max-lg:top-[calc(100%_+_1.1rem)] max-lg:right-[calc(-1px_-_.6rem)] max-lg:left-[calc(-1px_-_1.15rem)] max-lg:max-h-[calc(100dvh_-_6.5rem)] max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:overscroll-contain max-lg:overflow-auto max-lg:border max-lg:border-line max-lg:rounded-4xl max-lg:bg-white max-lg:px-4 max-lg:py-2 max-lg:shadow-[0_22px_44px_#1111111F]">
+          <div data-menu-group class="relative flex items-center gap-[.15rem] lg:static max-lg:flex-wrap max-lg:justify-between max-lg:gap-0 max-lg:border-b max-lg:border-b-rule">
+            <button type="button" aria-expanded="false" aria-controls="fm-0" class="group/nav-link inline-flex min-h-12 items-center text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white max-lg:flex max-lg:min-h-12 max-lg:flex-1 max-lg:text-left max-lg:text-midnight"><span class="text-body font-medium leading-[1.1em] whitespace-nowrap text-midnight transition-colors duration-300 in-clear:text-white max-lg:text-[1.15rem] max-lg:font-semibold max-lg:text-midnight lg:group-not-clear/navbar:in-here:text-cobalt lg:group-not-clear/navbar:in-on:text-cobalt lg:in-clear:in-on:text-amber lg:in-clear:group-hover/nav-link:text-white lg:group-hover/nav-link:text-cobalt lg:tracking-normal">Solutions</span></button>
+            <button type="button" aria-expanded="false" aria-controls="fm-0" aria-label="Show Solutions pages" tabindex="-1" class="relative size-4 min-w-6 min-h-6 text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white after:absolute after:top-[40%] after:left-1/2 after:size-[.33rem] after:border-r-[1.5px] after:border-b-[1.5px] after:transform-[translate(-50%,-50%)_rotate(45deg)] after:box-content max-lg:size-12 max-lg:shrink-0 max-lg:basis-12 max-lg:text-midnight lg:min-h-10 lg:transition-transform lg:duration-250 lg:in-on:transform-[rotate(180deg)]"></button>
+            <div id="fm-0" class="menu-panel">
+              <div data-links class="lg:max-[1200px]:gap-[1.1rem] lg:max-[1200px]:p-[1.1rem] lg:grid lg:grid-cols-4 lg:gap-7 lg:px-6 lg:pt-6 lg:pb-[1.6rem]">
+                <div data-service class="group/sub">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/forex-grey-label/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/partners-discussing-deal-desk-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#launch"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Grey Label</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Grey Label pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden max-lg:pb-2"><a href="/forex-grey-label/mt4-grey-label/" class="menu-link">MT4 Grey Label</a><a href="/forex-grey-label/mt5-grey-label/" class="menu-link">MT5 Grey Label</a><a href="/forex-grey-label/pricing/" class="menu-link">Grey Label Pricing</a><a href="/forex-grey-label/upgrade-to-admin/" class="menu-link">Upgrade to Admin License</a></div>
+                </div>
+                <div data-service class="group/sub max-lg:border-t max-lg:border-t-mist">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/forex-white-label/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/laptop-performance-charts-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#tune"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">White Label</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show White Label pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden max-lg:pb-2"><a href="/forex-white-label/mt4-white-label/" class="menu-link">MT4 White Label</a><a href="/forex-white-label/mt5-white-label/" class="menu-link">MT5 White Label</a><a href="/forex-white-label/pricing/" class="menu-link">White Label Pricing</a><a href="/forex-white-label/vs-grey-label/" class="menu-link">White Label vs Grey Label</a></div>
+                </div>
+                <div data-service class="group/sub max-lg:border-t max-lg:border-t-mist">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/mt-admin-license/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/server-rack-green-status-lights-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#servers"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Admin License</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Admin License pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden max-lg:pb-2"><a href="/mt-admin-license/mt4-admin/" class="menu-link">MT4 Admin License</a><a href="/mt-admin-license/mt5-admin/" class="menu-link">MT5 Admin License</a></div>
+                </div>
+                <div data-service class="group/sub max-lg:border-t max-lg:border-t-mist">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/forex-broker-turnkey/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/team-meeting-around-table-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#layers"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Turnkey</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Turnkey pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden max-lg:pb-2"><a href="/forex-broker-turnkey/packages/" class="menu-link">Turnkey Packages</a><a href="/forex-broker-turnkey/how-it-works/" class="menu-link">Launch in 2 Days</a></div>
+                </div>
+              </div>
+              <div class="flex max-lg:hidden lg:items-center lg:justify-between lg:gap-4 lg:border-t lg:border-t-line lg:rounded-b-4xl lg:bg-mist-light lg:px-6 lg:py-[.85rem] lg:text-[.98rem] lg:text-slate">
+                <p class="text-current lg:flex lg:items-center lg:gap-[.55rem] lg:text-inherit"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline lg:text-cobalt"><use href="/assets/icons.svg#question"/></svg>Still choosing? <a href="/forex-white-label/vs-grey-label/" class="text-current lg:font-semibold lg:text-cobalt lg:hover:underline">Compare white label and grey label</a></p>
+                <a href="/get-quote/" class="group/quote text-current lg:inline-flex lg:min-h-10 lg:items-center lg:gap-2 lg:font-semibold lg:text-cobalt">Get a Quote<svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline lg:transition-transform lg:group-hover/quote:transform-[translateX(4px)]"><use href="/assets/icons.svg#arrow"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div data-menu-group class="relative flex items-center gap-[.15rem] lg:static max-lg:flex-wrap max-lg:justify-between max-lg:gap-0 max-lg:border-b max-lg:border-b-rule">
+            <button type="button" aria-expanded="false" aria-controls="fm-1" class="group/nav-link inline-flex min-h-12 items-center text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white max-lg:flex max-lg:min-h-12 max-lg:flex-1 max-lg:text-left max-lg:text-midnight"><span class="text-body font-medium leading-[1.1em] whitespace-nowrap text-midnight transition-colors duration-300 in-clear:text-white max-lg:text-[1.15rem] max-lg:font-semibold max-lg:text-midnight lg:group-not-clear/navbar:in-here:text-cobalt lg:group-not-clear/navbar:in-on:text-cobalt lg:in-clear:in-on:text-amber lg:in-clear:group-hover/nav-link:text-white lg:group-hover/nav-link:text-cobalt lg:tracking-normal">Technology</span></button>
+            <button type="button" aria-expanded="false" aria-controls="fm-1" aria-label="Show Technology pages" tabindex="-1" class="relative size-4 min-w-6 min-h-6 text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white after:absolute after:top-[40%] after:left-1/2 after:size-[.33rem] after:border-r-[1.5px] after:border-b-[1.5px] after:transform-[translate(-50%,-50%)_rotate(45deg)] after:box-content max-lg:size-12 max-lg:shrink-0 max-lg:basis-12 max-lg:text-midnight lg:min-h-10 lg:transition-transform lg:duration-250 lg:in-on:transform-[rotate(180deg)]"></button>
+            <div id="fm-1" class="menu-panel">
+              <div data-links class="lg:max-[1200px]:gap-[1.1rem] lg:max-[1200px]:p-[1.1rem] lg:grid lg:grid-cols-4 lg:gap-7 lg:px-6 lg:pt-6 lg:pb-[1.6rem]">
+                <div data-service class="group/sub">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/trading-platforms/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/financial-stock-market-data-displayed-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#platform"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Trading Platforms</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Trading Platforms pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden max-lg:pb-2"><a href="/trading-platforms/web-trader/" class="menu-link">Web Trader</a><a href="/trading-platforms/mobile-app/" class="menu-link">Mobile Trading App</a><a href="/trading-platforms/desktop/" class="menu-link">Desktop Platform</a></div>
+                </div>
+                <div data-service class="group/sub max-lg:border-t max-lg:border-t-mist">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/forex-crm/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/analytics-dashboard-laptop-screen-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#crm"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Forex CRM</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Forex CRM pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden max-lg:pb-2"><a href="/forex-crm/traders-room/" class="menu-link">Trader's Room</a><a href="/forex-crm/ib-portal/" class="menu-link">IB and Affiliate Portal</a><a href="/forex-crm/back-office/" class="menu-link">Back Office</a><a href="/forex-crm/kyc/" class="menu-link">KYC and Compliance</a><a href="/forex-crm/payments-automation/" class="menu-link">Payments Automation</a></div>
+                </div>
+                <div data-service class="group/sub max-lg:border-t max-lg:border-t-mist">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/forex-liquidity/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/candlestick-price-chart-monitor-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#drop"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Liquidity</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Liquidity pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden max-lg:pb-2"><a href="/forex-liquidity/a-book-b-book/" class="menu-link">A-Book / B-Book / Hybrid</a><a href="/forex-liquidity/liquidity-bridge/" class="menu-link">Liquidity Bridge</a><a href="/forex-liquidity/prime-of-prime/" class="menu-link">Prime of Prime</a></div>
+                </div>
+                <div data-service class="group/sub max-lg:border-t max-lg:border-t-mist">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/tools-for-brokers/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/glasses-front-code-screen-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#plug"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Broker Tools</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Broker Tools pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden max-lg:pb-2"><a href="/tools-for-brokers/mt-plugins/" class="menu-link">MT4 / MT5 Plugins</a><a href="/tools-for-brokers/risk-management/" class="menu-link">Risk Management</a><a href="/tools-for-brokers/payment-gateways/" class="menu-link">Payment Gateways</a><a href="/tools-for-brokers/reports/" class="menu-link">Reports and Analytics</a><a href="/tools-for-brokers/copy-trading/" class="menu-link">Copy Trading, PAMM, MAM</a></div>
+                </div>
+              </div>
+              <div class="flex max-lg:hidden lg:items-center lg:justify-between lg:gap-4 lg:border-t lg:border-t-line lg:rounded-b-4xl lg:bg-mist-light lg:px-6 lg:py-[.85rem] lg:text-[.98rem] lg:text-slate">
+                <p class="text-current lg:flex lg:items-center lg:gap-[.55rem] lg:text-inherit"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline lg:text-cobalt"><use href="/assets/icons.svg#question"/></svg>Still choosing? <a href="/forex-white-label/vs-grey-label/" class="text-current lg:font-semibold lg:text-cobalt lg:hover:underline">Compare white label and grey label</a></p>
+                <a href="/get-quote/" class="group/quote text-current lg:inline-flex lg:min-h-10 lg:items-center lg:gap-2 lg:font-semibold lg:text-cobalt">Get a Quote<svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline lg:transition-transform lg:group-hover/quote:transform-[translateX(4px)]"><use href="/assets/icons.svg#arrow"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div data-menu-group class="relative flex items-center gap-[.15rem] lg:static max-lg:flex-wrap max-lg:justify-between max-lg:gap-0 max-lg:border-b max-lg:border-b-rule">
+            <button type="button" aria-expanded="false" aria-controls="fm-2" class="group/nav-link inline-flex min-h-12 items-center text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white max-lg:flex max-lg:min-h-12 max-lg:flex-1 max-lg:text-left max-lg:text-midnight"><span class="text-body font-medium leading-[1.1em] whitespace-nowrap text-midnight transition-colors duration-300 in-clear:text-white max-lg:text-[1.15rem] max-lg:font-semibold max-lg:text-midnight lg:group-not-clear/navbar:in-here:text-cobalt lg:group-not-clear/navbar:in-on:text-cobalt lg:in-clear:in-on:text-amber lg:in-clear:group-hover/nav-link:text-white lg:group-hover/nav-link:text-cobalt lg:tracking-normal">Services</span></button>
+            <button type="button" aria-expanded="false" aria-controls="fm-2" aria-label="Show Services pages" tabindex="-1" class="relative size-4 min-w-6 min-h-6 text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white after:absolute after:top-[40%] after:left-1/2 after:size-[.33rem] after:border-r-[1.5px] after:border-b-[1.5px] after:transform-[translate(-50%,-50%)_rotate(45deg)] after:box-content max-lg:size-12 max-lg:shrink-0 max-lg:basis-12 max-lg:text-midnight lg:min-h-10 lg:transition-transform lg:duration-250 lg:in-on:transform-[rotate(180deg)]"></button>
+            <div id="fm-2" class="menu-panel">
+              <div data-links class="lg:max-[1200px]:gap-[1.1rem] lg:max-[1200px]:p-[1.1rem] lg:grid lg:grid-cols-2 lg:gap-7 lg:px-6 lg:pt-6 lg:pb-[1.6rem]">
+                <div data-service class="group/sub">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/forex-company-license/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/person-pencil-near-laptop-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#legal"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Company and License</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Company and License pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden lg:grid lg:grid-cols-[1fr_1fr] lg:gap-y-[.1rem] lg:gap-x-3 lg:content-start max-lg:pb-2">
+                    <a href="/forex-company-license/company-formation/" class="menu-link">Offshore Formation</a>
+                    <a href="/forex-company-license/license-options/" class="menu-link">License Options</a>
+                    <a href="/forex-company-license/bank-merchant-account/" class="menu-link">Bank and Merchant Accounts</a>
+                  </div>
+                </div>
+                <div data-service class="group/sub max-lg:border-t max-lg:border-t-mist">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/branding-marketing/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/colour-swatch-book-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#brand"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">Branding and Marketing</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show Branding and Marketing pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden lg:grid lg:grid-cols-[1fr_1fr] lg:gap-y-[.1rem] lg:gap-x-3 lg:content-start max-lg:pb-2">
+                    <a href="/branding-marketing/website-design/" class="menu-link">Website Design</a>
+                    <a href="/branding-marketing/brand-identity/" class="menu-link">Logo and Identity</a>
+                    <a href="/branding-marketing/forex-marketing/" class="menu-link">SEO and Marketing</a>
+                    <a href="/branding-marketing/ib-marketing/" class="menu-link">IB Marketing</a>
+                  </div>
+                </div>
+              </div>
+              <div class="flex max-lg:hidden lg:items-center lg:justify-between lg:gap-4 lg:border-t lg:border-t-line lg:rounded-b-4xl lg:bg-mist-light lg:px-6 lg:py-[.85rem] lg:text-[.98rem] lg:text-slate">
+                <p class="text-current lg:flex lg:items-center lg:gap-[.55rem] lg:text-inherit"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline lg:text-cobalt"><use href="/assets/icons.svg#question"/></svg>Still choosing? <a href="/forex-white-label/vs-grey-label/" class="text-current lg:font-semibold lg:text-cobalt lg:hover:underline">Compare white label and grey label</a></p>
+                <a href="/get-quote/" class="group/quote text-current lg:inline-flex lg:min-h-10 lg:items-center lg:gap-2 lg:font-semibold lg:text-cobalt">Get a Quote<svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline lg:transition-transform lg:group-hover/quote:transform-[translateX(4px)]"><use href="/assets/icons.svg#arrow"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div data-menu-group class="relative flex items-center gap-[.15rem] lg:static max-lg:flex-wrap max-lg:justify-between max-lg:gap-0 max-lg:border-b max-lg:border-b-rule">
+            <button type="button" aria-expanded="false" aria-controls="fm-3" class="group/nav-link inline-flex min-h-12 items-center text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white max-lg:flex max-lg:min-h-12 max-lg:flex-1 max-lg:text-left max-lg:text-midnight"><span class="text-body font-medium leading-[1.1em] whitespace-nowrap text-midnight transition-colors duration-300 in-clear:text-white max-lg:text-[1.15rem] max-lg:font-semibold max-lg:text-midnight lg:group-not-clear/navbar:in-here:text-cobalt lg:group-not-clear/navbar:in-on:text-cobalt lg:in-clear:in-on:text-amber lg:in-clear:group-hover/nav-link:text-white lg:group-hover/nav-link:text-cobalt lg:tracking-normal">Company</span></button>
+            <button type="button" aria-expanded="false" aria-controls="fm-3" aria-label="Show Company pages" tabindex="-1" class="relative size-4 min-w-6 min-h-6 text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white after:absolute after:top-[40%] after:left-1/2 after:size-[.33rem] after:border-r-[1.5px] after:border-b-[1.5px] after:transform-[translate(-50%,-50%)_rotate(45deg)] after:box-content max-lg:size-12 max-lg:shrink-0 max-lg:basis-12 max-lg:text-midnight lg:min-h-10 lg:transition-transform lg:duration-250 lg:in-on:transform-[rotate(180deg)]"></button>
+            <div id="fm-3" class="menu-panel">
+              <div data-links class="lg:max-[1200px]:gap-[1.1rem] lg:max-[1200px]:p-[1.1rem] lg:grid lg:grid-cols-2 lg:gap-7 lg:px-6 lg:pt-6 lg:pb-[1.6rem]">
+                <div data-service class="group/sub">
+                  <div class="lg:mb-[.7rem] max-lg:flex max-lg:items-center">
+                    <a href="/about-us/" class="group/hub menu-card">
+                      <img data-src="/assets/photos/team-working-together-laptops-500.webp" width="500" height="375" alt="" loading="lazy" decoding="async" class="inline-block w-full font-sans max-lg:hidden lg:absolute lg:inset-0 lg:h-full lg:-z-2 lg:object-cover lg:transition-transform lg:duration-700 lg:ease-glide lg:group-hover/hub:transform-[scale(1.05)]">
+                      <i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline"><use href="/assets/icons.svg#team"/></svg></i>
+                      <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]">About Us</b>
+                    </a>
+                    <button type="button" aria-expanded="false" aria-label="Show About Us pages" data-unfold class="menu-more"></button>
+                  </div>
+                  <div class="max-lg:group-not-unfold/sub:hidden lg:grid lg:grid-cols-[1fr_1fr] lg:gap-y-[.1rem] lg:gap-x-3 lg:content-start max-lg:pb-2">
+                    <a href="/about-us/why-choose-us/" class="menu-link">Why Choose Us</a>
+                    <a href="/about-us/testimonials/" class="menu-link">Client Testimonials</a>
+                  </div>
+                </div>
+                <div class="lg:grid lg:grid-cols-[1fr_1fr] lg:gap-y-[.1rem] lg:gap-x-3 lg:content-start max-lg:border-t max-lg:border-t-mist">
+                  <a href="/pricing/" class="group/link menu-item">
+                    <i class="grid size-11 shrink-0 place-items-center rounded-xl bg-mist font-sans text-cobalt transition-colors group-aria-[current]/link:bg-cobalt group-aria-[current]/link:text-white group-hover/link:bg-cobalt group-hover/link:text-white max-lg:size-[2.1rem] max-lg:rounded-lg">
+                      <svg aria-hidden="true" class="icon size-[1.35rem]"><use href="/assets/icons.svg#coins"/></svg>
+                    </i>
+                    <span class="min-w-0 font-sans"><b class="block text-base font-semibold leading-[1.3] text-midnight">Pricing</b><small class="block mt-[.15rem] text-sm leading-[1.4] text-slate max-lg:hidden">How every quote is built</small></span>
+                  </a>
+                  <a href="/blog/" class="group/link menu-item">
+                    <i class="grid size-11 shrink-0 place-items-center rounded-xl bg-mist font-sans text-cobalt transition-colors group-aria-[current]/link:bg-cobalt group-aria-[current]/link:text-white group-hover/link:bg-cobalt group-hover/link:text-white max-lg:size-[2.1rem] max-lg:rounded-lg">
+                      <svg aria-hidden="true" class="icon size-[1.35rem]"><use href="/assets/icons.svg#report"/></svg>
+                    </i>
+                    <span class="min-w-0 font-sans"><b class="block text-base font-semibold leading-[1.3] text-midnight">Blog</b><small class="block mt-[.15rem] text-sm leading-[1.4] text-slate max-lg:hidden">Guides for brokerage owners</small></span>
+                  </a>
+                  <a href="/faq/" class="group/link menu-item">
+                    <i class="grid size-11 shrink-0 place-items-center rounded-xl bg-mist font-sans text-cobalt transition-colors group-aria-[current]/link:bg-cobalt group-aria-[current]/link:text-white group-hover/link:bg-cobalt group-hover/link:text-white max-lg:size-[2.1rem] max-lg:rounded-lg">
+                      <svg aria-hidden="true" class="icon size-[1.35rem]"><use href="/assets/icons.svg#question"/></svg>
+                    </i>
+                    <span class="min-w-0 font-sans"><b class="block text-base font-semibold leading-[1.3] text-midnight">FAQ</b><small class="block mt-[.15rem] text-sm leading-[1.4] text-slate max-lg:hidden">Quick answers before you ask</small></span>
+                  </a>
+                  <a href="/contact/" class="group/link menu-item">
+                    <i class="grid size-11 shrink-0 place-items-center rounded-xl bg-mist font-sans text-cobalt transition-colors group-aria-[current]/link:bg-cobalt group-aria-[current]/link:text-white group-hover/link:bg-cobalt group-hover/link:text-white max-lg:size-[2.1rem] max-lg:rounded-lg">
+                      <svg aria-hidden="true" class="icon size-[1.35rem]"><use href="/assets/icons.svg#chat"/></svg>
+                    </i>
+                    <span class="min-w-0 font-sans"><b class="block text-base font-semibold leading-[1.3] text-midnight">Contact</b><small class="block mt-[.15rem] text-sm leading-[1.4] text-slate max-lg:hidden">Talk to the team</small></span>
+                  </a>
+                </div>
+              </div>
+              <div class="flex max-lg:hidden lg:items-center lg:justify-between lg:gap-4 lg:border-t lg:border-t-line lg:rounded-b-4xl lg:bg-mist-light lg:px-6 lg:py-[.85rem] lg:text-[.98rem] lg:text-slate">
+                <p class="text-current lg:flex lg:items-center lg:gap-[.55rem] lg:text-inherit"><svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline lg:text-cobalt"><use href="/assets/icons.svg#question"/></svg>Still choosing? <a href="/forex-white-label/vs-grey-label/" class="text-current lg:font-semibold lg:text-cobalt lg:hover:underline">Compare white label and grey label</a></p>
+                <a href="/get-quote/" class="group/quote text-current lg:inline-flex lg:min-h-10 lg:items-center lg:gap-2 lg:font-semibold lg:text-cobalt">Get a Quote<svg aria-hidden="true" class="icon inline size-[1.35rem] align-baseline lg:transition-transform lg:group-hover/quote:transform-[translateX(4px)]"><use href="/assets/icons.svg#arrow"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <a href="/get-quote/" class="hidden text-current max-[480px]:flex max-[480px]:mt-[.9rem] max-[480px]:mb-2 max-[480px]:min-h-12 max-[480px]:items-center max-[480px]:justify-center max-[480px]:gap-[.6rem] max-[480px]:rounded-lg max-[480px]:bg-cobalt max-[480px]:font-semibold max-[480px]:text-white">Get a Quote<svg aria-hidden="true" class="icon inline size-[1.5em] align-baseline"><use href="/assets/icons.svg#arrow"/></svg></a>
+        </nav>
+        <div class="flex items-center gap-[.6rem]">
+          <a href="/get-quote/" class="flex max-w-full max-h-14 items-center gap-4 rounded-sm bg-cobalt py-2 pr-2 pl-6 whitespace-nowrap text-current max-[768px]:py-[.4rem] max-[768px]:pr-[.4rem] max-[768px]:pl-4 max-[480px]:hidden">
+            <div class="text-[1.25rem] leading-[1.4em] text-white max-[768px]:text-base">Get a Quote</div>
+            <div class="flex size-10 items-center justify-center rounded-[3px] bg-white/18 max-[768px]:size-[2.2rem]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" class="size-6 text-white">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.5303 6.46875L21.0607 11.999L15.5304 17.5294L14.4697 16.4688L18.1894 12.749L4 12.7491L4 11.2491L18.1894 11.249L14.4697 7.52941L15.5303 6.46875Z" fill="currentColor"/>
+              </svg>
+            </div>
+          </a>
+          <button type="button" aria-expanded="false" aria-label="Menu" data-burger class="hidden size-[2.6rem] flex-col justify-center gap-[.28rem] border border-grey rounded-full bg-white p-3 cursor-pointer max-lg:flex max-lg:size-11 max-lg:min-w-11 max-lg:min-h-11 max-lg:rounded-2xl"><span class="block w-full h-0.5 bg-black-soft"></span><span class="block w-full h-0.5 bg-black-soft"></span><span class="block w-full h-0.5 bg-black-soft"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,332 @@
+<!--
+title: A Book vs B Book vs Hybrid | Grey Label Forex
+description: A-book, B-book and hybrid execution explained in plain words: how each model works, the pros and cons, and how to choose the right one for your brokerage.
+url: /forex-liquidity/a-book-b-book/
+menu: A-Book / B-Book / Hybrid
+parent: Forex Liquidity > /forex-liquidity/
+-->
+<!-- ===== A Book vs B Book vs Hybrid: Understanding Broker Execution Models (page banner) ===== -->
+<section data-dark data-candle-banner class="banner">
+  <div aria-hidden="true" class="absolute inset-0 -z-2"><img src="/assets/photos/display-blue-lights-dark-room-960.webp" srcset="/assets/photos/display-blue-lights-dark-room-960.webp 960w, /assets/photos/display-blue-lights-dark-room-1920.webp 1920w" sizes="(max-width: 900px) 70vw, 100vw" width="1920" height="1080" alt="" fetchpriority="high" class="inline-block size-full object-cover"></div>
+  <div class="wrap relative grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] items-center gap-y-10 gap-x-gutter pb-[clamp(3rem,5.5vw,5rem)] z-1 max-[1001px]:grid-cols-1 max-sm:pb-10">
+    <div>
+      <nav aria-label="You are here" class="flex mb-6 flex-wrap gap-y-1 gap-x-[.65rem] text-base-sm leading-[1.5]">
+        <a href="/" class="py-[.15rem] text-pale hover:text-white hover:underline">Home</a>
+        <a href="/forex-liquidity/" class="py-[.15rem] text-pale hover:text-white hover:underline before:mr-[.65rem] before:text-crumb before:content-['/']">Liquidity</a>
+        <span aria-current="page" class="py-[.15rem] text-white before:mr-[.65rem] before:text-crumb before:content-['/']">A-Book / B-Book / Hybrid</span>
+      </nav>
+      <h1 class="text-h1 leading-[1.07] tracking-[-.032em] text-left text-white">A Book vs B Book vs Hybrid: Understanding Broker Execution Models</h1>
+      <p class="mt-[1.4rem] max-w-160 text-lead leading-[1.6] text-left">Every time a client clicks buy or sell, your brokerage makes a decision, whether you've thought about it or not. Does that trade go out to the market, or does it stay on your books? The answer shapes your revenue, your risk exposure and how regulators view your business. This guide to a book vs b book execution explains each model plainly, including the hybrid approach most brokers end up using.</p>
+      <div class="flex mt-8 flex-wrap gap-3 max-sm:gap-[.6rem]">
+        <a href="/get-quote/" class="btn gap-[.65rem] bg-cobalt px-[1.4rem] hover:bg-cobalt-dark max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#legal"/></svg>Get a Quote</a>
+        <a href="/contact/" class="btn gap-[.65rem] bg-white/8 px-[1.4rem] inset-ring inset-ring-white/45 hover:bg-white/18 max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#chat"/></svg>Contact us</a>
+      </div>
+    </div>
+    <div class="border border-white/18 rounded-2xl bg-[#090F32BD] p-6 text-white max-[1001px]:max-w-136 max-sm:p-[1.15rem]">
+      <p class="mb-[1.1rem] text-lg font-semibold leading-[1.3]">Where each trade goes</p>
+      <div data-choose>
+        <div role="group" aria-label="Where each trade goes" class="flex mb-[1.1rem] gap-[.35rem] rounded-lg bg-white/10 p-[.35rem]">
+          <button type="button" aria-pressed="true" class="min-h-11 flex-1 rounded-sm px-2 text-base font-semibold leading-[1.15] text-haze cursor-pointer transition-colors aria-pressed:bg-white aria-pressed:text-cobalt hover:text-white">A-book</button>
+          <button type="button" aria-pressed="false" class="min-h-11 flex-1 rounded-sm px-2 text-base font-semibold leading-[1.15] text-haze cursor-pointer transition-colors aria-pressed:bg-white aria-pressed:text-cobalt hover:text-white">B-book</button>
+          <button type="button" aria-pressed="false" class="min-h-11 flex-1 rounded-sm px-2 text-base font-semibold leading-[1.15] text-haze cursor-pointer transition-colors aria-pressed:bg-white aria-pressed:text-cobalt hover:text-white">Hybrid</button>
+        </div>
+        <ul aria-label="A-book" class="grid gap-[.7rem]">
+          <li class="animate-[slide-in_.35s_ease-out_backwards]"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user"/></svg>
+              </i>
+              <b class="font-medium">Client order</b>
+            </span></li>
+          <li class="animate-[slide-in_.35s_ease-out_backwards] [animation-delay:.07s]"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#bridge"/></svg>
+              </i>
+              <b class="font-medium">Straight through the bridge</b>
+            </span></li>
+          <li class="animate-[slide-in_.35s_ease-out_backwards] [animation-delay:.14s]"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#bank"/></svg>
+              </i>
+              <b class="font-medium">Liquidity providers</b>
+            </span></li>
+        </ul>
+        <ul hidden aria-label="B-book" class="hidden gap-[.7rem]">
+          <li><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user"/></svg>
+              </i>
+              <b class="font-medium">Client order</b>
+            </span></li>
+          <li class="[animation-delay:.07s]"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#building"/></svg>
+              </i>
+              <b class="font-medium">Stays with the broker</b>
+            </span></li>
+          <li class="[animation-delay:.14s]"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#risk"/></svg>
+              </i>
+              <b class="font-medium">Broker carries the risk</b>
+            </span></li>
+        </ul>
+        <ul hidden aria-label="Hybrid" class="hidden gap-[.7rem]">
+          <li><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user"/></svg>
+              </i>
+              <b class="font-medium">Client order</b>
+            </span></li>
+          <li class="[animation-delay:.07s]"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#tune"/></svg>
+              </i>
+              <b class="font-medium">Rules decide</b>
+            </span></li>
+          <li class="[animation-delay:.14s]"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+              <i class="grid size-11 place-items-center rounded-lg bg-tile">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#scale"/></svg>
+              </i>
+              <b class="font-medium">Internal or hedged</b>
+            </span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Pages in this section" class="relative border-t border-white/16 bg-[#080D2C8C] z-1">
+    <div class="wrap">
+      <ul data-tab-row class="flex gap-1 overflow-x-auto [scrollbar-width:none] [scroll-snap-type:x]">
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/forex-liquidity/" class="group tab ml-[-1.1rem]"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#drop"/></svg>Liquidity Overview</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/forex-liquidity/a-book-b-book/" aria-current="page" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#scale"/></svg>A-Book / B-Book / Hybrid</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/forex-liquidity/liquidity-bridge/" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#bridge"/></svg>Liquidity Bridge</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/forex-liquidity/prime-of-prime/" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#bank"/></svg>Prime of Prime</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</section>
+
+<!-- ===== A-Book Execution: Passing Trades to the Market (two photo cards) ===== -->
+<section class="relative bg-white py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-2 gap-y-12 gap-x-[clamp(2rem,4vw,4rem)] max-md:grid-cols-1">
+      <article>
+        <figure class="relative mb-[2.6rem] h-[clamp(14rem,24vw,21rem)]"><img src="/assets/photos/candlestick-chart-dark-computer-screen-1000.webp" srcset="/assets/photos/candlestick-chart-dark-computer-screen-500.webp 500w, /assets/photos/candlestick-chart-dark-computer-screen-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Candlestick chart on a dark computer screen" loading="lazy" data-wipe class="photo unveil"><span aria-hidden="true" class="badge absolute -bottom-6 left-6 mb-0">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#gauge"/></svg>
+          </span></figure>
+        <h2 class="mb-[.8rem] text-h3 leading-[1.22] tracking-[-.016em] text-left"><span class="whitespace-nowrap">A-Book</span> Execution: Passing Trades to the Market</h2>
+        <div>
+          <p class="text-current">In an A-book model, client orders are routed straight through to your liquidity providers. You don't take the opposite side of the trade. You earn from the markup you add to the spread and any commission you charge, regardless of whether your clients win or lose.</p>
+        </div>
+      </article>
+      <article class="md:mt-18">
+        <figure class="relative mb-[2.6rem] h-[clamp(14rem,24vw,21rem)]"><img src="/assets/photos/trader-analysing-charts-multiple-screens-1000.webp" srcset="/assets/photos/trader-analysing-charts-multiple-screens-500.webp 500w, /assets/photos/trader-analysing-charts-multiple-screens-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Trader analysing charts on multiple screens" loading="lazy" data-wipe class="photo unveil"><span aria-hidden="true" class="badge absolute -bottom-6 left-6 mb-0">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#chat"/></svg>
+          </span></figure>
+        <h3 class="mb-[.8rem] text-h3 tracking-[-.016em] text-left">Pros and Cons of <span class="whitespace-nowrap">A-Book</span></h3>
+        <div>
+          <p class="text-current">The main advantage is low market risk. Your interests align with your clients', which many regulators and professional traders like to see. The downside is thinner margins. You depend on strong liquidity and a reliable bridge to stay competitive, and your revenue relies heavily on volume.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== B-Book: When the Broker Takes the Other Side (offset photo beside text) ===== -->
+<section class="relative bg-mist py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-12 grid-rows-[auto_auto] items-start max-md:block">
+      <div class="col-start-1 col-end-6 row-start-1 row-end-3 pr-4 self-center max-md:pr-0 max-md:pb-8"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#liquidity"/></svg>
+        </span>
+        <h2 class="mb-4 text-h3 leading-[1.22] tracking-[-.016em] text-left"><span class="whitespace-nowrap">B-Book</span>: When the Broker Takes the Other Side</h2>
+        <div>
+          <p class="text-current">A B-book forex broker keeps client trades internal and acts as the counterparty. When clients lose, the broker profits. When they win, the broker pays out. Because a large proportion of retail traders lose money over time, B-book can be very profitable.</p>
+        </div>
+      </div>
+      <div class="col-start-7 col-end-13 row-start-1 h-92 max-md:h-64"><img src="/assets/photos/stock-market-chart-laptop-screen-1000.webp" srcset="/assets/photos/stock-market-chart-laptop-screen-500.webp 500w, /assets/photos/stock-market-chart-laptop-screen-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Stock market chart on a laptop screen" loading="lazy" data-wipe class="photo unveil"></div>
+      <div class="relative col-start-6 col-end-12 row-start-2 -mt-22 rounded-xl bg-cobalt p-[clamp(1.5rem,3vw,2.5rem)] text-ice-light max-md:mx-3 max-md:-mt-10"><span aria-hidden="true" class="badge bg-white/13 text-amber">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#tune"/></svg>
+        </span>
+        <h3 class="mb-4 text-h3 tracking-[-.016em] text-left text-white">Pros and Cons of <span class="whitespace-nowrap">B-Book</span></h3>
+        <div>
+          <p class="text-current">Revenue per client can be much higher, and you avoid external execution costs on every trade. But you carry genuine market risk, face potential conflicts of interest and attract closer regulatory scrutiny. Without proper risk tools, a handful of skilled traders or a single violent market move can cause serious losses.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== The Forex Hybrid Model (photo and text mosaic) ===== -->
+<section class="relative bg-white">
+  <div class="grid min-h-136 grid-cols-[1fr_1fr] max-md:min-h-0 max-md:grid-cols-1">
+    <div class="relative overflow-hidden max-md:h-68"><img src="/assets/photos/stylus-pointing-chart-tablet-1000.webp" srcset="/assets/photos/stylus-pointing-chart-tablet-500.webp 500w, /assets/photos/stylus-pointing-chart-tablet-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Stylus pointing at a chart on a tablet" loading="lazy" data-wipe class="photo unveil absolute inset-0 rounded-none"></div>
+    <div class="flex items-center py-[clamp(3rem,5vw,5rem)] pr-edge pl-[clamp(1.5rem,5vw,5rem)] max-md:px-5 max-md:pt-9 max-md:pb-12">
+      <div class="w-full"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#target"/></svg>
+        </span>
+        <h2 class="mb-5 text-[clamp(1.75rem,2.7vw,2.4rem)] text-left">The Forex Hybrid Model</h2>
+        <div>
+          <p class="text-current">Most brokers today use a mix. Rules decide where each trade goes, based on factors such as:</p>
+          <ul class="grid mt-5">
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] pb-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#crm"/></svg>
+              </i>
+              <span>The client's trading history and profitability</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user"/></svg>
+              </i>
+              <span>Account size and individual trade size</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#clock"/></svg>
+              </i>
+              <span>The instrument and time of day</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#grow"/></svg>
+              </i>
+              <span>Trading style, for example scalping or news trading</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line pt-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#risk"/></svg>
+              </i>
+              <span>Your current net exposure on a symbol</span>
+            </li>
+          </ul>
+          <p class="mt-4 text-current">Consistently profitable or high-volume traders are typically A-booked. Smaller or less experienced clients may be B-booked. When exposure on a symbol passes a set limit, the excess is hedged externally.</p>
+          <h3 class="mt-[1.6rem] mb-2 text-xl leading-[1.3]">Making Hybrid Work in Practice</h3>
+          <p class="text-current">A hybrid model needs the right tools: a bridge capable of rule-based routing, exposure dashboards and client profiling. Most brokers start with simple rules based on account groups and refine them as they collect data on how different clients trade.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Choosing the Right Model for Your Brokerage (card over a wide photo) ===== -->
+<section class="relative bg-mist py-section">
+  <div class="wrap">
+    <div class="h-[clamp(17rem,33vw,29rem)] overflow-hidden rounded-xl"><img src="/assets/photos/purple-blue-light-abstract-1000.webp" srcset="/assets/photos/purple-blue-light-abstract-500.webp 500w, /assets/photos/purple-blue-light-abstract-1000.webp 1000w, /assets/photos/purple-blue-light-abstract-1920.webp 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1300px) 92vw, 1200px" width="1000" height="750" alt="Purple and blue light abstract" loading="lazy" data-wipe class="photo unveil rounded-none"></div>
+    <div class="relative grid mx-auto -mt-28 w-[calc(100%_-_clamp(0rem,5vw,5rem))] grid-cols-2 overflow-hidden rounded-xl bg-white shadow-[0_22px_50px_#0A103321] max-md:-mt-14 max-md:w-[calc(100%_-_1.5rem)] max-md:grid-cols-1">
+      <article class="p-[clamp(1.5rem,3vw,2.75rem)] max-md:border-t-0"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#layers"/></svg>
+        </span>
+        <h2 class="mb-[.8rem] text-h3 leading-[1.22] tracking-[-.016em] text-left">Choosing the Right Model for Your Brokerage</h2>
+        <div>
+          <p class="text-current">The right answer depends on your capital, your licence conditions, your client base, your liquidity costs and your team's risk management experience. Weighing a book vs b book for your own business isn't a theoretical exercise. We'll look at your actual numbers and suggest a sensible starting point, along with the safeguards you'll need.</p>
+        </div>
+      </article>
+      <article class="border-l border-line-blue p-[clamp(1.5rem,3vw,2.75rem)] max-md:border-t max-md:border-l-0"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#steps"/></svg>
+        </span>
+        <h3 class="mb-[.8rem] text-h3 tracking-[-.016em] text-left">How We Set It Up</h3>
+        <div>
+          <p class="text-current">Whatever you choose, we configure your MT4 or MT5 groups, bridge routing, markups and risk tools to match. For B-book and hybrid setups, you get exposure monitoring, alerts and reports so you always know where your risk sits.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Frequently asked questions (questions and answers) ===== -->
+<section data-faq class="relative bg-white py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)] items-start gap-y-8 gap-x-[clamp(2.5rem,6vw,5rem)] max-md:grid-cols-1">
+      <div class="md:sticky md:top-30">
+        <h2 class="text-h2 text-left">Frequently asked questions</h2>
+        <a href="/faq/" class="group inline-flex mt-3 min-h-11 items-center gap-[.45rem] font-semibold text-cobalt">All questions<svg aria-hidden="true" class="icon transition-transform group-hover:transform-[translateX(4px)]"><use href="/assets/icons.svg#arrow"/></svg></a>
+        <div class="mt-5 h-56 max-md:hidden"><img src="/assets/photos/person-working-table-1000.webp" srcset="/assets/photos/person-working-table-500.webp 500w, /assets/photos/person-working-table-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Person working at a table" loading="lazy" class="photo"></div>
+      </div>
+      <div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Is <span class="whitespace-nowrap">B-book</span> execution legal?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">In many jurisdictions, yes, but rules and disclosure requirements vary. Always check with your regulator.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Which model is most profitable?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">B-book can earn more per client but carries more risk. Hybrid aims to balance both.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Can I change models later?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Yes. Routing rules can be adjusted as your strategy evolves.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">What tools does a hybrid model require?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">A rule-based bridge and risk monitoring tools. We provide both.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-y border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">What do most new brokers start with?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Many begin with a hybrid model, keeping smaller flow internal and hedging larger or skilled traders.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Grey Label Forex Solutions to Launch Your Brokerage in 2 Days (closing band) ===== -->
+<section aria-label="Get started" data-cta class="relative bg-cobalt">
+  <div class="wrap grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] max-md:grid-cols-1">
+    <div class="flex flex-col justify-center bg-cobalt py-band pr-[clamp(1.25rem,4vw,4rem)] pl-edge text-haze max-md:px-5 max-md:py-13">
+      <h2 class="max-w-160 text-h2 text-left text-white">Grey Label Forex Solutions to Launch Your Brokerage in 2 Days</h2>
+      <div class="flex mt-8 flex-wrap gap-3 max-sm:gap-[.6rem]">
+        <a href="/get-quote/" class="btn gap-[.65rem] bg-white px-[1.4rem] text-cobalt hover:bg-ice-hover max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#legal"/></svg>Get a Quote</a>
+        <a href="/contact/" class="btn gap-[.65rem] bg-white/8 px-[1.4rem] inset-ring inset-ring-white/45 hover:bg-white/18 max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#chat"/></svg>Contact us</a>
+      </div>
+    </div>
+    <a href="/forex-liquidity/liquidity-bridge/" class="group relative flex min-h-80 items-end gap-5 overflow-hidden p-8 text-white isolate after:absolute after:inset-0 after:bg-[linear-gradient(#080D2C59,#080D2CEB)] after:-z-1 max-md:min-h-64 max-md:px-5 max-md:py-6">
+      <img src="/assets/photos/city-air-night-1000.webp" srcset="/assets/photos/city-air-night-500.webp 500w, /assets/photos/city-air-night-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="City from the air at night" loading="lazy" class="photo absolute inset-0 rounded-none -z-2 transition-transform duration-800 ease-glide group-hover:transform-[scale(1.05)]">
+      <span class="min-w-0 flex-1"><small class="block text-base text-haze">Next page</small><b class="block my-[.2rem] text-3xl font-semibold leading-[1.2] tracking-[-.015em]">Liquidity Bridge</b><em class="text-haze">Connect MT4 and MT5 to providers</em></span>
+      <i aria-hidden="true" class="grid size-12 shrink-0 basis-12 place-items-center rounded-sm bg-amber text-midnight transition-transform group-hover:transform-[translateX(5px)]">
+        <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#arrow"/></svg>
+      </i>
+    </a>
+  </div>
+</section>

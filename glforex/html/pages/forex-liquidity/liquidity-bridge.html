@@ -1,0 +1,322 @@
+<!--
+title: Forex Liquidity Bridge Solutions for MT4 and MT5 Brokers
+description: What a forex liquidity bridge does, step by step, and how we set one up between your MT4 or MT5 server and your liquidity providers, with hybrid routing.
+url: /forex-liquidity/liquidity-bridge/
+menu: Liquidity Bridge
+parent: Forex Liquidity > /forex-liquidity/
+-->
+<!-- ===== Forex Liquidity Bridge Solutions for MT4 and MT5 Brokers (page banner) ===== -->
+<section data-dark data-candle-banner class="banner">
+  <div aria-hidden="true" class="absolute inset-0 -z-2"><img src="/assets/photos/blue-glowing-fiber-optics-960.webp" srcset="/assets/photos/blue-glowing-fiber-optics-960.webp 960w, /assets/photos/blue-glowing-fiber-optics-1920.webp 1920w" sizes="(max-width: 900px) 70vw, 100vw" width="1920" height="1080" alt="" fetchpriority="high" class="inline-block size-full object-cover"></div>
+  <div class="wrap relative grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] items-center gap-y-10 gap-x-gutter pb-[clamp(3rem,5.5vw,5rem)] z-1 max-[1001px]:grid-cols-1 max-sm:pb-10">
+    <div>
+      <nav aria-label="You are here" class="flex mb-6 flex-wrap gap-y-1 gap-x-[.65rem] text-base-sm leading-[1.5]">
+        <a href="/" class="py-[.15rem] text-pale hover:text-white hover:underline">Home</a>
+        <a href="/forex-liquidity/" class="py-[.15rem] text-pale hover:text-white hover:underline before:mr-[.65rem] before:text-crumb before:content-['/']">Liquidity</a>
+        <span aria-current="page" class="py-[.15rem] text-white before:mr-[.65rem] before:text-crumb before:content-['/']">Liquidity Bridge</span>
+      </nav>
+      <h1 class="text-h1 leading-[1.07] tracking-[-.032em] text-left text-white">Forex Liquidity Bridge Solutions for MT4 and MT5 Brokers</h1>
+      <p class="mt-[1.4rem] max-w-160 text-lead leading-[1.6] text-left">Most clients will never hear the word bridge. They'll just notice whether their orders fill quickly, whether spreads stay sensible during news and whether they get requoted at the worst possible moment. All of that depends on your forex liquidity bridge, the software that links your MetaTrader server to your liquidity providers and handles every price and every order in between.</p>
+      <div class="flex mt-8 flex-wrap gap-3 max-sm:gap-[.6rem]">
+        <a href="/get-quote/" class="btn gap-[.65rem] bg-cobalt px-[1.4rem] hover:bg-cobalt-dark max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#legal"/></svg>Get a Quote</a>
+        <a href="/contact/" class="btn gap-[.65rem] bg-white/8 px-[1.4rem] inset-ring inset-ring-white/45 hover:bg-white/18 max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#chat"/></svg>Contact us</a>
+      </div>
+    </div>
+    <div class="border border-white/18 rounded-2xl bg-[#090F32BD] p-6 text-white max-[1001px]:max-w-136 max-sm:p-[1.15rem]">
+      <p class="mb-[1.1rem] text-lg font-semibold leading-[1.3]">What sits in the middle</p>
+      <ol style="--sec: 4;" class="relative grid gap-[1.15rem] before:absolute before:inset-y-6 before:left-[calc(-1px_+_1.375rem)] before:w-0.5 before:bg-wire after:absolute after:top-6 after:left-[calc(-5px_+_1.375rem)] after:size-2.5 after:rounded-full after:bg-amber after:animate-[bead_calc(var(--sec)_cubic-bezier(.5,0,.5,1)_infinite]">
+        <li style="--k:0" class="relative z-1"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+            <i class="grid size-11 place-items-center rounded-lg bg-tile">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#platform"/></svg>
+            </i>
+            <b class="font-semibold">Your MetaTrader server</b>
+          </span></li>
+        <li style="--k:1" class="relative z-1"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+            <i class="grid size-11 place-items-center rounded-lg bg-amber">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#bridge"/></svg>
+            </i>
+            <b class="font-semibold">The bridge</b>
+          </span></li>
+        <li style="--k:2" class="relative z-1"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+            <i class="grid size-11 place-items-center rounded-lg bg-tile">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#feed"/></svg>
+            </i>
+            <b class="font-semibold">Prices and orders</b>
+          </span></li>
+        <li style="--k:3" class="relative z-1"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+            <i class="grid size-11 place-items-center rounded-lg bg-tile">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#bank"/></svg>
+            </i>
+            <b class="font-semibold">Liquidity providers</b>
+          </span></li>
+      </ol>
+    </div>
+  </div>
+  <nav aria-label="Pages in this section" class="relative border-t border-white/16 bg-[#080D2C8C] z-1">
+    <div class="wrap">
+      <ul data-tab-row class="flex gap-1 overflow-x-auto [scrollbar-width:none] [scroll-snap-type:x]">
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/forex-liquidity/" class="group tab ml-[-1.1rem]"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#drop"/></svg>Liquidity Overview</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/forex-liquidity/a-book-b-book/" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#scale"/></svg>A-Book / B-Book / Hybrid</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/forex-liquidity/liquidity-bridge/" aria-current="page" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#bridge"/></svg>Liquidity Bridge</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/forex-liquidity/prime-of-prime/" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#bank"/></svg>Prime of Prime</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</section>
+
+<!-- ===== What a Liquidity Bridge Does, Step by Step (card over a wide photo) ===== -->
+<section class="relative bg-white py-section">
+  <div class="wrap">
+    <div class="h-[clamp(17rem,33vw,29rem)] overflow-hidden rounded-xl"><img src="/assets/photos/earth-space-1000.webp" srcset="/assets/photos/earth-space-500.webp 500w, /assets/photos/earth-space-1000.webp 1000w, /assets/photos/earth-space-1920.webp 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1300px) 92vw, 1200px" width="1000" height="750" alt="The Earth from space" loading="lazy" data-wipe class="photo unveil rounded-none"></div>
+    <div class="relative grid mx-auto -mt-28 w-[calc(100%_-_clamp(0rem,5vw,5rem))] grid-cols-2 overflow-hidden rounded-xl bg-white shadow-[0_22px_50px_#0A103321] max-md:-mt-14 max-md:w-[calc(100%_-_1.5rem)] max-md:grid-cols-1">
+      <article class="p-[clamp(1.5rem,3vw,2.75rem)] max-md:border-t-0"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#bridge"/></svg>
+        </span>
+        <h2 class="mb-[.8rem] text-h3 leading-[1.22] tracking-[-.016em] text-left">What a Liquidity Bridge Does, Step by Step</h2>
+        <div>
+          <ul class="grid mt-2">
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] pb-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#drop"/></svg>
+              </i>
+              <span>Receives live price feeds from one or more liquidity providers</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#liquidity"/></svg>
+              </i>
+              <span>Aggregates those feeds into the best available quote for each instrument</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#partner"/></svg>
+              </i>
+              <span>Applies your markups and commissions</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#tune"/></svg>
+              </i>
+              <span>Decides where each client order should go based on your routing rules</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#platform"/></svg>
+              </i>
+              <span>Sends the order out and returns the fill to MetaTrader</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line pt-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#report"/></svg>
+              </i>
+              <span>Records every step for reporting, reconciliation and audit</span>
+            </li>
+          </ul>
+          <p class="mt-4 text-current">All of this happens in milliseconds, often thousands of times a minute. That's why configuration matters so much.</p>
+        </div>
+      </article>
+      <article class="border-l border-line p-[clamp(1.5rem,3vw,2.75rem)] max-md:border-t max-md:border-l-0 max-md:border-t-line"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#plug"/></svg>
+        </span>
+        <h3 class="mb-[.8rem] text-h3 tracking-[-.016em] text-left">MT4 Bridge and MT5 Bridge Options</h3>
+        <div>
+          <p class="text-current">We install and configure bridges for both MetaTrader platforms. Depending on your budget and needs, that may be a well-known third-party bridge or a solution running on our own infrastructure. Either way, we handle installation, symbol mapping and testing so the bridge fits your platform and execution model.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why Bridge Quality Makes or Breaks Execution (list that joins up) ===== -->
+<section class="relative bg-mist py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] overflow-hidden rounded-xl max-md:grid-cols-1">
+      <div class="bg-midnight p-[clamp(1.75rem,4vw,3.75rem)] text-haze"><span aria-hidden="true" class="badge bg-white/13 text-amber">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#gauge"/></svg>
+        </span>
+        <h2 class="mb-4 text-h3 leading-[1.22] tracking-[-.016em] text-left text-white">Why Bridge Quality Makes or Breaks Execution</h2>
+        <div>
+          <p class="text-current">A poorly configured bridge causes slippage, rejections, delays and mismatches between your records and your provider's. Traders notice quickly and complain loudly. A well-configured bridge gives you:</p>
+          <ul class="grid mt-5">
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] pb-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-white/12 text-xs text-amber">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#gauge"/></svg>
+              </i>
+              <span>Fast, consistent execution across all instruments</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-white/16 py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-white/12 text-xs text-amber">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#liquidity"/></svg>
+              </i>
+              <span>Rule-based routing for A-book, B-book and hybrid models</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-white/16 py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-white/12 text-xs text-amber">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#drop"/></svg>
+              </i>
+              <span>Multiple liquidity providers with automatic failover</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-white/16 py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-white/12 text-xs text-amber">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#crm"/></svg>
+              </i>
+              <span>Granular markup control by symbol, group or client category</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-white/16 pt-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-white/12 text-xs text-amber">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#risk"/></svg>
+              </i>
+              <span>Clear reports on fills, slippage, rejections and exposure</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-cobalt p-[clamp(1.75rem,4vw,3.75rem)] text-ice-light"><span aria-hidden="true" class="badge bg-white/13 text-amber">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#liquidity"/></svg>
+        </span>
+        <h3 class="mb-4 text-h3 tracking-[-.016em] text-left text-white">Where Hybrid Routing Happens</h3>
+        <div>
+          <p class="text-current">If you run a hybrid model, the bridge is where trades get sorted. You can route specific groups to external liquidity, keep others internal, or start hedging once exposure on a symbol passes a set level. Rules can be tightened or relaxed as your data shows what works.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Our Bridge for Forex Brokers: Setup Process (heading beside rows) ===== -->
+<section class="relative bg-white py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] items-start gap-y-10 gap-x-gutter-lg max-md:grid-cols-1">
+      <div class="md:sticky md:top-30"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#steps"/></svg>
+        </span>
+        <h2 class="text-h2 text-left">Our Bridge for Forex Brokers: Setup Process</h2>
+        <div class="mt-[1.1rem]">
+          <p class="text-current">We begin by reviewing your platform, liquidity providers and preferred execution model, then recommend the bridge that suits your needs and budget. After installation, we map symbols, configure markups, define routing and failover rules, and run test trades across instruments and market conditions. Once you're live, we monitor execution quality and fine-tune settings where needed.</p>
+        </div>
+      </div>
+      <div>
+        <article class="grid grid-cols-[3rem_minmax(0,1fr)] gap-[1.4rem] pb-[1.9rem] max-sm:grid-cols-1 max-sm:gap-[.9rem]">
+          <span aria-hidden="true" class="badge mb-0">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#report"/></svg>
+          </span>
+          <div>
+            <h3 class="mt-[.3rem] mb-2 text-[1.35rem] tracking-[-.016em] text-left">Ongoing Monitoring and Adjustments</h3>
+            <div>
+              <p class="text-current">Liquidity providers update their systems, market conditions change and your client mix evolves. We keep watching bridge performance and help you add providers, change routing or adjust markups as your business grows. Because we also manage your platform and risk tools, issues with your forex liquidity bridge can be traced and fixed quickly by one team, without waiting for separate vendors to coordinate.</p>
+            </div>
+          </div>
+        </article>
+        <article class="grid grid-cols-[3rem_minmax(0,1fr)] gap-[1.4rem] border-t border-line pt-[1.9rem] max-sm:grid-cols-1 max-sm:gap-[.9rem]">
+          <span aria-hidden="true" class="badge mb-0">
+            <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#gauge"/></svg>
+          </span>
+          <div>
+            <h3 class="mt-[.3rem] mb-2 text-[1.35rem] tracking-[-.016em] text-left">Reporting You Can Rely On</h3>
+            <div>
+              <p class="text-current">Bridge logs feed into your back office reports, so your dealing and finance teams can reconcile positions with providers, review execution quality and answer client queries with evidence rather than guesswork.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Frequently asked questions (questions and answers) ===== -->
+<section data-faq class="relative bg-mist py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)] items-start gap-y-8 gap-x-[clamp(2.5rem,6vw,5rem)] max-md:grid-cols-1">
+      <div class="md:sticky md:top-30">
+        <h2 class="text-h2 text-left">Frequently asked questions</h2>
+        <a href="/faq/" class="group inline-flex mt-3 min-h-11 items-center gap-[.45rem] font-semibold text-cobalt">All questions<svg aria-hidden="true" class="icon transition-transform group-hover:transform-[translateX(4px)]"><use href="/assets/icons.svg#arrow"/></svg></a>
+        <div class="mt-5 h-56 max-md:hidden"><img src="/assets/photos/group-meeting-1000.webp" srcset="/assets/photos/group-meeting-500.webp 500w, /assets/photos/group-meeting-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Group meeting" loading="lazy" class="photo"></div>
+      </div>
+      <div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Do grey label brokers need their own bridge?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Usually not. Grey label clients use our existing bridge infrastructure.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Can one bridge connect several liquidity providers?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Yes, with price aggregation and automatic failover.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Does the bridge work with both MT4 and MT5?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Yes. Some brokers run both platforms through a single bridge.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Can I set different markups for different clients?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Yes. Markups can be configured by symbol, group or client category.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-y border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Who maintains the bridge after launch?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">We provide ongoing monitoring, support and configuration changes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Grey Label Forex Solutions to Launch Your Brokerage in 2 Days (closing band) ===== -->
+<section aria-label="Get started" data-cta class="relative bg-cobalt">
+  <div class="wrap grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] max-md:grid-cols-1">
+    <div class="flex flex-col justify-center bg-cobalt py-band pr-[clamp(1.25rem,4vw,4rem)] pl-edge text-haze max-md:px-5 max-md:py-13">
+      <h2 class="max-w-160 text-h2 text-left text-white">Grey Label Forex Solutions to Launch Your Brokerage in 2 Days</h2>
+      <div class="flex mt-8 flex-wrap gap-3 max-sm:gap-[.6rem]">
+        <a href="/get-quote/" class="btn gap-[.65rem] bg-white px-[1.4rem] text-cobalt hover:bg-ice-hover max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#legal"/></svg>Get a Quote</a>
+        <a href="/contact/" class="btn gap-[.65rem] bg-white/8 px-[1.4rem] inset-ring inset-ring-white/45 hover:bg-white/18 max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#chat"/></svg>Contact us</a>
+      </div>
+    </div>
+    <a href="/forex-liquidity/prime-of-prime/" class="group relative flex min-h-80 items-end gap-5 overflow-hidden p-8 text-white isolate after:absolute after:inset-0 after:bg-[linear-gradient(#080D2C59,#080D2CEB)] after:-z-1 max-md:min-h-64 max-md:px-5 max-md:py-6">
+      <img src="/assets/photos/stock-market-graph-showing-fluctuating-1000.webp" srcset="/assets/photos/stock-market-graph-showing-fluctuating-500.webp 500w, /assets/photos/stock-market-graph-showing-fluctuating-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Stock market graph showing fluctuating trends" loading="lazy" class="photo absolute inset-0 rounded-none -z-2 transition-transform duration-800 ease-glide group-hover:transform-[scale(1.05)]">
+      <span class="min-w-0 flex-1"><small class="block text-base text-haze">Next page</small><b class="block my-[.2rem] text-3xl font-semibold leading-[1.2] tracking-[-.015em]">Prime of Prime</b><em class="text-haze">Bank pricing for smaller brokers</em></span>
+      <i aria-hidden="true" class="grid size-12 shrink-0 basis-12 place-items-center rounded-sm bg-amber text-midnight transition-transform group-hover:transform-[translateX(5px)]">
+        <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#arrow"/></svg>
+      </i>
+    </a>
+  </div>
+</section>

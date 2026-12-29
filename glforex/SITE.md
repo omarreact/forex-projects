@@ -49,3 +49,4 @@ Sinora exported with **7 failed resources** (online Google Fonts URLs kept as re
 - `wptheme/`: installable WordPress theme ZIP and generated workspace.
 
 Build and verify inside this folder with `npm run build` and `npm run check`.
+- Built from plain HTML pages with Tailwind CSS (CDN) since 2026-12-29: see [`README.md`](./README.md). Live on Vercel as project `greylabelforex-org`.

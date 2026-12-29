@@ -1,0 +1,320 @@
+<!--
+title: MT4 Plugins for Brokers and MT5 Server Extensions
+description: Ready-made and custom MT4 and MT5 server plugins for brokers: how they work, common uses, why quality matters and what is possible on your setup.
+url: /tools-for-brokers/mt-plugins/
+menu: MT4 / MT5 Plugins
+-->
+<!-- ===== MT4 Plugins for Brokers and MT5 Server Extensions (page banner) ===== -->
+<section data-dark data-candle-banner class="banner">
+  <div aria-hidden="true" class="absolute inset-0 -z-2"><img src="/assets/photos/abstract-sphere-black-960.webp" srcset="/assets/photos/abstract-sphere-black-960.webp 960w, /assets/photos/abstract-sphere-black-1920.webp 1920w" sizes="(max-width: 900px) 70vw, 100vw" width="1920" height="1080" alt="" fetchpriority="high" class="inline-block size-full object-cover"></div>
+  <div class="wrap relative grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] items-center gap-y-10 gap-x-gutter pb-[clamp(3rem,5.5vw,5rem)] z-1 max-[1001px]:grid-cols-1 max-sm:pb-10">
+    <div>
+      <nav aria-label="You are here" class="flex mb-6 flex-wrap gap-y-1 gap-x-[.65rem] text-base-sm leading-[1.5]">
+        <a href="/" class="py-[.15rem] text-pale hover:text-white hover:underline">Home</a>
+        <a href="/tools-for-brokers/" class="py-[.15rem] text-pale hover:text-white hover:underline before:mr-[.65rem] before:text-crumb before:content-['/']">Broker Tools</a>
+        <span aria-current="page" class="py-[.15rem] text-white before:mr-[.65rem] before:text-crumb before:content-['/']">MT4 / MT5 Plugins</span>
+      </nav>
+      <h1 class="text-h1 leading-[1.07] tracking-[-.032em] text-left text-white">MT4 Plugins for Brokers and MT5 Server Extensions</h1>
+      <p class="mt-[1.4rem] max-w-160 text-lead leading-[1.6] text-left">Out of the box, MetaTrader handles the essentials very well. But sooner or later, every brokerage needs something extra. Swap-free accounts managed automatically. Smarter stop-out handling. Commission logic the standard settings can't express. A feature that sets your offering apart from competitors. MT4 plugins for brokers, along with their MT5 counterparts, add that functionality directly at server level.</p>
+      <div class="flex mt-8 flex-wrap gap-3 max-sm:gap-[.6rem]">
+        <a href="/get-quote/" class="btn gap-[.65rem] bg-cobalt px-[1.4rem] hover:bg-cobalt-dark max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#legal"/></svg>Get a Quote</a>
+        <a href="/contact/" class="btn gap-[.65rem] bg-white/8 px-[1.4rem] inset-ring inset-ring-white/45 hover:bg-white/18 max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#chat"/></svg>Contact us</a>
+      </div>
+    </div>
+    <div class="border border-white/18 rounded-2xl bg-[#090F32BD] p-6 text-white max-[1001px]:max-w-136 max-sm:p-[1.15rem]">
+      <p class="mb-[1.1rem] text-lg font-semibold leading-[1.3]">A plugin works on the server</p>
+      <ol style="--sec: 4;" class="relative grid gap-[1.15rem] before:absolute before:inset-y-6 before:left-[calc(-1px_+_1.375rem)] before:w-0.5 before:bg-wire after:absolute after:top-6 after:left-[calc(-5px_+_1.375rem)] after:size-2.5 after:rounded-full after:bg-amber after:animate-[bead_calc(var(--sec)_cubic-bezier(.5,0,.5,1)_infinite]">
+        <li style="--k:0" class="relative z-1"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+            <i class="grid size-11 place-items-center rounded-lg bg-tile">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user"/></svg>
+            </i>
+            <b class="font-semibold">Client places a trade</b>
+          </span></li>
+        <li style="--k:1" class="relative z-1"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+            <i class="grid size-11 place-items-center rounded-lg bg-amber">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#plug"/></svg>
+            </i>
+            <b class="font-semibold">Plugin on the server</b>
+          </span></li>
+        <li style="--k:2" class="relative z-1"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+            <i class="grid size-11 place-items-center rounded-lg bg-tile">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#check"/></svg>
+            </i>
+            <b class="font-semibold">Your rule applies</b>
+          </span></li>
+        <li style="--k:3" class="relative z-1"><span class="grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-[.9rem] leading-[1.3]">
+            <i class="grid size-11 place-items-center rounded-lg bg-tile">
+              <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#report"/></svg>
+            </i>
+            <b class="font-semibold">CRM and reports updated</b>
+          </span></li>
+      </ol>
+    </div>
+  </div>
+  <nav aria-label="Pages in this section" class="relative border-t border-white/16 bg-[#080D2C8C] z-1">
+    <div class="wrap">
+      <ul data-tab-row class="flex gap-1 overflow-x-auto [scrollbar-width:none] [scroll-snap-type:x]">
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/tools-for-brokers/" class="group tab ml-[-1.1rem]"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#plug"/></svg>All Broker Tools</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/tools-for-brokers/mt-plugins/" aria-current="page" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#plug"/></svg>MT4 / MT5 Plugins</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/tools-for-brokers/risk-management/" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#risk"/></svg>Risk Management</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/tools-for-brokers/payment-gateways/" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#payments"/></svg>Payment Gateways</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/tools-for-brokers/reports/" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#report"/></svg>Reports and Analytics</a>
+        </li>
+        <li class="shrink-0 [scroll-snap-align:center]">
+          <a href="/tools-for-brokers/copy-trading/" class="group tab"><svg aria-hidden="true" class="icon group-aria-[current]:text-amber"><use href="/assets/icons.svg#copy"/></svg>Copy Trading, PAMM, MAM</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</section>
+
+<!-- ===== How Server Plugins Work (photo and text mosaic) ===== -->
+<section class="relative bg-white">
+  <div class="grid min-h-108 grid-cols-[1fr_1fr] max-md:min-h-0 max-md:grid-cols-1">
+    <div class="relative overflow-hidden max-md:h-68"><img src="/assets/photos/wall-status-lights-1000.webp" srcset="/assets/photos/wall-status-lights-500.webp 500w, /assets/photos/wall-status-lights-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Wall of status lights" loading="lazy" data-wipe class="photo unveil absolute inset-0 rounded-none"></div>
+    <div class="flex items-center py-[clamp(3rem,5vw,5rem)] pr-edge pl-[clamp(1.5rem,5vw,5rem)] max-md:px-5 max-md:pt-9 max-md:pb-12">
+      <div class="w-full"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#plug"/></svg>
+        </span>
+        <h2 class="mb-[.85rem] text-h3 leading-[1.22] tracking-[-.016em] text-left">How Server Plugins Work</h2>
+        <div>
+          <p class="text-current">Plugins run on the trading server itself, not on clients' devices. They can monitor trades as they happen, adjust account settings, enforce rules, send data to other systems or introduce entirely new features. Because they work centrally, they apply consistently to every client and every trade they're configured for, with no need for clients to install anything.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid min-h-108 grid-cols-[1fr_1fr] max-md:min-h-0 max-md:grid-cols-1">
+    <div class="relative overflow-hidden order-2 max-md:h-68 max-md:order-0"><img src="/assets/photos/open-electrical-control-panel-1000.webp" srcset="/assets/photos/open-electrical-control-panel-500.webp 500w, /assets/photos/open-electrical-control-panel-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Open electrical control panel" loading="lazy" data-wipe class="photo unveil absolute inset-0 rounded-none"></div>
+    <div class="flex items-center bg-mist py-[clamp(3rem,5vw,5rem)] pr-[clamp(1.5rem,5vw,5rem)] pl-edge max-md:px-5 max-md:pt-9 max-md:pb-12">
+      <div class="w-full"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#code"/></svg>
+        </span>
+        <h3 class="mb-[.85rem] text-h3 tracking-[-.016em] text-left">Common Uses for Server Plugins</h3>
+        <div>
+          <ul class="grid mt-2">
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] pb-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#crm"/></svg>
+              </i>
+              <span>Swap-free or Islamic account management</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#partner"/></svg>
+              </i>
+              <span>Automated markups and commission rules</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#risk"/></svg>
+              </i>
+              <span>Margin call and stop-out logic</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#lock"/></svg>
+              </i>
+              <span>Negative balance protection</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#check"/></svg>
+              </i>
+              <span>Bonus and credit management</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#user"/></svg>
+              </i>
+              <span>Trade copying and account mirroring</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#gauge"/></svg>
+              </i>
+              <span>Execution controls and virtual dealing</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#target"/></svg>
+              </i>
+              <span>Exposure alerts and position limits</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line py-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#building"/></svg>
+              </i>
+              <span>Data synchronisation with CRM, reports and back office</span>
+            </li>
+            <li class="grid grid-cols-[2.1rem_minmax(0,1fr)] items-start gap-[.9rem] border-t border-line pt-[.72rem] leading-[1.5]">
+              <i aria-hidden="true" class="grid mt-[-.2rem] size-[2.1rem] place-items-center rounded-md bg-mist text-xs text-cobalt">
+                <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#drop"/></svg>
+              </i>
+              <span>Symbol and spread management</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Ready-Made and Custom MT4 MT5 Server Plugins (offset photo beside text) ===== -->
+<section class="relative bg-white py-section">
+  <div class="wrap">
+    <div class="grid mb-[clamp(2.25rem,4vw,3.5rem)] grid-cols-[minmax(0,46rem)] items-end gap-y-5 gap-x-20">
+      <h2 class="text-h2 text-left"><span class="whitespace-nowrap">Ready-Made</span> and Custom MT4 MT5 Server Plugins</h2>
+    </div>
+    <div class="grid grid-cols-12 grid-rows-[auto_auto] items-start max-md:block">
+      <div class="col-start-1 col-end-6 row-start-1 row-end-3 pr-4 self-center max-md:pr-0 max-md:pb-8"><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#chat"/></svg>
+        </span>
+        <h3 class="mb-4 text-h3 tracking-[-.016em] text-left"><span class="whitespace-nowrap">Ready-Made</span> Plugins</h3>
+        <div>
+          <p class="text-current">For common requirements, tested plugins can be installed and configured quickly. They're the most cost-effective way to add features that many brokers use.</p>
+        </div>
+      </div>
+      <div class="col-start-7 col-end-13 row-start-1 h-92 max-md:h-64"><img src="/assets/photos/laptop-showing-colourful-code-1000.webp" srcset="/assets/photos/laptop-showing-colourful-code-500.webp 500w, /assets/photos/laptop-showing-colourful-code-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Laptop showing colourful code" loading="lazy" data-wipe class="photo unveil"></div>
+      <div class="relative col-start-6 col-end-12 row-start-2 -mt-22 rounded-xl bg-cobalt p-[clamp(1.5rem,3vw,2.5rem)] text-ice-light max-md:mx-3 max-md:-mt-10"><span aria-hidden="true" class="badge bg-white/13 text-amber">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#target"/></svg>
+        </span>
+        <h3 class="mb-4 text-h3 tracking-[-.016em] text-left text-white">Custom Plugin Development</h3>
+        <div>
+          <p class="text-current">If your business model needs something unique, our developers can build it. We start by defining exactly how the plugin should behave in every scenario, then develop and test it on a staging server under realistic conditions before deploying it to production with monitoring in place.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why Plugin Quality Matters (text over a wide photo) ===== -->
+<section class="relative bg-mist py-section">
+  <div class="wrap grid grid-cols-12 items-center max-md:grid-cols-1">
+    <div class="col-start-1 col-end-9 row-start-1 h-full min-h-136 max-md:col-auto max-md:h-68 max-md:min-h-0"><img src="/assets/photos/monitor-showing-program-code-1000.webp" srcset="/assets/photos/monitor-showing-program-code-500.webp 500w, /assets/photos/monitor-showing-program-code-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 1300px) 92vw, 1200px" width="1000" height="750" alt="Monitor showing program code" loading="lazy" data-wipe class="photo unveil h-full min-h-136 max-md:h-68 max-md:min-h-0"></div>
+    <div class="relative col-start-7 col-end-13 row-start-1 my-12 rounded-xl bg-white p-[clamp(1.75rem,3.4vw,3.25rem)] shadow-[0_22px_50px_#0A103324] max-md:col-start-1 max-md:row-start-2 max-md:mx-3 max-md:-mt-12 max-md:mb-0"><span aria-hidden="true" class="badge">
+        <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#check"/></svg>
+      </span>
+      <h2 class="mb-5 text-[clamp(1.75rem,2.7vw,2.4rem)] text-left">Why Plugin Quality Matters</h2>
+      <div>
+        <p class="text-current">A carelessly built plugin can slow your server, produce unexpected trade outcomes or even crash the platform during busy markets. That's why every plugin we deploy is tested under heavy load and fast-moving conditions, and kept up to date when MetaQuotes releases new builds. Stability always comes first.</p>
+        <h3 class="mt-[1.6rem] mb-2 text-xl leading-[1.3]">What's Possible on Your Setup</h3>
+        <p class="text-current">Plugin options depend on your configuration. Admin license holders can install the widest range of plugins. White label clients use plugins available on our server. Grey label clients benefit from plugins already running on shared infrastructure. We'll explain clearly what's available for your setup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Start With the Problem, Not the Plugin (statement) ===== -->
+<section class="relative bg-white py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-start gap-y-7 gap-x-gutter-lg max-md:grid-cols-1">
+      <div><span aria-hidden="true" class="badge">
+          <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#launch"/></svg>
+        </span>
+        <h2 class="text-h2 text-left">Start With the Problem, Not the Plugin</h2>
+      </div>
+      <div class="pt-[.35rem] text-[clamp(1.1rem,1.35vw,1.2rem)] leading-[1.62]">
+        <p class="text-current">Tell us what you're trying to achieve rather than which plugin you think you need. Sometimes a configuration change or an existing tool does the job faster and cheaper. When a plugin really is the right answer, our team handles everything from specification to deployment and ongoing maintenance. Well-built MT4 plugins for brokers should make your server more capable, never more fragile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Frequently asked questions (questions and answers) ===== -->
+<section data-faq class="relative bg-mist py-section">
+  <div class="wrap">
+    <div class="grid grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)] items-start gap-y-8 gap-x-[clamp(2.5rem,6vw,5rem)] max-md:grid-cols-1">
+      <div class="md:sticky md:top-30">
+        <h2 class="text-h2 text-left">Frequently asked questions</h2>
+        <a href="/faq/" class="group inline-flex mt-3 min-h-11 items-center gap-[.45rem] font-semibold text-cobalt">All questions<svg aria-hidden="true" class="icon transition-transform group-hover:transform-[translateX(4px)]"><use href="/assets/icons.svg#arrow"/></svg></a>
+        <div class="mt-5 h-56 max-md:hidden"><img src="/assets/photos/two-people-shaking-hands-over-1000.webp" srcset="/assets/photos/two-people-shaking-hands-over-500.webp 500w, /assets/photos/two-people-shaking-hands-over-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Two people shaking hands over a contract" loading="lazy" class="photo"></div>
+      </div>
+      <div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">What is a MetaTrader server plugin?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">A software module running on the trading server that adds features, automates tasks or enforces rules.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Can white label clients use plugins?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Often, yes, depending on what's available on the hosting server.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Can you build a custom plugin?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Yes, for both MT4 and MT5.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-t border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Could a plugin slow down my server?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">Poorly built ones can. We load-test every plugin before deployment.</p>
+            </div>
+          </div>
+        </div>
+        <div data-question class="border-y border-line-question">
+          <div data-faq-q role="button" tabindex="0" aria-expanded="false" class="group flex min-h-[4.6rem] items-center justify-between gap-6 py-[1.1rem] cursor-pointer">
+            <h3 class="text-xl leading-[1.35] transition-colors group-hover:text-cobalt">Who maintains plugins after installation?</h3>
+            <i aria-hidden="true" class="plus"></i>
+          </div>
+          <div class="hidden in-on:block in-on:animate-[fold-open_.38s_var(--ease-glide)]">
+            <div class="max-w-184 pr-12 pb-6 max-sm:pr-0">
+              <p class="text-current">We monitor them and update them for new MetaTrader builds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Grey Label Forex Solutions to Launch Your Brokerage in 2 Days (closing band) ===== -->
+<section aria-label="Get started" data-cta class="relative bg-cobalt">
+  <div class="wrap grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] max-md:grid-cols-1">
+    <div class="flex flex-col justify-center bg-cobalt py-band pr-[clamp(1.25rem,4vw,4rem)] pl-edge text-haze max-md:px-5 max-md:py-13">
+      <h2 class="max-w-160 text-h2 text-left text-white">Grey Label Forex Solutions to Launch Your Brokerage in 2 Days</h2>
+      <div class="flex mt-8 flex-wrap gap-3 max-sm:gap-[.6rem]">
+        <a href="/get-quote/" class="btn gap-[.65rem] bg-white px-[1.4rem] text-cobalt hover:bg-ice-hover max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#legal"/></svg>Get a Quote</a>
+        <a href="/contact/" class="btn gap-[.65rem] bg-white/8 px-[1.4rem] inset-ring inset-ring-white/45 hover:bg-white/18 max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#chat"/></svg>Contact us</a>
+      </div>
+    </div>
+    <a href="/tools-for-brokers/risk-management/" class="group relative flex min-h-80 items-end gap-5 overflow-hidden p-8 text-white isolate after:absolute after:inset-0 after:bg-[linear-gradient(#080D2C59,#080D2CEB)] after:-z-1 max-md:min-h-64 max-md:px-5 max-md:py-6">
+      <img src="/assets/photos/computer-motherboard-close-up-1000.webp" srcset="/assets/photos/computer-motherboard-close-up-500.webp 500w, /assets/photos/computer-motherboard-close-up-1000.webp 1000w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px" width="1000" height="750" alt="Computer motherboard close-up" loading="lazy" class="photo absolute inset-0 rounded-none -z-2 transition-transform duration-800 ease-glide group-hover:transform-[scale(1.05)]">
+      <span class="min-w-0 flex-1"><small class="block text-base text-haze">Next page</small><b class="block my-[.2rem] text-3xl font-semibold leading-[1.2] tracking-[-.015em]">Risk Management</b><em class="text-haze">See where your book stands</em></span>
+      <i aria-hidden="true" class="grid size-12 shrink-0 basis-12 place-items-center rounded-sm bg-amber text-midnight transition-transform group-hover:transform-[translateX(5px)]">
+        <svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#arrow"/></svg>
+      </i>
+    </a>
+  </div>
+</section>
