@@ -1,0 +1,6 @@
+/* Classes the editor and the Site Panel can add, on top of the ones in use */
+@source inline("grid-cols-{1,2,3,4,5,6}");
+@source inline("lg:grid-cols-{1,2,3,4}");
+@source inline("{bg-white,bg-mist,bg-mist-light,bg-midnight,bg-cobalt,bg-night}");
+@source inline("text-{sm,base,body,lead,xl,2xl,3xl,h3,h2,h1,left,center,right}");
+@source inline("text-{white,midnight,cobalt,amber,ink,slate,green,haze,ochre}");

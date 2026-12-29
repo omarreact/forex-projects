@@ -1,0 +1,54 @@
+
+/* ==========================================================================
+   Extra for WordPress: articles, ordinary blocks, and showing things per device
+   ========================================================================== */
+@layer components {
+  /* Text written with the ordinary WordPress blocks: articles, and blocks between the sections of a page */
+  .prose { @apply text-body text-ink }
+  /* !important: the styles WordPress adds for its own blocks would win otherwise. Spacing chosen in the editor still counts. */
+  .prose > :not([style*=margin]) { margin-block: 1.25em 0 !important }
+  .prose > :first-child:not([style*=margin]) { margin-top: 0 !important }
+  .prose > :is(h2, h3, h4):not(:first-child, [style*=margin]) { margin-top: 1.7em !important }
+  .prose h2 { font-size: clamp(1.6rem, 2.3vw, 2.1rem) }
+  .prose h3 { @apply text-h3 }
+  .prose h4 { @apply text-xl }
+  .prose em, .prose i { font-style: italic }
+  .prose :is(ul, ol) { padding-left: 1.4em }
+  .prose ul { list-style: disc }
+  .prose ol { list-style: decimal }
+  .prose li { padding-block: .25em }
+  .prose li::marker { color: var(--color-cobalt) }
+  .prose p a, .prose li a { color: var(--color-cobalt); text-decoration: underline; text-underline-offset: .2em }
+  .prose img { height: auto; border-radius: 8px }
+  .prose figcaption { margin-top: .6em; font-size: .875rem }
+  .prose :is(blockquote, .wp-block-quote) { border-left: 3px solid var(--color-cobalt); padding-left: 1.4rem; color: var(--color-midnight) }
+  .prose table { width: 100%; border-collapse: collapse }
+  .prose :is(th, td) { border: 0 solid var(--color-line); border-bottom-width: 1px; padding: .75rem .9rem .75rem 0; text-align: left }
+  .prose .wp-block-table :is(th, td, thead) { border: 0 solid var(--color-line) !important; border-bottom-width: 1px !important; padding: .75rem .9rem .75rem 0 !important }
+  .prose .wp-block-table thead { border-bottom-width: 0 !important }
+  .prose .alignwide, .prose .alignfull { width: min(64rem, 100vw - 2.5rem); max-width: none; margin-left: 50%; translate: -50% }
+  .prose :is(pre, code) { background: var(--color-mist); border-radius: 4px; padding: .1em .35em; font-size: .92em }
+  .prose pre { padding: 1rem; overflow-x: auto }
+  .page-prose { width: min(80rem, 100% - 2.5rem); margin-inline: auto; padding-block: 2.5rem }
+}
+@layer utilities {
+  /* Colors of the "Text color" button in the editor */
+  .has-midnight-color { color: var(--color-midnight) !important }
+  .has-cobalt-color { color: var(--color-cobalt) !important }
+  .has-amber-color { color: var(--color-amber) !important }
+  .has-ochre-color { color: var(--color-ochre) !important }
+  .has-green-color { color: var(--color-green) !important }
+  .has-slate-color { color: var(--color-slate) !important }
+  .has-white-color { color: var(--color-white) !important }
+  .has-inline-color { background-color: transparent }
+  /* Space above and below a section, chosen in the editor */
+  .above-none { padding-top: 0 !important }
+  .above-small { padding-top: clamp(2rem, 4vw, 3.5rem) !important }
+  .above-large { padding-top: clamp(5.5rem, 10vw, 10rem) !important }
+  .below-none { padding-bottom: 0 !important }
+  .below-small { padding-bottom: clamp(2rem, 4vw, 3.5rem) !important }
+  .below-large { padding-bottom: clamp(5.5rem, 10vw, 10rem) !important }
+  .hide-d { @media (min-width: 1024px) { display: none !important } }
+  .hide-t { @media (min-width: 641px) and (max-width: 1023.98px) { display: none !important } }
+  .hide-m { @media (max-width: 640.98px) { display: none !important } }
+}

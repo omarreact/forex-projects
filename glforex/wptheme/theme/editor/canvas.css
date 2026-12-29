@@ -1,0 +1,28 @@
+/* Inside the editor's page: makes the parts of WordPress around our sections invisible, so the page looks like the live one. */
+.editor-styles-wrapper { padding: 0 !important; }
+.block-editor-block-list__layout.is-root-container { padding: 0 !important; }
+.is-root-container > .glf-section { margin: 0 !important; max-width: none !important; }
+.post-type-page .editor-visual-editor__post-title-wrapper, .post-type-page .edit-post-visual-editor__post-title-wrapper { display: none; }
+.post-type-page .is-root-container > .wp-block:not(.glf-section) { width: min(80rem, 100% - 2.5rem); max-width: none; margin: 1.25rem auto; }
+
+/* WordPress gives pictures a margin outside the layers of our CSS: back to what the design says */
+.glf-section figure { margin: revert-layer; }
+
+/* Text that can be typed in must not look different */
+.glf-section .rich-text { min-width: 0 !important; white-space: inherit !important; }
+.glf-section .rich-text.whitespace-nowrap { white-space: nowrap !important; }
+.glf-section :where(a, .glf-button) { cursor: text; }
+.glf-section .rich-text:hover { outline: 1px dashed #1438f5; outline-offset: 3px; }
+.glf-section .rich-text:focus { outline: 2px solid #1438f5; outline-offset: 3px; }
+.glf-section .glf-sel:not(.rich-text) { outline: 2px solid #1438f5; outline-offset: 3px; }
+.glf-section img, .glf-section svg.icon { cursor: pointer; }
+.glf-form { display: contents; }
+.glf-section input { cursor: pointer; }
+.glf-empty { padding: 3rem; text-align: center; }
+
+/* Boxes that stand in for buttons, labels and questions start from the same look */
+@layer base {
+  .glf-button { display: inline-block; align-content: center; text-align: center; cursor: pointer; }
+  .glf-label { cursor: text; }
+  .glf-summary { display: list-item; list-style: none; cursor: pointer; }
+}
