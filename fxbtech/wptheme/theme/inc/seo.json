@@ -1,0 +1,513 @@
+{
+ "/": {
+  "title": "Home | ForexBrokerTech",
+  "description": "White label, grey label and turnkey forex brokerage technology: MT4 and MT5, liquidity bridge, CRM, payments and risk tools, connected and set up in 2 days.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/about-us/": {
+  "title": "About Us: A Forex Broker Solutions Company Built on Brokerage Experience",
+  "description": "Before we built forex brokerage technology, many of us worked at brokers.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/about-us/why-choose-us/": {
+  "title": "Why Choose Our Forex Brokerage Technology | ForexBrokerTech",
+  "description": "There are plenty of vendors out there. These are the reasons brokers tell us they chose us, and why they've stayed.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/about-us/testimonials/": {
+  "title": "Client Testimonials and Forex Brokerage Technology Reviews",
+  "description": "What matters most is how our technology performs for brokers day after day. Here's what our clients say about working with us.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-white-label/": {
+  "title": "Forex White Label: Your Brand, Our Forex Brokerage Technology",
+  "description": "With a forex white label, you run a real brokerage under your own name while we take care of the MetaTrader license, servers and infrastructure.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-white-label/mt4-white-label/": {
+  "title": "MT4 White Label: Launch on the Platform Forex Traders Know Best",
+  "description": "MT4 has a huge, loyal user base. Its Expert Advisors, indicators and familiar layout make it the default for many retail traders.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-white-label/mt5-white-label/": {
+  "title": "MT5 White Label: A Multi-Asset Foundation for Your Brokerage",
+  "description": "MT5 supports forex alongside stocks, indices, commodities and crypto CFDs, with more tools and better performance than MT4.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-white-label/pricing/": {
+  "title": "Forex White Label Price and White Label Forex Cost Explained",
+  "description": "Understanding costs early helps you plan with confidence. Here's how our white label pricing works.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-white-label/vs-grey-label/": {
+  "title": "White Label vs Grey Label | ForexBrokerTech",
+  "description": "Both let you launch a branded brokerage on MetaTrader without owning a server. The right choice depends on how much control you want and what you can invest.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-grey-label/": {
+  "title": "Forex Grey Label: Low Cost Forex Brokerage Technology for New Brokers",
+  "description": "If you want to get into the market without a heavy investment, a forex grey label is the simplest place to start.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-grey-label/mt4-grey-label/": {
+  "title": "MT4 Grey Label Solution for Lean Brokerage Launches",
+  "description": "Offer MT4 under your brand for a fraction of the cost of a white label.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-grey-label/mt5-grey-label/": {
+  "title": "MT5 Grey Label Solution for Affordable Multi-Asset Trading",
+  "description": "An MT5 grey label gives your clients forex plus metals, indices, energies and crypto CFDs, without a white label budget.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-grey-label/pricing/": {
+  "title": "Grey Label Forex Price for Budget Friendly Launches",
+  "description": "Looking for a cheap forex grey label that still looks polished? Here's how our pricing works. A low one time fee for branding and configuration.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-grey-label/upgrade-to-admin/": {
+  "title": "Upgrade Grey Label to Admin License and Own Your Setup",
+  "description": "As your brokerage grows, the limits of a grey label start to show. When you want full control of pricing, risk and execution, we'll help you upgrade smoothly.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/mt-admin-license/": {
+  "title": "MT4 and MT5 Admin License | ForexBrokerTech",
+  "description": "When your brokerage is ready for full independence, an admin license gives you your own MetaTrader server with no partner restrictions and no shared settings.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/mt-admin-license/mt4-admin/": {
+  "title": "MT4 Admin License: Independent Control of Your MT4 Brokerage",
+  "description": "Own the MT4 server outright and configure every aspect of how your brokerage trades.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/mt-admin-license/mt5-admin/": {
+  "title": "MT5 Admin License: Full Ownership of a Multi-Asset Platform",
+  "description": "Operate forex, shares, indices, commodities and crypto CFDs on an MT5 server your company owns.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-broker-turnkey/": {
+  "title": "Forex Broker Turnkey Solution | ForexBrokerTech",
+  "description": "A turnkey forex brokerage bundles every technology and service you need into one package.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-broker-turnkey/packages/": {
+  "title": "Turnkey Forex Broker Packages to Match Your Ambition",
+  "description": "Three tiers designed around where you are today, with easy upgrades as you grow.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-broker-turnkey/how-it-works/": {
+  "title": "Launch a Forex Broker in 2 Days With Pre-Integrated Technology",
+  "description": "Fast launches come from preparation. Every part of our forex brokerage technology is already connected and tested, so your launch is a configuration job.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-liquidity/": {
+  "title": "Forex Liquidity Solutions Built Into Your Brokerage Technology",
+  "description": "Competitive spreads and clean execution keep traders loyal. Both come from good liquidity and a reliable connection to it.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-liquidity/a-book-b-book/": {
+  "title": "A Book vs B Book: Setting Your Execution Strategy",
+  "description": "Your execution model shapes revenue, risk and capital needs. Our technology supports A-book, B-book and hybrid routing, adjustable anytime.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-liquidity/liquidity-bridge/": {
+  "title": "Forex Liquidity Bridge for MT4 and MT5 Brokers | ForexBrokerTech",
+  "description": "The bridge sits between your trading server and your liquidity, carrying every order. Its speed and stability define your execution quality.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-liquidity/prime-of-prime/": {
+  "title": "Prime of Prime Forex Liquidity for Brokers Still Building Volume",
+  "description": "Prime of prime opens up institutional pricing to brokers who don't yet meet tier 1 bank requirements.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-crm/": {
+  "title": "Forex CRM and TradeRoom for Brokerage Operations",
+  "description": "Everything that happens around a trade runs through your CRM: onboarding, verification, funding, partner payouts, support and reporting.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-crm/traders-room/": {
+  "title": "Forex Trader's Room | ForexBrokerTech",
+  "description": "The trader's room is your clients' home base outside the trading platform. A fast, clear portal reassures them their money is in good hands.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-crm/ib-portal/": {
+  "title": "Forex IB Portal and Introducing Broker Software | ForexBrokerTech",
+  "description": "Partners stay loyal when they can see their numbers and get paid correctly.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-crm/back-office/": {
+  "title": "Forex Back Office Software and Admin Panel | ForexBrokerTech",
+  "description": "Our broker back office system brings client management, payments, partner administration, support and reporting into one place.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-crm/kyc/": {
+  "title": "Forex KYC Software for Streamlined Compliance | ForexBrokerTech",
+  "description": "Our KYC module makes verification a built-in step of forex client onboarding, reducing manual work and keeping you compliant.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-crm/payments-automation/": {
+  "title": "Forex Deposit Automation and Withdrawal Automation",
+  "description": "Faster funding means happier clients and a lighter workload for your finance team. Payments through connected gateways are confirmed and credited automatically.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/trading-platforms/": {
+  "title": "Forex Trading Platforms for Brokers Across Every Device",
+  "description": "Give clients the freedom to trade how they like, on the platform they know, carrying your brand.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/trading-platforms/web-trader/": {
+  "title": "MT4 Web Trader and MT5 Web Trader | ForexBrokerTech",
+  "description": "A browser trading platform removes every install barrier and gets new clients trading in moments.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/trading-platforms/mobile-app/": {
+  "title": "Forex Mobile Trading App Under Your Brand | ForexBrokerTech",
+  "description": "With so much retail trading happening on phones, a branded broker mobile app is essential for keeping clients engaged.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/trading-platforms/desktop/": {
+  "title": "Branded Desktop Trading Platform for Active Traders",
+  "description": "Professional and algorithmic traders rely on desktop terminals for power and screen space. Full EA, indicator and script support.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-company-license/": {
+  "title": "Forex Company Formation and Licensing Support | ForexBrokerTech",
+  "description": "Your brokerage needs a legal entity, usually a license, and banking that accepts forex.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-company-license/company-formation/": {
+  "title": "Offshore Forex Company Formation Made Simple | ForexBrokerTech",
+  "description": "Offshore incorporation is the most common route for new brokers thanks to its speed and lower cost. Cost, speed, reputation and banking access.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-company-license/license-options/": {
+  "title": "Forex License Options and Jurisdictions | ForexBrokerTech",
+  "description": "Your ideal forex broker license depends on your clients, budget and timeline. Affordable, quick and light on capital.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/forex-company-license/bank-merchant-account/": {
+  "title": "Forex Broker Bank Account and Merchant Account Help",
+  "description": "Securing banking is often the hardest part of launching. We connect you with institutions that work with forex.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/branding-marketing/": {
+  "title": "Forex Broker Branding and Marketing That Wins Trust",
+  "description": "The right forex brokerage technology keeps clients happy once they join. Branding and marketing are what get them through the door in the first place.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/branding-marketing/website-design/": {
+  "title": "Forex Website Design and Development for Brokers",
+  "description": "Your site should build trust, explain your offer and feed sign ups straight into your CRM. Tailored design around your brand.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/branding-marketing/brand-identity/": {
+  "title": "Forex Broker Logo and Brand Identity Design | ForexBrokerTech",
+  "description": "A professional, recognizable logo works across your platforms, apps, site and campaigns. Several concepts refined into one.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/branding-marketing/forex-marketing/": {
+  "title": "Forex Broker SEO and Marketing Services | ForexBrokerTech",
+  "description": "We help brokers turn their technology investment into a steady flow of funded clients. Technical fixes, keywords and content that rank.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/branding-marketing/ib-marketing/": {
+  "title": "Forex IB Marketing and Affiliate Program Setup | ForexBrokerTech",
+  "description": "A strong forex partner program can become your biggest acquisition channel. Competitive, sustainable rebate and revenue share structures.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/tools-for-brokers/": {
+  "title": "Tools for Forex Brokers | ForexBrokerTech",
+  "description": "Specialist tools help you manage risk, process payments faster, understand performance and keep clients engaged.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/tools-for-brokers/mt-plugins/": {
+  "title": "MT4 MT5 Server Plugins for Brokers | ForexBrokerTech",
+  "description": "Plugins add functionality and automation MetaTrader doesn't provide by default. Adjust spreads by group or market conditions.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/tools-for-brokers/risk-management/": {
+  "title": "Forex Risk Management Tools for Brokerages | ForexBrokerTech",
+  "description": "If you hold any client risk in house, live visibility is essential. Our broker risk management software gives dealers what they need to act early.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/tools-for-brokers/payment-gateways/": {
+  "title": "Payment Gateways for Forex Brokers | ForexBrokerTech",
+  "description": "Easy funding converts registrations into active traders. Our forex PSP integrations make deposits and withdrawals smooth.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/tools-for-brokers/reports/": {
+  "title": "Forex Broker Reports and Analytics | ForexBrokerTech",
+  "description": "Turn trading and funding data into decisions with our broker analytics. By symbol, group, client and period. Spread, commission, swap and B-book results.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/tools-for-brokers/copy-trading/": {
+  "title": "Copy Trading for Brokers, PAMM Software and MAM Software",
+  "description": "Offer clients ways to invest alongside experienced traders and keep your top traders engaged.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/": {
+  "title": "Forex Brokerage Technology Blog | ForexBrokerTech",
+  "description": "Practical guides, news and analysis for people who run brokerages. Setup, operations and growth advice. Platforms, CRMs, bridges and plugins explained.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/pricing/": {
+  "title": "Forex Brokerage Technology Pricing and Packages | ForexBrokerTech",
+  "description": "Low fees, clear quotes and no surprises. A one time setup fee plus a monthly fee for hosting, licensing, maintenance and support.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/get-quote/": {
+  "title": "Get a Quote for Forex Brokerage Technology | ForexBrokerTech",
+  "description": "Tell us about your plans and receive an itemized quote, with no obligation. Name, company and contact details.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/faq/": {
+  "title": "Forex Brokerage Technology FAQ | ForexBrokerTech",
+  "description": "Quick answers to common questions. About 2 days for the technology. Legal and banking steps take longer.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/contact/": {
+  "title": "Contact Our Forex Brokerage Technology Team | ForexBrokerTech",
+  "description": "Get in touch about our technology, pricing or setup. We usually reply within one business day. Quotes and detailed questions.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/privacy-policy/": {
+  "title": "Privacy Policy | ForexBrokerTech",
+  "description": "This policy outlines what personal data we collect through this website and our services, how we use it and how we protect it.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/terms-and-conditions/": {
+  "title": "Terms and Conditions | ForexBrokerTech",
+  "description": "Using this website means you accept these terms. If you don't, please stop using the site. Use the site lawfully and without disrupting it or other users.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/risk-disclosure/": {
+  "title": "Forex Risk Disclosure | ForexBrokerTech",
+  "description": "We supply technology and related services to trading businesses. We are not a broker and do not provide trading services to the public.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/sitemap/": {
+  "title": "Sitemap | ForexBrokerTech",
+  "description": "All pages on this website, grouped by topic. Home, About Us, Pricing and Packages, Get a Quote, FAQ, Contact, Blog Why Choose Us, Client Testimonials Forex…",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/what-is-forex-brokerage-technology-key-components-explained/": {
+  "title": "What Is Forex Brokerage Technology? Key Components Explained",
+  "description": "From the outside, a forex broker looks fairly simple: a website, a sign-up form and a trading app.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/best-forex-brokerage-technology-providers-in-2026-what-to-compare/": {
+  "title": "Best Forex Brokerage Technology Providers in 2026: What to Compare",
+  "description": "Search for the best forex brokerage technology providers and you’ll find plenty of “top 10” lists.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/mt4-vs-mt5-vs-ctrader-choosing-the-right-trading-platform/": {
+  "title": "MT4 vs MT5 vs cTrader: Choosing the Right Trading Platform",
+  "description": "Every broker launch eventually comes down to a meeting where someone asks, “So which platform are we offering?” It sounds like a quick decision. It isn’t.…",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/forex-crm-features-that-improve-client-retention/": {
+  "title": "Forex CRM Features That Improve Client Retention",
+  "description": "Winning a new forex client is expensive. Between advertising, partner commissions and onboarding costs, many brokers spend a significant amount before a…",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/back-office-automation-for-forex-brokers/": {
+  "title": "Back-Office Automation for Forex Brokers",
+  "description": "Picture a Monday morning at a mid-sized brokerage. Compliance has forty new sign-ups waiting for document review.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/risk-management-systems-every-broker-needs/": {
+  "title": "Risk Management Systems Every Broker Needs",
+  "description": "A brokerage can do almost everything right, with good marketing, a solid platform and happy clients, and still be badly hurt by one bad week.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/traders-room-design-what-traders-expect-from-your-portal/": {
+  "title": "Trader’s Room Design: What Traders Expect From Your Portal",
+  "description": "Traders rarely praise a client portal. They just use it, and if it works, they get on with trading.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/white-label-vs-grey-label-the-technology-differences/": {
+  "title": "White Label vs Grey Label: The Technology Differences",
+  "description": "Most articles comparing white labels and grey labels focus on cost and speed to market. Those matter, but they don’t tell the whole story.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/mobile-trading-apps-for-brokers-build-or-buy/": {
+  "title": "Mobile Trading Apps for Brokers: Build or Buy?",
+  "description": "“We need our own app” is one of the most common things a growing broker says, and it’s usually true.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/cloud-vs-on-premise-servers-for-forex-brokerages/": {
+  "title": "Cloud vs On-Premise Servers for Forex Brokerages",
+  "description": "The cloud vs on-premise debate is often framed as one big choice, as if a brokerage has to put everything in one place.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/custom-plugins-and-api-tools-for-mt5-brokers/": {
+  "title": "Custom Plugins and API Tools for MT5 Brokers",
+  "description": "Most MT5 brokers reach a point where the standard setup feels slightly too standard.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/how-much-does-forex-brokerage-technology-cost-pricing-models-explained/": {
+  "title": "How Much Does Forex Brokerage Technology Cost? Pricing Models Explained",
+  "description": "Founders planning a new brokerage usually want one number: how much will the technology cost?",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/launching-a-brokerage-fast-the-technology-checklist/": {
+  "title": "Launching a Brokerage Fast: The Technology Checklist",
+  "description": "Speed matters when you’re launching a brokerage. Every month spent setting up systems is a month without clients, and investors and partners rarely wait…",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/scalability-preparing-your-platform-for-10-000-traders/": {
+  "title": "Scalability: Preparing Your Platform for 10,000+ Traders",
+  "description": "Growth is the goal of every brokerage, but it has an awkward side effect.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ },
+ "/blog/choosing-a-technology-partner-for-your-forex-business/": {
+  "title": "Choosing a Technology Partner for Your Forex Business",
+  "description": "Choosing a technology partner isn’t a single decision. It’s the start of a relationship that will shape how your brokerage runs for years.",
+  "keywords": "",
+  "robots": "index,follow",
+  "ld": []
+ }
+}

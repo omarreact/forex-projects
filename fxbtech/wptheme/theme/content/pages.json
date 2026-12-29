@@ -1,0 +1,659 @@
+[
+ {
+  "num": 1,
+  "path": "/",
+  "title": "Forex Brokerage Technology for Founders Who Want to Move Fast",
+  "slug": "home",
+  "parent": "",
+  "file": "01-home.html",
+  "order": 1
+ },
+ {
+  "num": 2,
+  "path": "/about-us/",
+  "title": "About Us: A Forex Broker Solutions Company Built on Brokerage Experience",
+  "slug": "about-us",
+  "parent": "",
+  "file": "02-about-us.html",
+  "order": 2
+ },
+ {
+  "num": 3,
+  "path": "/about-us/why-choose-us/",
+  "title": "Why Choose Our Forex Brokerage Technology",
+  "slug": "why-choose-us",
+  "parent": "/about-us/",
+  "file": "03-about-us-why-choose-us.html",
+  "order": 3
+ },
+ {
+  "num": 4,
+  "path": "/about-us/testimonials/",
+  "title": "Client Testimonials and Forex Brokerage Technology Reviews",
+  "slug": "testimonials",
+  "parent": "/about-us/",
+  "file": "04-about-us-testimonials.html",
+  "order": 4
+ },
+ {
+  "num": 5,
+  "path": "/forex-white-label/",
+  "title": "Forex White Label: Your Brand, Our Forex Brokerage Technology",
+  "slug": "forex-white-label",
+  "parent": "",
+  "file": "05-forex-white-label.html",
+  "order": 5
+ },
+ {
+  "num": 6,
+  "path": "/forex-white-label/mt4-white-label/",
+  "title": "MT4 White Label: Launch on the Platform Forex Traders Know Best",
+  "slug": "mt4-white-label",
+  "parent": "/forex-white-label/",
+  "file": "06-forex-white-label-mt4-white-label.html",
+  "order": 6
+ },
+ {
+  "num": 7,
+  "path": "/forex-white-label/mt5-white-label/",
+  "title": "MT5 White Label: A Multi-Asset Foundation for Your Brokerage",
+  "slug": "mt5-white-label",
+  "parent": "/forex-white-label/",
+  "file": "07-forex-white-label-mt5-white-label.html",
+  "order": 7
+ },
+ {
+  "num": 8,
+  "path": "/forex-white-label/pricing/",
+  "title": "Forex White Label Price and White Label Forex Cost Explained",
+  "slug": "pricing",
+  "parent": "/forex-white-label/",
+  "file": "08-forex-white-label-pricing.html",
+  "order": 8
+ },
+ {
+  "num": 9,
+  "path": "/forex-white-label/vs-grey-label/",
+  "title": "White Label vs Grey Label: Which Is Better for Brokers at Your Stage?",
+  "slug": "vs-grey-label",
+  "parent": "/forex-white-label/",
+  "file": "09-forex-white-label-vs-grey-label.html",
+  "order": 9
+ },
+ {
+  "num": 10,
+  "path": "/forex-grey-label/",
+  "title": "Forex Grey Label: Low Cost Forex Brokerage Technology for New Brokers",
+  "slug": "forex-grey-label",
+  "parent": "",
+  "file": "10-forex-grey-label.html",
+  "order": 10
+ },
+ {
+  "num": 11,
+  "path": "/forex-grey-label/mt4-grey-label/",
+  "title": "MT4 Grey Label Solution for Lean Brokerage Launches",
+  "slug": "mt4-grey-label",
+  "parent": "/forex-grey-label/",
+  "file": "11-forex-grey-label-mt4-grey-label.html",
+  "order": 11
+ },
+ {
+  "num": 12,
+  "path": "/forex-grey-label/mt5-grey-label/",
+  "title": "MT5 Grey Label Solution for Affordable Multi-Asset Trading",
+  "slug": "mt5-grey-label",
+  "parent": "/forex-grey-label/",
+  "file": "12-forex-grey-label-mt5-grey-label.html",
+  "order": 12
+ },
+ {
+  "num": 13,
+  "path": "/forex-grey-label/pricing/",
+  "title": "Grey Label Forex Price for Budget Friendly Launches",
+  "slug": "pricing",
+  "parent": "/forex-grey-label/",
+  "file": "13-forex-grey-label-pricing.html",
+  "order": 13
+ },
+ {
+  "num": 14,
+  "path": "/forex-grey-label/upgrade-to-admin/",
+  "title": "Upgrade Grey Label to Admin License and Own Your Setup",
+  "slug": "upgrade-to-admin",
+  "parent": "/forex-grey-label/",
+  "file": "14-forex-grey-label-upgrade-to-admin.html",
+  "order": 14
+ },
+ {
+  "num": 15,
+  "path": "/mt-admin-license/",
+  "title": "MT4 and MT5 Admin License: Own MetaTrader License Deployment",
+  "slug": "mt-admin-license",
+  "parent": "",
+  "file": "15-mt-admin-license.html",
+  "order": 15
+ },
+ {
+  "num": 16,
+  "path": "/mt-admin-license/mt4-admin/",
+  "title": "MT4 Admin License: Independent Control of Your MT4 Brokerage",
+  "slug": "mt4-admin",
+  "parent": "/mt-admin-license/",
+  "file": "16-mt-admin-license-mt4-admin.html",
+  "order": 16
+ },
+ {
+  "num": 17,
+  "path": "/mt-admin-license/mt5-admin/",
+  "title": "MT5 Admin License: Full Ownership of a Multi-Asset Platform",
+  "slug": "mt5-admin",
+  "parent": "/mt-admin-license/",
+  "file": "17-mt-admin-license-mt5-admin.html",
+  "order": 17
+ },
+ {
+  "num": 18,
+  "path": "/forex-broker-turnkey/",
+  "title": "Forex Broker Turnkey Solution: A Complete Brokerage, Ready to Operate",
+  "slug": "forex-broker-turnkey",
+  "parent": "",
+  "file": "18-forex-broker-turnkey.html",
+  "order": 18
+ },
+ {
+  "num": 19,
+  "path": "/forex-broker-turnkey/packages/",
+  "title": "Turnkey Forex Broker Packages to Match Your Ambition",
+  "slug": "packages",
+  "parent": "/forex-broker-turnkey/",
+  "file": "19-forex-broker-turnkey-packages.html",
+  "order": 19
+ },
+ {
+  "num": 20,
+  "path": "/forex-broker-turnkey/how-it-works/",
+  "title": "Launch a Forex Broker in 2 Days With Pre-Integrated Technology",
+  "slug": "how-it-works",
+  "parent": "/forex-broker-turnkey/",
+  "file": "20-forex-broker-turnkey-how-it-works.html",
+  "order": 20
+ },
+ {
+  "num": 21,
+  "path": "/forex-liquidity/",
+  "title": "Forex Liquidity Solutions Built Into Your Brokerage Technology",
+  "slug": "forex-liquidity",
+  "parent": "",
+  "file": "21-forex-liquidity.html",
+  "order": 21
+ },
+ {
+  "num": 22,
+  "path": "/forex-liquidity/a-book-b-book/",
+  "title": "A Book vs B Book: Setting Your Execution Strategy",
+  "slug": "a-book-b-book",
+  "parent": "/forex-liquidity/",
+  "file": "22-forex-liquidity-a-book-b-book.html",
+  "order": 22
+ },
+ {
+  "num": 23,
+  "path": "/forex-liquidity/liquidity-bridge/",
+  "title": "Forex Liquidity Bridge for MT4 and MT5 Brokers",
+  "slug": "liquidity-bridge",
+  "parent": "/forex-liquidity/",
+  "file": "23-forex-liquidity-liquidity-bridge.html",
+  "order": 23
+ },
+ {
+  "num": 24,
+  "path": "/forex-liquidity/prime-of-prime/",
+  "title": "Prime of Prime Forex Liquidity for Brokers Still Building Volume",
+  "slug": "prime-of-prime",
+  "parent": "/forex-liquidity/",
+  "file": "24-forex-liquidity-prime-of-prime.html",
+  "order": 24
+ },
+ {
+  "num": 25,
+  "path": "/forex-crm/",
+  "title": "Forex CRM and TradeRoom for Brokerage Operations",
+  "slug": "forex-crm",
+  "parent": "",
+  "file": "25-forex-crm.html",
+  "order": 25
+ },
+ {
+  "num": 26,
+  "path": "/forex-crm/traders-room/",
+  "title": "Forex Trader's Room: A Clean, Branded Client Portal",
+  "slug": "traders-room",
+  "parent": "/forex-crm/",
+  "file": "26-forex-crm-traders-room.html",
+  "order": 26
+ },
+ {
+  "num": 27,
+  "path": "/forex-crm/ib-portal/",
+  "title": "Forex IB Portal and Introducing Broker Software",
+  "slug": "ib-portal",
+  "parent": "/forex-crm/",
+  "file": "27-forex-crm-ib-portal.html",
+  "order": 27
+ },
+ {
+  "num": 28,
+  "path": "/forex-crm/back-office/",
+  "title": "Forex Back Office Software and Admin Panel",
+  "slug": "back-office",
+  "parent": "/forex-crm/",
+  "file": "28-forex-crm-back-office.html",
+  "order": 28
+ },
+ {
+  "num": 29,
+  "path": "/forex-crm/kyc/",
+  "title": "Forex KYC Software for Streamlined Compliance",
+  "slug": "kyc",
+  "parent": "/forex-crm/",
+  "file": "29-forex-crm-kyc.html",
+  "order": 29
+ },
+ {
+  "num": 30,
+  "path": "/forex-crm/payments-automation/",
+  "title": "Forex Deposit Automation and Withdrawal Automation",
+  "slug": "payments-automation",
+  "parent": "/forex-crm/",
+  "file": "30-forex-crm-payments-automation.html",
+  "order": 30
+ },
+ {
+  "num": 31,
+  "path": "/trading-platforms/",
+  "title": "Forex Trading Platforms for Brokers Across Every Device",
+  "slug": "trading-platforms",
+  "parent": "",
+  "file": "31-trading-platforms.html",
+  "order": 31
+ },
+ {
+  "num": 32,
+  "path": "/trading-platforms/web-trader/",
+  "title": "MT4 Web Trader and MT5 Web Trader",
+  "slug": "web-trader",
+  "parent": "/trading-platforms/",
+  "file": "32-trading-platforms-web-trader.html",
+  "order": 32
+ },
+ {
+  "num": 33,
+  "path": "/trading-platforms/mobile-app/",
+  "title": "Forex Mobile Trading App Under Your Brand",
+  "slug": "mobile-app",
+  "parent": "/trading-platforms/",
+  "file": "33-trading-platforms-mobile-app.html",
+  "order": 33
+ },
+ {
+  "num": 34,
+  "path": "/trading-platforms/desktop/",
+  "title": "Branded Desktop Trading Platform for Active Traders",
+  "slug": "desktop",
+  "parent": "/trading-platforms/",
+  "file": "34-trading-platforms-desktop.html",
+  "order": 34
+ },
+ {
+  "num": 35,
+  "path": "/forex-company-license/",
+  "title": "Forex Company Formation and Licensing Support",
+  "slug": "forex-company-license",
+  "parent": "",
+  "file": "35-forex-company-license.html",
+  "order": 35
+ },
+ {
+  "num": 36,
+  "path": "/forex-company-license/company-formation/",
+  "title": "Offshore Forex Company Formation Made Simple",
+  "slug": "company-formation",
+  "parent": "/forex-company-license/",
+  "file": "36-forex-company-license-company-formation.html",
+  "order": 36
+ },
+ {
+  "num": 37,
+  "path": "/forex-company-license/license-options/",
+  "title": "Forex License Options and Jurisdictions",
+  "slug": "license-options",
+  "parent": "/forex-company-license/",
+  "file": "37-forex-company-license-license-options.html",
+  "order": 37
+ },
+ {
+  "num": 38,
+  "path": "/forex-company-license/bank-merchant-account/",
+  "title": "Forex Broker Bank Account and Merchant Account Help",
+  "slug": "bank-merchant-account",
+  "parent": "/forex-company-license/",
+  "file": "38-forex-company-license-bank-merchant-account.html",
+  "order": 38
+ },
+ {
+  "num": 39,
+  "path": "/branding-marketing/",
+  "title": "Forex Broker Branding and Marketing That Wins Trust",
+  "slug": "branding-marketing",
+  "parent": "",
+  "file": "39-branding-marketing.html",
+  "order": 39
+ },
+ {
+  "num": 40,
+  "path": "/branding-marketing/website-design/",
+  "title": "Forex Website Design and Development for Brokers",
+  "slug": "website-design",
+  "parent": "/branding-marketing/",
+  "file": "40-branding-marketing-website-design.html",
+  "order": 40
+ },
+ {
+  "num": 41,
+  "path": "/branding-marketing/brand-identity/",
+  "title": "Forex Broker Logo and Brand Identity Design",
+  "slug": "brand-identity",
+  "parent": "/branding-marketing/",
+  "file": "41-branding-marketing-brand-identity.html",
+  "order": 41
+ },
+ {
+  "num": 42,
+  "path": "/branding-marketing/forex-marketing/",
+  "title": "Forex Broker SEO and Marketing Services",
+  "slug": "forex-marketing",
+  "parent": "/branding-marketing/",
+  "file": "42-branding-marketing-forex-marketing.html",
+  "order": 42
+ },
+ {
+  "num": 43,
+  "path": "/branding-marketing/ib-marketing/",
+  "title": "Forex IB Marketing and Affiliate Program Setup",
+  "slug": "ib-marketing",
+  "parent": "/branding-marketing/",
+  "file": "43-branding-marketing-ib-marketing.html",
+  "order": 43
+ },
+ {
+  "num": 44,
+  "path": "/tools-for-brokers/",
+  "title": "Tools for Forex Brokers: Add-Ons for a Stronger Brokerage",
+  "slug": "tools-for-brokers",
+  "parent": "",
+  "file": "44-tools-for-brokers.html",
+  "order": 44
+ },
+ {
+  "num": 45,
+  "path": "/tools-for-brokers/mt-plugins/",
+  "title": "MT4 MT5 Server Plugins for Brokers",
+  "slug": "mt-plugins",
+  "parent": "/tools-for-brokers/",
+  "file": "45-tools-for-brokers-mt-plugins.html",
+  "order": 45
+ },
+ {
+  "num": 46,
+  "path": "/tools-for-brokers/risk-management/",
+  "title": "Forex Risk Management Tools for Brokerages",
+  "slug": "risk-management",
+  "parent": "/tools-for-brokers/",
+  "file": "46-tools-for-brokers-risk-management.html",
+  "order": 46
+ },
+ {
+  "num": 47,
+  "path": "/tools-for-brokers/payment-gateways/",
+  "title": "Payment Gateways for Forex Brokers",
+  "slug": "payment-gateways",
+  "parent": "/tools-for-brokers/",
+  "file": "47-tools-for-brokers-payment-gateways.html",
+  "order": 47
+ },
+ {
+  "num": 48,
+  "path": "/tools-for-brokers/reports/",
+  "title": "Forex Broker Reports and Analytics",
+  "slug": "reports",
+  "parent": "/tools-for-brokers/",
+  "file": "48-tools-for-brokers-reports.html",
+  "order": 48
+ },
+ {
+  "num": 49,
+  "path": "/tools-for-brokers/copy-trading/",
+  "title": "Copy Trading for Brokers, PAMM Software and MAM Software",
+  "slug": "copy-trading",
+  "parent": "/tools-for-brokers/",
+  "file": "49-tools-for-brokers-copy-trading.html",
+  "order": 49
+ },
+ {
+  "num": 50,
+  "path": "/blog/",
+  "title": "Forex Brokerage Technology Blog",
+  "slug": "blog",
+  "parent": "",
+  "file": "50-blog.html",
+  "order": 50
+ },
+ {
+  "num": 51,
+  "path": "/pricing/",
+  "title": "Forex Brokerage Technology Pricing and Packages",
+  "slug": "pricing",
+  "parent": "",
+  "file": "51-pricing.html",
+  "order": 51
+ },
+ {
+  "num": 52,
+  "path": "/get-quote/",
+  "title": "Get a Quote for Forex Brokerage Technology",
+  "slug": "get-quote",
+  "parent": "",
+  "file": "52-get-quote.html",
+  "order": 52
+ },
+ {
+  "num": 53,
+  "path": "/faq/",
+  "title": "Forex Brokerage Technology FAQ",
+  "slug": "faq",
+  "parent": "",
+  "file": "53-faq.html",
+  "order": 53
+ },
+ {
+  "num": 54,
+  "path": "/contact/",
+  "title": "Contact Our Forex Brokerage Technology Team",
+  "slug": "contact",
+  "parent": "",
+  "file": "54-contact.html",
+  "order": 54
+ },
+ {
+  "num": 55,
+  "path": "/privacy-policy/",
+  "title": "Privacy Policy",
+  "slug": "privacy-policy",
+  "parent": "",
+  "file": "55-privacy-policy.html",
+  "order": 55
+ },
+ {
+  "num": 56,
+  "path": "/terms-and-conditions/",
+  "title": "Terms and Conditions",
+  "slug": "terms-and-conditions",
+  "parent": "",
+  "file": "56-terms-and-conditions.html",
+  "order": 56
+ },
+ {
+  "num": 57,
+  "path": "/risk-disclosure/",
+  "title": "Forex Risk Disclosure",
+  "slug": "risk-disclosure",
+  "parent": "",
+  "file": "57-risk-disclosure.html",
+  "order": 57
+ },
+ {
+  "num": 58,
+  "path": "/sitemap/",
+  "title": "Site Index",
+  "slug": "sitemap",
+  "parent": "",
+  "file": "58-sitemap.html",
+  "order": 58
+ },
+ {
+  "num": 59,
+  "path": "/blog/what-is-forex-brokerage-technology-key-components-explained/",
+  "title": "What Is Forex Brokerage Technology? Key Components Explained",
+  "slug": "what-is-forex-brokerage-technology-key-components-explained",
+  "parent": "/blog/",
+  "file": "59-blog-what-is-forex-brokerage-technology-key-components-explained.html",
+  "order": 59
+ },
+ {
+  "num": 60,
+  "path": "/blog/best-forex-brokerage-technology-providers-in-2026-what-to-compare/",
+  "title": "Best Forex Brokerage Technology Providers in 2026: What to Compare",
+  "slug": "best-forex-brokerage-technology-providers-in-2026-what-to-compare",
+  "parent": "/blog/",
+  "file": "60-blog-best-forex-brokerage-technology-providers-in-2026-what-to-compare.html",
+  "order": 60
+ },
+ {
+  "num": 61,
+  "path": "/blog/mt4-vs-mt5-vs-ctrader-choosing-the-right-trading-platform/",
+  "title": "MT4 vs MT5 vs cTrader: Choosing the Right Trading Platform",
+  "slug": "mt4-vs-mt5-vs-ctrader-choosing-the-right-trading-platform",
+  "parent": "/blog/",
+  "file": "61-blog-mt4-vs-mt5-vs-ctrader-choosing-the-right-trading-platform.html",
+  "order": 61
+ },
+ {
+  "num": 62,
+  "path": "/blog/forex-crm-features-that-improve-client-retention/",
+  "title": "Forex CRM Features That Improve Client Retention",
+  "slug": "forex-crm-features-that-improve-client-retention",
+  "parent": "/blog/",
+  "file": "62-blog-forex-crm-features-that-improve-client-retention.html",
+  "order": 62
+ },
+ {
+  "num": 63,
+  "path": "/blog/back-office-automation-for-forex-brokers/",
+  "title": "Back-Office Automation for Forex Brokers",
+  "slug": "back-office-automation-for-forex-brokers",
+  "parent": "/blog/",
+  "file": "63-blog-back-office-automation-for-forex-brokers.html",
+  "order": 63
+ },
+ {
+  "num": 64,
+  "path": "/blog/risk-management-systems-every-broker-needs/",
+  "title": "Risk Management Systems Every Broker Needs",
+  "slug": "risk-management-systems-every-broker-needs",
+  "parent": "/blog/",
+  "file": "64-blog-risk-management-systems-every-broker-needs.html",
+  "order": 64
+ },
+ {
+  "num": 65,
+  "path": "/blog/traders-room-design-what-traders-expect-from-your-portal/",
+  "title": "Trader\u2019s Room Design: What Traders Expect From Your Portal",
+  "slug": "traders-room-design-what-traders-expect-from-your-portal",
+  "parent": "/blog/",
+  "file": "65-blog-traders-room-design-what-traders-expect-from-your-portal.html",
+  "order": 65
+ },
+ {
+  "num": 66,
+  "path": "/blog/white-label-vs-grey-label-the-technology-differences/",
+  "title": "White Label vs Grey Label: The Technology Differences",
+  "slug": "white-label-vs-grey-label-the-technology-differences",
+  "parent": "/blog/",
+  "file": "66-blog-white-label-vs-grey-label-the-technology-differences.html",
+  "order": 66
+ },
+ {
+  "num": 67,
+  "path": "/blog/mobile-trading-apps-for-brokers-build-or-buy/",
+  "title": "Mobile Trading Apps for Brokers: Build or Buy?",
+  "slug": "mobile-trading-apps-for-brokers-build-or-buy",
+  "parent": "/blog/",
+  "file": "67-blog-mobile-trading-apps-for-brokers-build-or-buy.html",
+  "order": 67
+ },
+ {
+  "num": 68,
+  "path": "/blog/cloud-vs-on-premise-servers-for-forex-brokerages/",
+  "title": "Cloud vs On-Premise Servers for Forex Brokerages",
+  "slug": "cloud-vs-on-premise-servers-for-forex-brokerages",
+  "parent": "/blog/",
+  "file": "68-blog-cloud-vs-on-premise-servers-for-forex-brokerages.html",
+  "order": 68
+ },
+ {
+  "num": 69,
+  "path": "/blog/custom-plugins-and-api-tools-for-mt5-brokers/",
+  "title": "Custom Plugins and API Tools for MT5 Brokers",
+  "slug": "custom-plugins-and-api-tools-for-mt5-brokers",
+  "parent": "/blog/",
+  "file": "69-blog-custom-plugins-and-api-tools-for-mt5-brokers.html",
+  "order": 69
+ },
+ {
+  "num": 70,
+  "path": "/blog/how-much-does-forex-brokerage-technology-cost-pricing-models-explained/",
+  "title": "How Much Does Forex Brokerage Technology Cost? Pricing Models Explained",
+  "slug": "how-much-does-forex-brokerage-technology-cost-pricing-models-explained",
+  "parent": "/blog/",
+  "file": "70-blog-how-much-does-forex-brokerage-technology-cost-pricing-models-explained.html",
+  "order": 70
+ },
+ {
+  "num": 71,
+  "path": "/blog/launching-a-brokerage-fast-the-technology-checklist/",
+  "title": "Launching a Brokerage Fast: The Technology Checklist",
+  "slug": "launching-a-brokerage-fast-the-technology-checklist",
+  "parent": "/blog/",
+  "file": "71-blog-launching-a-brokerage-fast-the-technology-checklist.html",
+  "order": 71
+ },
+ {
+  "num": 72,
+  "path": "/blog/scalability-preparing-your-platform-for-10-000-traders/",
+  "title": "Scalability: Preparing Your Platform for 10,000+ Traders",
+  "slug": "scalability-preparing-your-platform-for-10-000-traders",
+  "parent": "/blog/",
+  "file": "72-blog-scalability-preparing-your-platform-for-10-000-traders.html",
+  "order": 72
+ },
+ {
+  "num": 73,
+  "path": "/blog/choosing-a-technology-partner-for-your-forex-business/",
+  "title": "Choosing a Technology Partner for Your Forex Business",
+  "slug": "choosing-a-technology-partner-for-your-forex-business",
+  "parent": "/blog/",
+  "file": "73-blog-choosing-a-technology-partner-for-your-forex-business.html",
+  "order": 73
+ }
+]

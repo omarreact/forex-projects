@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/build.js && tailwindcss -i html/parts/theme.css -o html/site/assets/site.css --minify",
     "check": "node scripts/check.js",
-    "preview": "npx serve html/site"
+    "preview": "npx serve html/site",
+    "wptheme": "npm install --prefix wptheme/tools --silent && node wptheme/tools/build.mjs"
   },
   "dependencies": {
     "@tailwindcss/cli": "4.3.5",

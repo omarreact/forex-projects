@@ -1,0 +1,152 @@
+<!-- wp:greylabel/el {"tag":"main","cls":"page-content","attrs":{"data-page-content":""}} -->
+<!-- wp:greylabel/el {"tag":"div","cls":"bt in"} -->
+<!-- wp:greylabel/el {"tag":"section","cls":"bt-hero in-hero is-post"} -->
+<!-- wp:greylabel/el {"tag":"div","cls":"bt-w bt-hero-g"} -->
+<!-- wp:greylabel/el {"tag":"div","cls":"bt-hero-t"} -->
+<!-- wp:greylabel/el {"tag":"nav","kind":"text","cls":"in-crumbs","attrs":{"aria-label":"Breadcrumb"},"content":"\u003ca href=\u0022@@HOME@@/\u0022\u003eHome\u003c/a\u003e\u003ci\u003e\u003c/i\u003e\u003ca href=\u0022@@HOME@@/blog/\u0022\u003eBlog\u003c/a\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"h1","kind":"text","content":"Scalability: Preparing Your Platform for 10,000+ Traders"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Growth is the goal of every brokerage, but it has an awkward side effect. Systems that run perfectly with a few hundred clients start to creak with a few thousand. Orders take longer to fill, the client portal slows down, reports time out, and the support team drowns in tickets. By the time you reach 10,000 active traders, any weakness in your setup will show itself, usually during the busiest market hour of the month."} /-->
+<!-- wp:greylabel/el {"tag":"p","cls":"in-min"} -->
+<!-- wp:greylabel/el {"tag":"svg","kind":"raw","html":"\u003csvg aria-hidden=\u0022true\u0022 class=\u0022ic\u0022 viewbox=\u00220 0 24 24\u0022\u003e\u003ccircle cx=\u002212\u0022 cy=\u002212\u0022 r=\u00229\u0022\u003e\u003c/circle\u003e\u003cpath d=\u0022M12 7v5l3.3 2\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"span","kind":"raw","html":"5 min read"} /-->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-cover"} -->
+<!-- wp:greylabel/el {"tag":"img","kind":"void","cls":"in-img","attrs":{"src":"@@THEME@@/brand/photos/long-hallway-glass-doors-500.webp","srcset":"@@THEME@@/brand/photos/long-hallway-glass-doors-500.webp 500w, @@THEME@@/brand/photos/long-hallway-glass-doors-1000.webp 1000w","sizes":"(max-width: 640px) 92vw, (max-width: 900px) 92vw, 640px","width":"1000","height":"750","alt":"Long hallway with glass doors","fetchpriority":"high"}} /-->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"section","cls":"in-sec in-doc-sec"} -->
+<!-- wp:greylabel/el {"tag":"div","cls":"bt-w"} -->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-doc-g"} -->
+<!-- wp:greylabel/el {"tag":"nav","kind":"text","cls":"in-toc","attrs":{"aria-label":"On this page"},"content":"\u003cb\u003eOn this page\u003c/b\u003e\u003ca href=\u0022#what-actually-breaks-as-you-grow\u0022\u003eWhat Actually Breaks as You Grow\u003c/a\u003e\u003ca href=\u0022#building-for-scale\u0022\u003eBuilding for Scale\u003c/a\u003e\u003ca href=\u0022#test-before-you-need-it\u0022\u003eTest Before You Need It\u003c/a\u003e\u003ca href=\u0022#monitor-the-right-numbers\u0022\u003eMonitor the Right Numbers\u003c/a\u003e\u003ca href=\u0022#prepare-for-failure-at-scale\u0022\u003ePrepare for Failure at Scale\u003c/a\u003e\u003ca href=\u0022#scale-the-team-and-partners-too\u0022\u003eScale the Team and Partners Too\u003c/a\u003e\u003ca href=\u0022#signs-you-need-to-act-now\u0022\u003eSigns You Need to Act Now\u003c/a\u003e\u003ca href=\u0022#faqs\u0022\u003eFAQs\u003c/a\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-doc"} -->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"This guide explains what it takes to build a \u003cstrong\u003escalable forex platform\u003c/strong\u003e and how to plan for \u003cstrong\u003ebroker platform scalability\u003c/strong\u003e before growth turns into a problem."} /-->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","attrs":{"id":"what-actually-breaks-as-you-grow"},"content":"What Actually Breaks as You Grow"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"It’s rarely one big failure. More often, several parts of the business slow down at once."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Trading Infrastructure"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"More traders mean more connections, more orders and more price updates. Servers, access points and bridges that weren’t built for that load start to lag, especially during major news releases."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Client Systems"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"The CRM, client portal and payment systems have to handle far more sign-ups, logins and transactions. Pages that used to load instantly start taking seconds, and database searches that once took moments start timing out."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Data and Reporting"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Trade history grows quickly. Reports that used to run in a minute can take an hour, or fail completely, once there’s several times as much data."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Manual Processes"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Tasks that one person handled comfortably become impossible to keep up with. Verification queues grow, deposits wait longer and mistakes become more common."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Support"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"More clients mean more questions. Without tools that let clients help themselves, and without automation, support teams quickly fall behind."} /-->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","attrs":{"id":"building-for-scale"},"content":"Building for Scale"} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Plan Capacity Ahead of Growth"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Look at your growth forecasts and work out what your systems will need in six, twelve and twenty-four months. Add capacity before you hit your limits, not after clients start complaining."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Spread the Load"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Instead of relying on one large server for everything, spread the work across several. Extra access servers in different regions help clients connect quickly and take pressure off any single server. Your platform provider can advise on the best way to spread the load for your setup."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Keep the Core Close to Liquidity"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"As trading volume grows, the speed of the link between your trade server, bridge and liquidity providers matters more. Hosting them all in the same financial data centre keeps orders filling fast under heavy load."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Use Flexible Infrastructure Where It Fits"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Client-facing systems like the CRM, client portal and website can run in the cloud, where you can add capacity quickly during busy periods."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Manage Data Growth"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Archive older data that’s rarely used, tune your databases regularly, and move heavy reporting to a separate data warehouse so it doesn’t slow down your live systems."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Automate Everything Routine"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Account creation, deposits, withdrawal checks, identity verification and partner commissions should all run automatically well before you reach large client numbers."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Check API Limits"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"The connections between your platform, CRM, payment providers and other tools may have limits on how many requests they can handle. Make sure they can cope with the volume you expect."} /-->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","attrs":{"id":"test-before-you-need-it"},"content":"Test Before You Need It"} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Load Testing"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Simulate thousands of clients logging in, placing orders and making deposits at the same time. This shows you where systems will slow down or fail long before real clients find out."} /-->
+<!-- wp:greylabel/el {"tag":"h3","kind":"text","content":"Peak Event Planning"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"The biggest strain comes during major news, such as US jobs data or central bank decisions. Plan and test for these moments specifically, since your average daily load tells you very little about your peak load."} /-->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-ph is-wide"} -->
+<!-- wp:greylabel/el {"tag":"img","kind":"void","cls":"in-img","attrs":{"src":"@@THEME@@/brand/photos/golden-padlock-keyboard-500.webp","srcset":"@@THEME@@/brand/photos/golden-padlock-keyboard-500.webp 500w, @@THEME@@/brand/photos/golden-padlock-keyboard-1000.webp 1000w","sizes":"(max-width: 640px) 92vw, (max-width: 900px) 92vw, 740px","width":"1000","height":"750","alt":"Golden padlock on a keyboard","loading":"lazy","decoding":"async"}} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","attrs":{"id":"monitor-the-right-numbers"},"content":"Monitor the Right Numbers"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Track live connections, how long orders take to process, how hard your servers are working, how quickly your databases respond, how many payments go through successfully and how many support tickets come in. Set alerts so the team knows when something is heading towards a limit, not after it has hit it."} /-->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","attrs":{"id":"prepare-for-failure-at-scale"},"content":"Prepare for Failure at Scale"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"With more clients, an outage affects more people and costs more money. Make sure backup servers are ready to take over, data is backed up in another location, and the team knows exactly what to do in an emergency. Practise the recovery plan regularly."} /-->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","attrs":{"id":"scale-the-team-and-partners-too"},"content":"Scale the Team and Partners Too"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Technology isn’t the only thing that needs to grow. Make sure your providers can support you at your future size, with suitable service commitments, and that your support, compliance and dealing teams have the tools and processes to handle more clients without burning out."} /-->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-ph is-wide"} -->
+<!-- wp:greylabel/el {"tag":"img","kind":"void","cls":"in-img","attrs":{"src":"@@THEME@@/brand/photos/open-passport-table-500.webp","srcset":"@@THEME@@/brand/photos/open-passport-table-500.webp 500w, @@THEME@@/brand/photos/open-passport-table-1000.webp 1000w","sizes":"(max-width: 640px) 92vw, (max-width: 900px) 92vw, 740px","width":"1000","height":"750","alt":"Open passport on a table","loading":"lazy","decoding":"async"}} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","attrs":{"id":"signs-you-need-to-act-now"},"content":"Signs You Need to Act Now"} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Watch for orders filling more slowly during busy periods, or client portal pages loading noticeably slower than before. Reports that time out, growing queues for verification or withdrawals, and longer support response times are all warning signs too. Any one of these suggests your current setup is getting close to its limits."} /-->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","attrs":{"id":"faqs"},"content":"FAQs"} /-->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-qas is-doc"} -->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-qa"} -->
+<!-- wp:greylabel/el {"tag":"h3"} -->
+<!-- wp:greylabel/el {"tag":"svg","kind":"raw","html":"\u003csvg aria-hidden=\u0022true\u0022 class=\u0022ic\u0022 viewbox=\u00220 0 24 24\u0022\u003e\u003ccircle cx=\u002212\u0022 cy=\u002212\u0022 r=\u00229\u0022\u003e\u003c/circle\u003e\u003cpath d=\u0022M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.9M12 16.7h.01\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"span","kind":"raw","html":"What makes a scalable forex platform?"} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Infrastructure that can grow easily, strong automation, efficient data management and regular load testing. It should handle busy news days as smoothly as quiet ones."} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-qa"} -->
+<!-- wp:greylabel/el {"tag":"h3"} -->
+<!-- wp:greylabel/el {"tag":"svg","kind":"raw","html":"\u003csvg aria-hidden=\u0022true\u0022 class=\u0022ic\u0022 viewbox=\u00220 0 24 24\u0022\u003e\u003ccircle cx=\u002212\u0022 cy=\u002212\u0022 r=\u00229\u0022\u003e\u003c/circle\u003e\u003cpath d=\u0022M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.9M12 16.7h.01\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"span","kind":"raw","html":"When should I start planning for broker platform scalability?"} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"From the beginning. It’s far easier to design for growth than to rebuild under pressure, with clients already noticing the problems."} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-qa"} -->
+<!-- wp:greylabel/el {"tag":"h3"} -->
+<!-- wp:greylabel/el {"tag":"svg","kind":"raw","html":"\u003csvg aria-hidden=\u0022true\u0022 class=\u0022ic\u0022 viewbox=\u00220 0 24 24\u0022\u003e\u003ccircle cx=\u002212\u0022 cy=\u002212\u0022 r=\u00229\u0022\u003e\u003c/circle\u003e\u003cpath d=\u0022M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.9M12 16.7h.01\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"span","kind":"raw","html":"Does the cloud solve scalability problems?"} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"It helps with client-facing systems, but core trading still benefits from being hosted close to liquidity providers. Most growing brokers use a mix of both."} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-qa"} -->
+<!-- wp:greylabel/el {"tag":"h3"} -->
+<!-- wp:greylabel/el {"tag":"svg","kind":"raw","html":"\u003csvg aria-hidden=\u0022true\u0022 class=\u0022ic\u0022 viewbox=\u00220 0 24 24\u0022\u003e\u003ccircle cx=\u002212\u0022 cy=\u002212\u0022 r=\u00229\u0022\u003e\u003c/circle\u003e\u003cpath d=\u0022M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.9M12 16.7h.01\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"span","kind":"raw","html":"How often should I load test?"} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"Before major growth phases, after big system changes and ahead of major market events. A short test before a big news week can reveal problems while there’s still time to fix them."} /-->
+<!-- wp:greylabel/el {"tag":"p","kind":"text","content":"A \u003cstrong\u003escalable forex platform\u003c/strong\u003e lets your brokerage welcome thousands of new traders without slowing down, and planning for \u003cstrong\u003ebroker platform scalability\u003c/strong\u003e early saves you from painful surprises later."} /-->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+
+<!-- wp:greylabel/el {"tag":"section","cls":"bt in in-after-main","attrs":{"aria-label":"Articles"}} -->
+<!-- wp:greylabel/el {"tag":"div","cls":"bt-w"} -->
+<!-- wp:greylabel/el {"tag":"h2","kind":"text","content":"More articles"} /-->
+<!-- wp:greylabel/el {"tag":"div","cls":"in-posts is-3"} -->
+<!-- wp:greylabel/el {"tag":"a","cls":"in-post","attrs":{"href":"@@HOME@@/blog/choosing-a-technology-partner-for-your-forex-business/"}} -->
+<!-- wp:greylabel/el {"tag":"span","cls":"in-post-ph"} -->
+<!-- wp:greylabel/el {"tag":"img","kind":"void","cls":"in-img","attrs":{"src":"@@THEME@@/brand/photos/two-men-shaking-hands-smiling-500.webp","srcset":"@@THEME@@/brand/photos/two-men-shaking-hands-smiling-500.webp 500w, @@THEME@@/brand/photos/two-men-shaking-hands-smiling-1000.webp 1000w","sizes":"(max-width: 640px) 92vw, (max-width: 900px) 92vw, 860px","width":"1000","height":"750","alt":"","loading":"lazy","decoding":"async"}} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"span","cls":"in-post-t"} -->
+<!-- wp:greylabel/el {"tag":"b","kind":"text","content":"Choosing a Technology Partner for Your Forex Business"} /-->
+<!-- wp:greylabel/el {"tag":"small"} -->
+<!-- wp:greylabel/el {"tag":"svg","kind":"raw","html":"\u003csvg aria-hidden=\u0022true\u0022 class=\u0022ic\u0022 viewbox=\u00220 0 24 24\u0022\u003e\u003ccircle cx=\u002212\u0022 cy=\u002212\u0022 r=\u00229\u0022\u003e\u003c/circle\u003e\u003cpath d=\u0022M12 7v5l3.3 2\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"span","kind":"raw","html":"5 min read"} /-->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"a","cls":"in-post","attrs":{"href":"@@HOME@@/blog/what-is-forex-brokerage-technology-key-components-explained/"}} -->
+<!-- wp:greylabel/el {"tag":"span","cls":"in-post-ph"} -->
+<!-- wp:greylabel/el {"tag":"img","kind":"void","cls":"in-img","attrs":{"src":"@@THEME@@/brand/photos/data-center-network-cabinets-500.webp","srcset":"@@THEME@@/brand/photos/data-center-network-cabinets-500.webp 500w, @@THEME@@/brand/photos/data-center-network-cabinets-1000.webp 1000w","sizes":"(max-width: 640px) 92vw, (max-width: 900px) 92vw, 420px","width":"1000","height":"750","alt":"","loading":"lazy","decoding":"async"}} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"span","cls":"in-post-t"} -->
+<!-- wp:greylabel/el {"tag":"b","kind":"text","content":"What Is Forex Brokerage Technology? Key Components Explained"} /-->
+<!-- wp:greylabel/el {"tag":"small"} -->
+<!-- wp:greylabel/el {"tag":"svg","kind":"raw","html":"\u003csvg aria-hidden=\u0022true\u0022 class=\u0022ic\u0022 viewbox=\u00220 0 24 24\u0022\u003e\u003ccircle cx=\u002212\u0022 cy=\u002212\u0022 r=\u00229\u0022\u003e\u003c/circle\u003e\u003cpath d=\u0022M12 7v5l3.3 2\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"span","kind":"raw","html":"4 min read"} /-->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"a","cls":"in-post","attrs":{"href":"@@HOME@@/blog/best-forex-brokerage-technology-providers-in-2026-what-to-compare/"}} -->
+<!-- wp:greylabel/el {"tag":"span","cls":"in-post-ph"} -->
+<!-- wp:greylabel/el {"tag":"img","kind":"void","cls":"in-img","attrs":{"src":"@@THEME@@/brand/photos/professionals-collaborating-meeting-500.webp","srcset":"@@THEME@@/brand/photos/professionals-collaborating-meeting-500.webp 500w, @@THEME@@/brand/photos/professionals-collaborating-meeting-1000.webp 1000w","sizes":"(max-width: 640px) 92vw, (max-width: 900px) 92vw, 420px","width":"1000","height":"750","alt":"","loading":"lazy","decoding":"async"}} /-->
+<!-- /wp:greylabel/el -->
+<!-- wp:greylabel/el {"tag":"span","cls":"in-post-t"} -->
+<!-- wp:greylabel/el {"tag":"b","kind":"text","content":"Best Forex Brokerage Technology Providers in 2026: What to Compare"} /-->
+<!-- wp:greylabel/el {"tag":"small"} -->
+<!-- wp:greylabel/el {"tag":"svg","kind":"raw","html":"\u003csvg aria-hidden=\u0022true\u0022 class=\u0022ic\u0022 viewbox=\u00220 0 24 24\u0022\u003e\u003ccircle cx=\u002212\u0022 cy=\u002212\u0022 r=\u00229\u0022\u003e\u003c/circle\u003e\u003cpath d=\u0022M12 7v5l3.3 2\u0022\u003e\u003c/path\u003e\u003c/svg\u003e"} /-->
+<!-- wp:greylabel/el {"tag":"span","kind":"raw","html":"5 min read"} /-->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->
+<!-- /wp:greylabel/el -->

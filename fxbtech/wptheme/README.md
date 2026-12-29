@@ -1,7 +1,21 @@
 # WordPress
 
-No new theme has been made. The HTML is prepared for one, and this page says what becomes what.
-`forexbrokertech-wordpress-theme.zip` is the last theme of the **old** code, kept as a record.
+`forexbrokertech-wordpress-theme.zip` is the WordPress theme, about 0.5 MB. Upload it under Appearance > Themes > Add Theme. It has the design, logo and texts of the website, in the block structure of the first build.
+
+- `theme/` is the theme: change it here.
+- `npm run wptheme` makes the ZIP from it, without unused CSS.
+
+## Photos and films
+
+They are not in the theme. The theme loads them from `https://fxbtech.vercel.app`, so a photo that is renamed or removed there also disappears in WordPress. To use another address, put the same files there and add this to `wp-config.php`:
+
+```php
+define('GL_MEDIA', 'https://media.example.com');
+```
+
+Photos added in WordPress go to its Media Library as usual.
+
+## If the theme is made again from `html/`
 
 | Now | In WordPress |
 |---|---|
