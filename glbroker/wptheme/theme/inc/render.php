@@ -1,0 +1,143 @@
+<?php
+/** Addresses, icons, sections and the CSS that comes from the Site Panel. */
+defined('ABSPATH') || exit;
+
+/** The folder WordPress is in: "" for a normal site, "/shop" for example.com/shop. */
+function glb_base() {
+    static $base;
+    return $base ??= untrailingslashit((string) wp_parse_url(home_url(), PHP_URL_PATH));
+}
+
+/** Saved address -> address on this site. Addresses are saved without the domain, so the site can move. */
+function glb_url($url) {
+    $url = (string) $url;
+    if (preg_match('#^/(brand|images)/#', $url)) return GLB_MEDIA . $url;
+    if (strncmp($url, '/assets/', 8) === 0) return GLB_URI . $url;
+    return isset($url[0]) && $url[0] === '/' && ($url[1] ?? '') !== '/' ? glb_base() . $url : $url;
+}
+
+/** Address on this site -> address to save. */
+function glb_local($url) {
+    foreach ([GLB_URI => '', GLB_MEDIA => '', home_url() => '', site_url() => ''] as $start => $new) {
+        if (strncmp($url, $start . '/', strlen($start) + 1) === 0) return $new . substr($url, strlen($start));
+    }
+    return $url;
+}
+
+/** All addresses in a piece of HTML, also in style="" and in the lists of films and photo sizes. */
+function glb_urls($html) {
+    $html = preg_replace('#(?<=["\'(,;\s])/(?=(?:brand|images)/)#', GLB_MEDIA . '/', $html);
+    return preg_replace_callback('/(?<=\s)(href|src|action)="(\/[^"]*)"/', fn($m) => $m[1] . '="' . glb_url($m[2]) . '"', $html);
+}
+
+/** The address of this page, to mark it in the menu. */
+function glb_here() {
+    static $here;
+    return $here ??= is_404() ? '' : (is_home() && !is_front_page() ? glb_base() . '/blog/' : trailingslashit((string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?')));
+}
+
+/** The green band above the footer: on unless switched off for everything, the blog or this page. */
+function glb_show_band() {
+    if (!glb_get('band.show')) return false;
+    if (is_page() || is_404()) return glb_page_meta('glb_band') !== 'no';
+    return (bool) glb_get('blog.band');
+}
+
+function glb_icon($name) {
+    $icon = glb_json('icons')[$name] ?? '';
+    return $icon ? '<svg viewBox="0 0 24 24" aria-hidden="true">' . $icon . '</svg>' : '';
+}
+
+function glb_text($value) {
+    return wp_kses(str_replace('{year}', wp_date('Y'), (string) $value), ['strong' => [], 'em' => [], 'b' => [], 'i' => [], 'br' => []]);
+}
+
+/** The same, and links written as [text](address). */
+function glb_linked($value) {
+    return preg_replace_callback('/\[([^\]]+)\]\(([^)\s]+)\)/', fn($m) => '<a href="' . esc_url(glb_url($m[2])) . '">' . $m[1] . '</a>', glb_text($value));
+}
+
+/** Classes that hide something per device: ['m'] -> " hide-m". */
+function glb_hide($devices) {
+    return implode('', array_map(fn($device) => " hide-$device", array_intersect(['d', 't', 'm'], (array) $devices)));
+}
+
+/** One section of a page, as saved, with working addresses and the form in place. */
+function glb_section($attributes, $html) {
+    $html = preg_replace_callback('/<div[^>]*\sdata-glb-form="([\w-]*)"[^>]*><\/div>/', fn($m) => glb_form($m[1]), $html);
+    $html = glb_urls(trim($html));
+    if (!glb_get('speed.film')) $html = str_replace(' data-src=', ' data-off=', $html);
+    if (!glb_get('speed.globe')) $html = str_replace(' data-sources=', ' data-off=', $html);
+    // The styles of the home page work inside a box "gh". glb_whole() makes one box of sections that follow each other
+    if (preg_match('/^<section class="[^"]*\bgh-/', $html)) $html = '<div class="gh"><!--gh-->' . $html . '<!--/gh--></div>';
+    return glb_only_sections() ? $html : "<!--glb-section-->$html<!--/glb-section-->";
+}
+
+/** One box around all sections of the home page. */
+function glb_whole($html) {
+    return str_replace(['<!--gh-->', '<!--/gh-->'], '', preg_replace('#<!--/gh--></div>\s*<div class="gh"><!--gh-->#', '', $html));
+}
+
+/* ---------- Colors, fonts and sizes from the panel ---------- */
+
+function glb_number($value) {
+    return is_numeric($value) ? (float) $value : null;
+}
+
+function glb_color($value) {
+    return is_string($value) && preg_match('/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $value) ? $value : '';
+}
+
+function glb_font($value) {
+    return trim(preg_replace('/[^\w\s,"\'-]/', '', (string) $value));
+}
+
+/** Only what differs from the design: with the start values this is empty. */
+function glb_panel_css($for_editor = false) {
+    $s = glb_settings();
+    $root = $css = '';
+    foreach ((array) $s['style']['colors'] as $name => $value) {
+        if (isset(GLB_COLORS[$name]) && glb_color($value) && strcasecmp($value, GLB_COLORS[$name][1])) $root .= "--c-$name:$value;";
+    }
+    if ($s['style']['font_file'] && $s['style']['font_name']) {
+        $css .= '@font-face{font-family:"' . preg_replace('/[^\w\s-]/', '', $s['style']['font_name']) . '";font-weight:100 900;font-display:swap;src:url(' . esc_url(glb_url($s['style']['font_file'])) . ') format("woff2")}';
+    }
+    if ($font = glb_font($s['style']['font'])) $root .= "--font-text:$font;";
+    if ($root) $css .= ":root{{$root}}";
+    if ($font = glb_font($s['style']['heading_font'])) $css .= ":root{--font-head:$font}";
+
+    $px = fn($selector, $rule, $value) => ($n = glb_number($value)) === null ? '' : $selector . '{' . str_replace('#', $n . 'px', $rule) . '}';
+    $set = fn($selector, $rule, $value) => $value ? $selector . '{' . str_replace('#', $value, $rule) . '}' : '';
+    $off = fn($selector, $hidden) => $hidden ? $selector . '{display:none!important}' : '';
+
+    foreach (GLB_DEVICES as $device => $media) {
+        $y = $s['style']['devices'][$device];
+        $rules = '';
+        // The build makes the sizes of the design follow these three
+        foreach (['body' => '--ts', 'heading' => '--hs', 'space' => '--ss'] as $what => $name) if (($n = glb_number($y[$what])) !== null && $n != 100) $rules .= ":root{{$name}:" . $n / 100 . '}';
+        if (!$for_editor) $rules .= glb_frame_css($s['header']['devices'][$device], $s['footer']['devices'][$device], $device, $px, $set, $off);
+        if ($rules) $css .= "@media $media{{$rules}}";
+    }
+    return $css;
+}
+
+function glb_frame_css($h, $f, $device, $px, $set, $off) {
+    $places = ['left' => 'margin:0 auto 0 0', 'center' => 'margin:0 auto', 'right' => 'margin:0 0 0 auto'];
+    $wide = $device === 'd';
+    $names = 'body #menu .mm-trigger';
+    $marks = '[data-part=logo] .bf-logo-mark img';
+    return $px($marks, 'width:#!important;height:#!important', $h['icon']) . $px('[data-part=logo] .bf-logo-word img', 'height:#!important;width:auto!important', $h['text']) . $px('[data-part=logo] .bl-logo', 'height:#;width:auto', $h['height'])
+        . $px('body [data-part=header]', 'padding-block:#!important', $h['pad']) . $px($names, 'font-size:#!important', $h['menu'])
+        . $px($wide ? 'body #menu' : $names, $wide ? 'column-gap:#!important' : 'min-height:calc(3rem + #)', $h['gap']) . $px('body [data-part=button]', 'font-size:#!important', $h['button'])
+        . $set('body [data-part=header]', 'background:#!important', glb_color($h['bg'])) . $set("$names,#menu .nav-drop-toggle", 'color:#!important', glb_color($h['color']))
+        . ($h['stick'] === 'static' ? 'body [data-part=header]{position:relative!important;top:0!important}' : '')
+        . ($wide && isset($places[$h['place']]) ? 'body #menu{' . $places[$h['place']] . '!important}' : '')
+        . $off('[data-part=logo] :is(.bf-logo-mark,.bl-logo)', $h['hide_icon']) . $off('[data-part=logo] .bf-logo-word', $h['hide_text']) . $off('body [data-part=button]', $h['hide_button']) . $off($wide ? 'body #menu' : '[data-burger]', $h['hide_menu'])
+        . $px('[data-part=foot-logo] .bf-logo-mark img', 'width:#!important;height:#!important', $f['icon']) . $px('[data-part=foot-logo] .bf-logo-word img', 'height:#!important;width:auto!important', $f['text']) . $px('[data-part=foot-logo] .bl-logo', 'height:#;width:auto', $f['height'])
+        . $px('body [data-part=footer]', 'padding-top:#!important', $f['top']) . $px('body [data-part=footer]', 'padding-bottom:#!important', $f['bottom'])
+        . $px('body [data-part=footer] :is(p,a,summary,span)', 'font-size:#!important', $f['size'])
+        . (glb_number($f['columns']) ? 'body [data-footer-links]{display:grid;grid-template-columns:repeat(' . max(1, (int) $f['columns']) . ',minmax(0,1fr))!important}' : '')
+        . $set('body [data-part=footer]', 'background:#!important', glb_color($f['bg'])) . $set('body [data-part=footer] :is(p,.ft-link,.ft-legal,summary,.ft-end span)', 'color:#!important', glb_color($f['color']))
+        . ($f['align'] === 'center' ? '[data-part=footer]{text-align:center}[data-part=foot-brand]{align-items:center;margin-inline:auto}[data-part=foot-buttons],[data-part=foot-social],[data-part=foot-line],[data-part=footer] summary{justify-content:center}' : '')
+        . $off('[data-part=foot-logo]', $f['hide_logo']) . $off('[data-part=foot-blurb]', $f['hide_blurb']) . $off('[data-footer-links]', $f['hide_groups']) . $off('[data-part=foot-buttons]', $f['hide_buttons']) . $off('[data-part=foot-social]', $f['hide_social']) . $off('[data-part=foot-line]', $f['hide_line']) . $off('[data-part=foot-word]', $f['hide_word']);
+}

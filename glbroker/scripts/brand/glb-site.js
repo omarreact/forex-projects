@@ -151,6 +151,8 @@
     var homeOf = new Map(), moved = new Map();
     var keep = function (n) { if (!moved.has(n)) moved.set(n, { p: n.parentNode, n: n.nextSibling }); };
     fills.forEach(function (f) { homeOf.set(f, f.parentNode); });
+    // A picture that changes columns has not been counted by the scroll animations: it is shown at once.
+    var shown = function (n) { n.classList.add("mo-in", "mo-done"); return n; };
     var bottom = function (col) {
       var b = col.getBoundingClientRect().top;
       Array.prototype.forEach.call(col.children, function (c) {
@@ -200,14 +202,14 @@
                 var anchor = long.querySelector(":scope > .tpl-sub") ? long.querySelector(":scope > .tpl-sub").nextSibling : long.querySelector(":scope > h2").nextSibling;
                 Array.prototype.slice.call(short.children).forEach(function (c) { if (c !== f && !c.classList.contains("gap-fill")) { keep(c); long.insertBefore(c, anchor); } });
               }
-              short.appendChild(fig);
+              short.appendChild(shown(fig));
             }
           }
           var ha = bottom(cols[0]) - cols[0].getBoundingClientRect().top, hb = bottom(cols[1]) - cols[1].getBoundingClientRect().top;
           if (Math.abs(ha - hb) >= 150) (ha < hb ? cols[0] : cols[1]).classList.add("gf-sticky");
           return;
         }
-        short.appendChild(f);
+        short.appendChild(shown(f));
         f.hidden = false;
         f.style.height = Math.min(gap - 28, 560) + "px";
         // Still far shorter: the column travels with the reader instead of leaving a block of white.

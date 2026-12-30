@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Extra for WordPress: the blog templates, ordinary blocks, and what the editor and the Site Panel can add
+   ========================================================================== */
+
+/* Banner of the blog and its articles: a photo with a color over it, set in Site Panel > Blog */
+html body .bl-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--c-forest)!important}
+.bl-hero-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.bl-hero-shade{position:absolute;inset:0;z-index:-1}
+html body .bl-hero.is-small{padding-top:3rem!important;padding-bottom:2.5rem!important}
+html body .bl-hero.is-large{padding-top:clamp(6rem,11vw,10rem)!important;padding-bottom:clamp(4rem,8vw,7rem)!important}
+html body .bl-hero.is-center .page-header-content{align-items:center!important;text-align:center!important;margin-inline:auto!important}
+html body .bl-hero.is-center :is(h1,p){text-align:center!important;margin-inline:auto!important}
+.bl-hero .breadcrumb-link:hover{text-decoration:underline}
+.bl-back{margin:1.2rem 0 0}
+.bl-back .ps-more svg{fill:none}
+
+/* List of articles */
+.bl-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.1rem 2.5rem;margin-bottom:clamp(1.6rem,3vw,2.6rem)}
+.bl-top>h2{width:100%;margin:0}
+.bl-filter{display:flex;flex-wrap:wrap;gap:.5rem}
+.bl-filter .ps-tag{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.1rem;font-weight:600}
+.bl-filter .ps-tag[aria-current]{background:var(--c-forest);color:#fff!important;box-shadow:none}
+.bl-search{position:relative;width:min(100%,20rem);margin-left:auto}
+.bl-search input[type=search]{width:100%;min-height:2.9rem;padding:.6rem 3rem .6rem 1.1rem;border:1px solid #CFDCD3;border-radius:2rem;background:#fff;color:var(--c-forest);font-size:1rem}
+.bl-search button{position:absolute;inset:0 0 0 auto;width:3rem;display:grid;place-items:center;border:0;background:none;color:var(--c-green);cursor:pointer}
+.bl-search svg,.bl-card .ps-more svg,.bl-back svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-list{list-style:none;margin:0;padding:0}
+.bl-list.is-1{grid-template-columns:minmax(0,1fr)}
+.bl-list.is-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bl-card{position:relative;margin:0;padding:0;box-shadow:inset 0 0 0 1px #E1E9E3,0 1rem 2.4rem -1.8rem rgba(10,32,24,.5)}
+.bl-card .ps-card-b{flex:1;align-items:flex-start}
+.bl-card .ps-cat{position:relative;z-index:1;margin-bottom:.7rem}
+.bl-card .bl-card-t{margin:0;font-weight:600;font-size:calc(1.2rem*var(--hs,1));line-height:1.32;color:var(--c-forest)}
+.bl-card .bl-card-t a{color:inherit;text-decoration:none}
+.bl-card .bl-card-t a:after{content:"";position:absolute;inset:0}
+.bl-card .bl-card-t a:hover{color:var(--c-green)}
+.bl-card .bl-card-x{margin:.7rem 0 0;color:var(--c-ink);font-size:calc(1rem*var(--ts,1));line-height:1.6}
+.bl-card .bl-meta{display:block;margin-top:.8rem;color:#5B6873;font-size:.9rem}
+.bl-card .ps-tags{margin-top:.9rem}
+.bl-card .ps-tag{position:relative;z-index:1;font-size:.82rem;padding:.25rem .7rem}
+.bl-card .ps-more{margin-top:auto;padding-top:1rem}
+.bl-card:hover .ps-more svg{transform:translateX(3px)}
+.bl-lead{grid-column:1/-1}
+.bl-lead .ps-card-ph{aspect-ratio:16/9}
+.bl-lead .ps-card-b{justify-content:center;padding:clamp(1.4rem,3.4vw,3rem)}
+.bl-lead .bl-card-t{font-size:calc(clamp(1.5rem,1.1rem + 1.3vw,2.1rem)*var(--hs,1));line-height:1.2}
+.bl-lead .ps-more{margin-top:0}
+@media (min-width:992px){.bl-lead.has-photo{display:grid;grid-template-columns:1.25fr 1fr}.bl-lead .ps-card-ph{aspect-ratio:auto;min-height:24rem}}
+@media (max-width:991px){.bl-list.is-2,.bl-list.is-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.bl-list.is-2,.bl-list.is-3{grid-template-columns:minmax(0,1fr)}.bl-search{width:100%}}
+.bl-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:3rem}
+.bl-pages .page-numbers{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;padding:0 .9rem;border-radius:2rem;background:#fff;box-shadow:inset 0 0 0 1px #CFDCD3;color:var(--c-forest);font-weight:600;text-decoration:none}
+.bl-pages .page-numbers:is(.current,a:hover){background:var(--c-forest);color:#fff}
+
+/* One article: the photo as wide as the page, the text beside its contents list */
+.bl-featured{margin-bottom:clamp(2rem,4vw,3.5rem)}
+.bl-featured .ps-featured-img{aspect-ratio:21/9}
+.ps-grid .ps-article,.bl-full .ps-article{max-width:none}
+@media (max-width:640px){.bl-featured .ps-featured-img{aspect-ratio:16/10}}
+
+/* Ordinary WordPress blocks. !important: the styles WordPress adds for its own blocks would win otherwise */
+.entry-content{overflow-wrap:break-word}
+.entry-content>:first-child{margin-top:0!important}
+.entry-content h4{margin-top:1.6rem!important;font-size:1.1rem;font-weight:600;color:var(--c-forest)}
+.entry-content :is(h2,h3,h4){margin-bottom:0}
+.entry-content img{max-width:100%;height:auto;border-radius:1.2rem}
+.entry-content .wp-block-image[class*=is-resized] img{width:auto}
+.entry-content .wp-block-columns{gap:1.6rem;margin:2rem 0!important}
+.entry-content :is(.wp-block-column,.wp-block-group,.wp-block-media-text__content,details)>*+*{margin-top:.8rem}
+.entry-content :is(.wp-block-column,.wp-block-group,.wp-block-media-text__content)>:first-child{margin-top:0!important}
+.entry-content .wp-block-group.has-background{padding:clamp(1.3rem,2.5vw,2rem)!important;border-radius:1.2rem!important}
+.entry-content .wp-block-media-text{gap:clamp(1.25rem,3vw,2.5rem);margin:2rem 0!important}
+.entry-content .wp-block-media-text .wp-block-media-text__content{padding:0}
+.entry-content .wp-block-pullquote{margin:2.2rem 0!important;padding:0!important;border:0!important;text-align:left;color:var(--c-forest)}
+.entry-content .wp-block-pullquote blockquote{margin:0!important}
+.entry-content .wp-block-table :is(th,td){border-width:0!important}
+.entry-content .wp-block-table td{border-top:1px solid #E5ECE7!important}
+.entry-content .wp-block-table thead{border:0!important}
+.entry-content details{padding:1.1rem 1.35rem;border-radius:1rem;background:#fff;box-shadow:inset 0 0 0 1px #DDE6DF}
+.entry-content details+details{margin-top:.7rem!important}
+.entry-content summary{cursor:pointer;font-weight:600;color:var(--c-forest)}
+.entry-content :is(.alignwide,.alignfull){width:100%;max-width:none}
+.entry-content .wp-block-button__link{border:0!important}
+.entry-content .wp-block-quote{padding:1.6rem 1.8rem 1.6rem 2rem!important}
+.page-prose{width:min(var(--wide),100% - 2*var(--gut));margin-inline:auto;padding-block:2.5rem}
+
+/* Colors of the "Text color" and "Background" buttons in the editor */
+.has-forest-color{color:var(--c-forest)!important}.has-green-color{color:var(--c-green)!important}.has-leaf-color{color:var(--c-leaf)!important}.has-lime-color{color:var(--c-lime)!important}.has-ink-color{color:var(--c-ink)!important}.has-white-color{color:#fff!important}
+.has-forest-background-color{background:var(--c-forest)!important}.has-mist-background-color{background:#F1F8EE!important}.has-paper-background-color{background:var(--c-paper)!important}.has-lime-background-color{background:var(--c-lime)!important}.has-white-background-color{background:#fff!important}
+.has-inline-color{background-color:transparent}
+
+/* Header and footer: what the design had no need for */
+.bl-logo{display:block;height:2.5rem;width:auto}
+.ft .bl-logo{height:2.75rem}
+.bl-social{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.mm-in.mm-nocard{grid-template-columns:minmax(0,1fr) 15rem}
+.mm-in.mm-only{grid-template-columns:minmax(0,1fr)}
+
+/* Chosen in the editor */
+html body .ed-s:not(#_){font-size:.9rem!important}html body .ed-m:not(#_){font-size:1rem!important}html body .ed-l:not(#_){font-size:1.25rem!important}
+html body .ed-h3:not(#_){font-size:1.4rem!important;line-height:1.25!important}html body .ed-h2:not(#_){font-size:clamp(1.7rem,1.2rem + 1.6vw,2.4rem)!important;line-height:1.15!important}html body .ed-h1:not(#_){font-size:clamp(2rem,1.35rem + 2.3vw,3.4rem)!important;line-height:1.1!important}
+html body .ed-forest:not(#_){color:var(--c-forest)!important}html body .ed-ink:not(#_){color:var(--c-ink)!important}html body .ed-green:not(#_){color:var(--c-green)!important}html body .ed-leaf:not(#_){color:var(--c-leaf)!important}html body .ed-lime:not(#_){color:var(--c-lime)!important}html body .ed-white:not(#_){color:#fff!important}
+html body .ed-left:not(#_){text-align:left!important}html body .ed-center:not(#_){text-align:center!important}html body .ed-right:not(#_){text-align:right!important}
+@media (min-width:992px){html body .ed-cols-1:not(#_){grid-template-columns:minmax(0,1fr)!important}html body .ed-cols-2:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .ed-cols-3:not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important}html body .ed-cols-4:not(#_){grid-template-columns:repeat(4,minmax(0,1fr))!important}html body .ed-cols-5:not(#_){grid-template-columns:repeat(5,minmax(0,1fr))!important}html body .ed-cols-6:not(#_){grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+html body .above-none:not(#_):not(#_){padding-top:0!important}html body .above-small:not(#_):not(#_){padding-top:1.5rem!important}html body .above-large:not(#_):not(#_){padding-top:clamp(5rem,9vw,8.5rem)!important}
+html body .below-none:not(#_):not(#_){padding-bottom:0!important}html body .below-small:not(#_):not(#_){padding-bottom:1.5rem!important}html body .below-large:not(#_):not(#_){padding-bottom:clamp(5rem,9vw,8.5rem)!important}
+@media (min-width:1280px){html body .hide-d:not(#_){display:none!important}}
+@media (min-width:768px) and (max-width:1279.98px){html body .hide-t:not(#_){display:none!important}}
+@media (max-width:767.98px){html body .hide-m:not(#_){display:none!important}}

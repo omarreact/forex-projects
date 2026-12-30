@@ -1,0 +1,40 @@
+/* Inside the editor's page: makes the parts of WordPress around our sections invisible, so the page looks like the live one. */
+.editor-styles-wrapper { padding: 0 !important; }
+.block-editor-block-list__layout.is-root-container { padding: 0 !important; }
+.is-root-container > .glb-section { margin: 0 !important; max-width: none !important; }
+.post-type-page .editor-visual-editor__post-title-wrapper, .post-type-page .edit-post-visual-editor__post-title-wrapper { display: none; }
+.post-type-page .is-root-container > .wp-block:not(.glb-section) { width: min(82.5rem, 100% - 2.5rem); max-width: none; margin: 1.25rem auto; }
+
+/* The text size of a page: the website sets it on a box that the editor does not have */
+.post-type-page .is-root-container { font-size: 1rem; }
+
+/* WordPress gives pictures a margin outside the layers of our CSS: back to what the design says */
+.glb-section figure:not([class]) { margin: 0; }
+
+/* Text that can be typed in must not look different */
+.glb-section .rich-text { min-width: 0 !important; white-space: inherit !important; }
+.glb-section .rich-text.whitespace-nowrap { white-space: nowrap !important; }
+.glb-section :where(a, .glb-button) { cursor: text; }
+.glb-section .rich-text:hover { outline: 1px dashed #17914c; outline-offset: 3px; }
+.glb-section .rich-text:focus { outline: 2px solid #17914c; outline-offset: 3px; }
+.glb-section .glb-sel:not(.rich-text) { outline: 2px solid #17914c; outline-offset: 3px; }
+.glb-section img, .glb-section svg[viewBox="0 0 24 24"] { cursor: pointer; }
+.glb-form { display: contents; }
+.glb-section input { cursor: pointer; }
+.glb-empty { padding: 3rem; text-align: center; }
+
+/* Boxes that stand in for buttons, labels and questions start from the same look */
+.glb-button { align-content: center; cursor: pointer; }
+.glb-label { cursor: text; }
+.glb-summary { list-style: none; cursor: pointer; }
+
+/* Articles: as wide as the text on the website when the contents list is shown */
+.post-type-post :is(.is-root-container, .editor-visual-editor__post-title-wrapper, .edit-post-visual-editor__post-title-wrapper) { width: min(58rem, 100% - 2.5rem); margin-inline: auto; }
+.post-type-post .is-root-container { padding-bottom: 6rem !important; }
+.post-type-post .is-root-container > .wp-block { max-width: none; }
+.post-type-post :is(.editor-post-title, .wp-block-post-title) { margin: 2.5rem 0 1.75rem !important; font-size: clamp(2.1rem, 4vw, 3.2rem) !important; line-height: 1.1; }
+
+/* The page of the editor is white, like the website */
+.editor-styles-wrapper { background: #fff; }
+/* Rows that slide on the website: all cards can be reached by scrolling */
+.glb-section .cr-track { overflow-x: auto; }

@@ -28,6 +28,6 @@
 - `html/checks/`: visual QA screenshots.
 - `refarence/template/`: original exported Webflow template.
 - `refarence/brand/`: source brand assets, fonts and motion assets.
-- `wptheme/`: installable WordPress theme ZIP and generated workspace.
+- `wptheme/`: installable WordPress theme ZIP and its source (`theme/`); `npm run wptheme` after `npm run build` makes a new ZIP.
 
 Build and verify inside this folder with `npm run build` and `npm run check`.

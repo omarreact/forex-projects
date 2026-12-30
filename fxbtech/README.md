@@ -25,7 +25,7 @@ npm run preview   # opens the finished website on your computer
 | Icons | `html/assets/icons.svg` |
 | Photos (WebP) | `html/assets/photos/` |
 
-Other folders: `content/` holds the writer's original copy, `refarence/` the original design template, and `wptheme/` the WordPress notes and the last exported theme.
+Other folders: `content/` holds the writer's original copy, `refarence/` the original design template, and `wptheme/` the WordPress notes, theme source and ZIP.
 
 ## How a page file works
 

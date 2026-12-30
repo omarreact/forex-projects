@@ -26,7 +26,7 @@ npm run preview   # opens the built site on your computer
 | `refarence/template/` | The original design this site is based on (`kovra-site`) |
 | `refarence/brand/`, `refarence/photos/` | Logo, icons, fonts, videos and photos |
 | `html/site/` | The finished site. Generated, so do not edit it by hand. |
-| `wptheme/` | WordPress theme ZIP, and `tools/` to make a new one later |
+| `wptheme/` | WordPress theme: the ZIP to install, and its source in `theme/`. `npm run wptheme` makes a new ZIP |
 | `site.config.js` | Domain, addresses and menu |
 | `vercel.json` | Hosting settings |
 
