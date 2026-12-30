@@ -3,32 +3,49 @@
    Extra for WordPress: articles, ordinary blocks, and showing things per device
    ========================================================================== */
 @layer components {
-  /* Text written with the ordinary WordPress blocks: articles, and blocks between the sections of a page */
-  .prose { @apply text-body text-ink }
+  /* Text written with the ordinary WordPress blocks: articles, and blocks between the sections of a page.
+     .is-root-container is the text of an article in the editor, so writing looks like reading */
+  :is(.prose, .post-type-post .is-root-container) { @apply text-body text-ink }
   /* !important: the styles WordPress adds for its own blocks would win otherwise. Spacing chosen in the editor still counts. */
-  .prose > :not([style*=margin]) { margin-block: 1.25em 0 !important }
-  .prose > :first-child:not([style*=margin]) { margin-top: 0 !important }
-  .prose > :is(h2, h3, h4):not(:first-child, [style*=margin]) { margin-top: 1.7em !important }
-  .prose h2 { font-size: clamp(1.6rem, 2.3vw, 2.1rem) }
-  .prose h3 { @apply text-h3 }
-  .prose h4 { @apply text-xl }
-  .prose em, .prose i { font-style: italic }
-  .prose :is(ul, ol) { padding-left: 1.4em }
-  .prose ul { list-style: disc }
-  .prose ol { list-style: decimal }
-  .prose li { padding-block: .25em }
-  .prose li::marker { color: var(--color-cobalt) }
-  .prose p a, .prose li a { color: var(--color-cobalt); text-decoration: underline; text-underline-offset: .2em }
-  .prose img { height: auto; border-radius: 8px }
-  .prose figcaption { margin-top: .6em; font-size: .875rem }
-  .prose :is(blockquote, .wp-block-quote) { border-left: 3px solid var(--color-cobalt); padding-left: 1.4rem; color: var(--color-midnight) }
-  .prose table { width: 100%; border-collapse: collapse }
-  .prose :is(th, td) { border: 0 solid var(--color-line); border-bottom-width: 1px; padding: .75rem .9rem .75rem 0; text-align: left }
-  .prose .wp-block-table :is(th, td, thead) { border: 0 solid var(--color-line) !important; border-bottom-width: 1px !important; padding: .75rem .9rem .75rem 0 !important }
-  .prose .wp-block-table thead { border-bottom-width: 0 !important }
-  .prose .alignwide, .prose .alignfull { width: min(64rem, 100vw - 2.5rem); max-width: none; margin-left: 50%; translate: -50% }
-  .prose :is(pre, code) { background: var(--color-mist); border-radius: 4px; padding: .1em .35em; font-size: .92em }
-  .prose pre { padding: 1rem; overflow-x: auto }
+  :is(.prose, .post-type-post .is-root-container) > :not([style*=margin]) { margin-block: 1.25em 0 !important }
+  :is(.prose, .post-type-post .is-root-container) > :first-child:not([style*=margin]) { margin-top: 0 !important }
+  :is(.prose, .post-type-post .is-root-container) > :is(h2, h3, h4):not(:first-child, [style*=margin]) { margin-top: 1.7em !important }
+  :is(.prose, .post-type-post .is-root-container) h2 { font-size: clamp(1.6rem, 2.3vw, 2.1rem) }
+  :is(.prose, .post-type-post .is-root-container) h3 { @apply text-h3 }
+  :is(.prose, .post-type-post .is-root-container) h4 { @apply text-xl }
+  :is(.prose, .post-type-post .is-root-container) em, :is(.prose, .post-type-post .is-root-container) i { font-style: italic }
+  :is(.prose, .post-type-post .is-root-container) :is(ul, ol) { padding-left: 1.4em }
+  :is(.prose, .post-type-post .is-root-container) ul { list-style: disc }
+  :is(.prose, .post-type-post .is-root-container) ol { list-style: decimal }
+  :is(.prose, .post-type-post .is-root-container) li { padding-block: .25em }
+  :is(.prose, .post-type-post .is-root-container) li::marker { color: var(--color-cobalt) }
+  :is(.prose, .post-type-post .is-root-container) p a, :is(.prose, .post-type-post .is-root-container) li a { color: var(--color-cobalt); text-decoration: underline; text-underline-offset: .2em }
+  :is(.prose, .post-type-post .is-root-container) img { height: auto; border-radius: 8px }
+  :is(.prose, .post-type-post .is-root-container) figcaption { margin-top: .6em; font-size: .875rem }
+  :is(.prose, .post-type-post .is-root-container) :is(blockquote, .wp-block-quote) { border-left: 3px solid var(--color-cobalt); padding-left: 1.4rem; color: var(--color-midnight) }
+  :is(.prose, .post-type-post .is-root-container) table { width: 100%; border-collapse: collapse }
+  :is(.prose, .post-type-post .is-root-container) :is(th, td) { border: 0 solid var(--color-line); border-bottom-width: 1px; padding: .75rem .9rem .75rem 0; text-align: left }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-table :is(th, td, thead) { border: 0 solid var(--color-line) !important; border-bottom-width: 1px !important; padding: .75rem .9rem .75rem 0 !important }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-table thead { border-bottom-width: 0 !important }
+  :is(.prose, .post-type-post .is-root-container) :is(pre, code) { background: var(--color-mist); border-radius: 4px; padding: .1em .35em; font-size: .92em }
+  :is(.prose, .post-type-post .is-root-container) pre { padding: 1rem; overflow-x: auto }
+  :is(.prose, .post-type-post .is-root-container) :is(.alignwide, .alignfull) { width: 100%; max-width: none }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-image img { width: 100% }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-image[class*=is-resized] img { width: auto }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-columns { gap: 1.5rem }
+  :is(.prose, .post-type-post .is-root-container) :is(.wp-block-column, .wp-block-group, .wp-block-media-text__content, details, blockquote) > * + * { margin-top: .8em }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-group.has-background { border-radius: .75rem !important; padding: clamp(1.25rem, 2.5vw, 2rem) !important }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-media-text { gap: clamp(1.25rem, 3vw, 2.5rem) }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-media-text .wp-block-media-text__content { padding: 0 }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-button__link { display: inline-flex !important; min-height: 3.25rem !important; align-items: center !important; border-radius: 5px !important; background: var(--color-cobalt) !important; padding: 0 1.4rem !important; font-weight: 600 !important; line-height: 1.2 !important; color: #fff !important; text-decoration: none !important }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-button__link:hover { background: var(--color-cobalt-dark) !important }
+  :is(.prose, .post-type-post .is-root-container) .is-style-outline .wp-block-button__link { background: transparent !important; color: var(--color-cobalt) !important; box-shadow: inset 0 0 0 1.5px currentColor !important; border: 0 !important }
+  :is(.prose, .post-type-post .is-root-container) details { border: 1px solid var(--color-line); border-radius: .5rem; padding: 1rem 1.25rem }
+  :is(.prose, .post-type-post .is-root-container) details + details { margin-top: .6rem !important }
+  :is(.prose, .post-type-post .is-root-container) summary { font-weight: 600; color: var(--color-midnight) }
+  :is(.prose, .post-type-post .is-root-container) hr { border: 0; border-top: 1px solid var(--color-line) }
+  :is(.prose, .post-type-post .is-root-container) cite { font-size: .9rem; font-style: normal; color: var(--color-ink) }
+  :is(.prose, .post-type-post .is-root-container) .wp-block-pullquote { padding: 0 !important }
   .page-prose { width: min(80rem, 100% - 2.5rem); margin-inline: auto; padding-block: 2.5rem }
 }
 @layer utilities {

@@ -1,6 +1,6 @@
 <?php defined('ABSPATH') || exit; ?>
 <!DOCTYPE html>
-<html <?php language_attributes(); ?><?php if (!glf_get('speed.motion')) echo ' data-calm'; ?>>
+<html <?php language_attributes(); ?><?php if (!glf_get('speed.motion')) echo ' data-calm'; ?><?php if (glf_get('protect.rightclick')) echo ' data-guard'; ?>>
 <head>
   <meta charset="<?php bloginfo('charset'); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -1,5 +1,5 @@
 <?php
-/** Speed: a page carries only the CSS rules it uses, one small script, and nothing WordPress adds that it does not need. */
+/** Speed: a page carries only the CSS rules and the scripts it uses, and nothing WordPress adds that it does not need. */
 defined('ABSPATH') || exit;
 
 /** Pages made only of our sections need none of the CSS of the ordinary blocks. */
@@ -15,9 +15,6 @@ function glf_only_sections() {
 }
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_script('glf-site', GLF_URI . '/assets/site.js', [], GLF_VERSION, ['strategy' => 'defer', 'in_footer' => false]);
-    wp_register_script('glf-hero', GLF_URI . '/assets/hero.js', ['glf-site'], GLF_VERSION, ['strategy' => 'defer', 'in_footer' => true]);
-    wp_add_inline_script('glf-hero', 'window.GLF_MEDIA=' . wp_json_encode(GLF_MEDIA) . ';', 'before');
     wp_dequeue_style('classic-theme-styles');
     if (glf_only_sections()) foreach (['wp-block-library', 'wp-block-library-theme', 'core-block-supports'] as $style) wp_dequeue_style($style);
 }, 100);
@@ -62,11 +59,24 @@ add_action('wp_head', function () {
     echo "  <!--glf-css-->\n";
 }, 7);
 
+/** The scripts this page needs: assets/js/core.js decides in the browser, here the first ones are announced so that they come at once. */
+function glf_parts($html) {
+    static $parts;
+    $parts ??= require GLF_DIR . '/assets/parts.php';
+    return array_filter($parts, fn($part) => preg_match('/\s(' . implode('|', $part['attrs']) . ')(?=[\s=>])/', $html));
+}
+function glf_script_tags($html) {
+    $url = fn($name) => esc_url(GLF_URI . "/assets/js/$name.js?v=" . GLF_VERSION);
+    $tags = '';
+    foreach (array_filter(glf_parts($html), fn($part) => $part['now']) as $name => $part) $tags .= '<link rel="modulepreload" href="' . $url($name) . '">';
+    return '<script type="module" src="' . $url('core') . '"></script>' . $tags;
+}
+
 /** The CSS rules for the classes in this HTML, in their original order. */
 function glf_css_for($html) {
     $css = require GLF_DIR . '/assets/css-pieces.php';
     preg_match_all('/\sclass="([^"]*)"/', $html, $found);
-    $used = array_flip($css['always']) + array_flip(preg_split('/\s+/', html_entity_decode(implode(' ', $found[1]), ENT_QUOTES | ENT_HTML5)));
+    $used = array_flip(array_merge($css['always'], ...array_values(array_column(glf_parts($html), 'classes')))) + array_flip(preg_split('/\s+/', html_entity_decode(implode(' ', $found[1]), ENT_QUOTES | ENT_HTML5)));
     $keep = [];
     $named = [];
     $text = '';
@@ -93,10 +103,13 @@ add_action('template_redirect', function () {
     if (is_feed() || is_embed()) return;
     ob_start(function ($html) {
         if (strpos($html, '<!--glf-css-->') === false) return $html;
+        // The dots beside long pages: only where there are enough headings
+        if (strpos($html, 'data-lively') === false && substr_count($html, '<h2') >= 4) $html = str_replace('<main>', '<main data-rail>', $html);
+        $scripts = glf_script_tags($html);
         $css = glf_get('speed.inline')
             ? '<style id="glf-css">' . glf_font_css() . glf_css_for($html) . '</style>'
             : '<style>' . glf_font_css() . '</style><link rel="stylesheet" href="' . esc_url(GLF_URI . '/assets/site.css?v=' . GLF_VERSION) . '">';
         $own = glf_panel_css();
-        return str_replace('<!--glf-css-->', $css . ($own || !empty($_GET['glf_preview']) ? '<style id="glf-own">' . $own . '</style>' : ''), $html);
+        return str_replace('<!--glf-css-->', $scripts . $css . ($own || !empty($_GET['glf_preview']) ? '<style id="glf-own">' . $own . '</style>' : ''), $html);
     });
 }, 99);

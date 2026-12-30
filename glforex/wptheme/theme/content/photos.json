@@ -1,0 +1,106 @@
+{
+ "bundle-blue-network-cables": {
+  "alt": "Blue network cables",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ },
+ "close-up-trading-screen": {
+  "alt": "Close view of a trading screen",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ },
+ "data-center-network-cabinets": {
+  "alt": "Network cabinets in a data center",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ },
+ "earth-space": {
+  "alt": "Earth space",
+  "sizes": [
+   [
+    1920,
+    1080
+   ],
+   [
+    960,
+    540
+   ]
+  ]
+ },
+ "glass-buildings": {
+  "alt": "Glass buildings",
+  "sizes": [
+   [
+    1920,
+    1080
+   ],
+   [
+    960,
+    540
+   ]
+  ]
+ },
+ "looking-up-office-towers-under": {
+  "alt": "Looking up office towers under",
+  "sizes": [
+   [
+    1920,
+    1080
+   ],
+   [
+    960,
+    540
+   ]
+  ]
+ },
+ "man-desk-monitors": {
+  "alt": "Man working at a desk with several monitors",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ },
+ "people-meeting-room": {
+  "alt": "Colleagues discussing a plan in a meeting room",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ }
+}

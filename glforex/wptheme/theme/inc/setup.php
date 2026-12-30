@@ -1,13 +1,14 @@
 <?php
-/** First run: pages, home page and addresses. Pages that exist are never changed. */
+/** First run: pages, example articles, home page and addresses. Pages that exist are never changed. */
 defined('ABSPATH') || exit;
 
 add_action('after_switch_theme', 'glf_setup');
 // Also when this theme replaced an older one in place, which WordPress does not call a switch
 add_action('admin_init', function () {
-    if (!get_option('glf_ready') && !wp_doing_ajax() && current_user_can('switch_themes')) {
+    $new = !get_option('glf_ready');
+    if (($new || !get_option('glf_demo')) && !wp_doing_ajax() && current_user_can('switch_themes')) {
         glf_setup();
-        set_transient('glf_welcome', 1, HOUR_IN_SECONDS);
+        if ($new) set_transient('glf_welcome', 1, HOUR_IN_SECONDS);
     }
 });
 
@@ -31,7 +32,13 @@ function glf_setup() {
     $made = (array) get_option('glf_pages', []);
     foreach (glf_json('pages') as $page) {
         if (isset($made[$page['key']])) continue; // made before: also when the client deleted it since
-        if ($found = get_page_by_path($page['slug'])) {
+        $found = get_page_by_path($page['slug']);
+        // The empty privacy page of a new WordPress makes way for the one of the design
+        if ($found && $found->post_status === 'draft' && $found->ID === (int) get_option('wp_page_for_privacy_policy') && $found->post_modified === $found->post_date) {
+            $made[$page['key']] = glf_make_page($page, $found->ID);
+            continue;
+        }
+        if ($found) {
             // There is a page at this address already. It stays as it is; Site Panel > Tools can replace it.
             $made[$page['key']] = $found->ID;
             if (!get_post_meta($found->ID, 'glf_key', true)) update_post_meta($found->ID, 'glf_foreign', 1);
@@ -42,9 +49,6 @@ function glf_setup() {
     update_option('glf_pages', $made, false);
 
     if (!get_option('glf_ready')) {
-        // The example article of a new WordPress would show on the blog page. It stays under Posts, as a draft.
-        $example = get_page_by_path('hello-world', OBJECT, 'post');
-        if ($example && $example->ID === 1 && $example->post_status === 'publish' && $example->post_modified === $example->post_date) wp_update_post(['ID' => 1, 'post_status' => 'draft']);
         update_option('show_on_front', 'page');
         update_option('page_on_front', $made['home']);
         update_option('page_for_posts', $made['blog']);
@@ -52,6 +56,14 @@ function glf_setup() {
         global $wp_rewrite;
         $wp_rewrite->set_permalink_structure('/%postname%/');
         update_option('glf_ready', GLF_VERSION);
+    }
+    if (!get_option('glf_demo')) { // also once after an update from a version without them
+        // The example article of a new WordPress would stand between them. It stays under Posts, as a draft.
+        $example = get_page_by_path('hello-world', OBJECT, 'post');
+        if ($example && $example->ID === 1 && $example->post_status === 'publish' && $example->post_modified === $example->post_date) wp_update_post(['ID' => 1, 'post_status' => 'draft']);
+        // Example articles, only on a website that has none of its own
+        if (!(new WP_Query(['post_type' => 'post', 'post_status' => ['publish', 'future', 'private'], 'fields' => 'ids', 'posts_per_page' => 1]))->have_posts()) glf_demo();
+        update_option('glf_demo', 1);
     }
     // Save the rules now and once more on the next visit, when everything is loaded
     flush_rewrite_rules();

@@ -8,7 +8,8 @@
 1. WordPress 6.7 or newer, PHP 8.0 or newer (tested with WordPress 7.2 and PHP 8.4). The ZIP is smaller than 1 MB.
 2. Appearance > Themes > Add Theme > Upload Theme, choose the ZIP, activate.
 3. The pages, menu, home page and addresses are made by themselves. Pages that exist already are never changed.
-4. Site Panel > Forms: fill in who gets the enquiries and the mail server, then "Send a test email".
+4. Three example articles are added when the website has none of its own. They are ordinary articles: change or delete them under Posts.
+5. Site Panel > Forms: fill in who gets the enquiries and the mail server, then "Send a test email".
 
 ## Where the client changes things
 
@@ -17,6 +18,8 @@
 | Text, photos, sections of a page | Pages > the page. Click a text to type, click a photo to replace it |
 | A new page | Site Panel > Pages > Add a page, from a ready layout or a copy of a page |
 | Logo, header, menu, footer, colors, fonts, forms, blog, speed | Site Panel. Save is always at the top |
+| Blog banner, and what lists and articles show (author, date, reading time, categories, tags, excerpt ...) | Site Panel > Blog |
+| Right-click on or off | Site Panel > Protection |
 | Received enquiries | Site Panel > Enquiries |
 
 ## Photos and films
@@ -32,6 +35,8 @@ Photos added in WordPress go to its Media Library as usual.
 ## For developers
 
 - `theme/` is the source. `npm run wptheme` makes `build/` and the ZIP from it and from `html/`. Never edit `build/`.
+- `theme/scripts/loader.js` loads scripts. The build cuts `site.js` into `assets/js/core.js` and one small file per feature; a page gets the core and only the features it holds, the lower ones when the visitor comes near. A new block in `site.js` needs a line in `PARTS` in `scripts/build-wptheme.js`; the build says so when it is missing.
+- `inc/blog.php` is what the blog templates share, `theme/demo/` the example articles, `parts/blog-top.php` the banner of all of them. `parts/meta.php`, `tags.php` and `card.php` are reused everywhere.
 - Each `<section>` of a page is one block, `glf/section`, that keeps the HTML of that section. The same sections are the library in the editor.
 - `inc/setup.php` runs on activation, `inc/settings.php` holds the start values, `inc/panel.php` the Site Panel, `inc/forms.php` the forms, `inc/speed.php` puts only the CSS rules a page uses in that page.
 - After a change in `html/`, run `npm run wptheme` again. Pages on a live WordPress keep the content of the client; Site Panel > Pages can put an original page back.

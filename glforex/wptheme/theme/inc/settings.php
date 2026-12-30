@@ -52,11 +52,20 @@ function glf_defaults() {
         ],
         'forms' => ['list' => [glf_quote_form(), glf_contact_form()], 'to' => '', 'from_name' => '', 'from_email' => '', 'smtp' => ['on' => false, 'host' => '', 'port' => 587, 'secure' => 'tls', 'user' => '']],
         'blog' => [
-            'name' => 'Blog', 'list' => 'Latest articles', 'photo' => '/assets/photos/city-buildings-air-1920.webp', 'photo_small' => '/assets/photos/city-buildings-air-960.webp',
-            'columns' => 3, 'per_page' => 9, 'date' => true, 'author' => false, 'category' => true, 'excerpt' => true, 'time' => true, 'related' => true,
-            'read' => 'Read article', 'back' => 'All articles', 'more' => 'More articles', 'empty' => 'No articles yet. Please come back soon.',
+            // Banner of the blog, its lists and the articles
+            'title' => 'Forex Broker Guides, Brokerage News and Industry Updates', 'intro' => 'Honest, practical articles written by people who set up and support brokerages for a living.',
+            'photo' => '/assets/photos/city-buildings-air-1920.webp', 'photo_small' => '/assets/photos/city-buildings-air-960.webp',
+            'hero' => ['show' => true, 'height' => 'medium', 'align' => 'left', 'crumbs' => true, 'shade' => '#080D2C', 'strength' => 92, 'shade_style' => 'side'],
+            // List of articles
+            'name' => 'Blog', 'list' => 'Latest articles', 'filter' => true, 'search' => true, 'lead' => true, 'sections' => true,
+            'columns' => 2, 'per_page' => 9, 'image' => true, 'date' => true, 'author' => true, 'category' => true, 'time' => true, 'tags' => false, 'excerpt' => true, 'words' => 22,
+            'read' => 'Read article', 'empty' => 'No articles yet. Please come back soon.',
+            // Article page
+            'post' => ['image' => true, 'category' => true, 'date' => true, 'updated' => false, 'author' => true, 'time' => true, 'excerpt' => true, 'contents' => true, 'share' => true, 'tags' => true, 'author_box' => true, 'nav' => true],
+            'back' => 'All articles', 'related' => true, 'more' => 'More articles',
             'search_title' => 'Search results for “%s”', 'search_empty' => 'Nothing found. Try other words.',
         ],
+        'protect' => ['rightclick' => false], // true: visitors get no right-click menu
         'speed' => ['inline' => true, 'motion' => true, 'candles' => true, 'film' => true],
     ];
     return $all;

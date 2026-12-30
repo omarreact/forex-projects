@@ -30,6 +30,8 @@ add_action('admin_enqueue_scripts', function ($hook) {
         'settings' => glf_settings(), 'defaults' => glf_defaults(), 'colors' => GLF_COLORS, 'icons' => glf_json('icons'), 'layouts' => $layouts, 'theme' => GLF_URI, 'media' => GLF_MEDIA, 'base' => glf_base(), 'home' => home_url('/'),
         'admin' => admin_url(), 'version' => GLF_VERSION, 'adminEmail' => get_option('admin_email'), 'hasPassword' => glf_secret() !== '', 'front' => (int) get_option('page_on_front'), 'posts' => (int) get_option('page_for_posts'),
         'preview' => add_query_arg('glf_preview', wp_create_nonce('glf_preview'), home_url('/')), 'blog' => get_option('page_for_posts') ? get_permalink(get_option('page_for_posts')) : '',
+        // What the preview of the blog shows: the list, and the newest article
+        'previewBlog' => array_map(fn($url) => add_query_arg('glf_preview', wp_create_nonce('glf_preview'), $url), array_filter(['list' => get_permalink((int) get_option('page_for_posts')) ?: home_url('/'), 'post' => ($newest = get_posts(['numberposts' => 1])) ? get_permalink($newest[0]) : ''])),
     ]) . ';', 'before');
 });
 
@@ -82,6 +84,9 @@ add_action('rest_api_init', function () {
         $sent = wp_mail(glf_mail_to(), 'Test from ' . get_bloginfo('name'), 'This is a test. Email from your website works.');
         return ['sent' => $sent, 'to' => implode(', ', glf_mail_to()), 'error' => $error];
     });
+
+    /* Example articles */
+    $route('/demo', 'POST', fn() => ['made' => glf_demo()], 'publish_posts');
 
     /* Pages */
     $route('/pages', 'GET', function () {

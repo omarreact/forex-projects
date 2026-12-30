@@ -34,7 +34,7 @@ function glf_urls($html) {
 
 /** The closing band: under articles and lists. Pages, also the blog page, have their own as a section. */
 function glf_show_band() {
-    return glf_get('band.show') && !is_page() && !is_404() && !(is_home() && !is_paged() && trim((string) get_post_field('post_content', (int) get_option('page_for_posts'))));
+    return glf_get('band.show') && !is_page() && !is_404() && !(is_home() && !is_paged() && trim((string) get_post_field('post_content', (int) get_option('page_for_posts'))) && glf_get('blog.sections'));
 }
 
 function glf_icon($name, $class = '') {
@@ -59,7 +59,7 @@ function glf_hide($devices) {
 function glf_section($attributes, $html) {
     $html = preg_replace_callback('/<div[^>]*\sdata-glf-form="([\w-]*)"[^>]*><\/div>/', fn($m) => glf_form($m[1]), $html);
     $html = glf_urls(trim($html));
-    if (strpos($html, 'data-market') !== false && glf_get('speed.film')) wp_enqueue_script('glf-hero');
+    $html = preg_replace('/ data-market(?=[ >])/', glf_get('speed.film') ? ' data-market data-media="' . esc_url(GLF_MEDIA) . '"' : '', $html);
     if (!glf_get('speed.candles')) $html = preg_replace('/ data-candle-banner(?=[ >])/', '', $html);
     $html = str_replace('/assets/icons.svg#', '/assets/icons.svg?v=' . GLF_VERSION . '#', $html);
     return glf_only_sections() ? $html : "<!--glf-section-->$html<!--/glf-section-->";

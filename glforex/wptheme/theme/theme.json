@@ -3,7 +3,7 @@
   "version": 3,
   "settings": {
     "appearanceTools": false,
-    "layout": { "contentSize": "46rem", "wideSize": "64rem" },
+    "layout": { "contentSize": "80rem", "wideSize": "80rem" },
     "color": {
       "defaultPalette": false, "defaultGradients": false, "defaultDuotone": false, "customGradient": false,
       "palette": [
@@ -13,6 +13,7 @@
         { "slug": "amber", "name": "Orange (on dark)", "color": "#FFB547" },
         { "slug": "ochre", "name": "Dark orange", "color": "#9A5B00" },
         { "slug": "green", "name": "Green", "color": "#0B7A4B" },
+        { "slug": "mist", "name": "Light blue", "color": "#EEF1FF" },
         { "slug": "white", "name": "White", "color": "#ffffff" }
       ]
     },
