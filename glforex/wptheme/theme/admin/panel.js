@@ -192,7 +192,7 @@
       css.rel = "stylesheet";
       css.href = `${GLF.theme}/assets/site.css`;
       css.onload = () => setReady((n) => n + 1);
-      doc.getElementById("glf-css")?.before(css);
+      doc.getElementById("glf-css")?.after(css); // after it: the complete design decides which rule wins
       if (!css.isConnected) doc.head.prepend(css), setReady((n) => n + 1);
       doc.addEventListener("click", (event) => {
         if (event.target.closest("a")) event.preventDefault();

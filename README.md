@@ -6,7 +6,7 @@ Four separate websites. Each folder is a complete project with its own code, con
 |---|---|---|---|
 | [`glbroker/`](./glbroker/) | Grey Label Broker (greylabelbroker.com) | [glbroker.vercel.app](https://glbroker.vercel.app/) | [Download theme](./glbroker/wptheme/greylabelbroker-wordpress-theme.zip) |
 | [`glforex/`](./glforex/) | Grey Label Forex (greylabelforex.org) | [glforex.vercel.app](https://glforex.vercel.app/) | [Download theme](./glforex/wptheme/greylabelforex-theme.zip) |
-| [`fxbtech/`](./fxbtech/) | ForexBrokerTech (forexbrokertech.net) | [fxbtech.vercel.app](https://fxbtech.vercel.app/) | [Download theme](./fxbtech/wptheme/forexbrokertech-wordpress-theme.zip) |
+| [`fxbtech/`](./fxbtech/) | ForexBrokerTech (forexbrokertech.net) | [fxbtech.vercel.app](https://fxbtech.vercel.app/) | [Download theme](./fxbtech/wptheme/forexbrokertech-theme.zip) |
 | [`fbtechnology/`](./fbtechnology/) | Forex Broker Technology (forexbrokertechnology.com) | [fbtechnology.vercel.app](https://fbtechnology.vercel.app/) | [Download theme](./fbtechnology/wptheme/forexbrokertechnology-theme.zip) |
 
 To work on a site, open its folder and read its `README.md`:

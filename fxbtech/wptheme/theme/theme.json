@@ -1,6 +1,26 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
   "version": 3,
-  "settings": { "layout": { "contentSize": "100%", "wideSize": "100%" }, "appearanceTools": false },
-  "styles": {}
+  "settings": {
+    "appearanceTools": false,
+    "layout": { "contentSize": "80rem", "wideSize": "80rem" },
+    "color": {
+      "defaultPalette": false, "defaultGradients": false, "defaultDuotone": false, "customGradient": false,
+      "palette": [
+        { "slug": "frost", "name": "Headings, bright", "color": "#E6EDF5" },
+        { "slug": "mist", "name": "Text", "color": "#B7C4D4" },
+        { "slug": "steel", "name": "Quiet text", "color": "#A3B0C0" },
+        { "slug": "cyan", "name": "Cyan", "color": "#22D3EE" },
+        { "slug": "sky", "name": "Light blue", "color": "#7FB0FF" },
+        { "slug": "green", "name": "Green", "color": "#3BD98B" },
+        { "slug": "night", "name": "Page background", "color": "#0B1016" },
+        { "slug": "alt", "name": "Second background", "color": "#101924" },
+        { "slug": "card", "name": "Cards", "color": "#152133" },
+        { "slug": "blue", "name": "Blue", "color": "#1D62DC" },
+        { "slug": "white", "name": "White", "color": "#ffffff" }
+      ]
+    },
+    "typography": { "customFontSize": true, "defaultFontSizes": false, "fontSizes": [] },
+    "spacing": { "defaultSpacingSizes": false }
+  }
 }

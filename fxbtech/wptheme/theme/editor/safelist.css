@@ -1,0 +1,6 @@
+/* Classes the editor and the Site Panel can add, on top of the ones in use */
+@source inline("grid-cols-{1,2,3,4,5,6}");
+@source inline("xl:grid-cols-{1,2,3,4}");
+@source inline("{bg-alt,bg-panel,bg-card,bg-footer}");
+@source inline("text-{sm,base,body,lead,lg,xl,2xl,h3,h3-lg,h2-text,h2-card,h2,h2-band,h1,left,center,right}");
+@source inline("text-{white,frost,cyan,sky,mist,pale,steel,green}");

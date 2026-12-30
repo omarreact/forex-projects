@@ -1,66 +1,46 @@
-# WordPress
+# WordPress theme
 
-`forexbrokertech-wordpress-theme.zip` is the WordPress theme, about 0.5 MB. Upload it under Appearance > Themes > Add Theme. It has the design, logo and texts of the website, in the block structure of the first build.
+`forexbrokertech-theme.zip` is the WordPress theme of this website. It needs no plugins. Only its photos come from another address, see below.
+`forexbrokertech-wordpress-theme.zip` is version 1, kept as a record. The new one has the same folder name, so it replaces version 1 when you upload it.
 
-- `theme/` is the theme: change it here.
-- `npm run wptheme` makes the ZIP from it, without unused CSS.
+## Install
 
-## Photos and films
+1. WordPress 6.7 or newer, PHP 8.0 or newer (tested with WordPress 7.2 and PHP 8.4). The ZIP is smaller than 1 MB.
+2. Appearance > Themes > Add Theme > Upload Theme, choose the ZIP, activate.
+3. The pages, menu, home page and addresses are made by themselves. Pages that exist already are never changed.
+4. The 15 articles of the website are added as ordinary articles, when WordPress has none of its own. The website gives them no dates, so they are spread one week apart, the first one newest: change the dates under Posts.
+5. Site Panel > Forms: fill in who gets the enquiries and the mail server, then "Send a test email".
+
+### Updating from version 1
+
+Upload the new ZIP and choose "Replace". Pages made by version 1 hold blocks that only that version could show, so they get the new sections with the texts of the website. **Texts that were changed in WordPress must be typed in again**; the old ones are under Revisions of each page. The old article pages become drafts, and the articles take over their addresses.
+
+## Where the client changes things
+
+| What | Where |
+|---|---|
+| Text, photos, sections of a page | Pages > the page. Click a text to type, click a photo to replace it |
+| A new page | Site Panel > Pages > Add a page, from a ready layout or a copy of a page |
+| Logo, header, menu, footer, colors, fonts, forms, blog, speed | Site Panel. Save is always at the top |
+| Blog banner, and what lists and articles show (author, date, reading time, categories, tags, excerpt ...) | Site Panel > Blog |
+| Right-click on or off | Site Panel > Protection |
+| Received enquiries | Site Panel > Enquiries |
+
+## Photos
 
 They are not in the theme. The theme loads them from `https://fxbtech.vercel.app`, so a photo that is renamed or removed there also disappears in WordPress. To use another address, put the same files there and add this to `wp-config.php`:
 
 ```php
-define('GL_MEDIA', 'https://media.example.com');
+define('FXB_MEDIA', 'https://media.example.com');
 ```
 
 Photos added in WordPress go to its Media Library as usual.
 
-## If the theme is made again from `html/`
+## For developers
 
-| Now | In WordPress |
-|---|---|
-| `html/layout.html` | `functions.php` (Tailwind, fonts and script) and the page frame |
-| `html/parts/theme.css` | Colors, sizes and spacing in `theme.json`, plus the Tailwind settings |
-| `html/parts/header.html`, `footer.html` | Template parts of the same names |
-| `html/parts/drawings/` | SVG files of the theme, placed by the patterns that use them |
-| `html/pages/` | One WordPress page each, and one post for each file in `html/pages/blog/`. The settings at the top become its title, description and address |
-| Each `<!-- ===== Section ===== -->` | One block pattern. The words in brackets name the pattern, so sections with the same words share one design |
-| `html/assets/` | The `assets/` folder of the theme |
-
-## Patterns
-
-| Pattern | Sections | Example |
-|---|---|---|
-| page banner | 58 | `404.html` |
-| closing band | 52 | `404.html` |
-| related pages | 48 | `about-us/testimonials.html` |
-| photo beside text | 37 | `about-us.html` |
-| photo cards | 21 | `branding-marketing/brand-identity.html` |
-| heading beside rows | 19 | `about-us/why-choose-us.html` |
-| steps on a wire | 18 | `about-us/testimonials.html` |
-| two cards | 18 | `about-us.html` |
-| long text with contents list | 18 | `blog/back-office-automation-for-forex-brokers.html` |
-| article cards | 16 | `blog/back-office-automation-for-forex-brokers.html` |
-| article banner | 15 | `blog/back-office-automation-for-forex-brokers.html` |
-| checklist panel | 6 | `forex-crm.html` |
-| statement | 2 | `404.html` |
-| form | 2 | `contact.html` |
-| questions and answers | 1 | `faq.html` |
-| packages | 1 | `forex-broker-turnkey/packages.html` |
-| order path demo | 1 | `forex-liquidity/liquidity-bridge.html` |
-| banner slider | 1 | `home.html` |
-| photo and statement | 1 | `home.html` |
-| model finder | 1 | `home.html` |
-| equipment rack | 1 | `home.html` |
-| two-day timeline | 1 | `home.html` |
-| feature cards with drawings | 1 | `home.html` |
-| photo cards on a wide photo | 1 | `home.html` |
-| steps and button | 1 | `home.html` |
-| comparison columns | 1 | `pricing.html` |
-| link lists | 1 | `sitemap.html` |
-
-What makes this easy:
-
-- Every section is one `<section>` that works on its own, in any order.
-- Behaviour hangs on `data-` attributes, so a block keeps working wherever it is placed.
-- The header does not know which page it is on; `site.js` marks the current page.
+- `theme/` is the source. `npm run wptheme` makes `build/` and the ZIP from it and from `html/`. Never edit `build/`.
+- `theme/scripts/loader.js` loads scripts. The build cuts `site.js` into `assets/js/core.js` and one small file per feature; a page gets the core and only the features it holds, the lower ones when the visitor comes near. A new block in `site.js` needs a line in `PARTS` in `scripts/build-wptheme.js`; the build says so when it is missing.
+- `inc/blog.php` is what the blog templates share. The build makes the articles from `html/pages/blog/`; a new one needs a line in `SORTED` with its category and tags. `parts/blog-top.php` is the banner of all of them. `parts/meta.php`, `tags.php` and `card.php` are reused everywhere.
+- Each `<section>` of a page is one block, `fxb/section`, that keeps the HTML of that section. The same sections are the library in the editor.
+- `inc/setup.php` runs on activation, `inc/settings.php` holds the start values, `inc/panel.php` the Site Panel, `inc/forms.php` the forms, `inc/speed.php` puts only the CSS rules a page uses in that page.
+- After a change in `html/`, run `npm run wptheme` again. Pages on a live WordPress keep the content of the client; Site Panel > Pages can put an original page back.

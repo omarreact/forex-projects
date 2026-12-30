@@ -1,12 +1,8 @@
 /*
 Theme Name: ForexBrokerTech
-Theme URI: https://www.forexbrokertech.net/
-Author: ForexBrokerTech
-Description: Block theme for forexbrokertech.net. Every element is an editable block. Activating the theme creates the 73 pages, sets Home as the front page and switches permalinks to Post name; Appearance > Theme Setup shows the status and can repair or restore pages.
-Version: 1.1.0
-Requires at least: 6.4
-Requires PHP: 7.4
-License: GPLv2 or later
-Text Domain: forexbrokertech
+Description: The website of ForexBrokerTech. Change pages in the normal editor, and the logo, menu, footer, colors, forms and blog in "Site Panel". No plugins needed.
+Version: 2.2.1
+Requires at least: 6.7
+Requires PHP: 8.0
+Text Domain: fxb
 */
-/* Site styles are loaded from css/ (see inc/head.html). */

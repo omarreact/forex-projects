@@ -1,0 +1,34 @@
+/* Inside the editor's page: makes the parts of WordPress around our sections invisible, so the page looks like the live one. */
+.editor-styles-wrapper { padding: 0 !important; }
+.block-editor-block-list__layout.is-root-container { padding: 0 !important; }
+.is-root-container > .fxb-section { margin: 0 !important; max-width: none !important; }
+.post-type-page .editor-visual-editor__post-title-wrapper, .post-type-page .edit-post-visual-editor__post-title-wrapper { display: none; }
+.post-type-page .is-root-container > .wp-block:not(.fxb-section) { width: min(80rem, 100% - 2.5rem); max-width: none; margin: 1.25rem auto; }
+
+/* WordPress gives pictures a margin outside the layers of our CSS: back to what the design says */
+.fxb-section figure { margin: revert-layer; }
+
+/* Text that can be typed in must not look different */
+.fxb-section .rich-text { min-width: 0 !important; white-space: inherit !important; }
+.fxb-section .rich-text.whitespace-nowrap { white-space: nowrap !important; }
+.fxb-section :where(a, .fxb-button) { cursor: text; }
+.fxb-section .rich-text:hover { outline: 1px dashed #22d3ee; outline-offset: 3px; }
+.fxb-section .rich-text:focus { outline: 2px solid #22d3ee; outline-offset: 3px; }
+.fxb-section .fxb-sel:not(.rich-text) { outline: 2px solid #22d3ee; outline-offset: 3px; }
+.fxb-section img, .fxb-section svg.icon { cursor: pointer; }
+.fxb-form { display: contents; }
+.fxb-section input { cursor: pointer; }
+.fxb-empty { padding: 3rem; text-align: center; }
+
+/* Boxes that stand in for buttons, labels and questions start from the same look */
+@layer base {
+  .fxb-button { display: inline-block; align-content: center; text-align: center; cursor: pointer; }
+  .fxb-label { cursor: text; }
+  .fxb-summary { display: list-item; list-style: none; cursor: pointer; }
+}
+
+/* Articles: as wide as the text on the website when the contents list is shown */
+.post-type-post :is(.is-root-container, .editor-visual-editor__post-title-wrapper, .edit-post-visual-editor__post-title-wrapper) { width: min(58rem, 100% - 2.5rem); margin-inline: auto; }
+.post-type-post .is-root-container { padding-bottom: 6rem !important; }
+.post-type-post .is-root-container > .wp-block { max-width: none; }
+.post-type-post :is(.editor-post-title, .wp-block-post-title) { margin: 2.5rem 0 1.75rem !important; font-size: clamp(2.1rem, 4vw, 3.2rem) !important; line-height: 1.1; }

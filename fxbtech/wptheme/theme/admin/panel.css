@@ -1,0 +1,87 @@
+/* Site Panel. Colors of the site, on the plain look of WordPress. */
+#wpcontent:has(#fxb-panel) { padding-left: 0; }
+#wpbody-content:has(#fxb-panel) { padding-bottom: 0; }
+body.toplevel_page_fxb-panel #wpfooter, body.toplevel_page_fxb-panel #wpbody-content > .notice { display: none; }
+#fxb-panel { --ink: #0a1033; --main: #1438f5; --line: #dcdfe6; --wp-components-color-accent: var(--main); --wp-admin-theme-color: var(--main); color: #3c434a; font-size: 14px; }
+#fxb-panel * { box-sizing: border-box; }
+.fxb-top { position: sticky; top: var(--wp-admin--admin-bar--height, 32px); z-index: 90; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.fxb-top h1 { margin: 0; padding: 0; color: var(--ink); font-size: 20px; font-weight: 600; }
+.fxb-state { margin-left: auto; }
+.fxb-main { display: grid; grid-template-columns: 180px minmax(0, 860px); align-items: start; }
+.fxb-main.fxb-with-preview { grid-template-columns: 180px minmax(360px, 5fr) minmax(0, 7fr); }
+.fxb-main > nav { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 32px) + 64px); padding: 20px 0 20px 16px; }
+.fxb-main > nav a { display: block; padding: 9px 12px; border-radius: 6px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.fxb-main > nav a:hover { background: #e4e8ef; }
+.fxb-main > nav a[aria-current] { background: var(--ink); color: #fff; }
+.fxb-fields { padding: 24px; }
+.fxb-title { margin: 0 0 16px; color: var(--ink); font-size: 22px; font-weight: 600; }
+.fxb-box { margin-bottom: 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.fxb-box > h2 { margin: 0; }
+.fxb-box > h2 button { display: flex; justify-content: space-between; width: 100%; padding: 14px 18px; border: 0; background: none; color: var(--ink); font: 600 15px/1.4 inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.fxb-body, .fxb-item-body, .fxb-stack { display: grid; gap: 16px; }
+.fxb-body { padding: 4px 18px 18px; }
+.fxb-body > *, .fxb-item-body > *, .fxb-pair > * { min-width: 0; margin: 0; }
+.fxb-body h3 { margin: 6px 0 0; color: var(--ink); font-size: 13px; }
+.fxb-help { margin: 0; color: #5d6470; font-size: 13px; }
+.fxb-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; align-items: start; }
+.fxb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fxb-bar { margin-bottom: 16px; }
+.fxb-bar > :first-child { flex: 1 1 200px; }
+.fxb-label { margin-bottom: 8px; font-size: 11px; font-weight: 500; text-transform: uppercase; }
+.fxb-items { display: grid; gap: 8px; justify-items: start; }
+.fxb-item { width: 100%; margin: 0 0 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.fxb-fields > .fxb-item { margin-bottom: 8px; }
+.fxb-item-head { display: flex; align-items: center; padding-right: 6px; }
+.fxb-item-name { flex: 1; min-width: 0; padding: 12px 14px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 500; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.fxb-item-name small, .fxb-page small { display: block; margin-top: 2px; color: #5d6470; font-size: 12px; font-weight: 400; }
+.fxb-item-body { margin: 0; padding: 14px; border-top: 1px solid var(--line); background: #f8f9fb; }
+.fxb-new { border-left: 4px solid var(--main); }
+.fxb-item dt { font-weight: 600; color: var(--ink); }
+.fxb-item dd { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fxb-item-body > .components-button { justify-self: start; }
+.fxb-color { display: flex; align-items: center; gap: 10px; }
+.fxb-color small { display: block; color: #5d6470; }
+.fxb-swatch { width: 36px; height: 36px; border: 1px solid #8d97ac; border-radius: 6px; cursor: pointer; }
+.fxb-colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.fxb-picture img, .fxb-none { display: grid; place-items: center; width: 100%; max-width: 240px; height: 110px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 6px; background: repeating-conic-gradient(#e9ecf1 0 25%, #fff 0 50%) 0 0 / 16px 16px; object-fit: contain; }
+.fxb-none { background: #f8f9fb; color: #5d6470; }
+.fxb-picture .fxb-help { margin-top: 8px; }
+.fxb-icons { display: grid; grid-template-columns: repeat(7, 40px); gap: 4px; padding: 4px; }
+.fxb-icons button { display: grid; place-items: center; height: 40px; border: 1px solid transparent; border-radius: 6px; background: none; color: #0a1033; cursor: pointer; }
+.fxb-icons button:hover { background: #eef1ff; }
+.fxb-icons button[aria-pressed=true] { border-color: #1438f5; }
+.fxb-hide label { display: inline-flex; align-items: center; margin-right: 16px; }
+.fxb-switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.fxb-devices { display: inline-flex; justify-self: start; padding: 3px; border-radius: 8px; background: #e4e8ef; }
+.fxb-devices button { min-height: 32px; padding: 4px 14px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
+.fxb-devices button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 3px #0003; }
+#fxb-panel :is(button, a):focus-visible { outline: 2px solid #1438f5; outline-offset: 1px; }
+.fxb-preview { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 32px) + 64px); display: flex; flex-direction: column; gap: 12px; height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 64px); padding: 24px 24px 24px 0; }
+.fxb-preview-bar { display: flex; align-items: center; justify-content: space-between; min-height: 38px; }
+.fxb-screen { position: relative; flex: 1; overflow: hidden; border-radius: 8px; background: #dcdfe6; }
+.fxb-screen iframe { position: absolute; top: 0; left: 50%; border: 0; background: #fff; transform-origin: top center; }
+.fxb-pages, .fxb-page { background: #fff; }
+.fxb-pages { border: 1px solid var(--line); border-radius: 8px; }
+.fxb-page { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 12px 16px; }
+.fxb-page + .fxb-page { border-top: 1px solid var(--line); }
+.fxb-page > div { flex: 1 1 220px; color: var(--ink); }
+.fxb-page em { margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #eef1ff; color: #0e2bc9; font-size: 11px; font-style: normal; }
+.fxb-pages + .fxb-box { margin-top: 16px; }
+.fxb-notice { margin-bottom: 16px; padding: 14px 18px; border-left: 4px solid #a84300; background: #fff; }
+.fxb-layouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.fxb-layouts button { padding: 12px; border: 1px solid #dcdfe6; border-radius: 6px; background: #fff; text-align: left; cursor: pointer; }
+.fxb-layouts button strong { display: block; margin-bottom: 4px; color: #0a1033; }
+.fxb-layouts button[aria-pressed=true] { border-color: #1438f5; box-shadow: inset 0 0 0 1px #1438f5; background: #eef1ff; }
+@media (max-width: 1200px) {
+  .fxb-main, .fxb-main.fxb-with-preview { grid-template-columns: minmax(0, 1fr); }
+  .fxb-main > nav { z-index: 80; display: flex; gap: 4px; overflow-x: auto; padding: 8px 16px; background: #f0f0f1; border-bottom: 1px solid var(--line); }
+  .fxb-main > nav a { flex: none; }
+  .fxb-preview { position: static; height: 620px; padding: 0 24px 24px; }
+}
+@media (max-width: 782px) {
+  .fxb-top { flex-wrap: wrap; padding: 10px 16px; }
+  .fxb-state { order: 9; width: 100%; margin: 0; }
+  .fxb-top h1 { margin-right: auto; }
+  .fxb-main > nav { position: static; }
+  .fxb-fields { padding: 16px; }
+}
