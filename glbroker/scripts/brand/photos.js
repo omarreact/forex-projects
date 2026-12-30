@@ -142,4 +142,16 @@ function img(id, cls, eager) {
   return `<img src="/brand/photos/${id}-1000x750.webp" srcset="/brand/photos/${id}-500x375.webp 500w, /brand/photos/${id}-1000x750.webp 1000w${big}" sizes="(max-width: 767px) 92vw, ${wide ? "(max-width: 1300px) 92vw, 1200px" : "(max-width: 991px) 92vw, (max-width: 1100px) 50vw, 640px"}" width="1000" height="750" alt="${alt(id).replace(/"/g, "&quot;")}" class="${cls}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
+/**
+ * The page "Sitemap" had these photos before it became a plain list. They stay reserved, so the page "not found"
+ * and the sample article, which are made after it, keep the photos that the WordPress theme shows as well.
+ */
+const FORMER_SITEMAP = [
+  "1573164713988-8665fc963095", "1486312338219-ce68d2c6f44d", "1525547719571-a2d4ac8945e2", "1510915228340-29c85a43dcfe",
+  "1562813733-b31f71025d54", "1504639725590-34d0984388bd", "1542831371-29b0f74f9713", "1619410283995-43d9134e7656",
+  "1534972195531-d756b9bfa9f2", "1516116216624-53e697fedbea", "1537432376769-00f5c2f4c8d2", "1623479322729-28b25c16b011",
+  "1607706189992-eae578626c86", "1669023414162-8b0573b9c6b2", "1707761918029-1295034aa31e", "1707157284454-553ef0a4ed0d",
+];
+FORMER_SITEMAP.forEach((id) => UNIQUE.glb.add(id));
+
 module.exports = { hasSize, pick, pickOnce, pickWide, isUnique, bgFile, seed, img, alt, topicOf };

@@ -18,6 +18,8 @@
     return el(Fragment, null,
       type === "page" && el(PluginDocumentSettingPanel, { name: "fxb-page", title: "Page", icon: el("span") },
         el(TextControl, { ...more, label: "Page name", value: title || "", onChange: (value) => editPost({ title: value }) }),
+        el(TextControl, { ...more, label: "Category on the sitemap page", value: meta.fxb_group || "", placeholder: "As the page above it", list: "fxb-groups", help: "Choose one or type a new one.", onChange: set("fxb_group") }),
+        el("datalist", { id: "fxb-groups" }, window.FXB.groups.map((name) => el("option", { key: name, value: name }))),
         el(Button, { variant: "link", href: window.FXB.panel, target: "_blank" }, "Header, footer and colors: Site Panel")),
       el(PluginDocumentSettingPanel, { name: "fxb-seo", title: "Search engines", icon: el("span") },
         el(TextControl, { ...more, label: "Title", value: meta.fxb_seo_title || "", placeholder: title, help: count(meta.fxb_seo_title, 60), onChange: set("fxb_seo_title") }),

@@ -44,7 +44,7 @@ parent: About Us | /about-us/
 ```
 
 - Add `hidden: yes` to keep a page out of Google, and `band: no` to leave out the green band.
-- **New page:** copy a file in `html/pages/`, change its settings, and add a link in the header and footer.
+- **New page:** copy a file in `html/pages/`, change its settings, and add a link in the header and footer. The page "Sitemap" adds it by itself, under the category in `group:`; without that line it goes with the page above it.
 - **Icon:** `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>`
 
 ## Tailwind notes

@@ -2,7 +2,7 @@
 /** Titles, descriptions, sharing pictures and data for search engines. Steps aside when an SEO plugin does this. */
 defined('ABSPATH') || exit;
 
-const FXB_META = ['fxb_seo_title' => 'string', 'fxb_description' => 'string', 'fxb_parent' => 'string', 'fxb_noindex' => 'boolean', 'fxb_share' => 'string'];
+const FXB_META = ['fxb_seo_title' => 'string', 'fxb_description' => 'string', 'fxb_parent' => 'string', 'fxb_group' => 'string', 'fxb_noindex' => 'boolean', 'fxb_share' => 'string'];
 
 add_action('init', function () {
     foreach (['page', 'post'] as $type) foreach (FXB_META as $key => $kind) {

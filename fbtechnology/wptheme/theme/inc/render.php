@@ -55,6 +55,7 @@ function fbt_hide($devices) {
 /** One section of a page, as saved, with working addresses and the form in place. */
 function fbt_section($attributes, $html) {
     $html = preg_replace_callback('/<div[^>]*\sdata-fbt-form="([\w-]*)"[^>]*><\/div>/', fn($m) => fbt_form($m[1]), $html);
+    $html = preg_replace_callback('/<div[^>]*\sdata-fbt-sitemap[^>]*><\/div>/', fn() => fbt_sitemap_html(), $html);
     $html = fbt_urls(trim($html));
     $html = str_replace('/assets/icons.svg#', '/assets/icons.svg?v=' . FBT_VERSION . '#', $html);
     return fbt_only_sections() ? $html : "<!--fbt-section-->$html<!--/fbt-section-->";

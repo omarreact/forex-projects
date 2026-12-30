@@ -19,6 +19,8 @@
       type === "page" && el(PluginDocumentSettingPanel, { name: "fbt-page", title: "Page", icon: el("span") },
         el(TextControl, { ...more, label: "Page name", value: title || "", onChange: (value) => editPost({ title: value }) }),
         el(ToggleControl, { __nextHasNoMarginBottom: true, label: "Show the green band above the footer", checked: meta.fbt_band !== "no", onChange: (on) => set("fbt_band")(on ? "" : "no") }),
+        el(TextControl, { ...more, label: "Category on the sitemap page", value: meta.fbt_group || "", placeholder: "As the page above it", list: "fbt-groups", help: "Choose one or type a new one.", onChange: set("fbt_group") }),
+        el("datalist", { id: "fbt-groups" }, window.FBT.groups.map((name) => el("option", { key: name, value: name }))),
         el(Button, { variant: "link", href: window.FBT.panel, target: "_blank" }, "Header, footer and colors: Site Panel")),
       el(PluginDocumentSettingPanel, { name: "fbt-seo", title: "Search engines", icon: el("span") },
         el(TextControl, { ...more, label: "Title", value: meta.fbt_seo_title || "", placeholder: title, help: count(meta.fbt_seo_title, 60), onChange: set("fbt_seo_title") }),

@@ -67,17 +67,24 @@ function children(html) {
   return list;
 }
 
+// The page "Sitemap" holds the categories: name -> addresses. WordPress makes the list itself
+const sitemap = [...read(SITE, "sitemap/index.html").matchAll(/<h2 class="sm-h">(.*?)<\/h2><ul class="sm-list">(.*?)<\/ul>/g)].map(([, name, list]) => [text(name), [...list.matchAll(/href="([^"]*)"/g)].map(([, url]) => url)]);
+const groupAt = Object.fromEntries(sitemap.flatMap(([name, urls]) => urls.map((url) => [url, name])));
+write("content/sitemap.json", JSON.stringify(need(sitemap[0] && sitemap, "the categories of the sitemap").map(([name]) => name)));
+
 const htmlFiles = fs.readdirSync(SITE, { recursive: true }).filter((file) => file.endsWith(".html")).map((file) => file.split(path.sep).join("/"));
 const pages = htmlFiles.filter((file) => file !== "blog/sample-post/index.html").map((file) => { // the sample article is one of the example articles: demo/
   const html = read(SITE, file), url = "/" + file.replace(/index\.html$/, "");
   const main = find(html, /<main[^>]*>([\s\S]*)<\/main>/, `<main> in ${file}`).replace(/<!--[\s\S]*?-->/g, "").trim();
   const crumbs = html.match(/"@type":"BreadcrumbList","itemListElement":(\[.*?\])\}/);
   const page = { key: url === "/" ? "home" : file === "404.html" ? "404" : url.replace(/^\/|\/$/g, ""), url, title: text(find(html, /<title>(.*?)<\/title>/)), description: text((html.match(/<meta name="description" content="([^"]*)"/) || ["", ""])[1]), hidden: file === "404.html" };
+  page.group = groupAt[url] || "";
   page.menu = url === "/" ? "Home" : crumbs ? JSON.parse(crumbs[1]).at(-1).name : "Page not found";
   const parts = children(url === "/" ? main.replace(/^<div class="gh">|<\/div>$/g, "") : main);
   page.sections = parts.map((part) => {
     const section = part
       .replace(/<form class="bf-form" id="bf-(\w+)"[\s\S]*?<\/form>/, '<div data-glb-form="$1"></div>')
+      .replace(/(<div class="sm-grid">)[\s\S]*(<\/div><\/div><\/section>)$/, '$1<div data-glb-sitemap></div>$2')
       .replace(/<div class="gap-fill"/g, '<div class="gap-fill" data-fill')
       .replace(/\/brand\/(logo-icon-128|logo-word|logo-word-light)\.webp/g, "/assets/brand/$1.webp").trim();
     if (!/^<section\b/.test(section) || !section.endsWith("</section>") || (section.match(/<section\b/g) || []).length !== 1) throw new Error(`${file}: a part of the page is not one section: ${section.slice(0, 80)}`);
@@ -99,6 +106,8 @@ write("content/pages.json", JSON.stringify(pages.map((page) => ({
   seo_title: page.title,
   description: page.description,
   parent: "",
+  group: page.group,
+  band: page.key !== "sitemap",
   noindex: page.hidden,
   content: page.sections.map(block).join("\n\n"),
 }))));
@@ -109,7 +118,7 @@ const designs = {
   intro: ["glb-text", "Opening text"], rows: ["glb-text", "Texts and photos, side by side"], split: ["glb-text", "Heading beside text"], "auto-prose": ["glb-text", "Heading, photo and text"], photo: ["glb-text", "Text on a photo"], "auto-faq": ["glb-text", "Questions and answers"], "tpl-legal": ["glb-text", "Long text"], "gh-story": ["glb-text", "Story with photos"], "gh-mean": ["glb-text", "Text beside a trading screen"], "gh-why": ["glb-text", "Reasons"], "gh-after": ["glb-text", "Text on the globe film"], "gh-jar": ["glb-text", "Words explained"],
   grid: ["glb-cards", "Grid of cards"], duo: ["glb-cards", "Two cards"], band: ["glb-cards", "Dark band with cards that slide"], "auto-packages": ["glb-cards", "Packages"], "auto-list": ["glb-cards", "List with checks"], "gh-inc": ["glb-cards", "What is included, with screens"], "gh-who": ["glb-cards", "Photo cards that slide"], "gh-stage": ["glb-cards", "Trading screens"], "gh-last": ["glb-cards", "Cards with costs"],
   sticky: ["glb-data", "Heading beside steps"], "gh-days": ["glb-data", "Steps behind tabs"], "gh-fit": ["glb-data", "Levels to choose from"],
-  "bf-form-section": ["glb-action", "Form"],
+  "bf-form-section": ["glb-action", "Form"], sm: ["glb-cards", "List of all pages"],
 };
 const library = [], layoutsFrom = (key) => need(pages.find((page) => page.key === key), key);
 pages.filter((page) => !["404", "sitemap"].includes(page.key)).concat(pages.find((page) => page.key === "sitemap")).forEach((page) => page.sections.forEach((section) => {
@@ -188,6 +197,7 @@ write("inc/settings.php", read(CODE, "inc", "settings.php").replaceAll("{{HERO}}
 const catalog = JSON.parse(read(ROOT, "refarence", "photos", "catalog.json"));
 write("content/photos.json", JSON.stringify(Object.fromEntries([...new Set(fs.readdirSync(path.join(CODE, "demo")).flatMap((file) => [...read(CODE, "demo", file).matchAll(/^photo: (.+)$|\{\{(?:id|url):([\w-]+)/gm)].map((m) => m[1] || m[2])))].map((name) => {
   const { alt } = need(catalog[name], `photo ${name}`), sizes = ["1920x1080", "1000x750", "500x375"].filter((size) => fs.existsSync(path.join(SITE, "brand", "photos", `${name}-${size}.webp`)));
+  need(sizes[0], `the photo ${name} of an example article on the website`); // the website keeps only the photos its pages show
   const wide = sizes[0] === "1920x1080" ? [sizes[0]] : sizes; // sizes of one shape
   return [name, { alt, sizes: wide.map((size) => size.split("x").map(Number)) }];
 }))));

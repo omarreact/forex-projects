@@ -124,6 +124,8 @@
     if (ctx.sel === path && path !== "") add(props, "fxb-sel");
 
     if (node.namespaceURI === SVG) return el(tag, { ...props, dangerouslySetInnerHTML: { __html: icons(settled(node)) } });
+    // The list of all pages is made by WordPress: it is shown here, not typed
+    if (node.dataset.fxbSitemap !== undefined) return el("div", { ...props, inert: "", style: { display: "contents" }, dangerouslySetInnerHTML: { __html: FXB.sitemap } });
     if (node.dataset.fxbForm !== undefined) {
       const form = FXB.forms[node.dataset.fxbForm];
       return el("div", { ...props, inert: "", className: "fxb-form", dangerouslySetInnerHTML: { __html: form ? form.html : "<p>Choose a form in the sidebar.</p>" } });
@@ -198,6 +200,7 @@
     if (isIcon(node)) return "Icon";
     if (isBtn(node)) return "Button";
     if (node.dataset.fxbForm !== undefined) return "Form";
+    if (node.dataset.fxbSitemap !== undefined) return "List of pages";
     if (node.dataset.has !== undefined) return "Model";
     if (node.dataset.c !== undefined) return "Need";
     if (node.dataset.h !== undefined) return "Task";
@@ -414,6 +417,7 @@
       linking && linkPart && el(LinkBox, { node: linkPart, anchor: linkButton, close: () => setLinking(false), change: (go) => change(linkPart, go) }),
 
       el(InspectorControls, null,
+        root.querySelector("[data-fxb-sitemap]") && el(PanelBody, { title: "List of pages" }, el("p", { className: "fxb-note" }, "This list makes itself. A new page appears here when it is published and goes when it is deleted. Its category is in the sidebar of that page, under Page.")),
         form && el(PanelBody, { title: "Form" },
           el(SelectControl, { ...more, label: "Which form", value: form.dataset.fxbForm, options: Object.entries(FXB.forms).map(([value, { name }]) => ({ value, label: name })), onChange: (id) => change(form, (n) => { n.dataset.fxbForm = id; }) }),
           el(Button, { variant: "secondary", href: `${FXB.panel}#forms`, target: "_blank" }, "Change the fields")),

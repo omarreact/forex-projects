@@ -20,7 +20,12 @@
 | Logo, header, menu, footer, colors, fonts, forms, blog, speed | Site Panel. Save is always at the top |
 | Blog banner, and what lists and articles show (author, date, reading time, categories, tags, excerpt ...) | Site Panel > Blog |
 | Right-click on or off | Site Panel > Protection |
+| The page "Sitemap" | Nothing to do: it lists every published page by itself. The category of a page is in its sidebar, under Page; without one it goes with the page above it, or under "More Pages" |
 | Received enquiries | Site Panel > Enquiries |
+
+### The editor stays the one of the theme
+
+Pages and articles always open in the editor with the sections of this design. Classic Editor and Elementor cannot take them over, also when they are active (tested with Classic Editor 1.7.0 and Elementor 3.12.2). A new version of the theme does not change pages that were edited; only version 2.3 replaces the page "Sitemap" once, its old content is under Revisions.
 
 ## Photos and films
 

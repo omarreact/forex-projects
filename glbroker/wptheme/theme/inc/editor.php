@@ -16,6 +16,18 @@ add_action('init', function () {
     }
 });
 
+/**
+ * Pages and articles always open in this editor. A plugin that brings another one (Classic Editor, Elementor and such)
+ * would show the sections as bare HTML or save over them, so it cannot take pages and articles over.
+ */
+foreach (['use_block_editor_for_post', 'use_block_editor_for_post_type'] as $filter) add_filter($filter, function ($use, $post) {
+    return in_array($post instanceof WP_Post ? $post->post_type : $post, ['page', 'post'], true) ? true : $use;
+}, PHP_INT_MAX, 2);
+add_filter('replace_editor', fn($replace, $post) => in_array($post->post_type, ['page', 'post'], true) ? false : $replace, PHP_INT_MAX, 2);
+add_action('init', function () {
+    foreach (['page', 'post'] as $type) remove_post_type_support($type, 'elementor');
+}, PHP_INT_MAX);
+
 add_filter('block_categories_all', fn($all) => array_merge([
     ['slug' => 'glb-top', 'title' => 'Site: top of the page'], ['slug' => 'glb-text', 'title' => 'Site: text and photos'], ['slug' => 'glb-cards', 'title' => 'Site: cards and features'],
     ['slug' => 'glb-data', 'title' => 'Site: steps, tables, figures'], ['slug' => 'glb-action', 'title' => 'Site: next step and forms'],
@@ -31,7 +43,7 @@ add_action('enqueue_block_editor_assets', function () {
     $forms = [];
     foreach (glb_get('forms.list') as $form) $forms[$form['id']] = ['name' => $form['name'], 'html' => glb_form($form['id'])];
     wp_add_inline_script('glb-section', 'window.GLB=' . wp_json_encode([
-        'theme' => GLB_URI, 'media' => GLB_MEDIA, 'base' => glb_base(), 'home' => home_url(), 'version' => GLB_VERSION, 'icons' => glb_json('icons'), 'library' => $library, 'forms' => $forms,
+        'theme' => GLB_URI, 'media' => GLB_MEDIA, 'base' => glb_base(), 'home' => home_url(), 'version' => GLB_VERSION, 'icons' => glb_json('icons'), 'library' => $library, 'forms' => $forms, 'sitemap' => glb_sitemap_html(), 'groups' => array_values(array_unique(array_merge(glb_json('sitemap'), array_map('strval', array_keys(glb_sitemap()))))),
         'panel' => admin_url('admin.php?page=glb-panel'), 'isBlog' => (int) get_option('page_for_posts') === (int) get_the_ID(),
     ]) . ';', 'before');
 });

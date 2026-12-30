@@ -60,6 +60,7 @@ function readPage(file) {
     const drawing = (found[i + 1].match(/scale\(1\.3\)[\s\S]*?class="m">\s*{{> drawings\/([\w-]+)/) || [])[1];
     const html = parts(found[i + 1])
       .replace(/<!--[\s\S]*?-->/g, "")
+      .replace("{{sitemap}}", '<div data-fxb-sitemap></div>') // WordPress makes the list itself: inc/sitemap.php
       .replace(/<form id="bf-(\w+)"[\s\S]*?<\/form>/, '<div data-fxb-form="$1"></div>')
       .replace(/\n\s*\n+/g, "\n").trim();
     if ((html.match(/<section\b/g) || []).length !== (design === "form" ? 2 : 1) || !html.startsWith("<section") || !html.endsWith("</section>")) throw new Error(`${file}: "${name}" is not one section`);
@@ -86,6 +87,7 @@ write("content/pages.json", JSON.stringify(pages.map((page) => ({
   seo_title: text(page.title),
   description: text(page.description),
   parent: page.parent || "",
+  group: text(page.group || ""),
   noindex: page.hidden === "yes",
   content: page.sections.map(block).join("\n\n"),
 }))));
@@ -139,13 +141,15 @@ articles.forEach((page, i) => {
 });
 write("content/photos.json", JSON.stringify(photos));
 
+write("content/sitemap.json", JSON.stringify(need(pages.find((page) => page.key === "sitemap"), "the sitemap page").groups.split(" | "))); // categories in their order
+
 // The library: one example of every design. Name in the comments of the pages -> [group, name in the library]
 const designs = {
   "page banner": ["fxb-top", "Banner, short"], "banner slider": ["fxb-top", "Home banner with slides"],
   "Statement": ["fxb-text", "Statement"], "statement": ["fxb-text", "Statement"], "Photo and statement": ["fxb-text", "Statement beside a photo"], "photo beside text": ["fxb-text", "Photo beside text"], "heading beside rows": ["fxb-text", "Heading beside rows"],
   "long text with contents list": ["fxb-text", "Long text with a contents list"], "questions and answers": ["fxb-text", "Questions and answers"],
   "two cards": ["fxb-cards", "Two cards"], "related pages": ["fxb-cards", "Links to related pages"], "photo cards": ["fxb-cards", "Photo cards"], "feature cards with drawings": ["fxb-cards", "Cards with drawings"], "photo cards on a wide photo": ["fxb-cards", "Photo cards on a wide photo"],
-  "packages": ["fxb-cards", "Packages"], "link lists": ["fxb-cards", "Lists of links"], "checklist panel": ["fxb-cards", "Checklist on blue"],
+  "packages": ["fxb-cards", "Packages"], "all pages": ["fxb-cards", "List of all pages"], "checklist panel": ["fxb-cards", "Checklist on blue"],
   "steps on a wire": ["fxb-data", "Steps on a wire"], "two-day timeline": ["fxb-data", "Timeline with a player"], "comparison columns": ["fxb-data", "Columns to compare"], "model finder": ["fxb-data", "Model finder"], "equipment rack": ["fxb-data", "Equipment rack with a switch"], "order path demo": ["fxb-data", "Path of an order"],
   "closing band": ["fxb-action", "Closing band"], "steps and button": ["fxb-action", "Steps and a button"], "form": ["fxb-action", "Form"],
 };

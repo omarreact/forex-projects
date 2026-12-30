@@ -55,6 +55,7 @@ function readPage(file) {
     const [, name, design] = parts[i].match(/^(.*?)(?:\s*\(([^)]*)\))?$/);
     const html = parts[i + 1]
       .replace(/<!--[\s\S]*?-->/g, "")
+      .replace("{{sitemap}}", '<div data-fbt-sitemap></div>') // WordPress makes the list itself: inc/sitemap.php
       .replace(/<form[\s\S]*?<\/form>/, '<div data-fbt-form="quote"></div>')
       .replace(/\n\s*\n+/g, "\n").trim();
     if ((html.match(/<section\b/g) || []).length !== 1 || !html.endsWith("</section>")) throw new Error(`${file}: "${name}" is not one section`);
@@ -74,16 +75,19 @@ write("content/pages.json", JSON.stringify(pages.map((page) => ({
   seo_title: text(page.title),
   description: text(page.description),
   parent: page.parent || "",
+  group: text(page.group || ""),
   band: page.band !== "no",
   noindex: page.hidden === "yes",
   content: page.sections.map(block).join("\n\n"),
 }))));
 
+write("content/sitemap.json", JSON.stringify(need(pages.find((page) => page.key === "sitemap"), "the sitemap page").groups.split(" | "))); // categories in their order
+
 // The library: one example of every design
 const groups = {
   "fbt-top": ["Banner", "Introduction"],
   "fbt-text": ["photo beside text", "heading beside text", "one statement", "photo band", "named points", "questions", "A Technology Partnership", "Forex Broker Technology", "Where Innovation"],
-  "fbt-cards": ["two cards", "features to choose from", "feature directory", "features on navy", "grid of points", "ruled columns", "Our Solutions", "Our Core Strength", "Why Brokers", "Client Results", "By Choosing", "Pricing"],
+  "fbt-cards": ["two cards", "features to choose from", "feature directory", "features on navy", "grid of points", "ruled columns", "list of all pages", "Our Solutions", "Our Core Strength", "Why Brokers", "Client Results", "By Choosing", "Pricing"],
   "fbt-data": ["steps", "comparison table", "figures", "interactive example", "What Makes Us", "How We Help", "Performance", "We Deliver"],
   "fbt-action": ["next step", "Quote form", "Ready to Build"],
 };
@@ -102,7 +106,7 @@ const simple = pages.find((page) => page.key === "bridge");
   const isForm = section.html.includes("data-fbt-form");
   const plain = /^(Banner|Introduction)$/.test(section.name) && !section.home;
   const label = section.design && !section.home && !isForm ? section.design : isForm ? "Quote form" : plain ? section.name : section.home ? section.name : null;
-  if (!label || page.key === "sitemap" || page.key === "404" || /key is set in|sitemap/i.test(label)) return;
+  if (!label || page.key === "404" || /key is set in/i.test(label)) return;
   const title = page === front ? need(homeNames[Object.keys(homeNames).find((start) => label.startsWith(start))], `a library name for "${label}"`) : label[0].toUpperCase() + label.slice(1);
   if (seen.has(title)) return;
   seen.add(title);

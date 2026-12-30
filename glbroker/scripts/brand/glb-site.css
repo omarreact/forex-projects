@@ -728,3 +728,13 @@ html body .section.sv-phbg.is-calm.sv-band-2{background-image:linear-gradient(12
 /* text moved under a heading in a dark or green section keeps the light text colour */
 html body :is(.is-dark,.sv-grid-2,.sv-band-1,.sv-band-2,.sv-sticky-1,.sv-phbg) .story-head :is(p.tpl-p,.text-large,.tpl-copy p,li,.check-item){color:#D8E9DF!important}
 html body .ps-header a.ps-cat,html body .ps-card .ps-cat{color:#062615!important}
+
+/* sitemap: plain lists of pages under their category */
+.sm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem 2rem;margin-top:2.5rem}
+.sm-h{margin:0;font-size:1.2rem;line-height:1.3;font-weight:600}
+.sm-list{margin:.5rem 0 0;padding:0;list-style:none}
+.sm-list a{display:inline-block;padding:.3rem 0;line-height:1.45;color:#2E3A43;text-decoration:none}
+.sm-list a:hover{color:#127C4D;text-decoration:underline}
+@media (max-width:991px){.sm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-list a{padding:.55rem 0}}
+@media (max-width:479px){.sm-grid{grid-template-columns:minmax(0,1fr)}}

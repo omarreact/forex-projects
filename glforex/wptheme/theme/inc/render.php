@@ -58,6 +58,7 @@ function glf_hide($devices) {
 /** One section of a page, as saved, with working addresses and the form in place. */
 function glf_section($attributes, $html) {
     $html = preg_replace_callback('/<div[^>]*\sdata-glf-form="([\w-]*)"[^>]*><\/div>/', fn($m) => glf_form($m[1]), $html);
+    $html = preg_replace_callback('/<div[^>]*\sdata-glf-sitemap[^>]*><\/div>/', fn() => glf_sitemap_html(), $html);
     $html = glf_urls(trim($html));
     $html = preg_replace('/ data-market(?=[ >])/', glf_get('speed.film') ? ' data-market data-media="' . esc_url(GLF_MEDIA) . '"' : '', $html);
     if (!glf_get('speed.candles')) $html = preg_replace('/ data-candle-banner(?=[ >])/', '', $html);

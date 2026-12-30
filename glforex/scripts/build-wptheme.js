@@ -55,6 +55,7 @@ function readPage(file) {
     const [, name, design] = parts[i].match(/^(.*?)(?:\s*\(([^)]*)\))?$/);
     const html = parts[i + 1]
       .replace(/<!--[\s\S]*?-->/g, "")
+      .replace("{{sitemap}}", '<div data-glf-sitemap></div>') // WordPress makes the list itself: inc/sitemap.php
       .replace(/<form id="bf-(\w+)"[\s\S]*?<\/form>/, '<div data-glf-form="$1"></div>')
       .replace(/\n\s*\n+/g, "\n").trim();
     if ((html.match(/<section\b/g) || []).length !== 1 || !html.endsWith("</section>")) throw new Error(`${file}: "${name}" is not one section`);
@@ -77,9 +78,12 @@ write("content/pages.json", JSON.stringify(pages.map((page) => ({
   seo_title: text(page.title),
   description: text(page.description),
   parent: page.parent || "",
+  group: text(page.group || ""),
   noindex: page.hidden === "yes",
   content: page.sections.map(block).join("\n\n"),
 }))));
+
+write("content/sitemap.json", JSON.stringify(need(pages.find((page) => page.key === "sitemap"), "the sitemap page").groups.split(" | "))); // categories in their order
 
 // The library: one example of every design. Name in the comments of the pages -> [group, name in the library]
 const designs = {
@@ -89,14 +93,14 @@ const designs = {
   "blue statement": ["glf-text", "Statement on blue"], "big claim": ["glf-text", "Big claim"], "two columns": ["glf-text", "Two columns"], "long text": ["glf-text", "Long text"], "note with link": ["glf-text", "Note with a link"],
   "dark section with photo": ["glf-text", "Dark section with a photo"], "questions and answers": ["glf-text", "Questions and answers"], "questions and answers with photo": ["glf-text", "Questions and answers with a photo"],
   "photo beside text": ["glf-text", "Photo with a list, beside text"], "Contracts that merge, statement": ["glf-text", "Papers that become one"], "support messages": ["glf-text", "Photo with messages"],
-  "two photo cards": ["glf-cards", "Two photo cards"], "cell grid": ["glf-cards", "Grid of cells"], "link lists": ["glf-cards", "Lists of links"], "index list with photo": ["glf-cards", "Numbered list with a photo"], "columns on a dark photo": ["glf-cards", "Columns on a dark photo"],
+  "two photo cards": ["glf-cards", "Two photo cards"], "cell grid": ["glf-cards", "Grid of cells"], "all pages": ["glf-cards", "List of all pages"], "index list with photo": ["glf-cards", "Numbered list with a photo"], "columns on a dark photo": ["glf-cards", "Columns on a dark photo"],
   "photo cards on dark": ["glf-cards", "Photo cards on dark"], "packages": ["glf-cards", "Packages"], "panel on dark": ["glf-cards", "Panel on dark"], "text, photos, connected systems": ["glf-cards", "Three photos and connected systems"],
   "list that joins up": ["glf-data", "List that joins up"], "steps on a wire": ["glf-data", "Steps on a line"], "steps with slider": ["glf-data", "Rising steps with a slider"], "two-day timeline": ["glf-data", "Timeline with a player"], "text beside two trading windows": ["glf-data", "Text beside two trading windows"],
   "closing band": ["glf-action", "Next step with the next page"], "call to action with photo": ["glf-action", "Call to action with a photo"], "short quote form on a photo": ["glf-action", "Short form on a photo"], "form page banner": ["glf-top", "Banner above a form"], "form": ["glf-action", "Form"],
 };
 const library = [];
 const first = ["forex-crm/kyc", "forex-crm", "forex-grey-label"].map((key) => need(pages.find((page) => page.key === key), key));
-[...first, ...pages.filter((page) => page !== front && !first.includes(page) && !["sitemap", "404"].includes(page.key)), front].forEach((page) => page.sections.forEach((section) => {
+[...first, ...pages.filter((page) => page !== front && !first.includes(page) && page.key !== "404"), front].forEach((page) => page.sections.forEach((section) => {
   const [group, title] = need(designs[section.design || section.title], `a library name for "${section.design || section.title}" in ${page.key}`);
   // Banners differ in the drawing beside the text: one of each kind
   const kind = section.design !== "page banner" ? "" : /<ol style="--sec/.test(section.html) ? ": steps" : /viewBox="0 0 100 100"/.test(section.html) ? ": network" : /<table/.test(section.html) ? ": table" : "";

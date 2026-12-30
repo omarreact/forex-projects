@@ -162,6 +162,7 @@ function main() {
 
   const diffs = [];
   for (const page of pages) {
+    if (page.url.endsWith("/sitemap/")) continue; // its list is made by build.js, not taken from the copy
     const out = urlToFile(buildDir, page.url);
     if (!fs.existsSync(out)) continue;
     const html = fs.readFileSync(out, "utf8");

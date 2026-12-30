@@ -2,7 +2,7 @@
 /** Titles, descriptions, sharing pictures and data for search engines. Steps aside when an SEO plugin does this. */
 defined('ABSPATH') || exit;
 
-const GLB_META = ['glb_seo_title' => 'string', 'glb_description' => 'string', 'glb_parent' => 'string', 'glb_band' => 'string', 'glb_noindex' => 'boolean', 'glb_share' => 'string'];
+const GLB_META = ['glb_seo_title' => 'string', 'glb_description' => 'string', 'glb_parent' => 'string', 'glb_group' => 'string', 'glb_band' => 'string', 'glb_noindex' => 'boolean', 'glb_share' => 'string'];
 
 add_action('init', function () {
     foreach (['page', 'post'] as $type) foreach (GLB_META as $key => $kind) {

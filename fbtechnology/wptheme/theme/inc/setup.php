@@ -6,7 +6,7 @@ add_action('after_switch_theme', 'fbt_setup');
 // Also when this theme replaced an older one in place, which WordPress does not call a switch
 add_action('admin_init', function () {
     $new = !get_option('fbt_ready');
-    if (($new || !get_option('fbt_demo')) && !wp_doing_ajax() && current_user_can('switch_themes')) {
+    if (($new || !get_option('fbt_demo') || !get_option('fbt_sitemap')) && !wp_doing_ajax() && current_user_can('switch_themes')) {
         fbt_setup();
         if ($new) set_transient('fbt_welcome', 1, HOUR_IN_SECONDS);
     }
@@ -63,6 +63,22 @@ function fbt_setup() {
         if (!(new WP_Query(['post_type' => 'post', 'post_status' => ['publish', 'future', 'private'], 'fields' => 'ids', 'posts_per_page' => 1]))->have_posts()) fbt_demo();
         update_option('fbt_demo', 1);
     }
+    if (!get_option('fbt_sitemap')) { // once, also after an update: categories for the page "Sitemap", and that page as a list that makes itself
+        foreach (fbt_json('pages') as $page) {
+            $id = (int) ($made[$page['key']] ?? 0);
+            if (!$id || get_post_status($id) !== 'publish') continue;
+            if ($page['group'] && !get_post_meta($id, 'fbt_group', true)) update_post_meta($id, 'fbt_group', $page['group']);
+            if ($page['key'] !== 'sitemap' || get_post_meta($id, 'fbt_foreign', true) || strpos(get_post_field('post_content', $id), 'data-fbt-sitemap')) continue;
+            fbt_write($id, $page['content']);
+            if (!$page['band']) update_post_meta($id, 'fbt_band', 'no');
+        }
+        // The blog page is not one of the website: it is made above
+        if (!empty($made['blog']) && !get_post_meta($made['blog'], 'fbt_group', true)) update_post_meta($made['blog'], 'fbt_group', 'Company');
+        // The example page of a new WordPress would be in that list. It stays under Pages, as a draft
+        $example = get_page_by_path('sample-page');
+        if ($example && $example->ID === 2 && $example->post_status === 'publish' && $example->post_modified === $example->post_date) wp_update_post(['ID' => 2, 'post_status' => 'draft']);
+        update_option('fbt_sitemap', 1);
+    }
     // Save the rules now and once more on the next visit, when everything is loaded
     flush_rewrite_rules();
     update_option('fbt_flush', 1);
@@ -85,6 +101,15 @@ function fbt_page_source($key) {
     return null;
 }
 
+/** Changes only the content of a page. The old one stays in its revisions. */
+function fbt_write($id, $content) {
+    wp_save_post_revision($id);
+    $filtered = has_filter('content_save_pre', 'wp_filter_post_kses');
+    if ($filtered) kses_remove_filters();
+    wp_update_post(wp_slash(['ID' => $id, 'post_content' => $content]));
+    if ($filtered) kses_init_filters();
+}
+
 /** Puts one page of the theme in WordPress; with $id it replaces the content of that page (the old one stays in its revisions). */
 function fbt_make_page($page, $id = 0) {
     if ($id) wp_save_post_revision($id);
@@ -94,7 +119,7 @@ function fbt_make_page($page, $id = 0) {
     $id = wp_insert_post(wp_slash([
         'ID' => $id, 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $page['title'], 'post_name' => $page['slug'],
         'post_content' => $page['content'], 'comment_status' => 'closed', 'ping_status' => 'closed',
-        'meta_input' => ['fbt_key' => $page['key'], 'fbt_seo_title' => $page['seo_title'], 'fbt_description' => $page['description'], 'fbt_parent' => $page['parent'], 'fbt_band' => $page['band'] ? '' : 'no', 'fbt_noindex' => $page['noindex']],
+        'meta_input' => ['fbt_key' => $page['key'], 'fbt_seo_title' => $page['seo_title'], 'fbt_description' => $page['description'], 'fbt_parent' => $page['parent'], 'fbt_group' => $page['group'], 'fbt_band' => $page['band'] ? '' : 'no', 'fbt_noindex' => $page['noindex']],
     ]));
     if ($filtered) kses_init_filters();
     if ($id) delete_post_meta($id, 'fbt_foreign');

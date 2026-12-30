@@ -152,6 +152,8 @@
     if (ctx.sel === path && path !== "") add(props, "glf-sel");
 
     if (node.namespaceURI === SVG) return el(tag, { ...props, dangerouslySetInnerHTML: { __html: icons(settled(node)) } });
+    // The list of all pages is made by WordPress: it is shown here, not typed
+    if (node.dataset.glfSitemap !== undefined) return el("div", { ...props, inert: "", style: { display: "contents" }, dangerouslySetInnerHTML: { __html: GLF.sitemap } });
     if (node.dataset.glfForm !== undefined) {
       const form = GLF.forms[node.dataset.glfForm];
       return el("div", { ...props, inert: "", className: "glf-form", dangerouslySetInnerHTML: { __html: form ? form.html : "<p>Choose a form in the sidebar.</p>" } });
@@ -230,6 +232,7 @@
     if (isIcon(node)) return "Icon";
     if (isBtn(node)) return "Button";
     if (node.dataset.glfForm !== undefined) return "Form";
+    if (node.dataset.glfSitemap !== undefined) return "List of pages";
     if ([...node.children].some((child) => child.dataset.faqQ !== undefined)) return "Question";
     if (node.dataset.tz !== undefined) return "City";
     if (tag === "INPUT") return "Field";
@@ -428,6 +431,7 @@
       linking && linkPart && el(LinkBox, { node: linkPart, anchor: linkButton, close: () => setLinking(false), change: (go) => change(linkPart, go) }),
 
       el(InspectorControls, null,
+        root.querySelector("[data-glf-sitemap]") && el(PanelBody, { title: "List of pages" }, el("p", { className: "glf-note" }, "This list makes itself. A new page appears here when it is published and goes when it is deleted. Its category is in the sidebar of that page, under Page.")),
         form && el(PanelBody, { title: "Form" },
           el(SelectControl, { ...more, label: "Which form", value: form.dataset.glfForm, options: Object.entries(GLF.forms).map(([value, { name }]) => ({ value, label: name })), onChange: (id) => change(form, (n) => { n.dataset.glfForm = id; }) }),
           el(Button, { variant: "secondary", href: `${GLF.panel}#forms`, target: "_blank" }, "Change the fields")),

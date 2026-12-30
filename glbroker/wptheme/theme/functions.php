@@ -9,6 +9,7 @@
  *   inc/setup.php     makes the pages when the theme is switched on
  *   inc/forms.php     forms, enquiries and email
  *   inc/seo.php       titles, descriptions and data for search engines
+ *   inc/sitemap.php   the page "Sitemap", made from the pages that exist
  *   inc/speed.php     each page gets only the CSS it uses
  *   inc/panel.php     the Site Panel screen and what it talks to
  */
@@ -22,7 +23,7 @@ const GLB_ARROWS = ['/images/6aee99597752092d5b0c52e1_icon-arrow-white.svg', '/i
 defined('GLB_MEDIA') || define('GLB_MEDIA', 'https://glbroker.vercel.app');
 const GLB_HOME = 'https://glbroker.vercel.app'; // the address in the CSS
 
-foreach (['settings', 'render', 'editor', 'blog', 'setup', 'forms', 'seo', 'speed', 'panel'] as $file) {
+foreach (['settings', 'render', 'editor', 'blog', 'setup', 'forms', 'seo', 'sitemap', 'speed', 'panel'] as $file) {
     require GLB_DIR . "/inc/$file.php";
 }
 

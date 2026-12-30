@@ -18,6 +18,8 @@
     return el(Fragment, null,
       type === "page" && el(PluginDocumentSettingPanel, { name: "glf-page", title: "Page", icon: el("span") },
         el(TextControl, { ...more, label: "Page name", value: title || "", onChange: (value) => editPost({ title: value }) }),
+        el(TextControl, { ...more, label: "Category on the sitemap page", value: meta.glf_group || "", placeholder: "As the page above it", list: "glf-groups", help: "Choose one or type a new one.", onChange: set("glf_group") }),
+        el("datalist", { id: "glf-groups" }, window.GLF.groups.map((name) => el("option", { key: name, value: name }))),
         el(Button, { variant: "link", href: window.GLF.panel, target: "_blank" }, "Header, footer and colors: Site Panel")),
       el(PluginDocumentSettingPanel, { name: "glf-seo", title: "Search engines", icon: el("span") },
         el(TextControl, { ...more, label: "Title", value: meta.glf_seo_title || "", placeholder: title, help: count(meta.glf_seo_title, 60), onChange: set("glf_seo_title") }),

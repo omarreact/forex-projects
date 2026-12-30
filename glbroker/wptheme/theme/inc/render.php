@@ -65,6 +65,7 @@ function glb_hide($devices) {
 /** One section of a page, as saved, with working addresses and the form in place. */
 function glb_section($attributes, $html) {
     $html = preg_replace_callback('/<div[^>]*\sdata-glb-form="([\w-]*)"[^>]*><\/div>/', fn($m) => glb_form($m[1]), $html);
+    $html = preg_replace_callback('/<div[^>]*\sdata-glb-sitemap[^>]*><\/div>/', fn() => glb_sitemap_html(), $html);
     $html = glb_urls(trim($html));
     if (!glb_get('speed.film')) $html = str_replace(' data-src=', ' data-off=', $html);
     if (!glb_get('speed.globe')) $html = str_replace(' data-sources=', ' data-off=', $html);

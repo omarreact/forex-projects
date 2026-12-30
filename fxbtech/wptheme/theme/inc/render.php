@@ -58,6 +58,7 @@ function fxb_hide($devices) {
 /** One section of a page, as saved, with working addresses and the form in place. */
 function fxb_section($attributes, $html) {
     $html = preg_replace_callback('/<div[^>]*\sdata-fxb-form="([\w-]*)"[^>]*><\/div>/', fn($m) => fxb_form($m[1]), $html);
+    $html = preg_replace_callback('/<div[^>]*\sdata-fxb-sitemap[^>]*><\/div>/', fn() => fxb_sitemap_html(), $html);
     $html = fxb_urls(trim($html));
     if (!fxb_get('speed.slider')) $html = preg_replace('/ data-slides(?=[ >])/', ' data-slides data-hold', $html);
     $html = str_replace('/assets/icons.svg#', '/assets/icons.svg?v=' . FXB_VERSION . '#', $html);

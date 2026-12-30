@@ -119,6 +119,8 @@
     if (ctx.sel === path && path !== "") add(props, "fbt-sel");
 
     if (node.namespaceURI === SVG) return el(tag, { ...props, dangerouslySetInnerHTML: { __html: icons(settled(node)) } });
+    // The list of all pages is made by WordPress: it is shown here, not typed
+    if (node.dataset.fbtSitemap !== undefined) return el("div", { ...props, inert: "", style: { display: "contents" }, dangerouslySetInnerHTML: { __html: FBT.sitemap } });
     if (node.dataset.fbtForm !== undefined) {
       const form = FBT.forms[node.dataset.fbtForm];
       return el("div", { ...props, inert: "", className: "fbt-form", dangerouslySetInnerHTML: { __html: form ? form.html : "<p>Choose a form in the sidebar.</p>" } });
@@ -191,6 +193,7 @@
     if (isIcon(node)) return "Icon";
     if (isBtn(node)) return "Button";
     if (node.dataset.fbtForm !== undefined) return "Form";
+    if (node.dataset.fbtSitemap !== undefined) return "List of pages";
     if (node.dataset.plan !== undefined) return "Plan";
     if (/^H\d$/.test(tag)) return "Heading";
     return { P: "Text", LI: "List item", UL: "List", OL: "List", TR: "Row", TD: "Cell", TH: "Cell", TABLE: "Table", DETAILS: "Question", SUMMARY: "Question", A: "Link", BUTTON: "Choice", SPAN: "Text", STRONG: "Text", B: "Text", svg: "Drawing" }[tag] || (node.querySelector("h2, h3, h4, svg.icon, strong") ? "Card" : "Box");
@@ -406,6 +409,7 @@
             el(Button, { variant: "secondary", disabled: view.slide >= slideCount - 1, onClick: () => { update((copy) => slides.move(copy, view.slide, 1)); setView({ ...view, slide: view.slide + 1 }); } }, "Later"),
             el(Button, { variant: "tertiary", isDestructive: true, disabled: slideCount < 2, onClick: () => { setSel(null); update((copy) => slides.remove(copy, view.slide)); setView({ ...view, slide: Math.max(0, view.slide - 1) }); } }, "Remove"))),
 
+        root.querySelector("[data-fbt-sitemap]") && el(PanelBody, { title: "List of pages" }, el("p", { className: "fbt-note" }, "This list makes itself. A new page appears here when it is published and goes when it is deleted. Its category is in the sidebar of that page, under Page.")),
         form && el(PanelBody, { title: "Form" },
           el(SelectControl, { ...more, label: "Which form", value: form.dataset.fbtForm, options: Object.entries(FBT.forms).map(([value, { name }]) => ({ value, label: name })), onChange: (id) => change(form, (n) => { n.dataset.fbtForm = id; }) }),
           el(Button, { variant: "secondary", href: `${FBT.panel}#forms`, target: "_blank" }, "Change the fields")),

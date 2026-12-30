@@ -439,36 +439,19 @@ function panelLinks(g) {
     .join("");
 }
 
-/** Sitemap page: the listed page names become links to those pages. */
-function linkSitemap(parsed, pages, items) {
-  const norm = (t) => t.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/\band\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
-  const byLabel = new Map([["blog", "/blog/"], ["contact us", "/contact/"]]);
-  for (const p of pages) for (const l of [p.rawLabel, p.row.content_page.replace(/^\d+\s+-\s+/, "")]) if (!byLabel.has(norm(l))) byLabel.set(norm(l), p.href);
-  const link = (name) => {
-    const href = byLabel.get(norm(name));
-    if (!href) console.warn(`Sitemap: no page called "${name}"`);
-    return href ? `[${name}](${href})` : name;
-  };
-  const linkLine = (line) => {
-      const m = line.match(/^(\s*[-*]\s+)([^:*]+?)(\s*:.*)?$/);
-      if (m) return m[1] + link(m[2]) + (m[3] || "");
-      // One line of names separated by commas.
-      if (!line.includes(",") || /[.:?*]\s*$/.test(line.trim())) return line;
-      const names = line.split(/,\s*/).map((x) => x.trim());
-      const out = [];
-      for (let i = 0; i < names.length; i++) {
-        // A page name can itself contain a comma, such as "A-Book, B-Book and Hybrid".
-        const pair = i + 1 < names.length ? `${names[i]}, ${names[i + 1]}` : "";
-        if (!byLabel.has(norm(names[i])) && byLabel.has(norm(pair))) { out.push(link(pair)); i++; }
-        else out.push(link(names[i]));
-      }
-      return out.join(", ");
-  };
-  for (const s of parsed.sections) {
-    s.blocks = s.blocks.map(linkLine);
-    // Lists under ### headings too (greylabelforex.org).
-    if (items) for (const i of s.items) i.body = i.body.split("\n").map(linkLine).join("\n");
-  }
+/**
+ * The page "Sitemap": every page under its category, made new on each build.
+ * The category is the folder the copy of the page is in; site.config.js holds the names and their order.
+ */
+function sitemapPage(cfg, pages) {
+  const name = (folder) => cfg.sitemapGroups[folder] || folder.replace(/^\d+-/, "").split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
+  const depth = (page) => page.href.split("/").length;
+  const listed = pages.filter((page) => !page.noindex && page.href !== "/sitemap/").sort((a, b) => depth(a) - depth(b) || a.navLabel.localeCompare(b.navLabel));
+  const lists = [...new Set([...Object.keys(cfg.sitemapGroups), ...listed.map((page) => page.section)])]
+    .map((folder) => [name(folder), listed.filter((page) => page.section === folder)])
+    .filter(([, links]) => links.length)
+    .map(([title, links]) => `<div><h2 class="sm-h">${esc(title)}</h2><ul class="sm-list">${links.map((page) => `<li><a href="${page.href}">${esc(page.navLabel)}</a></li>`).join("")}</ul></div>`);
+  return `<section class="section is-white sm"><div class="container"><h1 class="heading-h2">Sitemap</h1><div class="sm-grid">${lists.join("")}</div></div></section>`;
 }
 
 /** Breadcrumb, FAQ and article data for search engines, taken only from what the page shows. */
@@ -540,7 +523,6 @@ function templatePage(L, opts) {
   // greylabelbroker.com inner banners show only the route, the title and a short subheading:
   // the whole intro opens the page body instead.
   if (page.href !== "/" && page.component !== "article" && intro.lead) intro = { lead: "", rest: [{ t: "p", html: intro.lead }].concat(intro.rest) };
-  if (page.href === "/sitemap/") linkSitemap(parsed, pages, false);
   const sections = shared.restructure(parsed.sections, ctx);
   const LEGAL = ["/privacy-policy/", "/terms-and-conditions/", "/risk-disclosure/", "/sitemap/"];
   const privacy = pages.find((p) => p.href === "/privacy-policy/");
@@ -553,6 +535,8 @@ function templatePage(L, opts) {
   if (inner) {
     main = inner;
     ctx.homeAssets = HOME.key;
+  } else if (page.href === "/sitemap/") {
+    main = sitemapPage(cfg, pages);
   } else if (page.component === "post" && L.post) {
     ctx.blogHref = cfg.blogIndex || "/blog/";
     main = L.post(ctx);
@@ -578,14 +562,11 @@ function templatePage(L, opts) {
     else if (page.component === "legal") main += L.legal(ctx, intro.rest, sections);
     else {
       if (intro.rest.length) main += L.introRest(ctx, intro.rest);
-      if (page.href === "/sitemap/") sections.forEach((sec, n) => { main += L.section(ctx, sec, shared.classify(sec, ctx), n); });
-      else {
-        const planned = plan("kovra", sections, ctx);
-        if (process.env.SHOW_PLAN) console.log(page.href, planned.map((x) => `${x.slot}${x.secs.length > 1 ? "×" + x.secs.length : ""}`).join(" "));
-        planned.forEach((x, n) => {
-          main += x.slot === "auto" ? L.section(ctx, x.secs[0], shared.classify(x.secs[0], ctx), n) : L.slot(ctx, x.slot, x.secs, n);
-        });
-      }
+      const planned = plan("kovra", sections, ctx);
+      if (process.env.SHOW_PLAN) console.log(page.href, planned.map((x) => `${x.slot}${x.secs.length > 1 ? "×" + x.secs.length : ""}`).join(" "));
+      planned.forEach((x, n) => {
+        main += x.slot === "auto" ? L.section(ctx, x.secs[0], shared.classify(x.secs[0], ctx), n) : L.slot(ctx, x.slot, x.secs, n);
+      });
     }
     // Layout extras on generated pages: gradient subheadings and icons.
     if (L.decorate && !ctx.homeAssets) main = L.decorate(main, ctx);
@@ -623,7 +604,7 @@ ${L.header(ctx)}
 ${main}
 </main>
 ${after.replace(/<section /, `<section aria-label="Articles" `)}
-${(ctx.closed ? "" : L.cta(ctx)).replace(/^<section /, '<section aria-label="Get started" ')}
+${(ctx.closed || page.href === "/sitemap/" ? "" : L.cta(ctx)).replace(/^<section /, '<section aria-label="Get started" ')}
 ${L.footer(ctx)}
 ${L.ownsLegal ? "" : brand.legalBar(legal)}
 </div>

@@ -107,6 +107,8 @@
     if (ctx.sel === path && path !== "") add(props, "glb-sel");
 
     if (node.namespaceURI === SVG) return el(tag, { ...props, dangerouslySetInnerHTML: { __html: node.innerHTML } });
+    // The list of all pages is made by WordPress: it is shown here, not typed
+    if (node.dataset.glbSitemap !== undefined) return el("div", { ...props, inert: "", style: { display: "contents" }, dangerouslySetInnerHTML: { __html: GLB.sitemap } });
     if (node.dataset.glbForm !== undefined) {
       const form = GLB.forms[node.dataset.glbForm];
       return el("div", { ...props, inert: "", className: "glb-form", dangerouslySetInnerHTML: { __html: form ? form.html : "<p>Choose a form in the sidebar.</p>" } });
@@ -184,6 +186,7 @@
     if (isIcon(node)) return "Icon";
     if (isBtn(node)) return "Button";
     if (node.dataset.glbForm !== undefined) return "Form";
+    if (node.dataset.glbSitemap !== undefined) return "List of pages";
     if ([...node.children].some((child) => child.dataset.faqQ !== undefined)) return "Question";
     if (/(^|\s)step-item(\s|$)/.test(node.className)) return "Step";
     if (/^H\d$/.test(tag)) return "Heading";
@@ -369,6 +372,7 @@
       linking && linkPart && el(LinkBox, { node: linkPart, anchor: linkButton, close: () => setLinking(false), change: (go) => change(linkPart, go) }),
 
       el(InspectorControls, null,
+        root.querySelector("[data-glb-sitemap]") && el(PanelBody, { title: "List of pages" }, el("p", { className: "glb-note" }, "This list makes itself. A new page appears here when it is published and goes when it is deleted. Its category is in the sidebar of that page, under Page.")),
         form && el(PanelBody, { title: "Form" },
           el(SelectControl, { ...more, label: "Which form", value: form.dataset.glbForm, options: Object.entries(GLB.forms).map(([value, { name }]) => ({ value, label: name })), onChange: (id) => change(form, (n) => { n.dataset.glbForm = id; }) }),
           el(Button, { variant: "secondary", href: `${GLB.panel}#forms`, target: "_blank" }, "Change the fields")),

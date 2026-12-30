@@ -53,6 +53,24 @@ function breadcrumbs(page) {
   return data({ "@type": "BreadcrumbList", itemListElement: trail.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name: plain(name), item: DOMAIN + url })) });
 }
 
+/**
+ * The page "Sitemap": every page under its category, made new on each build.
+ * "group: Name" in the settings of a page is its category. Without it, a page goes with the page above it.
+ */
+function sitemap(pages) {
+  const parts = Object.fromEntries(["group", "link"].map((name) => [name, read("parts", `sitemap-${name}.html`).trim()]));
+  const fill = (html, values) => html.replace(/{{(\w+)}}/g, (_, name) => values[name]);
+  const above = (page) => pages.find((other) => other.url !== "/" && other.url === page.url.replace(/[^/]+\/$/, ""));
+  const groupOf = (page) => page.group || (above(page) ? groupOf(above(page)) : "More Pages");
+  const depth = (page) => page.url.split("/").length;
+  const listed = pages.filter((page) => !page.hidden && page.type !== "article" && page.name !== "sitemap.html").sort((a, b) => depth(a) - depth(b) || a.menu.localeCompare(b.menu));
+  const order = pages.find((page) => page.name === "sitemap.html").groups.split(" | ");
+  return [...new Set([...order, ...listed.map(groupOf)])]
+    .map((group) => ({ group, links: listed.filter((page) => groupOf(page) === group).map((page) => fill(parts.link, page)).join("\n    ") }))
+    .filter(({ links }) => links)
+    .map((values) => fill(parts.group, values)).join("\n");
+}
+
 /** Fills the layout: {{> file}} is a part, {{name}} is a value. */
 function render(page) {
   const values = {
@@ -72,6 +90,8 @@ fs.rmSync(SITE, { recursive: true, force: true });
 fs.cpSync(path.join(HTML, "assets"), path.join(SITE, "assets"), { recursive: true });
 
 const pages = fs.readdirSync(path.join(HTML, "pages"), { recursive: true }).filter((name) => name.endsWith(".html")).sort().map(readPage);
+const list = sitemap(pages);
+pages.forEach((page) => { page.content = page.content.replace("{{sitemap}}", () => list); });
 pages.forEach((page) => write(page.url.endsWith("/") ? page.url + "index.html" : page.url, render(page)));
 
 const listed = pages.filter((page) => !page.hidden).map((page) => `  <url><loc>${DOMAIN + page.url}</loc></url>`);

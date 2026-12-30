@@ -49,6 +49,7 @@ for (const file of walk(path.join(ROOT, "content", "pages")).filter((f) => f.end
   const url = new URL(settings.match(/^url:\s*["']?([^"'\s]+)/m)[1]).pathname.replace(/\/?$/, "/");
   const page = path.join(SITE, url, "index.html");
   if (!fs.existsSync(page)) { problems.push(`${url}: page is missing`); continue; }
+  if (url === "/sitemap/") continue; // its list is made by build.js, not taken from the copy
   const count = {};
   words(read(page).match(/<main>([\s\S]*)<\/main>/)[1].replace(/<[^>]+>/g, " ")).forEach((word) => { count[word] = (count[word] || 0) + 1; });
   // Bold marks sometimes sit inside a word in the source, sometimes between two words: accept either reading
