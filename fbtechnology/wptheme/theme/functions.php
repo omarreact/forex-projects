@@ -5,6 +5,7 @@
  *   inc/settings.php  what the Site Panel saves, and its starting values
  *   inc/render.php    addresses, icons, sections, colors and sizes per device
  *   inc/editor.php    the Section block, the library of sections and ready pages
+ *   inc/blog.php      what the blog templates share, linked photos, example articles
  *   inc/setup.php     makes the pages when the theme is switched on
  *   inc/forms.php     forms, enquiries and email
  *   inc/seo.php       titles, descriptions and data for search engines
@@ -19,7 +20,7 @@ define('FBT_URI', get_template_directory_uri());
 // Photos and films are loaded from this address, the theme does not carry them. To use another one, define it in wp-config.php
 defined('FBT_MEDIA') || define('FBT_MEDIA', 'https://fbtechnology.vercel.app');
 
-foreach (['settings', 'render', 'editor', 'setup', 'forms', 'seo', 'speed', 'panel'] as $file) {
+foreach (['settings', 'render', 'editor', 'blog', 'setup', 'forms', 'seo', 'speed', 'panel'] as $file) {
     require FBT_DIR . "/inc/$file.php";
 }
 

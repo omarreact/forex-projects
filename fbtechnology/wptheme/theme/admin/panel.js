@@ -5,7 +5,7 @@
  */
 (function (wp) {
   const { createElement: el, Fragment, useState, useEffect, useRef, useContext, createContext, createRoot } = wp.element;
-  const { Button, TextControl, TextareaControl, ToggleControl, SelectControl, Dropdown, ColorPicker, Modal, Spinner } = wp.components;
+  const { Button, TextControl, TextareaControl, ToggleControl, SelectControl, Dropdown, ColorPicker, RangeControl, Modal, Spinner } = wp.components;
   const FBT = window.FBT;
   const api = (path, options = {}) => wp.apiFetch({ path: `/fbt/v1${path}`, ...options });
   const more = { __nextHasNoMarginBottom: true, __next40pxDefaultSize: true };
@@ -34,6 +34,7 @@
     return el("div", { className: "fbt-size" }, el(TextControl, { ...more, type: "number", label: `${label} (${unit})`, value: value ?? "", placeholder: hint ? String(hint) : "as designed", onChange: set }),
       value !== "" && value != null && el(Button, { size: "small", variant: "link", onClick: () => set("") }, "As designed"));
   };
+  const Slide = ({ path, label, min = 0, max = 100 }) => { const [value, set] = useField(path); return el(RangeControl, { ...more, label, min, max, value: Number(value ?? max), onChange: set }); };
   const Color = ({ path, label, start }) => {
     const [value, set] = useField(path);
     return el("div", { className: "fbt-color" },
@@ -104,10 +105,10 @@
   };
 
   /* ---------- 4 Preview ---------- */
-  function Preview({ part, settings }) {
+  /** A page of the site in a frame, made small enough to fit. children: buttons for the bar above it. */
+  function Screen({ frame, src, onLoad, children }) {
     const { device, setDevice } = useContext(Panel);
-    const frame = useRef(), room = useRef(), timer = useRef();
-    const [scale, setScale] = useState(1), [height, setHeight] = useState(600), [ready, setReady] = useState(0), [menu, setMenu] = useState(false);
+    const room = useRef(), [scale, setScale] = useState(1), [height, setHeight] = useState(600);
     const width = DEVICES.find(([key]) => key === device)[2];
     useEffect(() => {
       const fit = () => { const box = room.current.getBoundingClientRect(); setScale(Math.min(1, box.width / width)); setHeight(box.height); };
@@ -116,6 +117,35 @@
       watch.observe(room.current);
       return () => watch.disconnect();
     }, [width]);
+    return el("aside", { className: "fbt-preview", "aria-label": "Preview" },
+      el("div", { className: "fbt-preview-bar" },
+        el("div", { className: "fbt-devices", role: "group", "aria-label": "Screen" }, DEVICES.map(([key, name]) => el("button", { key, type: "button", "aria-pressed": key === device, onClick: () => setDevice(key) }, name))), children),
+      el("div", { className: "fbt-screen", ref: room }, el("iframe", { ref: frame, title: "Your site with these settings", src, onLoad, style: { width, height: height / scale, transform: `translateX(-50%) scale(${scale})` } })));
+  }
+
+  /** The blog or its newest article. A change loads the page again, at the same place. */
+  function BlogPreview({ settings }) {
+    const [view, setView] = useState("list"), [src, setSrc] = useState(""), frame = useRef(), place = useRef(0), timer = useRef();
+    useEffect(() => {
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => api("/draft", { method: "POST", data: { settings } }).then(() => {
+        place.current = frame.current?.contentWindow?.scrollY || 0;
+        setSrc(`${FBT.previewBlog[view]}&t=${Date.now()}`);
+      }).catch(() => {}), src ? 500 : 0);
+      return () => clearTimeout(timer.current);
+    }, [settings, view]);
+    const loaded = () => {
+      const page = frame.current.contentWindow;
+      page.scrollTo(0, place.current);
+      page.document.addEventListener("click", (event) => { if (event.target.closest("a")) event.preventDefault(); }, true);
+    };
+    return el(Screen, { frame, src: src || undefined, onLoad: src ? loaded : undefined }, FBT.previewBlog.post && el("div", { className: "fbt-devices", role: "group", "aria-label": "Page" }, [["list", "List"], ["post", "Article"]].map(([key, name]) => el("button", { key, type: "button", "aria-pressed": key === view, onClick: () => { place.current = 0; setView(key); } }, name))));
+  }
+
+  function Preview({ part, settings }) {
+    const { device } = useContext(Panel);
+    const frame = useRef(), timer = useRef();
+    const [ready, setReady] = useState(0), [menu, setMenu] = useState(false);
 
     const fill = (data) => {
       const doc = frame.current?.contentDocument;
@@ -169,11 +199,8 @@
     };
     useEffect(() => { const w = frame.current?.contentWindow; if (w && ready) w.scrollTo({ top: part === "footer" || part === "band" ? w.document.body.scrollHeight : 0, behavior: "smooth" }); }, [part, ready, device]);
 
-    return el("aside", { className: "fbt-preview", "aria-label": "Preview" },
-      el("div", { className: "fbt-preview-bar" },
-        el("div", { className: "fbt-devices", role: "group", "aria-label": "Screen" }, DEVICES.map(([key, name]) => el("button", { key, type: "button", "aria-pressed": key === device, onClick: () => setDevice(key) }, name))),
-        part === "header" && el(Button, { size: "small", variant: "secondary", onClick: () => setMenu(!menu) }, menu ? "Close the menu" : "Open the menu")),
-      el("div", { className: "fbt-screen", ref: room }, el("iframe", { ref: frame, title: "Your site with these settings", src: FBT.preview, onLoad: loaded, style: { width, height: height / scale, transform: `translateX(-50%) scale(${scale})` } })));
+    return el(Screen, { frame, src: FBT.preview, onLoad: loaded },
+      part === "header" && el(Button, { size: "small", variant: "secondary", "aria-pressed": menu, onClick: () => setMenu(!menu) }, menu ? "Close the menu" : "Open the menu"));
   }
 
   /* ---------- 5 Tabs ---------- */
@@ -327,13 +354,32 @@
       ask && el(Sure, { ...ask, close: () => setAsk(null) }));
   };
 
-  const Blog = () => el(Fragment, null,
-    el(Box, { title: "Top of the blog" }, el(Text, { path: "blog.title", label: "Title" }), el(Area, { path: "blog.intro", label: "Text" }), el(Pair, null, el(Picture, { path: "blog.photo", label: "Photo", help: "Wide photo, 1920 px." }), el(Picture, { path: "blog.photo_small", label: "Photo on phones and tablets", help: "About 1280 px wide. Empty: the same photo." }))),
-    el(Box, { title: "List of articles" }, el(Pair, null, el(Choice, { path: "blog.columns", label: "Next to each other on desktop", options: [["1", "1"], ["2", "2"], ["3", "3"]] }), el(Text, { path: "blog.per_page", label: "Articles per page", type: "number" })),
-      el("div", { className: "fbt-switches" }, [["date", "Date"], ["category", "Category"], ["time", "Reading time"], ["author", "Author"], ["excerpt", "Short text"]].map(([key, label]) => el(Switch, { key, path: `blog.${key}`, label }))), el(Pair, null, el(Text, { path: "blog.read", label: "Link text" }), el(Text, { path: "blog.empty", label: "When there are no articles" }))),
-    el(Box, { title: "Article page" }, el("div", { className: "fbt-switches" }, el(Switch, { path: "blog.related", label: "Show more articles below" }), el(Switch, { path: "blog.band", label: "Show the green band" })), el(Pair, null, el(Text, { path: "blog.back", label: "Link back to the list" }), el(Text, { path: "blog.more", label: "Title above more articles" }))),
-    el(Box, { title: "Search results", open: false }, el(Text, { path: "blog.search_title", label: "Title", help: "%s is what the visitor typed." }), el(Text, { path: "blog.search_empty", label: "When nothing is found" })),
-    el("div", { className: "fbt-row" }, el(Button, { variant: "primary", href: `${FBT.admin}post-new.php` }, "Write an article"), el(Button, { variant: "secondary", href: `${FBT.admin}edit.php` }, "All articles"), FBT.blog && el(Button, { variant: "secondary", href: FBT.blog, target: "_blank" }, "View the blog")));
+  /** Rows of switches: [[key, name], ...] of one place in the settings. */
+  const Switches = ({ at, list }) => el("div", { className: "fbt-switches" }, list.map(([key, label]) => el(Switch, { key, path: `${at}.${key}`, label })));
+  const DATA = [["image", "Photo"], ["category", "Category"], ["date", "Date"], ["time", "Reading time"], ["author", "Author"], ["excerpt", "Excerpt"], ["tags", "Tags"]];
+
+  const Blog = () => {
+    const [said, setSaid] = useState(""), [busy, setBusy] = useState(false);
+    const examples = () => { setBusy(true); api("/demo", { method: "POST" }).then(({ made }) => setSaid(made ? `${made} example articles added.` : "The example articles are there already, or in the trash."), (error) => setSaid(error.message)).finally(() => setBusy(false)); };
+    return el(Fragment, null,
+      el(Box, { title: "Banner", about: "Over the blog, categories, tags, search results and every article." },
+        el(Text, { path: "blog.title", label: "Title of the blog" }), el(Area, { path: "blog.intro", label: "Text under the title" }),
+        el(Pair, null, el(Picture, { path: "blog.photo", label: "Background photo", help: "Wide photo, 1920 px." }), el(Picture, { path: "blog.photo_small", label: "Photo on phones and tablets", help: "About 960 px wide. Empty: the same photo." })),
+        el(Pair, null, el(Color, { path: "blog.hero.shade", label: "Color over the photo", start: FBT.defaults.blog.hero.shade }), el(Slide, { path: "blog.hero.strength", label: "Strength of the color (%)" }),
+          el(Choice, { path: "blog.hero.shade_style", label: "How the color lies", options: [["side", "Stronger behind the text"], ["even", "Even"]] }), el(Choice, { path: "blog.hero.height", label: "Height", options: [["small", "Small"], ["medium", "Medium"], ["large", "Large"]] }),
+          el(Choice, { path: "blog.hero.align", label: "Text", options: [["left", "Left"], ["center", "Center"]] })),
+        el(Switches, { at: "blog.hero", list: [["crumbs", "Path: Home / Blog"]] })),
+      el(Box, { title: "List of articles", about: "What each article shows in the list." }, el(Switches, { at: "blog", list: [...DATA, ["lead", "First article large"], ["filter", "Categories above the list"], ["search", "Search field"]] }),
+        el(Pair, null, el(Text, { path: "blog.name", label: "Name of the blog" }), el(Text, { path: "blog.list", label: "Title above the list" }), el(Choice, { path: "blog.columns", label: "Next to each other on desktop", options: [["1", "1"], ["2", "2"], ["3", "3"]] }), el(Text, { path: "blog.per_page", label: "Articles per page", type: "number" }),
+          el(Text, { path: "blog.words", label: "Words in the excerpt", type: "number" }), el(Text, { path: "blog.read", label: "Link text", help: "Empty: no link text." })), el(Text, { path: "blog.empty", label: "When there are no articles" })),
+      el(Box, { title: "Article page", about: "What the page of one article shows." }, el(Switches, { at: "blog.post", list: [...DATA, ["updated", "Date of the last change"], ["contents", "Contents list"], ["share", "Share links"], ["author_box", "Box about the author"], ["nav", "Previous and next article"]] }), el(Switches, { at: "blog", list: [["related", "More articles below"], ["band", "Green band"]] }),
+        el(Pair, null, el(Text, { path: "blog.back", label: "Link back to the list" }), el(Text, { path: "blog.more", label: "Title above more articles" }))),
+      el(Box, { title: "Search results", open: false }, el(Text, { path: "blog.search_title", label: "Title", help: "%s is what the visitor typed." }), el(Text, { path: "blog.search_empty", label: "When nothing is found" })),
+      el(Box, { title: "Articles" }, el("div", { className: "fbt-row" }, el(Button, { variant: "primary", href: `${FBT.admin}post-new.php` }, "Write an article"), el(Button, { variant: "secondary", href: `${FBT.admin}edit.php` }, "All articles"), FBT.blog && el(Button, { variant: "secondary", href: FBT.blog, target: "_blank" }, "View the blog"), el(Button, { variant: "secondary", isBusy: busy, onClick: examples }, "Add the example articles")), said && el("p", { role: "status" }, said)));
+  };
+
+  const Protection = () => el(Box, { title: "Right-click", about: "This keeps casual visitors from copying with the mouse. It cannot stop someone who knows the browser: text and photos on a public page can always be copied." },
+    el(Switch, { path: "protect.rightclick", label: "Switch off right-clicking on the website", help: "Form fields keep their menu, so visitors can still paste." }));
 
   const Speed = () => el(Box, { title: "Speed", about: "The theme is quick as it is. These switches are for special cases." },
     el(Switch, { path: "speed.inline", label: "Send only the styles a page uses, inside the page", help: "Recommended. Switch off only when a cache plugin asks for a separate style file." }),
@@ -355,7 +401,7 @@
 
   const TABS = [
     ["pages", "Pages", Pages], ["brand", "Brand and logo", Brand, "header"], ["header", "Header", Header, "header"], ["footer", "Footer", Footer, "footer"], ["band", "Call to action", Band, "band"], ["style", "Colors and fonts", Style, "page"],
-    ["forms", "Forms", Forms], ["enquiries", "Enquiries", Enquiries], ["blog", "Blog", Blog], ["speed", "Speed", Speed], ["tools", "Tools", Tools],
+    ["forms", "Forms", Forms], ["enquiries", "Enquiries", Enquiries], ["blog", "Blog", Blog, "blog"], ["speed", "Speed", Speed], ["protection", "Protection", Protection], ["tools", "Tools", Tools],
   ];
 
   /* ---------- 6 The screen ---------- */
@@ -387,7 +433,7 @@
       el("div", { className: `fbt-main${part ? " fbt-with-preview" : ""}` },
         el("nav", { "aria-label": "Site Panel" }, TABS.map(([key, name]) => el("a", { key, href: `#${key}`, "aria-current": key === tab ? "page" : undefined }, name))),
         el("div", { className: "fbt-fields", key: tab }, el("h2", { className: "fbt-title" }, title), el(View)),
-        part && el(Preview, { part, settings })),
+        part && el(part === "blog" ? BlogPreview : Preview, { part, settings })),
       el("datalist", { id: "fbt-addresses" }, pages.map((page) => el("option", { key: page.id, value: store(page.url) }, page.title))));
   }
   createRoot(document.getElementById("fbt-panel")).render(el(App));

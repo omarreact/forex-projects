@@ -1,13 +1,14 @@
 <?php
-/** First run: pages, home page and addresses. Pages that exist are never changed. */
+/** First run: pages, example articles, home page and addresses. Pages that exist are never changed. */
 defined('ABSPATH') || exit;
 
 add_action('after_switch_theme', 'fbt_setup');
 // Also when this theme replaced an older one in place, which WordPress does not call a switch
 add_action('admin_init', function () {
-    if (!get_option('fbt_ready') && !wp_doing_ajax() && current_user_can('switch_themes')) {
+    $new = !get_option('fbt_ready');
+    if (($new || !get_option('fbt_demo')) && !wp_doing_ajax() && current_user_can('switch_themes')) {
         fbt_setup();
-        set_transient('fbt_welcome', 1, HOUR_IN_SECONDS);
+        if ($new) set_transient('fbt_welcome', 1, HOUR_IN_SECONDS);
     }
 });
 
@@ -53,6 +54,14 @@ function fbt_setup() {
         global $wp_rewrite;
         $wp_rewrite->set_permalink_structure('/%postname%/');
         update_option('fbt_ready', FBT_VERSION);
+    }
+    if (!get_option('fbt_demo')) { // also once after an update from a version without them
+        // The example article of a new WordPress would stand between them. It stays under Posts, as a draft.
+        $example = get_page_by_path('hello-world', OBJECT, 'post');
+        if ($example && $example->ID === 1 && $example->post_status === 'publish' && $example->post_modified === $example->post_date) wp_update_post(['ID' => 1, 'post_status' => 'draft']);
+        // Example articles, only on a website that has none of its own
+        if (!(new WP_Query(['post_type' => 'post', 'post_status' => ['publish', 'future', 'private'], 'fields' => 'ids', 'posts_per_page' => 1]))->have_posts()) fbt_demo();
+        update_option('fbt_demo', 1);
     }
     // Save the rules now and once more on the next visit, when everything is loaded
     flush_rewrite_rules();

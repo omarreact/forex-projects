@@ -191,7 +191,39 @@ swap("if (status.textContent !== stages[stage].text) status.textContent = stages
 // Measure all headings first, then change them: one layout instead of one per heading
 swap('all("main h1, main section h2").forEach((heading) => {', 'all("main h1, main section h2").filter((h) => h.tagName === "H1" || h.getBoundingClientRect().top >= innerHeight * 0.95).forEach((heading) => {');
 swap("    if (!isBanner && heading.getBoundingClientRect().top < innerHeight * 0.95) return;\n", "");
-write("assets/site.js", script.replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, "").replace(/^\s*\/\/.*$/gm, "").replace(/^\s+/gm, "").replace(/\n+/g, "\n"));
+const small = (code) => code.replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, "").replace(/^\s*\/\/.*$/gm, "").replace(/^\s+/gm, "").replace(/\n+/g, "\n");
+
+// Every part is a file of its own: the numbered blocks of site.js, or a file in theme/scripts/. loader.js explains the settings.
+const PARTS = {
+  effects: { from: [5, 7], attrs: ["data-page"], moving: true },
+  reveal: { from: [6], attrs: ["data-reveal", "data-drift", "data-open-up", "data-count", "data-compare"] },
+  waves: { from: [8], attrs: ["data-waves"], moving: true },
+  drawings: { from: [9], attrs: ["data-stack", "data-hub", "data-route", "data-places", "data-drawing"] },
+  slides: { from: [10], attrs: ["data-slides", "data-tabs"] },
+  steps: { from: [11], attrs: ["data-steps"], near: true },
+  home: { from: [12], attrs: ["data-vendors", "data-filter", "data-plans"], near: true },
+  risk: { from: [13], attrs: ["data-risk"], near: true },
+  forms: { from: [14], attrs: ["data-form"], near: true },
+  article: { from: ["article"], attrs: ["data-contents", "data-copy"] },
+  guard: { from: ["guard"], attrs: ["data-guard"] },
+};
+const CORE = [1, 2, 3, 4]; // helpers, menu, footer, scroll loop: on every page
+const VERSION = need(read(CODE, "style.css").match(/^Version: (.+)$/m), "the version in style.css")[1];
+const blocks = Object.fromEntries(script.split(/^(?=\/\* -{10} \d+ )/m).slice(1).map((code) => [code.match(/\d+/)[0], code]));
+const names = (code) => [...code.matchAll(/^const (\w+)/gm)].map(([, name]) => name);
+const core = CORE.map((n) => blocks[n]).join("\n"), shared = names(core);
+const codeOf = ({ from }) => from.map((source) => (typeof source === "number" ? need(blocks[source], `block ${source} of site.js`) : read(CODE, "scripts", `${source}.js`))).join("\n");
+const used = new Set([...CORE, ...Object.values(PARTS).flatMap(({ from }) => from)].map(String));
+Object.keys(blocks).forEach((n) => { if (!used.has(n)) throw new Error(`Block ${n} of site.js belongs to no part: update PARTS in build-wptheme.js`); });
+const own = Object.fromEntries(Object.entries(PARTS).map(([part, settings]) => [part, codeOf(settings)]));
+Object.entries(own).forEach(([part, code]) => {
+  Object.entries(own).forEach(([other, theirs]) => names(theirs).forEach((name) => { if (other !== part && !names(code).includes(name) && new RegExp(`(?<![\\w.\\[-])${name}\\(`).test(code)) throw new Error(`Part "${part}" uses ${name} of part "${other}"`); }));
+  const needs = shared.filter((name) => !names(code).includes(name) && new RegExp(`(?<![\\w.-])${name}\\b`).test(code));
+  write(`assets/js/${part}.js`, small(`${needs.length ? `import { ${needs.join(", ")} } from "./core.js?v=${VERSION}";\n` : ""}${code}`));
+});
+const forLoader = Object.fromEntries(Object.entries(PARTS).map(([part, { from, ...rest }]) => [part, rest]));
+write("assets/js/core.js", small(`${core}\n${read(CODE, "scripts", "loader.js").replace('"{{PARTS}}"', JSON.stringify(forLoader)).replace("{{VERSION}}", VERSION)}\nexport { ${shared.join(", ")} };\n`));
+fs.rmSync(path.join(OUT, "scripts"), { recursive: true });
 
 /* ---------- 5 CSS: Tailwind, then cut in pieces so that a page gets only what it uses ---------- */
 const css = read(HTML, "parts", "theme.css").replace(/@source "[^"]*";\n/g, "")
@@ -230,9 +262,10 @@ const cut = (source, wrapper) => {
 };
 cut(read(OUT, "assets", "site.css"), "");
 const known = new Set(pieces.flatMap(([, classes]) => classes || []));
-const inScript = [...new Set(script.match(/[^\s"'`<>=]+/g))].filter((word) => known.has(word));
-const php = (value) => (Array.isArray(value) ? `[${value.map(php).join(",")}]` : typeof value === "number" ? value : `'${value.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`);
-write("assets/css-pieces.php", `<?php // Made by build-wptheme.js: the rules of site.css, one by one\nreturn ['always' => ${php(inScript)}, 'pieces' => ${php(pieces)}];\n`);
+const classesIn = (code) => [...new Set(code.match(/[^\s"'`<>=]+/g))].filter((word) => known.has(word));
+const php = (value) => (Array.isArray(value) ? `[${value.map(php).join(",")}]` : value && typeof value === "object" ? `[${Object.entries(value).map(([key, item]) => `${php(key)}=>${php(item)}`).join(",")}]` : typeof value === "string" ? `'${value.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'` : String(value));
+write("assets/css-pieces.php", `<?php // Made by build-wptheme.js: the rules of site.css, one by one\nreturn ['always' => ${php(classesIn(core))}, 'pieces' => ${php(pieces)}];\n`);
+write("assets/parts.php", `<?php // Made by build-wptheme.js: the scripts of the site, what calls for them, and the classes they add\nreturn ${php(Object.fromEntries(Object.entries(PARTS).map(([part, { attrs, near }]) => [part, { attrs, now: !near, classes: classesIn(own[part]) }])))};\n`);
 
 /* ---------- 6 ZIP ---------- */
 const files = fs.readdirSync(OUT, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => path.join(entry.parentPath, entry.name)).sort();

@@ -1,0 +1,106 @@
+{
+ "laptop-showing-data-analytics-charts": {
+  "alt": "Laptop showing charts and data",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ },
+ "network-cables-connected-server-rack": {
+  "alt": "Network cables connected to a server rack",
+  "sizes": [
+   [
+    1920,
+    1080
+   ],
+   [
+    1280,
+    720
+   ]
+  ]
+ },
+ "screen-candlestick-charts": {
+  "alt": "Screen candlestick charts",
+  "sizes": [
+   [
+    1920,
+    1080
+   ],
+   [
+    1280,
+    720
+   ]
+  ]
+ },
+ "server-room-aisle-equipment-racks": {
+  "alt": "Server room aisle equipment racks",
+  "sizes": [
+   [
+    1920,
+    1080
+   ],
+   [
+    1280,
+    720
+   ]
+  ]
+ },
+ "sphere-network-lines": {
+  "alt": "Sphere network lines",
+  "sizes": [
+   [
+    1920,
+    1080
+   ],
+   [
+    1280,
+    720
+   ]
+  ]
+ },
+ "trader-analysing-price-chart-tablet": {
+  "alt": "Trader looking at a price chart on a tablet",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ },
+ "two-colleagues-reviewing-documents": {
+  "alt": "Two colleagues reviewing documents",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ },
+ "woman-working-laptop-charts": {
+  "alt": "Woman working on a laptop with charts",
+  "sizes": [
+   [
+    1000,
+    750
+   ],
+   [
+    500,
+    375
+   ]
+  ]
+ }
+}

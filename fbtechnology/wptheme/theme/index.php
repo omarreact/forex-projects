@@ -1,41 +1,32 @@
 <?php
-/** Lists of articles: the blog, a category, a tag, a month, search results. */
+/**
+ * Blog archive: the blog, a category, a tag, an author, a month, search results.
+ * Banner, categories with search, the articles. All of it is set in Site Panel > Blog.
+ */
 $blog = fbt_get('blog');
-if (is_search()) {
-    $title = sprintf($blog['search_title'], get_search_query(false));
-    $intro = '';
-} elseif (is_archive()) {
-    $title = wp_strip_all_tags(get_the_archive_title());
-    $title = preg_replace('/^[^:]+:\s*/', '', $title);
-    $intro = wp_strip_all_tags(get_the_archive_description());
-} else {
-    $title = $blog['title'];
-    $intro = $blog['intro'];
-}
-$columns = ['1' => '', '2' => 'sm:grid-cols-2', '3' => 'sm:grid-cols-2 lg:grid-cols-3'][(string) $blog['columns']] ?? 'sm:grid-cols-2 lg:grid-cols-3';
+$page_id = (int) get_option('page_for_posts');
+// The page "Blog" may have sections of its own. The first one is its banner: used when the banner of the Site Panel is off
+$sections = is_home() && !is_paged() && $page_id ? get_post($page_id)->post_content : '';
+$parts = preg_split('/(?=<!-- wp:fbt\/section)/', $sections, 3, PREG_SPLIT_NO_EMPTY);
+
+if (is_search()) $title = sprintf($blog['search_title'], get_search_query(false));
+elseif (is_archive()) $title = preg_replace('/^[^:]+:\s*/', '', wp_strip_all_tags(get_the_archive_title()));
+else $title = $blog['title'];
+$intro = is_archive() ? wp_strip_all_tags(get_the_archive_description()) : (is_home() ? $blog['intro'] : '');
+
 get_header();
-get_template_part('parts/blog-top', null, compact('title', 'intro'));
+if ($blog['hero']['show'] || !$parts) get_template_part('parts/blog-top', null, compact('title', 'intro'));
+else fbt_content($parts[0]);
 ?>
-<section class="py-section">
+<section class="relative bg-white py-section" id="articles">
   <div class="wrap">
-  <?php if (have_posts()) : ?>
-    <ul class="grid gap-5 <?php echo $columns; ?>">
-      <?php while (have_posts()) { the_post(); get_template_part('parts/card'); } ?>
-    </ul>
-    <?php
-    $links = paginate_links(['type' => 'array', 'prev_text' => 'Previous', 'next_text' => 'Next']);
-    if ($links) echo '<nav class="mt-12 flex flex-wrap justify-center gap-2 [&_.current]:border-emerald [&_.current]:bg-emerald [&_.current]:text-white" aria-label="Pages">' . implode('', array_map(fn($link) => str_replace('page-numbers', 'page-numbers chip max-sm:grow-0', $link), $links)) . '</nav>';
-    ?>
-  <?php else : ?>
-    <p class="text-lead"><?php echo fbt_text(is_search() ? $blog['search_empty'] : $blog['empty']); ?></p>
-    <?php if (is_search()) : ?>
-    <form action="<?php echo esc_url(home_url('/')); ?>" class="mt-6 flex max-w-[34rem] gap-3 max-sm:flex-wrap" role="search">
-      <input type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" aria-label="Search" class="min-h-12 w-full rounded-md border border-slate bg-white px-3.5 py-2.5 text-base text-navy">
-      <button type="submit" class="btn">Search</button>
-    </form>
-    <?php endif; ?>
-  <?php endif; ?>
+  <?php
+  get_template_part('parts/blog-filter');
+  if (have_posts()) get_template_part('parts/list');
+  else echo '<p class="text-lead">' . fbt_text(is_search() ? $blog['search_empty'] : $blog['empty']) . '</p>';
+  ?>
   </div>
 </section>
 <?php
+if ($blog['sections'] && count($parts) > 1) fbt_content(implode('', array_slice($parts, 1)));
 get_footer();

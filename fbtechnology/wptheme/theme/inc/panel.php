@@ -30,6 +30,8 @@ add_action('admin_enqueue_scripts', function ($hook) {
         'settings' => fbt_settings(), 'defaults' => fbt_defaults(), 'colors' => FBT_COLORS, 'icons' => fbt_json('icons'), 'layouts' => $layouts, 'theme' => FBT_URI, 'media' => FBT_MEDIA, 'base' => fbt_base(), 'home' => home_url('/'),
         'admin' => admin_url(), 'version' => FBT_VERSION, 'adminEmail' => get_option('admin_email'), 'hasPassword' => fbt_secret() !== '', 'front' => (int) get_option('page_on_front'), 'posts' => (int) get_option('page_for_posts'),
         'preview' => add_query_arg('fbt_preview', wp_create_nonce('fbt_preview'), home_url('/')), 'blog' => get_option('page_for_posts') ? get_permalink(get_option('page_for_posts')) : '',
+        // What the preview of the blog shows: the list, and the newest article
+        'previewBlog' => array_map(fn($url) => add_query_arg('fbt_preview', wp_create_nonce('fbt_preview'), $url), array_filter(['list' => get_permalink((int) get_option('page_for_posts')) ?: home_url('/'), 'post' => ($newest = get_posts(['numberposts' => 1])) ? get_permalink($newest[0]) : ''])),
     ]) . ';', 'before');
 });
 
@@ -82,6 +84,9 @@ add_action('rest_api_init', function () {
         $sent = wp_mail(fbt_mail_to(), 'Test from ' . get_bloginfo('name'), 'This is a test. Email from your website works.');
         return ['sent' => $sent, 'to' => implode(', ', fbt_mail_to()), 'error' => $error];
     });
+
+    /* Example articles */
+    $route('/demo', 'POST', fn() => ['made' => fbt_demo()], 'publish_posts');
 
     /* Pages */
     $route('/pages', 'GET', function () {

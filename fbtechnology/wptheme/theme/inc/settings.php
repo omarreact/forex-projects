@@ -52,11 +52,20 @@ function fbt_defaults() {
         ],
         'forms' => ['list' => [fbt_quote_form()], 'to' => '', 'from_name' => '', 'from_email' => '', 'smtp' => ['on' => false, 'host' => '', 'port' => 587, 'secure' => 'tls', 'user' => '']],
         'blog' => [
-            'title' => 'Blog', 'intro' => 'News, guides and updates for forex brokers.', 'photo' => '/assets/photos/reflective-glass-skyscrapers-night-1920.webp', 'photo_small' => '/assets/photos/reflective-glass-skyscrapers-night-1280.webp',
-            'columns' => 3, 'per_page' => 9, 'date' => true, 'author' => false, 'category' => true, 'excerpt' => true, 'time' => true, 'related' => true, 'band' => true,
-            'read' => 'Read article', 'back' => 'All articles', 'more' => 'More articles', 'empty' => 'No articles yet. Please come back soon.',
+            // Banner of the blog, its lists and the articles
+            'title' => 'Blog', 'intro' => 'News, guides and updates for forex brokers.',
+            'photo' => '/assets/photos/reflective-glass-skyscrapers-night-1920.webp', 'photo_small' => '/assets/photos/reflective-glass-skyscrapers-night-1280.webp',
+            'hero' => ['show' => true, 'height' => 'medium', 'align' => 'left', 'crumbs' => true, 'shade' => '#0A132C', 'strength' => 92, 'shade_style' => 'side'],
+            // List of articles
+            'name' => 'Blog', 'list' => 'Latest articles', 'filter' => true, 'search' => true, 'lead' => true, 'sections' => true, 'band' => true,
+            'columns' => 2, 'per_page' => 9, 'image' => true, 'date' => true, 'author' => true, 'category' => true, 'time' => true, 'tags' => false, 'excerpt' => true, 'words' => 22,
+            'read' => 'Read article', 'empty' => 'No articles yet. Please come back soon.',
+            // Article page
+            'post' => ['image' => true, 'category' => true, 'date' => true, 'updated' => false, 'author' => true, 'time' => true, 'excerpt' => true, 'contents' => true, 'share' => true, 'tags' => true, 'author_box' => true, 'nav' => true],
+            'back' => 'All articles', 'related' => true, 'more' => 'More articles',
             'search_title' => 'Search results for “%s”', 'search_empty' => 'Nothing found. Try other words.',
         ],
+        'protect' => ['rightclick' => false], // true: visitors get no right-click menu
         'speed' => ['inline' => true, 'motion' => true, 'waves' => true],
     ];
     return $all;

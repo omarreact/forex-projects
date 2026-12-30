@@ -1,5 +1,5 @@
 <?php
-/** Speed: a page carries only the CSS rules it uses, one small script, and nothing WordPress adds that it does not need. */
+/** Speed: a page carries only the CSS rules and the scripts it uses, and nothing WordPress adds that it does not need. */
 defined('ABSPATH') || exit;
 
 /** Pages made only of our sections need none of the CSS of the ordinary blocks. */
@@ -14,7 +14,6 @@ function fbt_only_sections() {
 }
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_script('fbt-site', FBT_URI . '/assets/site.js', [], FBT_VERSION, ['strategy' => 'defer', 'in_footer' => false]);
     wp_dequeue_style('classic-theme-styles');
     if (fbt_only_sections()) foreach (['wp-block-library', 'wp-block-library-theme', 'core-block-supports'] as $style) wp_dequeue_style($style);
 }, 100);
@@ -51,11 +50,24 @@ add_action('wp_head', function () {
     echo "  <!--fbt-css-->\n";
 }, 7);
 
+/** The scripts this page needs: assets/js/core.js decides in the browser, here the first ones are announced so that they come at once. */
+function fbt_parts($html) {
+    static $parts;
+    $parts ??= require FBT_DIR . '/assets/parts.php';
+    return array_filter($parts, fn($part) => preg_match('/\s(' . implode('|', $part['attrs']) . ')(?=[\s=>])/', $html));
+}
+function fbt_script_tags($html) {
+    $url = fn($name) => esc_url(FBT_URI . "/assets/js/$name.js?v=" . FBT_VERSION);
+    $tags = '';
+    foreach (array_filter(fbt_parts($html), fn($part) => $part['now']) as $name => $part) $tags .= '<link rel="modulepreload" href="' . $url($name) . '">';
+    return '<script type="module" src="' . $url('core') . '"></script>' . $tags;
+}
+
 /** The CSS rules for the classes in this HTML, in their original order. */
 function fbt_css_for($html) {
     $css = require FBT_DIR . '/assets/css-pieces.php';
     preg_match_all('/\sclass="([^"]*)"/', $html, $found);
-    $used = array_flip($css['always']) + array_flip(preg_split('/\s+/', html_entity_decode(implode(' ', $found[1]))));
+    $used = array_flip(array_merge($css['always'], ...array_values(array_column(fbt_parts($html), 'classes')))) + array_flip(preg_split('/\s+/', html_entity_decode(implode(' ', $found[1]))));
     $keep = [];
     $named = [];
     $text = '';
@@ -82,10 +94,11 @@ add_action('template_redirect', function () {
     if (is_feed() || is_embed()) return;
     ob_start(function ($html) {
         if (strpos($html, '<!--fbt-css-->') === false) return $html;
+        $scripts = fbt_script_tags($html);
         $css = fbt_get('speed.inline')
             ? '<style id="fbt-css">' . fbt_font_css() . fbt_css_for($html) . '</style>'
             : '<style>' . fbt_font_css() . '</style><link rel="stylesheet" href="' . esc_url(FBT_URI . '/assets/site.css?v=' . FBT_VERSION) . '">';
         $own = fbt_panel_css();
-        return str_replace('<!--fbt-css-->', $css . ($own || !empty($_GET['fbt_preview']) ? '<style id="fbt-own">' . $own . '</style>' : ''), $html);
+        return str_replace('<!--fbt-css-->', $scripts . $css . ($own || !empty($_GET['fbt_preview']) ? '<style id="fbt-own">' . $own . '</style>' : ''), $html);
     });
 }, 99);

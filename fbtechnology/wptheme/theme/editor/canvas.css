@@ -23,3 +23,9 @@
   .fbt-button[data-go] { display: inline-grid; align-content: center; }
   .fbt-summary { display: list-item; list-style: none; cursor: pointer; }
 }
+
+/* Articles: as wide as the text on the website when the contents list is shown */
+.post-type-post :is(.is-root-container, .editor-visual-editor__post-title-wrapper, .edit-post-visual-editor__post-title-wrapper) { width: min(58rem, 100% - 2.5rem); margin-inline: auto; }
+.post-type-post .is-root-container { padding-bottom: 6rem !important; }
+.post-type-post .is-root-container > .wp-block { max-width: none; }
+.post-type-post :is(.editor-post-title, .wp-block-post-title) { margin: 2.5rem 0 1.75rem !important; font-size: clamp(2.1rem, 4vw, 3.2rem) !important; line-height: 1.1; }
