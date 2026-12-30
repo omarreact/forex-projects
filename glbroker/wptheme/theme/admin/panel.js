@@ -221,6 +221,11 @@
 
   const links = (path, icon) => el(Items, { path, name: "link", title: (l) => l.label, fresh: { label: "New link", url: "/", ...(icon ? { icon: "arrow" } : {}), hide: [] } }, (link) => el(Fragment, null, el(Pair, null, el(Text, { path: `${link}.label`, label: "Name" }), el(Link, { path: `${link}.url` }), icon && el(Icon, { path: `${link}.icon`, empty: true })), el(Hide, { path: `${link}.hide` })));
 
+  // The number and the name are the same in both places; each place has its own switch
+  const Chat = (place, where) => el(Box, { title: "WhatsApp and Telegram", about: "Round buttons that open a chat. An empty field hides its button." },
+    el(Pair, null, el(Text, { path: "chat.whatsapp", label: "WhatsApp number", help: "With country code, like +44 7000 000000." }), el(Text, { path: "chat.telegram", label: "Telegram name", help: "Like @name, or the t.me address." })),
+    el(Switch, { path: `chat.${place}`, label: `Show in the ${where}` }));
+
   const Header = () => {
     const { settings } = useContext(Panel);
     const image = settings.brand.type === "image";
@@ -243,12 +248,13 @@
       el(Box, { title: "Button" }, el(Pair, null, el(Text, { path: "header.button.label", label: "Text (empty: no button)" }), el(Link, { path: "header.button.url" }))),
       el(Box, { title: "Help box", open: false, about: "In the menu panels, and beside articles." }, el(Pair, null, el(Text, { path: "header.help.title", label: "Title" }), el(Text, { path: "header.help.text", label: "Text" }), el(Text, { path: "header.help.label", label: "Button text" }), el(Link, { path: "header.help.url", label: "Button goes to" })),
         el(Items, { path: "header.help.points", name: "point", title: (l) => l.label, max: 6, fresh: { label: "New point" } }, (point) => el(Text, { path: `${point}.label`, label: "Text" })), el(Text, { path: "header.explore", label: "Words on the photo card" })),
+      Chat("bar", "header"),
       el(Devices, { title: "Size, place and visibility per device", about: "Empty fields keep the design." }, (d) => { const p = `header.devices.${d}`; return el(Fragment, null,
         el(Pair, null, image ? el(Size, { path: `${p}.height`, label: "Logo height", hint: 40 }) : el(Fragment, null, el(Size, { path: `${p}.icon`, label: "Logo symbol", hint: 40 }), el(Size, { path: `${p}.text`, label: "Logo name", hint: 20 })),
           el(Size, { path: `${p}.pad`, label: "Space above and below", hint: 12 }), el(Size, { path: `${p}.menu`, label: "Menu text", hint: d === "d" ? 15 : 16 }), el(Size, { path: `${p}.gap`, label: d === "d" ? "Space between menu items" : "Height of menu rows, extra", hint: d === "d" ? 4 : 0 }), el(Size, { path: `${p}.button`, label: "Button text", hint: 15 })),
         el(Pair, null, el(Color, { path: `${p}.bg`, label: "Background of the bar" }), el(Color, { path: `${p}.color`, label: "Logo and menu text" })),
         el(Pair, null, el(Choice, { path: `${p}.stick`, label: "While scrolling", options: [["", "Stay on top (design)"], ["static", "Scroll away"]] }), d === "d" && el(Choice, { path: `${p}.place`, label: "Menu place", options: [["", "As designed"], ["left", "Next to the logo"], ["center", "Center"], ["right", "Next to the button"]] })),
-        el("div", { className: "glb-switches" }, el(Switch, { path: `${p}.hide_icon`, label: image ? "Logo picture" : "Logo symbol", flip: true }), !image && el(Switch, { path: `${p}.hide_text`, label: "Logo name", flip: true }), el(Switch, { path: `${p}.hide_menu`, label: d === "d" ? "Menu" : "Menu button", flip: true }), el(Switch, { path: `${p}.hide_button`, label: "Button", flip: true, help: undefined }))); }));
+        el("div", { className: "glb-switches" }, el(Switch, { path: `${p}.hide_icon`, label: image ? "Logo picture" : "Logo symbol", flip: true }), !image && el(Switch, { path: `${p}.hide_text`, label: "Logo name", flip: true }), el(Switch, { path: `${p}.hide_menu`, label: d === "d" ? "Menu" : "Menu button", flip: true }), el(Switch, { path: `${p}.hide_chat`, label: "WhatsApp and Telegram", flip: true }), el(Switch, { path: `${p}.hide_button`, label: "Button", flip: true, help: undefined }))); }));
   };
 
   const Footer = () => {
@@ -259,13 +265,14 @@
       el(Box, { title: "Buttons" }, el(Items, { path: "footer.buttons", name: "button", title: (b) => b.label, max: 3, fresh: { label: "New button", url: "/", icon: "support" } }, (path) => el(Fragment, null, el(Pair, null, el(Text, { path: `${path}.label`, label: "Text" }), el(Link, { path: `${path}.url` })), el(Icon, { path: `${path}.icon`, empty: true })))),
       el(Box, { title: "Link groups" }, el(Items, { path: "footer.groups", name: "group", title: (g) => g.label, max: 5, fresh: { label: "New group", icon: "platform", links: [], hide: [] } }, (path) => el(Fragment, null, el(Pair, null, el(Text, { path: `${path}.label`, label: "Name" }), el(Icon, { path: `${path}.icon`, empty: true })), links(`${path}.links`), el(Hide, { path: `${path}.hide` })))),
       el(Box, { title: "Links in the last line", open: false }, links("footer.links")),
+      Chat("foot", "footer"),
       el(Box, { title: "Social media", open: false, about: "Shown under the text. Nothing is shown while the list is empty." }, el(Items, { path: "footer.social", name: "profile", title: (l) => l.label, fresh: { label: "LinkedIn", url: "https://" } }, (link) => el(Pair, null, el(Text, { path: `${link}.label`, label: "Name" }), el(Link, { path: `${link}.url`, label: "Address" })))),
       el(Devices, { title: "Size, place and visibility per device", about: "Empty fields keep the design." }, (d) => { const p = `footer.devices.${d}`; return el(Fragment, null,
         el(Pair, null, image ? el(Size, { path: `${p}.height`, label: "Logo height", hint: 40 }) : el(Fragment, null, el(Size, { path: `${p}.icon`, label: "Logo symbol", hint: 40 }), el(Size, { path: `${p}.text`, label: "Logo name", hint: 20 })),
           el(Size, { path: `${p}.size`, label: "Text", hint: 15 }), el(Size, { path: `${p}.columns`, label: "Groups next to each other", unit: "number", hint: { d: 4, t: 4, m: 1 }[d] }), el(Size, { path: `${p}.top`, label: "Space above", hint: 56 }), el(Size, { path: `${p}.bottom`, label: "Space below", hint: 0 })),
         el(Pair, null, el(Color, { path: `${p}.bg`, label: "Background", start: "#0A2018" }), el(Color, { path: `${p}.color`, label: "Text", start: "#CCE0D5" })),
         el(Choice, { path: `${p}.align`, label: "Align", options: [["", "Left"], ["center", "Center"]] }),
-        el("div", { className: "glb-switches" }, [["hide_logo", "Logo"], ["hide_blurb", "Text under the logo"], ["hide_buttons", "Buttons"], ["hide_groups", "Link groups"], ["hide_social", "Social media"], ["hide_line", "Last line"], ["hide_word", "Name in large letters"]].map(([key, label]) => el(Switch, { key, path: `${p}.${key}`, label, flip: true })))); }));
+        el("div", { className: "glb-switches" }, [["hide_logo", "Logo"], ["hide_blurb", "Text under the logo"], ["hide_buttons", "Buttons"], ["hide_groups", "Link groups"], ["hide_chat", "WhatsApp and Telegram"], ["hide_social", "Social media"], ["hide_line", "Last line"], ["hide_word", "Name in large letters"]].map(([key, label]) => el(Switch, { key, path: `${p}.${key}`, label, flip: true })))); }));
   };
 
   const Band = () => el(Fragment, null,

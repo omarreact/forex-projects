@@ -50,6 +50,18 @@ function fxb_linked($value) {
     return preg_replace_callback('/\[([^\]]+)\]\(([^)\s]+)\)/', fn($m) => '<a href="' . esc_url(fxb_url($m[2])) . '" class="text-cyan underline">' . $m[1] . '</a>', fxb_text($value));
 }
 
+/** Chat buttons for one place ("bar" or "foot"): name => [label, address]. Nothing without a number or a name. */
+function fxb_chat_links($place) {
+    $chat = fxb_get('chat');
+    if (!$chat[$place]) return [];
+    $number = ltrim(preg_replace('/\D/', '', str_replace('(0)', '', $chat['whatsapp'])), '0');
+    $name = preg_replace('/\W/', '', preg_replace('~^.*(?:t|telegram)\.me/~i', '', trim($chat['telegram']))); // "@name", "name" or the whole address
+    return array_filter([
+        'whatsapp' => $number ? ['WhatsApp', "https://wa.me/$number"] : null,
+        'telegram' => $name ? ['Telegram', "https://t.me/$name"] : null,
+    ]);
+}
+
 /** Classes that hide something per device: ['m'] -> " hide-m". */
 function fxb_hide($devices) {
     return implode('', array_map(fn($device) => " hide-$device", array_intersect(['d', 't', 'm'], (array) $devices)));
@@ -129,12 +141,12 @@ function fxb_frame_css($h, $f, $device, $px, $set, $off) {
         . $set('[data-bar]', 'background:#', fxb_color($h['bg'])) . $set("[data-part=logo] [data-logo-text],$names", 'color:#', fxb_color($h['color']))
         . ($h['stick'] === 'static' ? '[data-part=header]{position:relative;top:0}' : '')
         . ($wide && isset($places[$h['place']]) ? '#menu{' . $places[$h['place']] . '}[data-part=logo]{margin-right:1.5rem}[data-part=button]{margin-left:1.5rem}' : '')
-        . $off('[data-part=logo] img', $h['hide_icon']) . $off('[data-part=logo] [data-logo-text]', $h['hide_text']) . $off('[data-part=button],[data-part=menu-button]', $h['hide_button']) . $off($wide ? '#menu' : '[data-burger]', $h['hide_menu'])
+        . $off('[data-part=logo] img', $h['hide_icon']) . $off('[data-part=logo] [data-logo-text]', $h['hide_text']) . $off('[data-part=button],[data-part=menu-button]', $h['hide_button']) . $off('[data-part=bar-chat]', $h['hide_chat']) . $off($wide ? '#menu' : '[data-burger]', $h['hide_menu'])
         . $px('[data-part=foot-logo] [data-symbol]', 'width:#;height:#', $f['icon']) . $px('[data-part=foot-logo] [data-logo-text]', 'font-size:#', $f['text']) . $px('[data-part=foot-logo] img:not([data-symbol])', 'height:#;width:auto', $f['height'])
         . $px('[data-part=foot-box]', 'padding-top:#', $f['top']) . $px('[data-part=foot-box]', 'padding-bottom:#', $f['bottom'])
         . $px('[data-part=footer]', 'font-size:#', $f['size'])
         . ($columns ? '[data-footer-links]{grid-template-columns:' . ($wide ? "minmax(0,1.9fr) " : '') . "repeat($columns,minmax(0,1fr))}" : '')
         . $set('[data-part=footer]', 'background:#', fxb_color($f['bg'])) . $set('[data-part=footer],[data-part=footer] :is(a,b)', 'color:#', fxb_color($f['color']))
         . ($f['align'] === 'center' ? '[data-part=footer]{text-align:center}[data-foot-group]{align-items:center}[data-part=foot-blurb]{margin-inline:auto}[data-part=foot-social],[data-part=foot-line]{justify-content:center;align-items:center}' : '')
-        . $off('[data-part=foot-logo]', $f['hide_logo']) . $off('[data-part=foot-blurb]', $f['hide_blurb']) . $off('[data-foot-group]', $f['hide_groups']) . $off('[data-part=foot-social]', $f['hide_social']) . $off('[data-part=foot-line]', $f['hide_line']);
+        . $off('[data-part=foot-logo]', $f['hide_logo']) . $off('[data-part=foot-blurb]', $f['hide_blurb']) . $off('[data-foot-group]', $f['hide_groups']) . $off('[data-part=foot-social]', $f['hide_social']) . $off('[data-part=foot-chat]', $f['hide_chat']) . $off('[data-part=foot-line]', $f['hide_line']);
 }

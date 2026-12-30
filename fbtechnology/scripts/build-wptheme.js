@@ -147,6 +147,7 @@ const menu = header.split("data-group>").slice(1).map((part) => {
   };
 });
 const defaults = {
+  chat: { whatsapp: "+" + find(header, /wa\.me\/(\d+)/), telegram: find(header, /t\.me\/(\w+)/) },
   header: {
     menu,
     help: {
@@ -175,7 +176,7 @@ const defaults = {
 };
 if (defaults.header.menu.some((group) => !group.links.length) || defaults.footer.groups.some((group) => !group.links.length)) throw new Error("A menu group has no links");
 write("content/defaults.json", JSON.stringify(defaults));
-write("content/icons.json", JSON.stringify([...read(HTML, "assets", "icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, id]) => id)));
+write("content/icons.json", JSON.stringify([...read(HTML, "assets", "icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, id]) => id).filter((id) => !/^(whatsapp|telegram)$/.test(id))));
 
 /* ---------- 4 Script: the one of the website, with the form sent to this WordPress ---------- */
 let script = read(HTML, "assets", "js", "site.js");

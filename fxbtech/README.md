@@ -18,6 +18,7 @@ npm run preview   # opens the finished website on your computer
 | Text or a section of a page | `html/pages/`, one file per page, in the same folders as the web addresses. Every section starts with a comment such as `<!-- ===== What It Includes (photo cards) ===== -->` |
 | Menu | `html/parts/header.html` |
 | Footer | `html/parts/footer.html` |
+| WhatsApp and Telegram buttons | The addresses `wa.me` and `t.me` in both files above; the icons are in `html/assets/icons.svg` |
 | Isometric machines in the banners | `html/parts/drawings/`, one SVG per machine. A page places one with `{{> drawings/server.svg}}` |
 | Colors, font sizes, spacing, reused elements | `html/parts/theme.css` |
 | `<head>`, Tailwind, sharing image | `html/layout.html` |

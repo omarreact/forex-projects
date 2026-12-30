@@ -13,6 +13,7 @@ $button = $footer['button'];
             <?php get_template_part('parts/logo', null, ['foot' => true]); ?>
             <?php if ($footer['blurb']) : ?><p class="leading-[1.55]" data-part="foot-blurb"><?php echo glf_text($footer['blurb']); ?></p><?php endif; ?>
             <?php if ($button['label']) : ?><a href="<?php echo esc_url(glf_url($button['url'])); ?>" data-part="foot-button" class="inline-flex min-h-12 items-center gap-[.6rem] rounded-sm bg-cobalt px-5 font-semibold text-white self-start transition-colors hover:bg-cobalt-dark"><?php echo glf_text($button['label']) . glf_icon('arrow', 'size-[1.5em]'); ?></a><?php endif; ?>
+            <?php get_template_part('parts/chat', null, ['place' => 'foot']); ?>
             <?php if ($footer['social']) : ?>
             <ul class="flex flex-wrap gap-x-5 gap-y-2" data-part="foot-social">
               <?php foreach ($footer['social'] as $item) : ?>

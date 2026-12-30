@@ -18,6 +18,7 @@ npm run preview   # opens the finished website on your computer
 | Text or a section of a page | `html/pages/`, one file per page. Every section starts with a comment such as `<!-- ===== Questions ===== -->` |
 | Menu | `html/parts/header.html` |
 | Footer | `html/parts/footer.html` |
+| WhatsApp and Telegram buttons | The addresses `wa.me` and `t.me` in both files above; the icons are in `html/assets/icons.svg` |
 | Green band above the footer | `html/parts/call-to-action.html` |
 | Colors, font sizes, spacing | `html/parts/theme.css` |
 | `<head>`, Tailwind, sharing image | `html/layout.html` |

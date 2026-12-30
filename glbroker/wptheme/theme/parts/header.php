@@ -54,5 +54,5 @@ $link = function ($item) use ($here) {
     <?php endforeach; ?>
     <span class="mm-ind" aria-hidden="true"></span>
   </nav>
-  <div class="nav-actions"><?php if ($button['label']) : ?><a href="<?php echo esc_url(glb_url($button['url'])); ?>" data-part="button" class="mm-quote tpl-nav-quote"><?php echo glb_text($button['label']) . $arrow; ?></a><?php endif; ?><button class="nav-menu-button" type="button" aria-label="Menu" aria-expanded="false" data-burger><span></span><span></span><span></span></button></div>
+  <div class="nav-actions"><?php get_template_part('parts/chat', null, ['place' => 'bar']); ?><?php if ($button['label']) : ?><a href="<?php echo esc_url(glb_url($button['url'])); ?>" data-part="button" class="mm-quote tpl-nav-quote"><?php echo glb_text($button['label']) . $arrow; ?></a><?php endif; ?><button class="nav-menu-button" type="button" aria-label="Menu" aria-expanded="false" data-burger><span></span><span></span><span></span></button></div>
 </div>

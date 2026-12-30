@@ -15,7 +15,7 @@ $icon = 'inline size-[1.35rem] align-baseline';
 <header data-header data-part="header" class="group/navbar fixed inset-x-0 top-[.9rem] text-base leading-[1.5rem] z-300 pointer-events-none max-lg:top-[.65rem]<?php if (!is_singular('post')) echo ' is-clear'; ?>">
   <div class="mx-auto w-[min(84rem,100%_-_2rem)] max-lg:w-[calc(100%_-_1.25rem)]">
     <div data-bar class="relative border border-white/75 rounded-4xl bg-white/70 py-[.55rem] pr-[.6rem] pl-[1.15rem] pointer-events-auto [backdrop-filter:blur(18px)_saturate(1.7)] shadow-[0_0_0_1px_#0A103312,0_14px_36px_#0A103324,inset_0_1px_0_#FFFFFFE6] transition-[background,border-color,box-shadow] duration-350 in-clear:border-white/30 in-clear:bg-white/12 in-clear:shadow-[0_14px_36px_#04081E47,inset_0_1px_0_#FFFFFF47] max-lg:in-menu:bg-white/94">
-      <div class="flex items-center justify-between gap-[1.2rem] will-change-[transform,opacity] lg:will-change-auto">
+      <div class="flex items-center justify-between gap-[1.2rem] max-[24rem]:gap-2 will-change-[transform,opacity] lg:will-change-auto">
         <?php get_template_part('parts/logo'); ?>
         <nav aria-label="Main" id="menu" class="flex items-center gap-[clamp(1.1rem,2.4vw,2.4rem)] max-lg:in-menu:flex max-lg:absolute max-lg:hidden max-lg:top-[calc(100%_+_1.1rem)] max-lg:right-[calc(-1px_-_.6rem)] max-lg:left-[calc(-1px_-_1.15rem)] max-lg:max-h-[calc(100dvh_-_6.5rem)] max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:overscroll-contain max-lg:overflow-auto max-lg:border max-lg:border-line max-lg:rounded-4xl max-lg:bg-white max-lg:px-4 max-lg:py-2 max-lg:shadow-[0_22px_44px_#1111111F]">
         <?php foreach ($header['menu'] as $i => $group) :
@@ -69,12 +69,13 @@ $icon = 'inline size-[1.35rem] align-baseline';
             </div>
           </div>
         <?php endforeach; ?>
-          <?php if ($button['label']) : ?><a href="<?php echo esc_url(glf_url($button['url'])); ?>" data-part="menu-button" class="hidden text-current max-[480px]:flex max-[480px]:mt-[.9rem] max-[480px]:mb-2 max-[480px]:min-h-12 max-[480px]:items-center max-[480px]:justify-center max-[480px]:gap-[.6rem] max-[480px]:rounded-lg max-[480px]:bg-cobalt max-[480px]:font-semibold max-[480px]:text-white"><?php echo glf_text($button['label']) . glf_icon('arrow', 'inline size-[1.5em] align-baseline'); ?></a><?php endif; ?>
+          <?php if ($button['label']) : ?><a href="<?php echo esc_url(glf_url($button['url'])); ?>" data-part="menu-button" class="hidden text-current max-[560px]:flex max-[560px]:mt-[.9rem] max-[560px]:mb-2 max-[560px]:min-h-12 max-[560px]:items-center max-[560px]:justify-center max-[560px]:gap-[.6rem] max-[560px]:rounded-lg max-[560px]:bg-cobalt max-[560px]:font-semibold max-[560px]:text-white"><?php echo glf_text($button['label']) . glf_icon('arrow', 'inline size-[1.5em] align-baseline'); ?></a><?php endif; ?>
         </nav>
         <div class="flex items-center gap-[.6rem]">
+          <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?>
           <?php if ($button['label']) : ?>
-          <a href="<?php echo esc_url(glf_url($button['url'])); ?>" data-part="button" class="flex max-w-full max-h-14 items-center gap-4 rounded-sm bg-cobalt py-2 pr-2 pl-6 whitespace-nowrap text-current max-[768px]:py-[.4rem] max-[768px]:pr-[.4rem] max-[768px]:pl-4 max-[480px]:hidden">
-            <div class="text-[1.25rem] leading-[1.4em] text-white max-[768px]:text-base"><?php echo glf_text($button['label']); ?></div>
+          <a href="<?php echo esc_url(glf_url($button['url'])); ?>" data-part="button" class="flex max-w-full max-h-14 items-center gap-4 rounded-sm bg-cobalt py-2 pr-2 pl-6 lg:max-[1120px]:gap-2 lg:max-[1120px]:pl-4 whitespace-nowrap text-current max-[768px]:py-[.4rem] max-[768px]:pr-[.4rem] max-[768px]:pl-4 max-[560px]:hidden">
+            <div class="text-[1.25rem] leading-[1.4em] text-white lg:max-[1120px]:text-base max-[768px]:text-base"><?php echo glf_text($button['label']); ?></div>
             <div class="flex size-10 items-center justify-center rounded-[3px] bg-white/18 max-[768px]:size-[2.2rem]">
               <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" class="size-6 text-white" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M15.5303 6.46875L21.0607 11.999L15.5304 17.5294L14.4697 16.4688L18.1894 12.749L4 12.7491L4 11.2491L18.1894 11.249L14.4697 7.52941L15.5303 6.46875Z" fill="currentColor"/>

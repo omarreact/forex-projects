@@ -57,6 +57,18 @@ function glb_linked($value) {
     return preg_replace_callback('/\[([^\]]+)\]\(([^)\s]+)\)/', fn($m) => '<a href="' . esc_url(glb_url($m[2])) . '">' . $m[1] . '</a>', glb_text($value));
 }
 
+/** Chat buttons for one place ("bar" or "foot"): name => [label, address]. Nothing without a number or a name. */
+function glb_chat_links($place) {
+    $chat = glb_get('chat');
+    if (!$chat[$place]) return [];
+    $number = ltrim(preg_replace('/\D/', '', str_replace('(0)', '', $chat['whatsapp'])), '0');
+    $name = preg_replace('/\W/', '', preg_replace('~^.*(?:t|telegram)\.me/~i', '', trim($chat['telegram']))); // "@name", "name" or the whole address
+    return array_filter([
+        'whatsapp' => $number ? ['WhatsApp', "https://wa.me/$number"] : null,
+        'telegram' => $name ? ['Telegram', "https://t.me/$name"] : null,
+    ]);
+}
+
 /** Classes that hide something per device: ['m'] -> " hide-m". */
 function glb_hide($devices) {
     return implode('', array_map(fn($device) => " hide-$device", array_intersect(['d', 't', 'm'], (array) $devices)));
@@ -133,12 +145,12 @@ function glb_frame_css($h, $f, $device, $px, $set, $off) {
         . $set('body [data-part=header]', 'background:#!important', glb_color($h['bg'])) . $set("$names,#menu .nav-drop-toggle", 'color:#!important', glb_color($h['color']))
         . ($h['stick'] === 'static' ? 'body [data-part=header]{position:relative!important;top:0!important}' : '')
         . ($wide && isset($places[$h['place']]) ? 'body #menu{' . $places[$h['place']] . '!important}' : '')
-        . $off('[data-part=logo] :is(.bf-logo-mark,.bl-logo)', $h['hide_icon']) . $off('[data-part=logo] .bf-logo-word', $h['hide_text']) . $off('body [data-part=button]', $h['hide_button']) . $off($wide ? 'body #menu' : '[data-burger]', $h['hide_menu'])
+        . $off('[data-part=logo] :is(.bf-logo-mark,.bl-logo)', $h['hide_icon']) . $off('[data-part=logo] .bf-logo-word', $h['hide_text']) . $off('body [data-part=button]', $h['hide_button']) . $off('[data-part=bar-chat]', $h['hide_chat']) . $off($wide ? 'body #menu' : '[data-burger]', $h['hide_menu'])
         . $px('[data-part=foot-logo] .bf-logo-mark img', 'width:#!important;height:#!important', $f['icon']) . $px('[data-part=foot-logo] .bf-logo-word img', 'height:#!important;width:auto!important', $f['text']) . $px('[data-part=foot-logo] .bl-logo', 'height:#;width:auto', $f['height'])
         . $px('body [data-part=footer]', 'padding-top:#!important', $f['top']) . $px('body [data-part=footer]', 'padding-bottom:#!important', $f['bottom'])
         . $px('body [data-part=footer] :is(p,a,summary,span)', 'font-size:#!important', $f['size'])
         . (glb_number($f['columns']) ? 'body [data-footer-links]{display:grid;grid-template-columns:repeat(' . max(1, (int) $f['columns']) . ',minmax(0,1fr))!important}' : '')
         . $set('body [data-part=footer]', 'background:#!important', glb_color($f['bg'])) . $set('body [data-part=footer] :is(p,.ft-link,.ft-legal,summary,.ft-end span)', 'color:#!important', glb_color($f['color']))
         . ($f['align'] === 'center' ? '[data-part=footer]{text-align:center}[data-part=foot-brand]{align-items:center;margin-inline:auto}[data-part=foot-buttons],[data-part=foot-social],[data-part=foot-line],[data-part=footer] summary{justify-content:center}' : '')
-        . $off('[data-part=foot-logo]', $f['hide_logo']) . $off('[data-part=foot-blurb]', $f['hide_blurb']) . $off('[data-footer-links]', $f['hide_groups']) . $off('[data-part=foot-buttons]', $f['hide_buttons']) . $off('[data-part=foot-social]', $f['hide_social']) . $off('[data-part=foot-line]', $f['hide_line']) . $off('[data-part=foot-word]', $f['hide_word']);
+        . $off('[data-part=foot-logo]', $f['hide_logo']) . $off('[data-part=foot-blurb]', $f['hide_blurb']) . $off('[data-footer-links]', $f['hide_groups']) . $off('[data-part=foot-buttons]', $f['hide_buttons']) . $off('[data-part=foot-social]', $f['hide_social']) . $off('[data-part=foot-chat]', $f['hide_chat']) . $off('[data-part=foot-line]', $f['hide_line']) . $off('[data-part=foot-word]', $f['hide_word']);
 }

@@ -154,6 +154,7 @@ const menu = header.split("<div data-menu-group").slice(1).map((part) => ({
 }));
 const bar = header.slice(header.indexOf("Still choosing?") - 200);
 const defaults = {
+  chat: { whatsapp: "+" + find(header, /wa\.me\/(\d+)/), telegram: find(header, /t\.me\/(\w+)/) },
   header: {
     menu,
     bar: { text: text(find(bar, /<\/svg>(Still choosing\?)/)), link: text(find(bar, /Still choosing\? <a [^>]*>(.*?)<\/a>/)), link_url: find(bar, /Still choosing\? <a href="([^"]*)"/), label: text(find(bar, /class="group\/quote[^>]*>(.*?)<svg/)), url: find(bar, /<a href="([^"]*)" class="group\/quote/) },
@@ -180,7 +181,7 @@ const defaults = {
 };
 if (menu.length !== 4 || menu.some((group) => !group.services.length || group.services.some((service) => !service.links.length)) || defaults.footer.groups.some((group) => !group.links.length) || !defaults.footer.links.length || defaults.band.buttons.length !== 2) throw new Error("The menu, footer or closing band changed: update build-wptheme.js");
 write("content/defaults.json", JSON.stringify(defaults));
-write("content/icons.json", JSON.stringify([...read(HTML, "assets", "icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, id]) => id)));
+write("content/icons.json", JSON.stringify([...read(HTML, "assets", "icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, id]) => id).filter((id) => !/^(whatsapp|telegram)$/.test(id))));
 
 /* ---------- 4 Scripts: the ones of the website, with the forms sent to this WordPress ---------- */
 const small = (code) => code.replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, "").replace(/^\s*\/\/.*$/gm, "").replace(/^\s+/gm, "").replace(/\n+/g, "\n");

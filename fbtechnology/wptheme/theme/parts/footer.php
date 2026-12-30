@@ -10,6 +10,7 @@ $link = 'block py-2.5 pl-7 transition-colors hover:text-white sm:py-1.5 sm:pl-0'
       <div class="max-w-[24rem] space-y-9" data-part="foot-brand">
         <?php get_template_part('parts/logo', null, ['foot' => true]); ?>
         <?php if ($footer['blurb']) : ?><p data-part="foot-blurb"><?php echo fbt_text($footer['blurb']); ?></p><?php endif; ?>
+        <?php get_template_part('parts/chat', null, ['place' => 'foot']); ?>
         <?php if ($footer['social']) : ?>
         <ul class="flex flex-wrap gap-x-5 gap-y-2" data-part="foot-social">
           <?php foreach ($footer['social'] as $item) : ?>

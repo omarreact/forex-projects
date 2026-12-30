@@ -27,7 +27,7 @@ npm run preview   # opens the built site on your computer
 | `refarence/brand/`, `refarence/photos/` | Logo, icons, fonts, videos and photos |
 | `html/site/` | The finished site. Generated, so do not edit it by hand. |
 | `wptheme/` | WordPress theme: the ZIP to install, and its source in `theme/`. `npm run wptheme` makes a new ZIP |
-| `site.config.js` | Domain, addresses, menu, and the categories of the page "Sitemap". That page lists every page by itself on each build |
+| `site.config.js` | Domain, addresses, menu, WhatsApp number and Telegram name, and the categories of the page "Sitemap". That page lists every page by itself on each build |
 | `vercel.json` | Hosting settings |
 
 ## Media

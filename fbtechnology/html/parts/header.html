@@ -1,8 +1,8 @@
 <!-- ===== Header ===== -->
 <header class="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_#E3E7EE,0_6px_18px_#0E1A3A0F] lg:absolute lg:shadow-none">
-  <div class="relative mx-auto flex items-center justify-between gap-6 max-[22rem]:gap-2 px-5 py-[.9rem] lg:w-[min(77rem,100%-3.75rem)] lg:px-0" data-menu>
+  <div class="relative mx-auto flex items-center justify-between gap-6 max-[28rem]:gap-3 max-[22rem]:gap-2 px-5 max-[22rem]:px-4 py-[.9rem] lg:w-[min(77rem,100%-3.75rem)] lg:px-0" data-menu>
     <a href="/" class="inline-flex shrink-0 items-center" aria-label="Forex Broker Technology home">
-      <img src="/assets/brand/logo.webp" width="536" height="120" alt="" class="h-11 w-auto max-sm:h-10">
+      <img src="/assets/brand/logo.webp" width="536" height="120" alt="" class="h-11 w-auto max-sm:h-10 max-[24rem]:h-9 max-[22rem]:h-8">
     </a>
 
     <!-- Menu: a wide panel per group on desktop, a folding list on phones -->
@@ -132,7 +132,14 @@
       </div>
     </nav>
 
-    <a href="/get-quote/" class="btn hidden min-h-[2.55rem] px-5 text-sm sm:max-lg:ml-auto sm:inline-flex">Get a Quote</a>
+    <div class="flex items-center gap-3 max-lg:ml-auto">
+      <!-- WhatsApp and Telegram: icons from Simple Icons -->
+      <div data-reach class="flex items-center gap-2 max-sm:gap-1.5">
+        <a href="https://wa.me/447452056624" target="_blank" rel="noopener" aria-label="WhatsApp, opens in a new tab" class="grid size-10 shrink-0 place-items-center rounded-full bg-[#128C4A] text-white transition-transform duration-200 hover:scale-110 max-sm:size-9"><svg aria-hidden="true" class="size-5 fill-current"><use href="/assets/icons.svg#whatsapp"/></svg></a>
+        <a href="https://t.me/mt5greylabel" target="_blank" rel="noopener" aria-label="Telegram, opens in a new tab" class="grid size-10 shrink-0 place-items-center rounded-full bg-[#1B82BF] text-white transition-transform duration-200 hover:scale-110 max-sm:size-9"><svg aria-hidden="true" class="size-5 fill-current"><use href="/assets/icons.svg#telegram"/></svg></a>
+      </div>
+      <a href="/get-quote/" class="btn hidden min-h-[2.55rem] px-5 text-sm sm:inline-flex">Get a Quote</a>
+    </div>
     <button type="button" class="grid size-11 shrink-0 place-items-center rounded-xl border border-line text-navy lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu" /></svg></button>
   </div>
 </header>

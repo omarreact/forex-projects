@@ -5,7 +5,7 @@ $header = fbt_get('header');
 $help = $header['help'];
 ?>
 <header data-part="header" class="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_#E3E7EE,0_6px_18px_#0E1A3A0F] lg:absolute lg:shadow-none">
-  <div class="relative mx-auto flex items-center justify-between gap-6 max-[22rem]:gap-2 px-5 py-[.9rem] lg:w-[min(77rem,100%-3.75rem)] lg:px-0" data-menu>
+  <div class="relative mx-auto flex items-center justify-between gap-6 max-[28rem]:gap-3 max-[22rem]:gap-2 px-5 max-[22rem]:px-4 py-[.9rem] lg:w-[min(77rem,100%-3.75rem)] lg:px-0" data-menu>
     <?php get_template_part('parts/logo'); ?>
 
     <nav class="hidden max-lg:absolute max-lg:inset-x-5 max-lg:top-full max-lg:mt-2 max-lg:max-h-[calc(100dvh-7rem)] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-white max-lg:p-4 max-lg:shadow-xl max-lg:on:block lg:flex lg:gap-1.5" id="menu" aria-label="Main">
@@ -51,9 +51,12 @@ $help = $header['help'];
     <?php endforeach; ?>
     </nav>
 
-    <?php if ($header['button']['label']) : ?>
-    <a href="<?php echo esc_url(fbt_url($header['button']['url'])); ?>" data-part="button" class="btn hidden min-h-[2.55rem] px-5 text-sm sm:max-lg:ml-auto sm:inline-flex"><?php echo fbt_text($header['button']['label']); ?></a>
-    <?php endif; ?>
+    <div class="flex items-center gap-3 max-lg:ml-auto">
+      <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?>
+      <?php if ($header['button']['label']) : ?>
+      <a href="<?php echo esc_url(fbt_url($header['button']['url'])); ?>" data-part="button" class="btn hidden min-h-[2.55rem] px-5 text-sm sm:inline-flex"><?php echo fbt_text($header['button']['label']); ?></a>
+      <?php endif; ?>
+    </div>
     <button type="button" class="grid size-11 shrink-0 place-items-center rounded-xl border border-line text-navy lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu"><?php echo fbt_icon('menu'); ?></button>
   </div>
 </header>

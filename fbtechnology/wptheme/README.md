@@ -19,6 +19,7 @@
 | A new page | Site Panel > Pages > Add a page, from a ready layout or a copy of a page |
 | Logo, header, menu, footer, colors, fonts, forms, blog, speed | Site Panel. Save is always at the top |
 | Blog banner, and what lists and articles show (author, date, reading time, categories, tags, excerpt ...) | Site Panel > Blog |
+| WhatsApp number and Telegram name, and where the buttons show | Site Panel > Header or Footer > WhatsApp and Telegram |
 | Right-click on or off | Site Panel > Protection |
 | The page "Sitemap" | Nothing to do: it lists every published page by itself. The category of a page is in its sidebar, under Page; without one it goes with the page above it, or under "More Pages" |
 | Received enquiries | Site Panel > Enquiries |

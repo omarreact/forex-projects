@@ -169,6 +169,7 @@ const menu = header.split('<div class="nav-drop mm-item').slice(1).map((part) =>
 });
 const help = find(header, /<div class="mm-cta">([\s\S]*?)<\/div>/);
 const defaults = {
+  chat: { whatsapp: "+" + find(header, /wa\.me\/(\d+)/), telegram: find(header, /t\.me\/(\w+)/) },
   header: {
     menu, explore: text(find(header, /<em>(.*?)<svg/)),
     help: { title: text(find(help, /<p class="mm-h">(.*?)<\/p>/)), text: text(find(help, /<\/p><p>(.*?)<\/p>/)), label: text(find(help, /class="mm-btn">(.*?)<svg/)), url: find(help, /<a href="([^"]*)" class="mm-btn"/), points: [...help.matchAll(/<li>(.*?)<\/li>/g)].map(([, point]) => label(point)) },

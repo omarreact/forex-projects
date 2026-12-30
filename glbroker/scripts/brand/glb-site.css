@@ -738,3 +738,15 @@ html body .ps-header a.ps-cat,html body .ps-card .ps-cat{color:#062615!important
 @media (max-width:991px){.sm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:767px){.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-list a{padding:.55rem 0}}
 @media (max-width:479px){.sm-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* WhatsApp and Telegram: round buttons in the header and the footer */
+.chat{display:flex;align-items:center;gap:.5rem}
+.chat a{display:grid;flex:none;width:2.6rem;height:2.6rem;place-items:center;border-radius:50%;color:#fff;transition:transform .2s}
+.chat a:hover{color:#fff;transform:scale(1.1)}
+.chat svg{width:1.3rem;height:1.3rem;fill:currentColor}
+.chat .chat-whatsapp{background:#128C4A}
+.chat .chat-telegram{background:#1B82BF}
+@media (max-width:767px){.ft .chat a{width:2.75rem;height:2.75rem}}
+@media (max-width:479px){.nav-actions .chat{gap:.35rem}.nav-actions .chat a{width:2.25rem;height:2.25rem}.tpl-navbar .nav-logo{margin-right:.5rem}.tpl-navbar .bf-logo-mark.is-art img{width:1.9rem;height:1.9rem}.tpl-navbar .bf-logo-word.is-art img{height:1.05rem}}
+@media (max-width:379px){.tpl-navbar .bf-logo-mark.is-art img{width:1.7rem;height:1.7rem}.tpl-navbar .bf-logo-word.is-art img{height:.92rem}}
+@media (max-width:339px){.tpl-navbar.mm{padding-left:.75rem;padding-right:.75rem}.tpl-navbar .bf-logo-mark.is-art img{width:1.5rem;height:1.5rem}.tpl-navbar .bf-logo-word.is-art img{height:.8rem}}

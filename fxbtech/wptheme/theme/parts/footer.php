@@ -13,6 +13,7 @@ $list = fn($items) => implode('', array_map(fn($item) => sprintf('<a href="%s" c
       <div data-part="foot-brand" class="max-md:col-span-full">
         <?php get_template_part('parts/logo', null, ['foot' => true]); ?>
         <?php if ($footer['blurb']) : ?><p data-part="foot-blurb" class="mt-[1.1rem] max-w-92 leading-[1.6] max-md:max-w-136"><?php echo fxb_text($footer['blurb']); ?></p><?php endif; ?>
+        <?php get_template_part('parts/chat', null, ['place' => 'foot']); ?>
         <?php if ($footer['social']) : ?>
         <ul class="mt-4 flex flex-wrap gap-x-5" data-part="foot-social">
           <?php foreach ($footer['social'] as $item) : ?><li><a href="<?php echo esc_url(fxb_url($item['url'])); ?>" class="<?php echo $link; ?> font-semibold" target="_blank" rel="noopener"><?php echo fxb_text($item['label']); ?></a></li><?php endforeach; ?>

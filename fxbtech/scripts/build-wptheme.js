@@ -218,6 +218,7 @@ const menu = header.split("<div data-menu-group").slice(1).map((part) => {
 const card = header.slice(header.indexOf("group/days") - 120, header.indexOf("See the process") + 400);
 const phone = linksIn(header.slice(header.indexOf('<div class="hidden max-xl:grid'), header.indexOf("</nav>")));
 const defaults = {
+  chat: { whatsapp: "+" + find(header, /wa\.me\/(\d+)/), telegram: find(header, /t\.me\/(\w+)/) },
   header: {
     menu,
     card: {
@@ -240,7 +241,7 @@ const defaults = {
 };
 if (menu.length !== 5 || menu.some((group) => !group.services.length) || menu[0].services.some((service) => !service.links.length) || defaults.header.card.steps.length !== 2 || phone.length !== 2 || defaults.footer.groups.length !== 3 || defaults.footer.groups.some((group) => !group.links.length) || !defaults.footer.links.length || defaults.band.buttons.length !== 2) throw new Error("The menu, footer or closing band changed: update build-wptheme.js");
 write("content/defaults.json", JSON.stringify(defaults));
-write("content/icons.json", JSON.stringify([...read(HTML, "assets", "icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, id]) => id)));
+write("content/icons.json", JSON.stringify([...read(HTML, "assets", "icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, id]) => id).filter((id) => !/^(whatsapp|telegram)$/.test(id))));
 
 /* ---------- 4 Scripts: the ones of the website, with the forms sent to this WordPress ---------- */
 const small = (code) => code.replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, "").replace(/^\s*\/\/.*$/gm, "").replace(/^\s+/gm, "").replace(/\n+/g, "\n");

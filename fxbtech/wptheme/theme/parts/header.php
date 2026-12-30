@@ -99,8 +99,11 @@ $line = 'block w-full h-0.5 bg-white max-xl:[transition:transform_.25s,opacity_.
           <?php endif; ?>
         </div>
       </nav>
-      <div data-part="button" class="max-xl:ml-auto max-[992px]:hidden">
-        <?php if ($button['label']) : ?><a href="<?php echo esc_url(fxb_url($button['url'])); ?>" class="inline-flex max-w-full min-h-12 items-center justify-center rounded-md bg-cyan px-[1.3rem] text-white backdrop-blur-[50px]"><div class="font-heading font-medium leading-[1.5em] text-night"><?php echo fxb_text($button['label']); ?></div></a><?php endif; ?>
+      <div class="flex items-center gap-3 max-xl:ml-auto">
+        <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?>
+        <div data-part="button" class="max-[992px]:hidden">
+          <?php if ($button['label']) : ?><a href="<?php echo esc_url(fxb_url($button['url'])); ?>" class="inline-flex max-w-full min-h-12 items-center justify-center rounded-md bg-cyan px-[1.3rem] text-white backdrop-blur-[50px]"><div class="font-heading font-medium leading-[1.5em] text-night"><?php echo fxb_text($button['label']); ?></div></a><?php endif; ?>
+        </div>
       </div>
       <button type="button" aria-expanded="false" aria-label="Menu" data-burger class="hidden size-[2.6rem] flex-col justify-center gap-[.3rem] border border-white/15 rounded-[.7rem] bg-white/10 p-[.65rem] cursor-pointer max-xl:flex max-xl:ml-[.8rem] max-xl:size-11 max-xl:min-w-11 max-xl:min-h-11"><span class="<?php echo $line; ?> max-xl:in-menu:transform-[translateY(calc(2px_+_.3rem))_rotate(45deg)]"></span><span class="<?php echo $line; ?> max-xl:in-menu:opacity-0"></span><span class="<?php echo $line; ?> max-xl:in-menu:transform-[translateY(calc(-2px_-_.3rem))_rotate(-45deg)]"></span></button>
     </div>

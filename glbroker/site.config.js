@@ -14,6 +14,8 @@ module.exports = {
   origin: "https://www.greylabelbroker.com",
   // Address where the site is live today; used for social sharing images.
   publicOrigin: "https://glbroker.vercel.app",
+  // Chat buttons in the header and the footer
+  chat: { whatsapp: "447452056624", telegram: "mt5greylabel" },
   // Categories of the page "Sitemap", in this order: the folder of the copy and its name on the page.
   sitemapGroups: {
     "01-core": "Company", "02-forex-white-label": "Forex White Label", "03-forex-grey-label": "Forex Grey Label", "04-mt-admin-license": "MT4 / MT5 Admin License",

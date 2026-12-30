@@ -3,7 +3,7 @@
   <div class="mx-auto w-full max-w-324 border border-menu-line rounded-[.75rem] bg-menu/82 p-3 backdrop-blur-[18px] transition-[background,box-shadow] duration-250 in-menu:bg-menu in-menu:shadow-[0_16px_40px_#03081080] in-raised:bg-menu in-raised:shadow-[0_16px_40px_#03081080] xl:relative min-[992px]:max-w-[min(1296px,100%_-_2rem)] max-[992px]:rounded-[.6rem] max-[992px]:p-[.6rem] max-[768px]:rounded-[.5249rem] max-[768px]:p-[.5249rem] max-[480px]:rounded-[.449rem] max-[480px]:p-[.449rem]">
     <div class="flex items-center justify-between max-xl:relative">
       <a href="/" aria-label="ForexBrokerTech home" class="relative inline-flex shrink-0 items-center max-[768px]:pl-2.5">
-        <img src="/assets/brand/logo-light.webp" width="534" height="102" alt="" class="h-8.5 w-auto max-sm:h-7.5">
+        <img src="/assets/brand/logo-light.webp" width="534" height="102" alt="" class="h-8.5 w-auto max-sm:h-7.5 max-[22rem]:h-6">
       </a>
       <nav aria-label="Main" id="menu" class="flex items-center gap-10 max-xl:in-menu:block max-xl:in-menu:animate-[menu-in_.22s_ease-out] max-xl:absolute max-xl:hidden max-xl:inset-x-[-.65rem] max-xl:top-[calc(100%_+_1.1rem)] max-xl:max-h-[calc(100dvh_-_7rem)] max-xl:overscroll-contain max-xl:overflow-auto max-xl:border max-xl:border-menu-line max-xl:rounded-xl max-xl:bg-menu max-xl:p-2 max-xl:z-300 max-xl:shadow-[0_30px_60px_#02060DB3] max-[992px]:shrink-0 max-[992px]:flex-col max-[992px]:gap-8 max-[768px]:gap-7 max-[480px]:gap-6">
         <div class="flex items-center gap-[.35rem] max-xl:flex-col max-xl:items-stretch max-xl:gap-0 max-[992px]:justify-center">
@@ -520,10 +520,17 @@
           </div>
         </div>
       </nav>
-      <div class="max-xl:ml-auto max-[992px]:hidden">
-        <a href="/get-quote/" class="inline-flex max-w-full min-h-12 items-center justify-center rounded-md bg-cyan px-[1.3rem] text-white backdrop-blur-[50px]">
-          <div class="font-heading font-medium leading-[1.5em] text-night">Get a Quote</div>
-        </a>
+      <div class="flex items-center gap-3 max-xl:ml-auto">
+        <!-- WhatsApp and Telegram: icons from Simple Icons -->
+        <div data-reach class="flex items-center gap-2 max-sm:gap-1.5">
+          <a href="https://wa.me/447452056624" target="_blank" rel="noopener" aria-label="WhatsApp, opens in a new tab" class="grid size-10 shrink-0 place-items-center rounded-full bg-[#128C4A] text-white transition-transform duration-200 hover:scale-110 max-sm:size-9"><svg aria-hidden="true" class="size-5 fill-current"><use href="/assets/icons.svg#whatsapp"/></svg></a>
+          <a href="https://t.me/mt5greylabel" target="_blank" rel="noopener" aria-label="Telegram, opens in a new tab" class="grid size-10 shrink-0 place-items-center rounded-full bg-[#1B82BF] text-white transition-transform duration-200 hover:scale-110 max-sm:size-9"><svg aria-hidden="true" class="size-5 fill-current"><use href="/assets/icons.svg#telegram"/></svg></a>
+        </div>
+        <div class="max-[992px]:hidden">
+          <a href="/get-quote/" class="inline-flex max-w-full min-h-12 items-center justify-center rounded-md bg-cyan px-[1.3rem] text-white backdrop-blur-[50px]">
+            <div class="font-heading font-medium leading-[1.5em] text-night">Get a Quote</div>
+          </a>
+        </div>
       </div>
       <button type="button" aria-expanded="false" aria-label="Menu" data-burger class="hidden size-[2.6rem] flex-col justify-center gap-[.3rem] border border-white/15 rounded-[.7rem] bg-white/10 p-[.65rem] cursor-pointer max-xl:flex max-xl:ml-[.8rem] max-xl:size-11 max-xl:min-w-11 max-xl:min-h-11"><span class="block w-full h-0.5 bg-white max-xl:[transition:transform_.25s,opacity_.2s] max-xl:in-menu:transform-[translateY(calc(2px_+_.3rem))_rotate(45deg)]"></span><span class="block w-full h-0.5 bg-white max-xl:[transition:transform_.25s,opacity_.2s] max-xl:in-menu:opacity-0"></span><span class="block w-full h-0.5 bg-white max-xl:[transition:transform_.25s,opacity_.2s] max-xl:in-menu:transform-[translateY(calc(-2px_-_.3rem))_rotate(-45deg)]"></span></button>
     </div>
