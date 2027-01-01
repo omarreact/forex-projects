@@ -104,6 +104,11 @@ add_action('wp_footer', function () {
     if ($own = array_intersect_key($own, array_flip($keys))) echo '<script type="application/json" id="fxb-words">' . wp_json_encode(array_map('wp_strip_all_tags', $own), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) . "</script>\n";
 }, 1);
 
+// Signed in: the header stands below the black bar of WordPress, not behind it
+add_action('wp_head', function () {
+    if (is_admin_bar_showing()) echo '<style>[data-part="header"] { top: calc(var(--wp-admin--admin-bar--height, 32px) - 10px) !important; } #wpadminbar { position: fixed; }</style>' . "\n";
+}, 100);
+
 /** Site Panel > Code: own codes, such as Google Analytics. Not in the preview of the panel, so that does not count as a visit. */
 foreach (['wp_head' => 'head', 'wp_body_open' => 'body', 'wp_footer' => 'end'] as $place => $key) add_action($place, function () use ($key) {
     $code = trim((string) fxb_get("code.$key"));

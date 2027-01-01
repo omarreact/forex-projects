@@ -3,6 +3,10 @@
 `greylabelbroker-theme.zip` is the WordPress theme of this website. It needs no plugins. Only its photos and films come from another address, see below.
 `greylabelbroker-wordpress-theme.zip` is the first theme, kept as a record. The new one has the same folder name, so it replaces the first theme when you upload it.
 
+## Try it live
+
+https://omarreact.github.io/forex-projects/glbroker/live/ opens a WordPress with this theme, all pages and the dashboard, signed in as administrator. GitHub cannot run PHP, so WordPress runs in the browser of the visitor (WordPress Playground) and takes the newest theme ZIP from `main`. Everyone gets an own copy: changes stay in that browser and nobody else sees them. Forms cannot send mail there. The link needs GitHub Pages; without it, use https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/omarreact/forex-projects/main/glbroker/live/blueprint.json
+
 ## Install
 
 1. WordPress 6.7 or newer, PHP 8.0 or newer (tested with WordPress 7.2 and PHP 8.4). The ZIP is smaller than 1 MB.

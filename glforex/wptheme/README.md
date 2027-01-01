@@ -3,6 +3,10 @@
 `greylabelforex-theme.zip` is the WordPress theme of this website. It needs no plugins. Only its photos and films come from another address, see below.
 `greylabelforexorg-wordpress-theme.zip` is the last theme of the **old** design, kept as a record. The new theme is a separate one: activate it, then the old one can be deleted.
 
+## Try it live
+
+https://omarreact.github.io/forex-projects/glforex/live/ opens a WordPress with this theme, all pages and the dashboard, signed in as administrator. GitHub cannot run PHP, so WordPress runs in the browser of the visitor (WordPress Playground) and takes the newest theme ZIP from `main`. Everyone gets an own copy: changes stay in that browser and nobody else sees them. Forms cannot send mail there. The link needs GitHub Pages; without it, use https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/omarreact/forex-projects/main/glforex/live/blueprint.json
+
 ## Install
 
 1. WordPress 6.7 or newer, PHP 8.0 or newer (tested with WordPress 7.2 and PHP 8.4). The ZIP is smaller than 1 MB.
