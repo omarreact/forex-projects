@@ -27,7 +27,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
     wp_enqueue_script('glb-panel', GLB_URI . '/admin/panel.js', ['wp-element', 'wp-components', 'wp-api-fetch', 'media-editor'], glb_stamp('admin/panel.js'), true);
     $layouts = array_map(fn($page) => ['slug' => $page['slug'], 'title' => $page['title'], 'about' => $page['about']], glb_json('library')['layouts']);
     wp_add_inline_script('glb-panel', 'window.GLB=' . wp_json_encode([
-        'settings' => glb_settings(), 'defaults' => glb_defaults(), 'colors' => GLB_COLORS, 'icons' => array_keys(glb_json('icons')), 'layouts' => $layouts, 'theme' => GLB_URI, 'media' => GLB_MEDIA, 'base' => glb_base(), 'home' => home_url('/'),
+        'settings' => glb_settings(), 'defaults' => glb_defaults(), 'colors' => GLB_COLORS, 'social' => glb_json('social'), 'icons' => array_keys(glb_json('icons')), 'layouts' => $layouts, 'theme' => GLB_URI, 'media' => GLB_MEDIA, 'base' => glb_base(), 'home' => home_url('/'),
         'admin' => admin_url(), 'version' => GLB_VERSION, 'adminEmail' => get_option('admin_email'), 'hasPassword' => glb_secret() !== '', 'front' => (int) get_option('page_on_front'), 'posts' => (int) get_option('page_for_posts'),
         'preview' => add_query_arg('glb_preview', wp_create_nonce('glb_preview'), home_url('/')), 'blog' => get_option('page_for_posts') ? get_permalink(get_option('page_for_posts')) : '',
         // What the preview of the blog shows: the list, and the newest article

@@ -70,9 +70,10 @@ $icon = 'inline size-[1.35rem] align-baseline';
           </div>
         <?php endforeach; ?>
           <?php if ($button['label']) : ?><a href="<?php echo esc_url(glf_url($button['url'])); ?>" data-part="menu-button" class="hidden text-current max-[560px]:flex max-[560px]:mt-[.9rem] max-[560px]:mb-2 max-[560px]:min-h-12 max-[560px]:items-center max-[560px]:justify-center max-[560px]:gap-[.6rem] max-[560px]:rounded-lg max-[560px]:bg-cobalt max-[560px]:font-semibold max-[560px]:text-white"><?php echo glf_text($button['label']) . glf_icon('arrow', 'inline size-[1.5em] align-baseline'); ?></a><?php endif; ?>
+          <?php get_template_part('parts/social', null, ['place' => 'menu']); ?>
         </nav>
         <div class="flex items-center gap-[.6rem]">
-          <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?>
+          <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?><?php get_template_part('parts/social', null, ['place' => 'bar']); ?>
           <?php if ($button['label']) : ?>
           <a href="<?php echo esc_url(glf_url($button['url'])); ?>" data-part="button" class="flex max-w-full max-h-14 items-center gap-4 rounded-sm bg-cobalt py-2 pr-2 pl-6 lg:max-[1120px]:gap-2 lg:max-[1120px]:pl-4 whitespace-nowrap text-current max-[768px]:py-[.4rem] max-[768px]:pr-[.4rem] max-[768px]:pl-4 max-[560px]:hidden">
             <div class="text-[1.25rem] leading-[1.4em] text-white lg:max-[1120px]:text-base max-[768px]:text-base"><?php echo glf_text($button['label']); ?></div>

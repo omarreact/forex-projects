@@ -27,7 +27,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
     wp_enqueue_script('fxb-panel', FXB_URI . '/admin/panel.js', ['wp-element', 'wp-components', 'wp-api-fetch', 'media-editor'], fxb_stamp('admin/panel.js'), true);
     $layouts = array_map(fn($page) => ['slug' => $page['slug'], 'title' => $page['title'], 'about' => $page['about']], fxb_json('library')['layouts']);
     wp_add_inline_script('fxb-panel', 'window.FXB=' . wp_json_encode([
-        'settings' => fxb_settings(), 'defaults' => fxb_defaults(), 'colors' => FXB_COLORS, 'icons' => fxb_json('icons'), 'layouts' => $layouts, 'theme' => FXB_URI, 'media' => FXB_MEDIA, 'base' => fxb_base(), 'home' => home_url('/'),
+        'settings' => fxb_settings(), 'defaults' => fxb_defaults(), 'colors' => FXB_COLORS, 'social' => fxb_json('social'), 'icons' => fxb_json('icons'), 'layouts' => $layouts, 'theme' => FXB_URI, 'media' => FXB_MEDIA, 'base' => fxb_base(), 'home' => home_url('/'),
         'admin' => admin_url(), 'version' => FXB_VERSION, 'adminEmail' => get_option('admin_email'), 'hasPassword' => fxb_secret() !== '', 'front' => (int) get_option('page_on_front'), 'posts' => (int) get_option('page_for_posts'),
         'preview' => add_query_arg('fxb_preview', wp_create_nonce('fxb_preview'), home_url('/')), 'blog' => get_option('page_for_posts') ? get_permalink(get_option('page_for_posts')) : '',
         // What the preview of the blog shows: the list, and the newest article

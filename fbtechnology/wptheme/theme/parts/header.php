@@ -49,10 +49,11 @@ $help = $header['help'];
         <?php endif; ?>
       </div>
     <?php endforeach; ?>
+      <?php get_template_part('parts/social', null, ['place' => 'menu']); ?>
     </nav>
 
     <div class="flex items-center gap-3 max-lg:ml-auto">
-      <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?>
+      <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?><?php get_template_part('parts/social', null, ['place' => 'bar']); ?>
       <?php if ($header['button']['label']) : ?>
       <a href="<?php echo esc_url(fbt_url($header['button']['url'])); ?>" data-part="button" class="btn hidden min-h-[2.55rem] px-5 text-sm sm:inline-flex"><?php echo fbt_text($header['button']['label']); ?></a>
       <?php endif; ?>

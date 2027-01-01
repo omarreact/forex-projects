@@ -50,6 +50,15 @@ body.toplevel_page_fbt-panel #wpfooter, body.toplevel_page_fbt-panel #wpbody-con
 .fbt-icons button { display: grid; place-items: center; height: 40px; border: 1px solid transparent; border-radius: 6px; background: none; color: #0e1a3a; cursor: pointer; }
 .fbt-icons button:hover { background: #e8f4ee; }
 .fbt-icons button[aria-pressed=true] { border-color: #087a50; }
+.fbt-badge { display: inline-grid; flex: none; place-items: center; width: 32px; height: 32px; overflow: hidden; border-radius: 50%; }
+.fbt-badge img { width: 100%; height: 100%; object-fit: cover; }
+.fbt-badge-name, .fbt-badge-button { display: inline-flex; align-items: center; gap: 10px; }
+.fbt-badge-button { min-height: 40px; padding: 3px 14px 3px 4px; border: 1px solid #8d97ac; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.fbt-badges { display: grid; gap: 10px; justify-items: start; padding: 4px; }
+.fbt-badges > div { display: grid; grid-template-columns: repeat(6, 42px); gap: 4px; }
+.fbt-badges button[title] { display: grid; place-items: center; height: 42px; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; }
+.fbt-badges button[title]:hover { background: #e4e8ef; }
+.fbt-badges button[title][aria-pressed=true] { border-color: #1438f5; }
 .fbt-hide label { display: inline-flex; align-items: center; margin-right: 16px; }
 .fbt-switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
 .fbt-devices { display: inline-flex; justify-self: start; padding: 3px; border-radius: 8px; background: #e4e8ef; }

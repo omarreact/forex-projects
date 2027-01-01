@@ -38,11 +38,12 @@ function fxb_defaults() {
         ],
         'header' => $made['header'] + [
             // Empty = as designed
-            'devices' => $devices(['icon' => '', 'text' => '', 'height' => '', 'pad' => '', 'menu' => '', 'gap' => '', 'button' => '', 'bg' => '', 'color' => '', 'stick' => '', 'place' => '', 'hide_icon' => false, 'hide_text' => false, 'hide_menu' => false, 'hide_chat' => false, 'hide_button' => false]),
+            'devices' => $devices(['icon' => '', 'text' => '', 'height' => '', 'pad' => '', 'menu' => '', 'gap' => '', 'button' => '', 'bg' => '', 'color' => '', 'stick' => '', 'place' => '', 'hide_icon' => false, 'hide_text' => false, 'hide_menu' => false, 'hide_chat' => false, 'hide_social' => false, 'hide_button' => false]),
         ],
         'chat' => $made['chat'] + ['bar' => true, 'foot' => true], // WhatsApp and Telegram buttons
         'footer' => $made['footer'] + [
-            'social' => [],
+            'social' => [], // also in the header: each link has a switch for both places
+            'social_look' => '', // '' icons, 'named' icons with names, 'text' names
             'devices' => $devices(['icon' => '', 'text' => '', 'height' => '', 'top' => '', 'bottom' => '', 'size' => '', 'columns' => '', 'bg' => '', 'color' => '', 'align' => '', 'hide_logo' => false, 'hide_blurb' => false, 'hide_groups' => false, 'hide_chat' => false, 'hide_social' => false, 'hide_line' => false]),
         ],
         'band' => $made['band'] + ['show' => true],

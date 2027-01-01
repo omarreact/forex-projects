@@ -59,6 +59,35 @@ function fbt_chat_links($place) {
     ]);
 }
 
+/** Which icon a social link gets: the chosen one, or the one that goes with its address. */
+function fbt_social_name($item) {
+    $all = fbt_json('social');
+    if (isset($all[$item['icon'] ?? ''])) return $item['icon'];
+    $url = strtolower($item['url']);
+    $host = preg_replace('/^www\./', '', (string) parse_url($url, PHP_URL_HOST));
+    foreach ($all as $name => $brand) foreach ($brand['at'] as $at) {
+        if (substr($at, -1) === ':' ? strpos($url, $at) === 0 : ($host === $at || substr($host, -strlen($at) - 1) === ".$at")) return $name;
+    }
+    return 'link';
+}
+
+/** Social links for one place ("bar" or "foot"), each with its name, address and icon. Links without an address are left out. */
+function fbt_social_links($place) {
+    $links = [];
+    foreach ((array) fbt_get('footer.social') as $item) {
+        $url = trim($item['url'] ?? '');
+        if (!empty($item["no_$place"]) || in_array($url, ['', 'http://', 'https://', 'mailto:', 'tel:'], true)) continue;
+        $brand = fbt_json('social')[fbt_social_name($item)];
+        $label = trim(wp_strip_all_tags($item['label'] ?? '')) ?: $brand['label'];
+        $color = sprintf('background:%s%s', $brand['color'], isset($brand['ink']) ? ";color:{$brand['ink']}" : '');
+        $icon = empty($item['image'])
+            ? sprintf('<svg viewBox="%s" aria-hidden="true"><path d="%s"/></svg>', $brand['box'], $brand['path'])
+            : sprintf('<img src="%s" alt="" width="40" height="40" decoding="async">', esc_url(fbt_url($item['image'])));
+        $links[] = ['label' => $label, 'url' => fbt_url($url), 'icon' => $icon, 'style' => empty($item['image']) ? $color : 'background:#fff;color:#16181C', 'away' => (bool) preg_match('~^https?://~i', $url)];
+    }
+    return $links;
+}
+
 /** Classes that hide something per device: ['m'] -> " hide-m". */
 function fbt_hide($devices) {
     return implode('', array_map(fn($device) => " hide-$device", array_intersect(['d', 't', 'm'], (array) $devices)));
@@ -129,12 +158,12 @@ function fbt_frame_css($h, $f, $device, $px, $set, $off) {
         . $set('[data-part=header]', 'background:#', fbt_color($h['bg'])) . $set('[data-part=logo],[data-part=logo] span,#menu [data-group]>:is(a,button),[data-menu]>button', 'color:#', fbt_color($h['color']))
         . ($h['stick'] === 'fixed' ? '[data-part=header]{position:fixed;box-shadow:0 1px 0 #E3E7EE,0 6px 18px #0E1A3A0F}' : ($h['stick'] === 'static' ? '[data-part=header]{position:absolute}' : ''))
         . ($wide && isset($places[$h['place']]) ? '#menu{' . $places[$h['place']] . '}' : '')
-        . $off('[data-part=logo] img', $h['hide_icon']) . $off('[data-part=logo]>span', $h['hide_text']) . $off('[data-part=button]', $h['hide_button']) . $off('[data-part=bar-chat]', $h['hide_chat']) . $off($wide ? '#menu' : '[data-menu]>button', $h['hide_menu'])
+        . $off('[data-part=logo] img', $h['hide_icon']) . $off('[data-part=logo]>span', $h['hide_text']) . $off('[data-part=button]', $h['hide_button']) . $off('[data-part=bar-chat]', $h['hide_chat']) . $off('[data-part=bar-social],[data-part=menu-social]', $h['hide_social']) . $off($wide ? '#menu' : '[data-menu]>button', $h['hide_menu'])
         . $px('[data-part=foot-logo] [data-symbol]', 'width:#;height:#', $f['icon']) . $px('[data-part=foot-logo]', 'font-size:#', $f['text']) . $px('[data-part=foot-logo] img:not([data-symbol])', 'height:#;width:auto', $f['height'])
         . $px('[data-part=footer]', 'padding-top:#', $f['top']) . $px('[data-part=footer]', 'padding-bottom:#', $f['bottom'])
         . $px('[data-part=footer],[data-part=footer] summary', 'font-size:#', $f['size'])
         . (fbt_number($f['columns']) ? '[data-footer-links]{grid-template-columns:repeat(' . (int) $f['columns'] . ',minmax(0,1fr))}' : '')
         . $set('[data-part=footer]', 'background:#', fbt_color($f['bg'])) . $set('[data-part=footer],[data-part=footer] :is(a,summary)', 'color:#', fbt_color($f['color']))
-        . ($f['align'] === 'center' ? '[data-part=footer]{text-align:center}[data-part=footer] :is(summary,[data-part=foot-line]){justify-content:center}[data-part=foot-brand]{margin-inline:auto}[data-part=footer] li a{padding-left:0}' : '')
+        . ($f['align'] === 'center' ? '[data-part=footer]{text-align:center}[data-part=footer] :is(summary,[data-part=foot-line]){justify-content:center}[data-part=foot-brand]{margin-inline:auto}[data-part=footer] li a{padding-left:0}.sl-foot,.sl-foot-row{justify-content:center}' : '')
         . $off('[data-part=foot-logo]', $f['hide_logo']) . $off('[data-part=foot-blurb]', $f['hide_blurb']) . $off('[data-footer-links]', $f['hide_groups']) . $off('[data-part=foot-social]', $f['hide_social']) . $off('[data-part=foot-chat]', $f['hide_chat']) . $off('[data-part=foot-line]', $f['hide_line']);
 }

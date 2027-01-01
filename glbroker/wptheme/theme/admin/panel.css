@@ -50,6 +50,15 @@ body.toplevel_page_glb-panel #wpfooter, body.toplevel_page_glb-panel #wpbody-con
 .glb-icons button { display: grid; place-items: center; height: 40px; border: 1px solid transparent; border-radius: 6px; background: none; color: #0a1033; cursor: pointer; }
 .glb-icons button:hover { background: #eef1ff; }
 .glb-icons button[aria-pressed=true] { border-color: #1438f5; }
+.glb-badge { display: inline-grid; flex: none; place-items: center; width: 32px; height: 32px; overflow: hidden; border-radius: 50%; }
+.glb-badge img { width: 100%; height: 100%; object-fit: cover; }
+.glb-badge-name, .glb-badge-button { display: inline-flex; align-items: center; gap: 10px; }
+.glb-badge-button { min-height: 40px; padding: 3px 14px 3px 4px; border: 1px solid #8d97ac; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.glb-badges { display: grid; gap: 10px; justify-items: start; padding: 4px; }
+.glb-badges > div { display: grid; grid-template-columns: repeat(6, 42px); gap: 4px; }
+.glb-badges button[title] { display: grid; place-items: center; height: 42px; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; }
+.glb-badges button[title]:hover { background: #e4e8ef; }
+.glb-badges button[title][aria-pressed=true] { border-color: #1438f5; }
 .glb-hide label { display: inline-flex; align-items: center; margin-right: 16px; }
 .glb-switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
 .glb-devices { display: inline-flex; justify-self: start; padding: 3px; border-radius: 8px; background: #e4e8ef; }

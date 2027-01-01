@@ -92,7 +92,6 @@ html body .bl-hero.is-center :is(h1,p){text-align:center!important;margin-inline
 /* Header and footer: what the design had no need for */
 .bl-logo{display:block;height:2.5rem;width:auto}
 .ft .bl-logo{height:2.75rem}
-.bl-social{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
 .mm-in.mm-nocard{grid-template-columns:minmax(0,1fr) 15rem}
 .mm-in.mm-only{grid-template-columns:minmax(0,1fr)}
 
@@ -107,3 +106,32 @@ html body .below-none:not(#_):not(#_){padding-bottom:0!important}html body .belo
 @media (min-width:1280px){html body .hide-d:not(#_){display:none!important}}
 @media (min-width:768px) and (max-width:1279.98px){html body .hide-t:not(#_){display:none!important}}
 @media (max-width:767.98px){html body .hide-m:not(#_){display:none!important}}
+
+/* Social links: round buttons in the header, in the menu on phones and in the footer */
+.sl,.sl-foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.sl-link,.sl-more>summary{display:grid;flex:none;width:2.5rem;height:2.5rem;place-items:center;border-radius:50%;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px #ffffff26;cursor:pointer;transition:transform .2s}
+.sl-link:hover,.sl-more>summary:hover{transform:scale(1.1)}
+.sl-link svg{width:1.2rem;height:1.2rem;fill:currentColor}
+.sl-link img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.sl-foot-row>*{display:contents}
+.sl.is-text{gap:.5rem 1.25rem}
+.sl.is-named .sl-link,.sl.is-named .sl-link span{text-decoration:none}
+.sl.is-named .sl-link{display:inline-flex;align-items:center;gap:.5rem;width:auto;padding:0 1rem 0 .7rem;border-radius:99px;font-size:.95rem;font-weight:600;line-height:1}
+.sl.is-named .sl-link img{width:1.5rem;height:1.5rem}
+.sl-bar{flex-wrap:nowrap;gap:.3rem;margin-left:calc(.3rem - var(--gap,.6rem))}
+.sl-bar .sl-link,.sl-more>summary{width:2rem;height:2rem}
+.sl-bar .sl-link svg{width:1rem;height:1rem}
+.sl-more{position:relative}
+.sl-more>summary{background:#4B5563;list-style:none}
+.sl-more>summary::-webkit-details-marker{display:none}
+.sl-more>summary svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:transform .2s}
+.sl-more[open]>summary svg{transform:rotate(45deg)}
+.sl-pop{position:absolute;top:calc(100% + .9rem);right:0;z-index:20;display:grid;grid-template-columns:repeat(4,max-content);gap:.5rem;width:max-content;padding:.75rem;border-radius:.9rem;background:#fff;box-shadow:0 18px 44px #0003,0 0 0 1px #0000000f}
+.sl-pop a.sl-link,.sl-pop a{width:2.5rem;height:2.5rem}
+.sl-pop:not(:has(>:nth-child(4))){grid-auto-flow:column;grid-template-columns:none}
+.sl-menu{display:none}
+@media (min-width:1280px){[data-part=header]:has(.sl-bar) :is(#menu,[data-part=logo],[data-part=button]){flex-shrink:0;white-space:nowrap}[data-part=header]:has(.sl-bar) .sl-pop,[data-part=header]:has(.sl-bar) #menu [id]{white-space:normal}[data-part=bar-chat]:has(+.sl-bar){gap:.3rem}[data-part=bar-chat]:has(+.sl-bar)>a{width:2rem;height:2rem}[data-part=bar-chat]:has(+.sl-bar) svg{width:1rem;height:1rem}}
+@media (max-width:1279.98px){.sl-bar{display:none}.sl-menu{display:flex;justify-content:center;padding:1rem .25rem .35rem}.sl-menu .sl-link{width:2.75rem;height:2.75rem}}
+@media (max-width:767px){.sl-foot .sl-link{width:2.75rem;height:2.75rem}}
+/* More room for the buttons on wide screens, as the design does below 1440 px */
+@media (min-width:1440px){.tpl-navbar:has(.sl-bar) .nav-link.mm-trigger{font-size:13.5px}.tpl-navbar:has(.sl-bar) .nav-drop{padding:0 .05rem}.tpl-navbar:has(.sl-bar) .nav-drop-toggle{width:1.05rem}.tpl-navbar:has(.sl-bar) .tpl-menu{column-gap:.1rem}.tpl-navbar:has(.sl-bar) .mm-quote{padding:0 .9rem;font-size:14px}.tpl-navbar:has(.sl-bar) .bf-logo-word.is-art img{height:1.25rem}.tpl-navbar:has(.sl-bar) .bf-logo-mark.is-art img{width:2.3rem;height:2.3rem}.tpl-navbar:has(.sl-bar) .nav-logo{margin-right:.5rem}}

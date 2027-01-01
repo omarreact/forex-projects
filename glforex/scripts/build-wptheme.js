@@ -231,6 +231,7 @@ const PARTS = {
   forms: { from: [19], attrs: ["data-form"], near: true },
   article: { from: ["article"], attrs: ["data-contents", "data-copy"] },
   guard: { from: ["guard"], attrs: ["data-guard"] },
+  social: { from: ["social"], attrs: ["data-social"] },
 };
 const CORE = [1, 2, 3, 4]; // helpers, menu, footer, scroll loop: on every page
 const VERSION = need(read(CODE, "style.css").match(/^Version: (.+)$/m), "the version in style.css")[1];

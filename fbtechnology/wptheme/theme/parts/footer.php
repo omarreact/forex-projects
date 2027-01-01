@@ -10,14 +10,11 @@ $link = 'block py-2.5 pl-7 transition-colors hover:text-white sm:py-1.5 sm:pl-0'
       <div class="max-w-[24rem] space-y-9" data-part="foot-brand">
         <?php get_template_part('parts/logo', null, ['foot' => true]); ?>
         <?php if ($footer['blurb']) : ?><p data-part="foot-blurb"><?php echo fbt_text($footer['blurb']); ?></p><?php endif; ?>
+        <?php $row = $footer['social_look'] !== 'text' && fbt_social_links('foot'); // icons stand in one row with the chat buttons ?>
+        <?php if ($row) echo '<div class="sl-foot-row">'; ?>
         <?php get_template_part('parts/chat', null, ['place' => 'foot']); ?>
-        <?php if ($footer['social']) : ?>
-        <ul class="flex flex-wrap gap-x-5 gap-y-2" data-part="foot-social">
-          <?php foreach ($footer['social'] as $item) : ?>
-          <li><a href="<?php echo esc_url(fbt_url($item['url'])); ?>" class="font-semibold text-white hover:text-mint" target="_blank" rel="noopener"><?php echo fbt_text($item['label']); ?></a></li>
-          <?php endforeach; ?>
-        </ul>
-        <?php endif; ?>
+        <?php get_template_part('parts/social', null, ['place' => 'foot']); ?>
+        <?php if ($row) echo '</div>'; ?>
       </div>
 
       <?php if ($footer['groups']) : ?>

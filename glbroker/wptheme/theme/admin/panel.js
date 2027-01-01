@@ -164,6 +164,9 @@
       if (!own) { own = doc.createElement("style"); own.id = "glb-own"; doc.head.append(own); }
       own.textContent = data.css;
       open(menu);
+      // The first social link calls for a script that the page did not need when it opened
+      if (doc.querySelector("[data-social]") && !doc.getElementById("glb-social")) doc.head.append(Object.assign(doc.createElement("script"), { id: "glb-social", type: "module", src: `${GLB.theme}/assets/js/social.js?v=${GLB.version}` }));
+      doc.dispatchEvent(new doc.defaultView.Event("site-header"));
       if (part === "footer" || part === "band") doc.defaultView.scrollTo(0, doc.body.scrollHeight); // changes may make it longer
     };
     const open = (state) => {
@@ -226,6 +229,34 @@
     el(Pair, null, el(Text, { path: "chat.whatsapp", label: "WhatsApp number", help: "With country code, like +44 7000 000000." }), el(Text, { path: "chat.telegram", label: "Telegram name", help: "Like @name, or the t.me address." })),
     el(Switch, { path: `chat.${place}`, label: `Show in the ${where}` }));
 
+  // Social links: one list for header and footer. An empty icon follows from the address, as in glb_social_name()
+  const brandOf = ({ icon, url = "" }) => {
+    if (GLB.social[icon]) return icon;
+    const at = url.toLowerCase(), host = (at.match(/^https?:\/\/(?:www\.)?([^/?#:]+)/) || [])[1] || "";
+    return Object.keys(GLB.social).find((name) => GLB.social[name].at.some((part) => (part.endsWith(":") ? at.startsWith(part) : host === part || host.endsWith(`.${part}`)))) || "link";
+  };
+  const Badge = ({ name, image }) => {
+    const { color, ink = "#fff", box, path } = GLB.social[name];
+    return el("span", { className: "glb-badge", style: { background: image ? "#fff" : color, color: ink } }, image ? el("img", { src: show(image), alt: "" }) : el("svg", { viewBox: box, width: 18, height: 18, fill: "currentColor", "aria-hidden": true }, el("path", { d: path })));
+  };
+  const SocialIcon = ({ path, item }) => {
+    const { set } = useContext(Panel), name = brandOf(item);
+    const choose = (icon) => set({ [`${path}.icon`]: icon, [`${path}.image`]: "" });
+    return el("div", { className: "glb-icon" }, el("div", { className: "glb-label" }, "Icon"), el(Dropdown, {
+      renderToggle: ({ onToggle, isOpen }) => el("button", { type: "button", className: "glb-badge-button", onClick: onToggle, "aria-expanded": isOpen }, el(Badge, { name, image: item.image }), item.image ? "Own picture" : GLB.social[item.icon] ? GLB.social[name].label : `Automatic: ${GLB.social[name].label}`),
+      renderContent: ({ onClose }) => el("div", { className: "glb-badges" },
+        el(Button, { variant: "secondary", size: "small", onClick: () => { choose(""); onClose(); } }, "Automatic, from the address"),
+        el("div", null, Object.entries(GLB.social).map(([key, { label }]) => el("button", { key, type: "button", title: label, "aria-label": label, "aria-pressed": key === item.icon && !item.image, onClick: () => { choose(key); onClose(); } }, el(Badge, { name: key }))))),
+    }));
+  };
+  const Social = (place) => el(Box, { title: "Social links, with icons", about: `Round icons beside WhatsApp and Telegram. One list for the header and the footer: each link has a switch for both.${place === "header" ? " Icons that have no room go behind a + button; on phones they are in the menu." : ""}` },
+    el(Items, { path: "footer.social", name: "social link", title: (l) => el("span", { className: "glb-badge-name" }, el(Badge, { name: brandOf(l), image: l.image }), l.label || GLB.social[brandOf(l)].label), fresh: { icon: "", label: "", url: "https://", image: "", no_bar: false, no_foot: false } }, (link, item) => el(Fragment, null,
+      el(Pair, null, el(SocialIcon, { path: link, item }), el(Link, { path: `${link}.url`, label: "Address" })),
+      el(Text, { path: `${link}.label`, label: "Name", placeholder: GLB.social[brandOf(item)].label, help: "Shown when you point at the icon, and read aloud to blind visitors." }),
+      el("div", { className: "glb-switches" }, el(Switch, { path: `${link}.no_bar`, label: "Show in the header", flip: true }), el(Switch, { path: `${link}.no_foot`, label: "Show in the footer", flip: true })),
+      el(Picture, { path: `${link}.image`, label: "Own picture instead of the icon", help: "For a service that is not in the list. Square, at least 80 x 80.", size: "thumbnail" }))),
+    place === "footer" && el(Choice, { path: "footer.social_look", label: "Look in the footer", options: [["", "Icons"], ["named", "Icons with names"], ["text", "Names only"]] }));
+
   const Header = () => {
     const { settings } = useContext(Panel);
     const image = settings.brand.type === "image";
@@ -249,12 +280,13 @@
       el(Box, { title: "Help box", open: false, about: "In the menu panels, and beside articles." }, el(Pair, null, el(Text, { path: "header.help.title", label: "Title" }), el(Text, { path: "header.help.text", label: "Text" }), el(Text, { path: "header.help.label", label: "Button text" }), el(Link, { path: "header.help.url", label: "Button goes to" })),
         el(Items, { path: "header.help.points", name: "point", title: (l) => l.label, max: 6, fresh: { label: "New point" } }, (point) => el(Text, { path: `${point}.label`, label: "Text" })), el(Text, { path: "header.explore", label: "Words on the photo card" })),
       Chat("bar", "header"),
+      Social("header"),
       el(Devices, { title: "Size, place and visibility per device", about: "Empty fields keep the design." }, (d) => { const p = `header.devices.${d}`; return el(Fragment, null,
         el(Pair, null, image ? el(Size, { path: `${p}.height`, label: "Logo height", hint: 40 }) : el(Fragment, null, el(Size, { path: `${p}.icon`, label: "Logo symbol", hint: 40 }), el(Size, { path: `${p}.text`, label: "Logo name", hint: 20 })),
           el(Size, { path: `${p}.pad`, label: "Space above and below", hint: 12 }), el(Size, { path: `${p}.menu`, label: "Menu text", hint: d === "d" ? 15 : 16 }), el(Size, { path: `${p}.gap`, label: d === "d" ? "Space between menu items" : "Height of menu rows, extra", hint: d === "d" ? 4 : 0 }), el(Size, { path: `${p}.button`, label: "Button text", hint: 15 })),
         el(Pair, null, el(Color, { path: `${p}.bg`, label: "Background of the bar" }), el(Color, { path: `${p}.color`, label: "Logo and menu text" })),
         el(Pair, null, el(Choice, { path: `${p}.stick`, label: "While scrolling", options: [["", "Stay on top (design)"], ["static", "Scroll away"]] }), d === "d" && el(Choice, { path: `${p}.place`, label: "Menu place", options: [["", "As designed"], ["left", "Next to the logo"], ["center", "Center"], ["right", "Next to the button"]] })),
-        el("div", { className: "glb-switches" }, el(Switch, { path: `${p}.hide_icon`, label: image ? "Logo picture" : "Logo symbol", flip: true }), !image && el(Switch, { path: `${p}.hide_text`, label: "Logo name", flip: true }), el(Switch, { path: `${p}.hide_menu`, label: d === "d" ? "Menu" : "Menu button", flip: true }), el(Switch, { path: `${p}.hide_chat`, label: "WhatsApp and Telegram", flip: true }), el(Switch, { path: `${p}.hide_button`, label: "Button", flip: true, help: undefined }))); }));
+        el("div", { className: "glb-switches" }, el(Switch, { path: `${p}.hide_icon`, label: image ? "Logo picture" : "Logo symbol", flip: true }), !image && el(Switch, { path: `${p}.hide_text`, label: "Logo name", flip: true }), el(Switch, { path: `${p}.hide_menu`, label: d === "d" ? "Menu" : "Menu button", flip: true }), el(Switch, { path: `${p}.hide_chat`, label: "WhatsApp and Telegram", flip: true }), el(Switch, { path: `${p}.hide_social`, label: "Social links", flip: true }), el(Switch, { path: `${p}.hide_button`, label: "Button", flip: true, help: undefined }))); }));
   };
 
   const Footer = () => {
@@ -266,13 +298,13 @@
       el(Box, { title: "Link groups" }, el(Items, { path: "footer.groups", name: "group", title: (g) => g.label, max: 5, fresh: { label: "New group", icon: "platform", links: [], hide: [] } }, (path) => el(Fragment, null, el(Pair, null, el(Text, { path: `${path}.label`, label: "Name" }), el(Icon, { path: `${path}.icon`, empty: true })), links(`${path}.links`), el(Hide, { path: `${path}.hide` })))),
       el(Box, { title: "Links in the last line", open: false }, links("footer.links")),
       Chat("foot", "footer"),
-      el(Box, { title: "Social media", open: false, about: "Shown under the text. Nothing is shown while the list is empty." }, el(Items, { path: "footer.social", name: "profile", title: (l) => l.label, fresh: { label: "LinkedIn", url: "https://" } }, (link) => el(Pair, null, el(Text, { path: `${link}.label`, label: "Name" }), el(Link, { path: `${link}.url`, label: "Address" })))),
+      Social("footer"),
       el(Devices, { title: "Size, place and visibility per device", about: "Empty fields keep the design." }, (d) => { const p = `footer.devices.${d}`; return el(Fragment, null,
         el(Pair, null, image ? el(Size, { path: `${p}.height`, label: "Logo height", hint: 40 }) : el(Fragment, null, el(Size, { path: `${p}.icon`, label: "Logo symbol", hint: 40 }), el(Size, { path: `${p}.text`, label: "Logo name", hint: 20 })),
           el(Size, { path: `${p}.size`, label: "Text", hint: 15 }), el(Size, { path: `${p}.columns`, label: "Groups next to each other", unit: "number", hint: { d: 4, t: 4, m: 1 }[d] }), el(Size, { path: `${p}.top`, label: "Space above", hint: 56 }), el(Size, { path: `${p}.bottom`, label: "Space below", hint: 0 })),
         el(Pair, null, el(Color, { path: `${p}.bg`, label: "Background", start: "#0A2018" }), el(Color, { path: `${p}.color`, label: "Text", start: "#CCE0D5" })),
         el(Choice, { path: `${p}.align`, label: "Align", options: [["", "Left"], ["center", "Center"]] }),
-        el("div", { className: "glb-switches" }, [["hide_logo", "Logo"], ["hide_blurb", "Text under the logo"], ["hide_buttons", "Buttons"], ["hide_groups", "Link groups"], ["hide_chat", "WhatsApp and Telegram"], ["hide_social", "Social media"], ["hide_line", "Last line"], ["hide_word", "Name in large letters"]].map(([key, label]) => el(Switch, { key, path: `${p}.${key}`, label, flip: true })))); }));
+        el("div", { className: "glb-switches" }, [["hide_logo", "Logo"], ["hide_blurb", "Text under the logo"], ["hide_buttons", "Buttons"], ["hide_groups", "Link groups"], ["hide_chat", "WhatsApp and Telegram"], ["hide_social", "Social links"], ["hide_line", "Last line"], ["hide_word", "Name in large letters"]].map(([key, label]) => el(Switch, { key, path: `${p}.${key}`, label, flip: true })))); }));
   };
 
   const Band = () => el(Fragment, null,

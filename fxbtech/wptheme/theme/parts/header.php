@@ -97,10 +97,11 @@ $line = 'block w-full h-0.5 bg-white max-xl:[transition:transform_.25s,opacity_.
             <?php if ($second['label']) : ?><a href="<?php echo esc_url(fxb_url($second['url'])); ?>" class="<?php echo $phone; ?> max-xl:border-slate"><?php if ($second['icon']) echo fxb_icon($second['icon'], 'size-5'); echo fxb_text($second['label']); ?></a><?php endif; ?>
           </div>
           <?php endif; ?>
+          <?php get_template_part('parts/social', null, ['place' => 'menu']); ?>
         </div>
       </nav>
       <div class="flex items-center gap-3 max-xl:ml-auto">
-        <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?>
+        <?php get_template_part('parts/chat', null, ['place' => 'bar']); ?><?php get_template_part('parts/social', null, ['place' => 'bar']); ?>
         <div data-part="button" class="max-[992px]:hidden">
           <?php if ($button['label']) : ?><a href="<?php echo esc_url(fxb_url($button['url'])); ?>" class="inline-flex max-w-full min-h-12 items-center justify-center rounded-md bg-cyan px-[1.3rem] text-white backdrop-blur-[50px]"><div class="font-heading font-medium leading-[1.5em] text-night"><?php echo fxb_text($button['label']); ?></div></a><?php endif; ?>
         </div>

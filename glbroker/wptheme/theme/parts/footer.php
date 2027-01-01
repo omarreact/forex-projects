@@ -11,8 +11,11 @@ $link = fn($item, $class) => sprintf('<a href="%s" class="%s"%s>%s</a>', esc_url
       <?php get_template_part('parts/logo', null, ['foot' => true]); ?>
       <?php if ($footer['blurb']) : ?><p data-part="foot-blurb"><?php echo glb_text($footer['blurb']); ?></p><?php endif; ?>
       <?php if ($footer['buttons']) : ?><div class="ft-act" data-part="foot-buttons"><?php foreach ($footer['buttons'] as $i => $button) printf('<a class="ft-btn%s" href="%s">%s%s</a>', $i ? ' is-ghost' : '', esc_url(glb_url($button['url'])), $button['icon'] ? '<i class="ft-bi">' . glb_icon($button['icon']) . '</i>' : '', glb_text($button['label'])); ?></div><?php endif; ?>
+      <?php $row = $footer['social_look'] !== 'text' && glb_social_links('foot'); // icons stand in one row with the chat buttons ?>
+      <?php if ($row) echo '<div class="sl-foot-row">'; ?>
       <?php get_template_part('parts/chat', null, ['place' => 'foot']); ?>
-      <?php if ($footer['social']) : ?><div class="bl-social" data-part="foot-social"><?php foreach ($footer['social'] as $item) printf('<a href="%s" class="ft-link" target="_blank" rel="noopener">%s</a>', esc_url(glb_url($item['url'])), glb_text($item['label'])); ?></div><?php endif; ?>
+      <?php get_template_part('parts/social', null, ['place' => 'foot']); ?>
+      <?php if ($row) echo '</div>'; ?>
     </div>
     <?php if ($footer['groups']) : ?>
     <nav class="ft-cols" aria-label="Footer" data-footer-links><?php foreach ($footer['groups'] as $group) : ?><details class="ft-col<?php echo glb_hide($group['hide'] ?? []); ?>" open><summary><?php if ($group['icon']) echo '<i class="ft-ic">' . glb_icon($group['icon']) . '</i>'; echo glb_text($group['label']); ?></summary><div><?php foreach ($group['links'] as $item) echo $link($item, 'ft-link'); ?></div></details><?php endforeach; ?></nav>

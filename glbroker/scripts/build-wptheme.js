@@ -247,6 +247,7 @@ const PARTS = {
   forms: { attrs: ["data-form"], near: true },
   article: { attrs: ["data-article"] },
   guard: { attrs: ["data-guard"] },
+  social: { attrs: ["data-social"] },
 };
 const VERSION = need(read(CODE, "style.css").match(/^Version: (.+)$/m), "the version in style.css")[1];
 const names = (code) => [...code.matchAll(/^const (\w+)/gm)].map(([, name]) => name);

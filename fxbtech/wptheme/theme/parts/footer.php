@@ -13,12 +13,11 @@ $list = fn($items) => implode('', array_map(fn($item) => sprintf('<a href="%s" c
       <div data-part="foot-brand" class="max-md:col-span-full">
         <?php get_template_part('parts/logo', null, ['foot' => true]); ?>
         <?php if ($footer['blurb']) : ?><p data-part="foot-blurb" class="mt-[1.1rem] max-w-92 leading-[1.6] max-md:max-w-136"><?php echo fxb_text($footer['blurb']); ?></p><?php endif; ?>
+        <?php $row = $footer['social_look'] !== 'text' && fxb_social_links('foot'); // icons stand in one row with the chat buttons ?>
+        <?php if ($row) echo '<div class="sl-foot-row">'; ?>
         <?php get_template_part('parts/chat', null, ['place' => 'foot']); ?>
-        <?php if ($footer['social']) : ?>
-        <ul class="mt-4 flex flex-wrap gap-x-5" data-part="foot-social">
-          <?php foreach ($footer['social'] as $item) : ?><li><a href="<?php echo esc_url(fxb_url($item['url'])); ?>" class="<?php echo $link; ?> font-semibold" target="_blank" rel="noopener"><?php echo fxb_text($item['label']); ?></a></li><?php endforeach; ?>
-        </ul>
-        <?php endif; ?>
+        <?php get_template_part('parts/social', null, ['place' => 'foot']); ?>
+        <?php if ($row) echo '</div>'; ?>
       </div>
       <?php foreach ($footer['groups'] as $group) : ?>
       <nav data-foot-group aria-label="<?php echo esc_attr(wp_strip_all_tags($group['label'])); ?>" class="flex flex-col<?php echo fxb_hide($group['hide'] ?? []); ?>"><b class="mb-[.45rem] font-heading text-[1.1rem] font-medium leading-[1.3] text-frost"><?php echo fxb_text($group['label']); ?></b><?php echo $list($group['links']); ?></nav>
