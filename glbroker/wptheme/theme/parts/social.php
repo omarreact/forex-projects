@@ -11,9 +11,9 @@ if (!$links) return;
 ?>
 <div data-part="<?php echo $place; ?>-social" class="sl sl-<?php echo $place . ($look ? " is-$look" : ''); ?>"<?php if ($place === 'bar') echo ' data-social'; ?>>
   <?php foreach ($links as $item) : ?>
-  <a href="<?php echo esc_url($item['url']); ?>"<?php if ($item['away']) echo ' target="_blank" rel="noopener"'; ?><?php if (!$look) echo ' title="' . esc_attr($item['label']) . '"'; ?> aria-label="<?php echo esc_attr($item['label'] . ($item['away'] ? ', opens in a new tab' : '')); ?>" <?php if ($look !== 'text') echo 'style="' . esc_attr($item['style']) . '" '; ?>class="<?php echo $look === 'text' ? 'ft-link' : 'sl-link'; ?>"><?php if ($look !== 'text') echo $item['icon']; if ($look) echo '<span>' . esc_html($item['label']) . '</span>'; ?></a>
+  <a href="<?php echo esc_url($item['url']); ?>"<?php if ($item['away']) echo ' target="_blank" rel="noopener"'; ?><?php if (!$look) echo ' title="' . esc_attr($item['label']) . '"'; ?> aria-label="<?php echo esc_attr($item['label'] . ($item['away'] ? ', ' . glb_word('opens in a new tab', true) : '')); ?>" <?php if ($look !== 'text') echo 'style="' . esc_attr($item['style']) . '" '; ?>class="<?php echo $look === 'text' ? 'ft-link' : 'sl-link'; ?>"><?php if ($look !== 'text') echo $item['icon']; if ($look) echo '<span>' . esc_html($item['label']) . '</span>'; ?></a>
   <?php endforeach; ?>
   <?php if ($place === 'bar') : ?>
-  <details class="sl-more" hidden><summary aria-label="More links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="sl-pop chat"></div></details>
+  <details class="sl-more" hidden><summary aria-label="<?php echo glb_word('More links', true); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="sl-pop chat"></div></details>
   <?php endif; ?>
 </div>

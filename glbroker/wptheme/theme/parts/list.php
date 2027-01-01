@@ -8,5 +8,5 @@ $lead = $blog['lead'] && !is_paged() && $GLOBALS['wp_query']->post_count > 1;
   <?php while (have_posts()) { the_post(); get_template_part('parts/card', null, ['lead' => $lead && $GLOBALS['wp_query']->current_post === 0]); } ?>
 </ul>
 <?php
-$links = paginate_links(['type' => 'array', 'prev_text' => 'Previous', 'next_text' => 'Next']);
-if ($links) echo '<nav class="bl-pages" aria-label="Pages">' . implode('', $links) . '</nav>';
+$links = paginate_links(['type' => 'array', 'prev_text' => glb_word('Previous'), 'next_text' => glb_word('Next')]);
+if ($links) echo '<nav class="bl-pages" aria-label="' . glb_word('Pages', true) . '">' . implode('', $links) . '</nav>';

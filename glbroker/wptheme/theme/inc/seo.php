@@ -35,7 +35,7 @@ add_filter('pre_get_document_title', function ($title) {
     if (glb_seo_plugin()) return $title;
     $page = max((int) get_query_var('paged'), 1);
     $own = glb_page_meta('glb_seo_title');
-    return $own ? $own . ($page > 1 ? " - Page $page" : '') : $title;
+    return $own ? $own . ($page > 1 ? ' - ' . glb_word('Page') . " $page" : '') : $title;
 }, 5);
 add_filter('document_title_separator', fn() => '|');
 
@@ -94,7 +94,7 @@ add_action('wp_head', function () {
         glb_json_ld(['@type' => 'Organization', 'name' => get_bloginfo('name'), 'url' => home_url('/'), 'logo' => glb_full($brand['image'] && strpos($brand['image'], '/assets/') !== 0 ? $brand['image'] : '/assets/brand/icon-512.webp')]);
     } elseif ((is_singular() || is_home()) && !glb_page_meta('glb_noindex')) {
         $here = get_queried_object_id();
-        $trail = [['Home', home_url('/')]];
+        $trail = [[glb_word('Home'), home_url('/')]];
         if (is_singular('post') && ($blog = (int) get_option('page_for_posts'))) $trail[] = [get_the_title($blog), get_permalink($blog)];
         if ($parent = glb_page_meta('glb_parent')) {
             [$name, $url] = array_pad(array_map('trim', explode(' > ', $parent, 2)), 2, '/');

@@ -19,7 +19,7 @@ $link = function ($item) use ($here) {
 ?>
 <div data-header data-part="header" class="navbar tpl-navbar mm" role="banner">
   <?php get_template_part('parts/logo'); ?>
-  <nav aria-label="Main" id="menu" class="nav-menu tpl-menu">
+  <nav aria-label="<?php echo glb_word('Main', true); ?>" id="menu" class="nav-menu tpl-menu">
     <?php foreach ($header['menu'] as $i => $group) :
         $links = $group['links'] ?? [];
         $card = $group['card'] ?? [];
@@ -35,7 +35,7 @@ $link = function ($item) use ($here) {
       <?php if ($url || !$links) : ?><a href="<?php echo esc_url($url ?: home_url('/')); ?>" class="nav-link mm-trigger"><?php echo glb_text($group['label']); ?></a>
       <?php else : ?><button type="button" class="nav-link mm-trigger" aria-expanded="false" aria-controls="mm-<?php echo $i; ?>"><?php echo glb_text($group['label']); ?></button><?php endif; ?>
       <?php if ($links) : ?>
-      <button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="mm-<?php echo $i; ?>" aria-label="Show <?php echo $plain; ?> pages"></button>
+      <button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls="mm-<?php echo $i; ?>" aria-label="<?php echo glb_word('Show', true); ?> <?php echo $plain; ?> <?php echo glb_word('pages', true); ?>"></button>
       <div class="nav-drop-panel mm-panel" id="mm-<?php echo $i; ?>"><div class="mm-in<?php echo empty($card['show']) ? (empty($group['help']) ? ' mm-only' : ' mm-nocard') : (empty($group['help']) ? ' is-wide' : ''); ?>">
         <?php if (!empty($card['show'])) : ?>
         <a class="mm-feat" href="<?php echo esc_url(glb_url($card['url'])); ?>"><span class="mm-photo"><?php if ($card['image']) : ?><img src="<?php echo esc_url(glb_url($card['image'])); ?>" width="<?php echo (int) $card['width'] ?: 500; ?>" height="<?php echo (int) $card['height'] ?: 375; ?>" alt="<?php echo esc_attr($card['alt']); ?>" loading="lazy" decoding="async" data-mm-photo><?php endif; ?></span><span class="mm-feat-t"><small><?php echo glb_text($group['label']); ?></small><b data-mm-ft><?php echo glb_text($card['title']); ?></b><span data-mm-fd><?php echo glb_text($card['text']); ?></span><em><?php echo glb_text($header['explore']) . " $arrow"; ?></em></span></a>
@@ -55,5 +55,5 @@ $link = function ($item) use ($here) {
     <span class="mm-ind" aria-hidden="true"></span>
     <?php get_template_part('parts/social', null, ['place' => 'menu']); ?>
   </nav>
-  <div class="nav-actions"><?php get_template_part('parts/chat', null, ['place' => 'bar']); ?><?php get_template_part('parts/social', null, ['place' => 'bar']); ?><?php if ($button['label']) : ?><a href="<?php echo esc_url(glb_url($button['url'])); ?>" data-part="button" class="mm-quote tpl-nav-quote"><?php echo glb_text($button['label']) . $arrow; ?></a><?php endif; ?><button class="nav-menu-button" type="button" aria-label="Menu" aria-expanded="false" data-burger><span></span><span></span><span></span></button></div>
+  <div class="nav-actions"><?php get_template_part('parts/chat', null, ['place' => 'bar']); ?><?php get_template_part('parts/social', null, ['place' => 'bar']); ?><?php if ($button['label']) : ?><a href="<?php echo esc_url(glb_url($button['url'])); ?>" data-part="button" class="mm-quote tpl-nav-quote"><?php echo glb_text($button['label']) . $arrow; ?></a><?php endif; ?><button class="nav-menu-button" type="button" aria-label="<?php echo glb_word('Menu', true); ?>" aria-expanded="false" data-burger><span></span><span></span><span></span></button></div>
 </div>

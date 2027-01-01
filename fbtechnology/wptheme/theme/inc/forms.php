@@ -25,10 +25,10 @@ function fbt_form($id) {
           $name = esc_attr($field['name']);
       ?>
         <div class="grid content-start gap-2.5<?php if ($field['wide']) echo ' sm:col-span-2'; ?>">
-          <label for="<?php echo $key; ?>" class="text-[.94rem] leading-snug font-semibold text-navy"><?php echo fbt_text($field['label']); ?> <?php echo $field['required'] ? '<span class="text-emerald" aria-hidden="true">*</span>' : '<span class="text-[.8rem] font-normal text-ink">(optional)</span>'; ?></label>
+          <label for="<?php echo $key; ?>" class="text-[.94rem] leading-snug font-semibold text-navy"><?php echo fbt_text($field['label']); ?> <?php echo $field['required'] ? '<span class="text-emerald" aria-hidden="true">*</span>' : '<span class="text-[.8rem] font-normal text-ink">' . fbt_word('(optional)', true) . '</span>'; ?></label>
           <?php if ($field['type'] === 'select') : ?>
           <select id="<?php echo $key; ?>" name="<?php echo $name; ?>" <?php echo $rest; ?>>
-            <option value="">Choose one</option>
+            <option value=""><?php echo fbt_word('Choose one', true); ?></option>
             <?php foreach ($field['options'] as $option) echo '<option>' . esc_html($option) . '</option>'; ?>
           </select>
           <?php elseif ($field['type'] === 'textarea') : ?>
@@ -65,28 +65,28 @@ function fbt_receive(WP_REST_Request $request) {
     $fail = fn($message, $code = 400) => new WP_REST_Response(['sent' => false, 'message' => $message], $code);
     if (!$form) return $fail('Unknown form.', 404);
     // Robots fill in the form at once; people need a moment
-    if ((int) ($data['wait'] ?? 0) < 1500) return $fail('Please wait a moment and try again.');
+    if ((int) ($data['wait'] ?? 0) < 1500) return $fail(fbt_word('Please wait a moment and try again.'));
 
     // At most 6 messages in 10 minutes from one address. The address itself is not stored.
     $key = 'fbt_form_' . substr(wp_hash((string) ($_SERVER['REMOTE_ADDR'] ?? '')), 0, 20);
     $count = (int) get_transient($key);
-    if ($count >= 6) return $fail('Too many messages. Please try again later.', 429);
+    if ($count >= 6) return $fail(fbt_word('Too many messages. Please try again later.'), 429);
 
     $lines = [];
     $reply = $who = '';
     foreach ($form['fields'] as $field) {
         $raw = $data[$field['name']] ?? '';
         $value = is_scalar($raw) ? mb_substr(trim($field['type'] === 'textarea' ? sanitize_textarea_field((string) $raw) : sanitize_text_field((string) $raw)), 0, $field['type'] === 'textarea' ? 5000 : 300) : '';
-        if ($field['required'] && $value === '') return $fail(wp_strip_all_tags($field['label']) . ' is required.');
+        if ($field['required'] && $value === '') return $fail(wp_strip_all_tags($field['label']) . ' ' . fbt_word('is required.'));
         if ($field['type'] === 'email' && $value !== '') {
-            if (!is_email($value)) return $fail('Enter a valid email address.');
+            if (!is_email($value)) return $fail(fbt_word('Enter a valid email address.'));
             $reply = $reply ?: $value;
         }
-        if ($field['type'] === 'select' && $value !== '' && !in_array($value, $field['options'], true)) return $fail('Please choose one of the options.');
+        if ($field['type'] === 'select' && $value !== '' && !in_array($value, $field['options'], true)) return $fail(fbt_word('Please choose one of the options.'));
         if (!$who && $field['type'] === 'text') $who = $value;
         $lines[] = [wp_strip_all_tags($field['label']), $value];
     }
-    if ($form['consent'] && empty($data['consent'])) return $fail('Please tick the box to continue.');
+    if ($form['consent'] && empty($data['consent'])) return $fail(fbt_word('Please tick the box to continue.'));
     set_transient($key, $count + 1, 10 * MINUTE_IN_SECONDS);
 
     $page = mb_substr(sanitize_text_field((string) ($data['page'] ?? '')), 0, 200);
@@ -95,7 +95,7 @@ function fbt_receive(WP_REST_Request $request) {
     update_post_meta($id, '_fbt_enquiry', wp_slash(['form' => $form['name'], 'lines' => $lines, 'page' => $page, 'email' => $reply]));
     update_post_meta($id, '_fbt_new', 1);
 
-    $body = implode("\n\n", array_map(fn($line) => $line[0] . (str_ends_with($line[0], "?") ? "\n" : ":\n") . ($line[1] !== '' ? $line[1] : '-'), $lines)) . "\n\nSent from: " . home_url($page) . "\nAll enquiries: " . admin_url('admin.php?page=fbt-panel#enquiries');
+    $body = implode("\n\n", array_map(fn($line) => $line[0] . (str_ends_with($line[0], "?") ? "\n" : ":\n") . ($line[1] !== '' ? $line[1] : '-'), $lines)) . "\n\n" . fbt_word('Sent from') . ': ' . home_url($page) . "\n" . fbt_word('All enquiries') . ': ' . admin_url('admin.php?page=fbt-panel#enquiries');
     $sent = wp_mail(fbt_mail_to(), $form['subject'], $body, $reply ? ['Reply-To: ' . $reply] : []);
     update_post_meta($id, '_fbt_mailed', $sent ? 1 : 0);
     return ['sent' => true];

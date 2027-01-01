@@ -8,3 +8,5 @@
 .fxb-icons button:hover { background: #eef1ff; }
 .fxb-icons button[aria-pressed=true] { border-color: #1438f5; }
 .fxb-link { width: 360px; max-width: 88vw; }
+.fxb-any { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.fxb-any button[aria-label] { width: 34px; height: 34px; border: 1px solid #8d97ac; border-radius: 6px; cursor: pointer; }

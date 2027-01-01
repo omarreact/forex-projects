@@ -17,7 +17,7 @@ $icon = 'inline size-[1.35rem] align-baseline';
     <div data-bar class="relative border border-white/75 rounded-4xl bg-white/70 py-[.55rem] pr-[.6rem] pl-[1.15rem] pointer-events-auto [backdrop-filter:blur(18px)_saturate(1.7)] shadow-[0_0_0_1px_#0A103312,0_14px_36px_#0A103324,inset_0_1px_0_#FFFFFFE6] transition-[background,border-color,box-shadow] duration-350 in-clear:border-white/30 in-clear:bg-white/12 in-clear:shadow-[0_14px_36px_#04081E47,inset_0_1px_0_#FFFFFF47] max-lg:in-menu:bg-white/94">
       <div class="flex items-center justify-between gap-[1.2rem] max-[24rem]:gap-2 will-change-[transform,opacity] lg:will-change-auto">
         <?php get_template_part('parts/logo'); ?>
-        <nav aria-label="Main" id="menu" class="flex items-center gap-[clamp(1.1rem,2.4vw,2.4rem)] max-lg:in-menu:flex max-lg:absolute max-lg:hidden max-lg:top-[calc(100%_+_1.1rem)] max-lg:right-[calc(-1px_-_.6rem)] max-lg:left-[calc(-1px_-_1.15rem)] max-lg:max-h-[calc(100dvh_-_6.5rem)] max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:overscroll-contain max-lg:overflow-auto max-lg:border max-lg:border-line max-lg:rounded-4xl max-lg:bg-white max-lg:px-4 max-lg:py-2 max-lg:shadow-[0_22px_44px_#1111111F]">
+        <nav aria-label="<?php echo glf_word('Main', true); ?>" id="menu" class="flex items-center gap-[clamp(1.1rem,2.4vw,2.4rem)] max-lg:in-menu:flex max-lg:absolute max-lg:hidden max-lg:top-[calc(100%_+_1.1rem)] max-lg:right-[calc(-1px_-_.6rem)] max-lg:left-[calc(-1px_-_1.15rem)] max-lg:max-h-[calc(100dvh_-_6.5rem)] max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:overscroll-contain max-lg:overflow-auto max-lg:border max-lg:border-line max-lg:rounded-4xl max-lg:bg-white max-lg:px-4 max-lg:py-2 max-lg:shadow-[0_22px_44px_#1111111F]">
         <?php foreach ($header['menu'] as $i => $group) :
             $services = $group['services'] ?? [];
             $links = $group['links'] ?? [];
@@ -31,7 +31,7 @@ $icon = 'inline size-[1.35rem] align-baseline';
         ?>
           <div data-menu-group class="<?php echo $row . $hide; ?>">
             <button type="button" aria-expanded="false" aria-controls="fm-<?php echo $i; ?>" class="<?php echo $top; ?>"><span class="<?php echo $name; ?>"><?php echo glf_text($group['label']); ?></span></button>
-            <button type="button" aria-expanded="false" aria-controls="fm-<?php echo $i; ?>" aria-label="Show <?php echo $plain; ?> pages" tabindex="-1" class="relative size-4 min-w-6 min-h-6 text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white after:absolute after:top-[40%] after:left-1/2 after:size-[.33rem] after:border-r-[1.5px] after:border-b-[1.5px] after:transform-[translate(-50%,-50%)_rotate(45deg)] after:box-content max-lg:size-12 max-lg:shrink-0 max-lg:basis-12 max-lg:text-midnight lg:min-h-10 lg:transition-transform lg:duration-250 lg:in-on:transform-[rotate(180deg)]"></button>
+            <button type="button" aria-expanded="false" aria-controls="fm-<?php echo $i; ?>" aria-label="<?php echo glf_word('Show', true); ?> <?php echo $plain; ?> <?php echo glf_word('pages', true); ?>" tabindex="-1" class="relative size-4 min-w-6 min-h-6 text-midnight cursor-pointer transition-colors duration-300 in-clear:text-white after:absolute after:top-[40%] after:left-1/2 after:size-[.33rem] after:border-r-[1.5px] after:border-b-[1.5px] after:transform-[translate(-50%,-50%)_rotate(45deg)] after:box-content max-lg:size-12 max-lg:shrink-0 max-lg:basis-12 max-lg:text-midnight lg:min-h-10 lg:transition-transform lg:duration-250 lg:in-on:transform-[rotate(180deg)]"></button>
             <div id="fm-<?php echo $i; ?>" class="menu-panel">
               <div data-links class="lg:max-[1200px]:gap-[1.1rem] lg:max-[1200px]:p-[1.1rem] lg:grid lg:grid-cols-<?php echo $count; ?> lg:gap-7 lg:px-6 lg:pt-6 lg:pb-[1.6rem]">
                 <?php foreach ($services as $k => $service) : ?>
@@ -42,7 +42,7 @@ $icon = 'inline size-[1.35rem] align-baseline';
                       <?php if ($service['icon']) : ?><i class="font-sans text-amber max-lg:group-aria-[current]/hub:bg-cobalt max-lg:group-aria-[current]/hub:text-white max-lg:grid max-lg:size-[2.1rem] max-lg:shrink-0 max-lg:place-items-center max-lg:rounded-lg max-lg:bg-mist max-lg:text-cobalt lg:leading-none"><?php echo glf_icon($service['icon'], $icon); ?></i><?php endif; ?>
                       <b class="font-sans text-[1.12rem] font-semibold leading-[1.25] lg:max-[1200px]:text-base lg:text-white max-lg:text-[1.05rem] max-lg:leading-[1.3]"><?php echo glf_text($service['label']); ?></b>
                     </a>
-                    <?php if ($service['links']) : ?><button type="button" aria-expanded="false" aria-label="Show <?php echo esc_attr(wp_strip_all_tags($service['label'])); ?> pages" data-unfold class="menu-more"></button><?php endif; ?>
+                    <?php if ($service['links']) : ?><button type="button" aria-expanded="false" aria-label="<?php echo glf_word('Show', true); ?> <?php echo esc_attr(wp_strip_all_tags($service['label'])); ?> <?php echo glf_word('pages', true); ?>" data-unfold class="menu-more"></button><?php endif; ?>
                   </div>
                   <?php if ($service['links']) : ?>
                   <div class="max-lg:group-not-unfold/sub:hidden<?php echo $pair; ?> max-lg:pb-2"><?php foreach ($service['links'] as $link) printf('<a href="%s" class="menu-link %s">%s</a>', esc_url(glf_url($link['url'])), trim(glf_hide($link['hide'] ?? [])), glf_text($link['label'])); ?></div>
@@ -84,7 +84,7 @@ $icon = 'inline size-[1.35rem] align-baseline';
             </div>
           </a>
           <?php endif; ?>
-          <button type="button" aria-expanded="false" aria-label="Menu" data-burger class="hidden size-[2.6rem] flex-col justify-center gap-[.28rem] border border-grey rounded-full bg-white p-3 cursor-pointer max-lg:flex max-lg:size-11 max-lg:min-w-11 max-lg:min-h-11 max-lg:rounded-2xl"><span class="block w-full h-0.5 bg-black-soft"></span><span class="block w-full h-0.5 bg-black-soft"></span><span class="block w-full h-0.5 bg-black-soft"></span></button>
+          <button type="button" aria-expanded="false" aria-label="<?php echo glf_word('Menu', true); ?>" data-burger class="hidden size-[2.6rem] flex-col justify-center gap-[.28rem] border border-grey rounded-full bg-white p-3 cursor-pointer max-lg:flex max-lg:size-11 max-lg:min-w-11 max-lg:min-h-11 max-lg:rounded-2xl"><span class="block w-full h-0.5 bg-black-soft"></span><span class="block w-full h-0.5 bg-black-soft"></span><span class="block w-full h-0.5 bg-black-soft"></span></button>
         </div>
       </div>
     </div>

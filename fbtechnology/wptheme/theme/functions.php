@@ -15,11 +15,12 @@
  */
 defined('ABSPATH') || exit;
 
-define('FBT_VERSION', wp_get_theme(get_template())->get('Version'));
+// Changes with every build, so browsers take the new files although the version of the theme stays 1
+define('FBT_VERSION', trim(file_get_contents(get_template_directory() . '/content/build.txt')));
 define('FBT_DIR', get_template_directory());
 define('FBT_URI', get_template_directory_uri());
-// Photos and films are loaded from this address, the theme does not carry them. To use another one, define it in wp-config.php
-defined('FBT_MEDIA') || define('FBT_MEDIA', 'https://fbtechnology.vercel.app');
+// Photos and films are loaded from this address, the theme does not carry them. Another one: Site Panel > Tools
+defined('FBT_MEDIA') || define('FBT_MEDIA', (((array) get_option('fbt_settings', []))['media'] ?? '') ?: 'https://fbtechnology.vercel.app');
 
 foreach (['settings', 'render', 'editor', 'blog', 'setup', 'forms', 'seo', 'sitemap', 'speed', 'panel'] as $file) {
     require FBT_DIR . "/inc/$file.php";

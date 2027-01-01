@@ -8,3 +8,5 @@
 .glb-icons button:hover { background: #eef1ff; }
 .glb-icons button[aria-pressed=true] { border-color: #1438f5; }
 .glb-link { width: 360px; max-width: 88vw; }
+.glb-any { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.glb-any button[aria-label] { width: 34px; height: 34px; border: 1px solid #8d97ac; border-radius: 6px; cursor: pointer; }

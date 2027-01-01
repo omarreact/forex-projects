@@ -25,10 +25,10 @@ function fxb_form($id) {
           $rest = 'id="' . $key . '" name="' . esc_attr($field['name']) . '"' . ($field['required'] ? ' required' : '') . ($field['auto'] ? ' autocomplete="' . esc_attr($field['auto']) . '"' : '') . " aria-describedby=\"$key-err\"";
       ?>
         <div class="flex <?php if ($field['wide']) echo 'col-span-full '; ?>flex-col gap-[.35rem]">
-          <label for="<?php echo $key; ?>" class="mb-1.25 text-base font-semibold text-frost"><?php echo fxb_text($field['label']); ?> <?php echo $field['required'] ? '<span aria-hidden="true" class="text-cyan">*</span>' : '<span class="font-normal text-ash">(optional)</span>'; ?></label>
+          <label for="<?php echo $key; ?>" class="mb-1.25 text-base font-semibold text-frost"><?php echo fxb_text($field['label']); ?> <?php echo $field['required'] ? '<span aria-hidden="true" class="text-cyan">*</span>' : '<span class="font-normal text-ash">' . fxb_word('(optional)', true) . '</span>'; ?></label>
           <?php if ($field['type'] === 'select') : ?>
           <select <?php echo $rest; ?> class="field">
-            <option value="">Choose one</option>
+            <option value=""><?php echo fxb_word('Choose one', true); ?></option>
             <?php foreach ($field['options'] as $option) if (trim($option) !== '') echo '<option>' . esc_html($option) . '</option>'; ?>
           </select>
           <?php elseif ($field['type'] === 'textarea') : ?>
@@ -65,28 +65,28 @@ function fxb_receive(WP_REST_Request $request) {
     $fail = fn($message, $code = 400) => new WP_REST_Response(['sent' => false, 'message' => $message], $code);
     if (!$form) return $fail('Unknown form.', 404);
     // Robots fill in the form at once; people need a moment
-    if ((int) ($data['wait'] ?? 0) < 1500) return $fail('Please wait a moment and try again.');
+    if ((int) ($data['wait'] ?? 0) < 1500) return $fail(fxb_word('Please wait a moment and try again.'));
 
     // At most 6 messages in 10 minutes from one address. The address itself is not stored.
     $key = 'fxb_form_' . substr(wp_hash((string) ($_SERVER['REMOTE_ADDR'] ?? '')), 0, 20);
     $count = (int) get_transient($key);
-    if ($count >= 6) return $fail('Too many messages. Please try again later.', 429);
+    if ($count >= 6) return $fail(fxb_word('Too many messages. Please try again later.'), 429);
 
     $lines = [];
     $reply = $who = '';
     foreach ($form['fields'] as $field) {
         $raw = $data[$field['name']] ?? '';
         $value = is_scalar($raw) ? mb_substr(trim($field['type'] === 'textarea' ? sanitize_textarea_field((string) $raw) : sanitize_text_field((string) $raw)), 0, $field['type'] === 'textarea' ? 5000 : 300) : '';
-        if ($field['required'] && $value === '') return $fail(wp_strip_all_tags($field['label']) . ' is required.');
+        if ($field['required'] && $value === '') return $fail(wp_strip_all_tags($field['label']) . ' ' . fxb_word('is required.'));
         if ($field['type'] === 'email' && $value !== '') {
-            if (!is_email($value)) return $fail('Enter a valid email address.');
+            if (!is_email($value)) return $fail(fxb_word('Enter a valid email address.'));
             $reply = $reply ?: $value;
         }
-        if ($field['type'] === 'select' && $value !== '' && !in_array($value, $field['options'], true)) return $fail('Please choose one of the options.');
+        if ($field['type'] === 'select' && $value !== '' && !in_array($value, $field['options'], true)) return $fail(fxb_word('Please choose one of the options.'));
         if (!$who && $field['type'] === 'text') $who = $value;
         $lines[] = [wp_strip_all_tags($field['label']), $value];
     }
-    if ($form['consent'] && empty($data['consent'])) return $fail('Please tick the box to continue.');
+    if ($form['consent'] && empty($data['consent'])) return $fail(fxb_word('Please tick the box to continue.'));
     set_transient($key, $count + 1, 10 * MINUTE_IN_SECONDS);
 
     $page = mb_substr(sanitize_text_field((string) ($data['page'] ?? '')), 0, 200);
@@ -95,7 +95,7 @@ function fxb_receive(WP_REST_Request $request) {
     update_post_meta($id, '_fxb_enquiry', wp_slash(['form' => $form['name'], 'lines' => $lines, 'page' => $page, 'email' => $reply]));
     update_post_meta($id, '_fxb_new', 1);
 
-    $body = implode("\n\n", array_map(fn($line) => $line[0] . (str_ends_with($line[0], "?") ? "\n" : ":\n") . ($line[1] !== '' ? $line[1] : '-'), $lines)) . "\n\nSent from: " . home_url($page) . "\nAll enquiries: " . admin_url('admin.php?page=fxb-panel#enquiries');
+    $body = implode("\n\n", array_map(fn($line) => $line[0] . (str_ends_with($line[0], "?") ? "\n" : ":\n") . ($line[1] !== '' ? $line[1] : '-'), $lines)) . "\n\n" . fxb_word('Sent from') . ': ' . home_url($page) . "\n" . fxb_word('All enquiries') . ': ' . admin_url('admin.php?page=fxb-panel#enquiries');
     $sent = wp_mail(fxb_mail_to(), $form['subject'], $body, $reply ? ['Reply-To: ' . $reply] : []);
     update_post_meta($id, '_fxb_mailed', $sent ? 1 : 0);
     return ['sent' => true];

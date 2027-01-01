@@ -21,6 +21,11 @@
 | Blog banner, and what lists and articles show (author, date, reading time, categories, tags, excerpt ...) | Site Panel > Blog |
 | Social links (Facebook, LinkedIn, YouTube ...): icon, address, and header or footer | Site Panel > Header or Footer > Social links |
 | WhatsApp number and Telegram name, and where the buttons show | Site Panel > Header or Footer > WhatsApp and Telegram |
+| Any color, text size, round corners or space, also outside the looks of the design | Pages > the page > click the part > "any color and size" in the sidebar. For a whole section also a name for links (#prices) |
+| Small fixed words: "Search", "Read aloud" names, messages of the forms, words in the demos | Site Panel > Words |
+| Own CSS, Google Analytics, Search Console, Meta Pixel, live chat | Site Panel > Code (only for people who may use free HTML in WordPress) |
+| Networks in "Share this article" | Site Panel > Blog |
+| Another address for the photos of the design | Site Panel > Tools |
 | Right-click on or off | Site Panel > Protection |
 | The page "Sitemap" | Nothing to do: it lists every published page by itself. The category of a page is in its sidebar, under Page; without one it goes with the page above it, or under "More Pages" |
 | Received enquiries | Site Panel > Enquiries |
@@ -47,3 +52,9 @@ Photos added in WordPress go to its Media Library as usual.
 - Each `<section>` of a page is one block, `glf/section`, that keeps the HTML of that section. The same sections are the library in the editor.
 - `inc/setup.php` runs on activation, `inc/settings.php` holds the start values, `inc/panel.php` the Site Panel, `inc/forms.php` the forms, `inc/speed.php` puts only the CSS rules a page uses in that page.
 - After a change in `html/`, run `npm run wptheme` again. Pages on a live WordPress keep the content of the client; Site Panel > Pages can put an original page back.
+
+The version in `style.css` always stays 1.0.0. Do not raise it: browsers get new files through the mark in `content/build.txt`, which the build makes from the code itself. Replacing a theme with a higher number (2.5.0 and before) shows "You are uploading an older version" once; choose to replace, all changes stay.
+
+`theme/screenshot.webp` (1200 x 900) is the picture in Appearance > Themes: the home page of this website. Take a new one when the home page changes.
+
+A new fixed word in a template goes through `*_word('Text')`, one in a script through `word("Text")` (the build does this for the words under `scripts`), and into `theme/content/words.json`, so it shows in Site Panel > Words.

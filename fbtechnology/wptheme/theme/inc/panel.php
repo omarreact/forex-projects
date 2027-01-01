@@ -27,7 +27,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
     wp_enqueue_script('fbt-panel', FBT_URI . '/admin/panel.js', ['wp-element', 'wp-components', 'wp-api-fetch', 'media-editor'], fbt_stamp('admin/panel.js'), true);
     $layouts = array_map(fn($page) => ['slug' => $page['slug'], 'title' => $page['title'], 'about' => $page['about']], fbt_json('library')['layouts']);
     wp_add_inline_script('fbt-panel', 'window.FBT=' . wp_json_encode([
-        'settings' => fbt_settings(), 'defaults' => fbt_defaults(), 'colors' => FBT_COLORS, 'social' => fbt_json('social'), 'icons' => fbt_json('icons'), 'layouts' => $layouts, 'theme' => FBT_URI, 'media' => FBT_MEDIA, 'base' => fbt_base(), 'home' => home_url('/'),
+        'settings' => fbt_settings(), 'defaults' => fbt_defaults(), 'colors' => FBT_COLORS, 'words' => fbt_json('words'), 'canCode' => current_user_can('unfiltered_html'), 'social' => fbt_json('social'), 'icons' => fbt_json('icons'), 'layouts' => $layouts, 'theme' => FBT_URI, 'media' => FBT_MEDIA, 'base' => fbt_base(), 'home' => home_url('/'),
         'admin' => admin_url(), 'version' => FBT_VERSION, 'adminEmail' => get_option('admin_email'), 'hasPassword' => fbt_secret() !== '', 'front' => (int) get_option('page_on_front'), 'posts' => (int) get_option('page_for_posts'),
         'preview' => add_query_arg('fbt_preview', wp_create_nonce('fbt_preview'), home_url('/')), 'blog' => get_option('page_for_posts') ? get_permalink(get_option('page_for_posts')) : '',
         // What the preview of the blog shows: the list, and the newest article

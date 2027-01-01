@@ -5,7 +5,7 @@ $band = glf_get('band');
 $card = $band['card'];
 $small = 'max-sm:grow max-sm:basis-36 max-sm:gap-2 max-sm:px-3 max-sm:text-base';
 ?>
-<section data-part="band" aria-label="Get started" data-cta class="relative bg-cobalt">
+<section data-part="band" aria-label="<?php echo glf_word('Get started', true); ?>" data-cta class="relative bg-cobalt">
   <div class="wrap grid w-full <?php if (!empty($card['show'])) echo 'grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] '; ?>max-md:grid-cols-1">
     <div class="flex flex-col justify-center bg-cobalt py-band pr-[clamp(1.25rem,4vw,4rem)] pl-edge text-haze max-md:px-5 max-md:py-13">
       <h2 class="max-w-160 text-h2 text-left text-white"><?php echo glf_text($band['title']); ?></h2>

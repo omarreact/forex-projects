@@ -3,7 +3,7 @@
 defined('ABSPATH') || exit;
 $footer = glf_get('footer');
 if (!$footer['links']) return;
-$name = $footer['legal'] ?: 'Legal';
+$name = $footer['legal'] ?: glf_word('Legal');
 ?>
 <div role="region" aria-label="<?php echo esc_attr(wp_strip_all_tags($name)); ?> links" data-legal data-part="legal" class="bg-midnight text-[.875rem] leading-[1.5rem] text-[#C9D2DC]">
   <div class="flex mx-auto max-w-300 flex-wrap items-center justify-between gap-y-[.6rem] gap-x-6 px-5 py-4 max-[768px]:justify-normal">

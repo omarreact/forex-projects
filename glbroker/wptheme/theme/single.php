@@ -18,7 +18,7 @@ while (have_posts()) :
   <?php if ($show['image'] && has_post_thumbnail()) : ?><figure class="ps-featured bl-featured"><?php the_post_thumbnail('full', ['class' => 'ps-featured-img', 'loading' => 'eager', 'sizes' => '(max-width: 1320px) 92vw, 1200px']); ?></figure><?php endif; ?>
   <div class="<?php echo $side ? 'ps-grid' : 'bl-full'; ?>">
     <article class="ps-article" data-article>
-      <?php if ($heads) : ?><details class="ps-toc-mobile"><summary>On this page</summary><ol><?php foreach ($heads as $id => $text) echo '<li><a href="#' . esc_attr($id) . '">' . esc_html($text) . '</a></li>'; ?></ol></details><?php endif; ?>
+      <?php if ($heads) : ?><details class="ps-toc-mobile"><summary><?php echo glb_word('On this page', true); ?></summary><ol><?php foreach ($heads as $id => $text) echo '<li><a href="#' . esc_attr($id) . '">' . esc_html($text) . '</a></li>'; ?></ol></details><?php endif; ?>
       <div class="prose entry-content"><?php the_content(); wp_link_pages(); ?></div>
       <?php get_template_part('parts/article-end'); ?>
     </article>

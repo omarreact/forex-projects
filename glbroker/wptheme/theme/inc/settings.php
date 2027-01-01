@@ -56,9 +56,13 @@ function glb_defaults() {
             'read' => 'Read article', 'empty' => 'No articles yet. Please come back soon.',
             // Article page
             'post' => ['image' => true, 'category' => true, 'date' => true, 'updated' => false, 'author' => true, 'time' => true, 'excerpt' => true, 'contents' => true, 'share' => true, 'tags' => true, 'help' => true, 'author_box' => true, 'nav' => true],
+            'share_to' => ['LinkedIn' => true, 'X' => true, 'Facebook' => true, 'WhatsApp' => true, 'Telegram' => false, 'Pinterest' => false, 'Reddit' => false, 'Email' => false],
             'back' => 'All articles', 'related' => true, 'more' => 'More articles',
             'search_title' => 'Search results for “%s”', 'search_empty' => 'Nothing found. Try other words.',
         ],
+        'words' => [], // fixed words of the theme: Site Panel > Words
+        'code' => ['css' => '', 'head' => '', 'body' => '', 'end' => ''], // Site Panel > Code
+        'media' => '', // another address for the photos of the design
         'protect' => ['rightclick' => false], // true: visitors get no right-click menu
         'speed' => ['inline' => true, 'motion' => true, 'film' => true, 'globe' => true],
     ];
@@ -120,9 +124,20 @@ function glb_get($path) {
     return $value;
 }
 
+/** Own code is saved as it is, but only from people who may use free HTML in WordPress. For others it stays as it was. */
+function glb_clean_code($value) {
+    $now = glb_merge(glb_defaults()['code'], (array) (((array) get_option('glb_settings', []))['code'] ?? []));
+    if (!current_user_can('unfiltered_html')) return $now;
+    $code = array_map(fn($text) => is_string($text) ? trim(str_replace("\r\n", "\n", $text)) : '', array_intersect_key((array) $value, $now)) + $now;
+    $code['css'] = preg_replace('~</?\s*style[^>]*>~i', '', $code['css']);
+    return $code;
+}
+
 /** Cleans what the panel sends. Text may hold simple marks; anything else is stripped. */
 function glb_clean($value, $key = '', $depth = 0) {
     if ($depth > 9) return null;
+    if ($key === 'code' && $depth === 1) return glb_clean_code($value);
+    if ($key === 'media' && $depth === 1) return untrailingslashit(esc_url_raw(trim((string) $value), ['https', 'http']));
     if (is_array($value)) {
         $clean = [];
         foreach ($value as $name => $item) $clean[is_int($name) ? $name : preg_replace('/[^\w-]/', '', $name)] = glb_clean($item, (string) $name, $depth + 1);

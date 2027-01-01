@@ -4,8 +4,8 @@ defined('ABSPATH') || exit;
 $show = $args['show'] ?? glb_get('blog');
 $items = [];
 if (!empty($show['date'])) $items[] = '<time datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(get_the_date()) . '</time>';
-if (!empty($show['updated']) && get_the_modified_date('Ymd') > get_the_date('Ymd')) $items[] = 'Updated <time datetime="' . esc_attr(get_the_modified_date('c')) . '">' . esc_html(get_the_modified_date()) . '</time>';
-if (!empty($show['time'])) $items[] = glb_minutes() . ' min read';
+if (!empty($show['updated']) && get_the_modified_date('Ymd') > get_the_date('Ymd')) $items[] = glb_word('Updated', true) . ' <time datetime="' . esc_attr(get_the_modified_date('c')) . '">' . esc_html(get_the_modified_date()) . '</time>';
+if (!empty($show['time'])) $items[] = glb_minutes() . ' ' . glb_word('min read');
 $author = empty($show['author']) ? '' : get_the_author();
 if (!$items && !$author) return;
 if (empty($args['large'])) {

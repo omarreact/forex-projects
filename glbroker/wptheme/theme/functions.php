@@ -15,12 +15,13 @@
  */
 defined('ABSPATH') || exit;
 
-define('GLB_VERSION', wp_get_theme(get_template())->get('Version'));
+// Changes with every build, so browsers take the new files although the version of the theme stays 1
+define('GLB_VERSION', trim(file_get_contents(get_template_directory() . '/content/build.txt')));
 define('GLB_DIR', get_template_directory());
 define('GLB_URI', get_template_directory_uri());
-// Photos, films and drawings are loaded from this address, the theme does not carry them. To use another one, define it in wp-config.php
+// Photos, films and drawings are loaded from this address, the theme does not carry them. Another one: Site Panel > Tools
 const GLB_ARROWS = ['/images/6aee99597752092d5b0c52e1_icon-arrow-white.svg', '/images/6aee99590c68266761cc4782_icon-arrow-dark.svg']; // on the large buttons
-defined('GLB_MEDIA') || define('GLB_MEDIA', 'https://glbroker.vercel.app');
+defined('GLB_MEDIA') || define('GLB_MEDIA', (((array) get_option('glb_settings', []))['media'] ?? '') ?: 'https://glbroker.vercel.app');
 const GLB_HOME = 'https://glbroker.vercel.app'; // the address in the CSS
 
 foreach (['settings', 'render', 'editor', 'blog', 'setup', 'forms', 'seo', 'sitemap', 'speed', 'panel'] as $file) {

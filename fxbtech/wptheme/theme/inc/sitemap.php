@@ -8,7 +8,7 @@ function fxb_sitemap() {
     foreach (get_pages(['post_status' => 'publish', 'sort_column' => 'menu_order,post_title']) as $page) $pages[$page->ID] = $page;
     $front = (int) get_option('page_on_front');
     $group = function ($page) use (&$group, $pages) {
-        return trim((string) get_post_meta($page->ID, 'fxb_group', true)) ?: (isset($pages[$page->post_parent]) ? $group($pages[$page->post_parent]) : __('More Pages', 'fxb'));
+        return trim((string) get_post_meta($page->ID, 'fxb_group', true)) ?: (isset($pages[$page->post_parent]) ? $group($pages[$page->post_parent]) : __(fxb_word('More Pages'), 'fxb'));
     };
     $listed = array_filter($pages, fn($page) => $page->post_title !== '' && $page->post_password === '' && !get_post_meta($page->ID, 'fxb_noindex', true) && strpos($page->post_content, 'data-fxb-sitemap') === false);
     // The home page, then as set under "Order", main pages before the pages below them, then by name

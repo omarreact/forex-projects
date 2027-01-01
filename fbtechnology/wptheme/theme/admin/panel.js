@@ -411,11 +411,29 @@
       el(Box, { title: "List of articles", about: "What each article shows in the list." }, el(Switches, { at: "blog", list: [...DATA, ["lead", "First article large"], ["filter", "Categories above the list"], ["search", "Search field"]] }),
         el(Pair, null, el(Text, { path: "blog.name", label: "Name of the blog" }), el(Text, { path: "blog.list", label: "Title above the list" }), el(Choice, { path: "blog.columns", label: "Next to each other on desktop", options: [["1", "1"], ["2", "2"], ["3", "3"]] }), el(Text, { path: "blog.per_page", label: "Articles per page", type: "number" }),
           el(Text, { path: "blog.words", label: "Words in the excerpt", type: "number" }), el(Text, { path: "blog.read", label: "Link text", help: "Empty: no link text." })), el(Text, { path: "blog.empty", label: "When there are no articles" })),
-      el(Box, { title: "Article page", about: "What the page of one article shows." }, el(Switches, { at: "blog.post", list: [...DATA, ["updated", "Date of the last change"], ["contents", "Contents list"], ["share", "Share links"], ["author_box", "Box about the author"], ["nav", "Previous and next article"]] }), el(Switches, { at: "blog", list: [["related", "More articles below"], ["band", "Green band"]] }),
+      el(Box, { title: "Article page", about: "What the page of one article shows." }, el(Switches, { at: "blog.post", list: [...DATA, ["updated", "Date of the last change"], ["contents", "Contents list"], ["share", "Share links"], ["author_box", "Box about the author"], ["nav", "Previous and next article"]] }), el("h3", null, "Share links to"), el(Switches, { at: "blog.share_to", list: Object.keys(FBT.defaults.blog.share_to).map((name) => [name, name]) }), el(Switches, { at: "blog", list: [["related", "More articles below"], ["band", "Green band"]] }),
         el(Pair, null, el(Text, { path: "blog.back", label: "Link back to the list" }), el(Text, { path: "blog.more", label: "Title above more articles" }))),
       el(Box, { title: "Search results", open: false }, el(Text, { path: "blog.search_title", label: "Title", help: "%s is what the visitor typed." }), el(Text, { path: "blog.search_empty", label: "When nothing is found" })),
       el(Box, { title: "Articles" }, el("div", { className: "fbt-row" }, el(Button, { variant: "primary", href: `${FBT.admin}post-new.php` }, "Write an article"), el(Button, { variant: "secondary", href: `${FBT.admin}edit.php` }, "All articles"), FBT.blog && el(Button, { variant: "secondary", href: FBT.blog, target: "_blank" }, "View the blog"), el(Button, { variant: "secondary", isBusy: busy, onClick: examples }, "Add the example articles")), said && el("p", { role: "status" }, said)));
   };
+
+  /** Every fixed word of the theme. Empty: the word of the design. The key is made as in fbt_word(). */
+  const Words = () => {
+    const { settings } = useContext(Panel);
+    const [search, setSearch] = useState("");
+    const key = (text) => text.replace(/[^A-Za-z0-9]+/g, "-");
+    const fits = (text) => `${text} ${settings.words[key(text)] || ""}`.toLowerCase().includes(search.trim().toLowerCase());
+    const groups = FBT.words.map(({ title, words, scripts }) => [title, [...words, ...scripts].filter(fits)]).filter(([, list]) => list.length);
+    return el(Fragment, null,
+      el("p", { className: "fbt-help" }, "Small words that stand on more than one page, also for a site in another language. Empty keeps the word of the design. The texts of pages, menu, footer, blog and forms are changed in their own screens."),
+      el("div", { className: "fbt-row fbt-bar" }, el(TextControl, { ...more, "aria-label": "Search words", placeholder: "Search words", value: search, onChange: setSearch })),
+      groups.length ? groups.map(([title, list]) => el(Box, { key: title, title }, el(Pair, null, list.map((text) => el(Text, { key: text, path: `words.${key(text)}`, label: text, placeholder: text }))))) : el("p", null, "Nothing found."));
+  };
+
+  const Code = () => (!FBT.canCode ? el("p", null, "Your account may not add code. Ask an administrator of this website.") : el("div", { className: "fbt-code" },
+    el(Box, { title: "Own CSS", about: "For changes in the look that have no field here. It comes after the styles of the design." }, el(Area, { path: "code.css", label: "CSS", rows: 10 })),
+    el(Box, { title: "Codes of other services", about: "Google Analytics, Search Console, Meta Pixel, live chat and such. Paste the code as the service gives it, with its <script> tags. It runs for every visitor, so only use code of services you trust." },
+      el(Area, { path: "code.head", label: "In the head of every page", help: "Most services ask for this place.", rows: 7 }), el(Area, { path: "code.body", label: "At the start of the page (after <body>)", rows: 4 }), el(Area, { path: "code.end", label: "At the end of the page (before </body>)", rows: 7 }))));
 
   const Protection = () => el(Box, { title: "Right-click", about: "This keeps casual visitors from copying with the mouse. It cannot stop someone who knows the browser: text and photos on a public page can always be copied." },
     el(Switch, { path: "protect.rightclick", label: "Switch off right-clicking on the website", help: "Form fields keep their menu, so visitors can still paste." }));
@@ -434,13 +452,14 @@
       el(Box, { title: "Earlier versions", about: "The last ten versions of these settings. Going back is not final until you press Save." }, !history ? el(Spinner) : !history.length ? el("p", null, "None yet.") : history.map((item, i) => el("div", { key: i, className: "fbt-page" }, el("div", null, el("strong", null, item.time), el("small", null, item.by)), el(Button, { variant: "secondary", onClick: () => replace(item.settings) }, "Go back to this")))),
       el(Box, { title: "Copy settings to another site" }, el("div", { className: "fbt-row" }, el(Button, { variant: "secondary", onClick: () => Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([JSON.stringify({ fbt: FBT.version, settings }, null, 2)], { type: "application/json" })), download: "site-panel.json" }).click() }, "Download settings"), el(Button, { variant: "secondary", onClick: () => file.current.click() }, "Load settings from a file"),
         el("input", { ref: file, type: "file", accept: ".json", hidden: true, onChange: async (e) => { try { const data = JSON.parse(await e.target.files[0].text()); if (!data.fbt || !data.settings) throw 0; replace(data.settings); } catch { alert("This is not a settings file of the Site Panel."); } e.target.value = ""; } }))),
+      el(Box, { title: "Where the photos of the design are", open: false, about: "The theme loads them from the address below, so it stays small. Photos you add yourself are in your own Media Library. Copy the photos to another address first, with the same folders, before you change this." }, el(Text, { path: "media", label: "Address", placeholder: FBT.media })),
       el(Box, { title: "Start again" }, el(Button, { variant: "secondary", isDestructive: true, onClick: () => setAsk({ text: "Put all settings of this panel back to the original design? Pages are not changed. It is not final until you press Save.", yes: "Put back", run: () => replace(FBT.defaults) }) }, "Back to the original design")),
       ask && el(Sure, { ...ask, close: () => setAsk(null) }));
   };
 
   const TABS = [
     ["pages", "Pages", Pages], ["brand", "Brand and logo", Brand, "header"], ["header", "Header", Header, "header"], ["footer", "Footer", Footer, "footer"], ["band", "Call to action", Band, "band"], ["style", "Colors and fonts", Style, "page"],
-    ["forms", "Forms", Forms], ["enquiries", "Enquiries", Enquiries], ["blog", "Blog", Blog, "blog"], ["speed", "Speed", Speed], ["protection", "Protection", Protection], ["tools", "Tools", Tools],
+    ["forms", "Forms", Forms], ["enquiries", "Enquiries", Enquiries], ["blog", "Blog", Blog, "blog"], ["words", "Words", Words], ["code", "Code", Code], ["speed", "Speed", Speed], ["protection", "Protection", Protection], ["tools", "Tools", Tools],
   ];
 
   /* ---------- 6 The screen ---------- */

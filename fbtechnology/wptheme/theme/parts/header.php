@@ -8,7 +8,7 @@ $help = $header['help'];
   <div class="relative mx-auto flex items-center justify-between gap-6 max-[28rem]:gap-3 max-[22rem]:gap-2 px-5 max-[22rem]:px-4 py-[.9rem] lg:w-[min(77rem,100%-3.75rem)] lg:px-0" data-menu>
     <?php get_template_part('parts/logo'); ?>
 
-    <nav class="hidden max-lg:absolute max-lg:inset-x-5 max-lg:top-full max-lg:mt-2 max-lg:max-h-[calc(100dvh-7rem)] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-white max-lg:p-4 max-lg:shadow-xl max-lg:on:block lg:flex lg:gap-1.5" id="menu" aria-label="Main">
+    <nav class="hidden max-lg:absolute max-lg:inset-x-5 max-lg:top-full max-lg:mt-2 max-lg:max-h-[calc(100dvh-7rem)] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-white max-lg:p-4 max-lg:shadow-xl max-lg:on:block lg:flex lg:gap-1.5" id="menu" aria-label="<?php echo fbt_word('Main', true); ?>">
     <?php foreach ($header['menu'] as $i => $group) :
         $card = $group['card'] ?? [];
         $has_card = !empty($card['show']);
@@ -24,7 +24,7 @@ $help = $header['help'];
         <button type="button" class="<?php echo $title; ?> text-left" aria-expanded="false" aria-controls="menu-<?php echo $i; ?>"><?php echo fbt_text($group['label']); ?></button>
         <?php endif; ?>
         <?php if ($group['links']) : ?>
-        <button type="button" class="grid size-12 place-items-center text-navy transition-transform group-on:rotate-180 lg:h-8 lg:w-6.5" aria-expanded="false" aria-controls="menu-<?php echo $i; ?>" aria-label="Show <?php echo esc_attr(wp_strip_all_tags($group['label'])); ?> pages"><?php echo fbt_icon('chevron', 'size-4'); ?></button>
+        <button type="button" class="grid size-12 place-items-center text-navy transition-transform group-on:rotate-180 lg:h-8 lg:w-6.5" aria-expanded="false" aria-controls="menu-<?php echo $i; ?>" aria-label="<?php echo fbt_word('Show', true); ?> <?php echo esc_attr(wp_strip_all_tags($group['label'])); ?> <?php echo fbt_word('pages', true); ?>"><?php echo fbt_icon('chevron', 'size-4'); ?></button>
         <div class="w-full pb-2.5 group-off:max-lg:hidden lg:absolute lg:inset-x-0 lg:top-full lg:z-1 lg:grid <?php echo $frame; ?> lg:gap-5 lg:rounded-2xl lg:border lg:border-line lg:bg-white lg:p-5 lg:shadow-[0_30px_60px_#0E1A3A2E] lg:transition-[opacity,translate,visibility] lg:group-off:invisible lg:group-off:-translate-y-1.5 lg:group-off:opacity-0" id="menu-<?php echo $i; ?>">
           <?php if ($has_card) : ?>
           <a href="<?php echo esc_url(fbt_url($card['url'])); ?>" class="group/card relative isolate hidden min-h-62 items-end overflow-hidden rounded-[10px] text-white [--heading:#fff] lg:flex">
@@ -58,6 +58,6 @@ $help = $header['help'];
       <a href="<?php echo esc_url(fbt_url($header['button']['url'])); ?>" data-part="button" class="btn hidden min-h-[2.55rem] px-5 text-sm sm:inline-flex"><?php echo fbt_text($header['button']['label']); ?></a>
       <?php endif; ?>
     </div>
-    <button type="button" class="grid size-11 shrink-0 place-items-center rounded-xl border border-line text-navy lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu"><?php echo fbt_icon('menu'); ?></button>
+    <button type="button" class="grid size-11 shrink-0 place-items-center rounded-xl border border-line text-navy lg:hidden" aria-label="<?php echo fbt_word('Menu', true); ?>" aria-expanded="false" aria-controls="menu"><?php echo fbt_icon('menu'); ?></button>
   </div>
 </header>

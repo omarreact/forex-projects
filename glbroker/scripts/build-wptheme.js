@@ -249,10 +249,24 @@ const PARTS = {
   guard: { attrs: ["data-guard"] },
   social: { attrs: ["data-social"] },
 };
-const VERSION = need(read(CODE, "style.css").match(/^Version: (.+)$/m), "the version in style.css")[1];
+// The version of the theme stays 1. This mark changes when something in it changes, so browsers take the new files
+const VERSION = (() => {
+  const hash = require("crypto").createHash("sha1"), add = (dir) => fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).forEach((entry) => (entry.isDirectory() ? add(path.join(dir, entry.name)) : hash.update(fs.readFileSync(path.join(dir, entry.name)))));
+  [CODE, path.join(OUT, "content")].forEach(add);
+  [__filename, ...[path.join(SITE, "css", "custom.css")]].forEach((file) => hash.update(fs.readFileSync(file)));
+  return hash.digest("hex").slice(0, 8);
+})();
+write("content/build.txt", VERSION);
+// Words that Site Panel > Words can change: in the scripts they go through word()
+const SPOKEN = JSON.parse(read(CODE, "content", "words.json")).flatMap(({ scripts }) => scripts), MIXED = [];
+const spoken = (code, part) => {
+  MIXED.filter(([name]) => name === part).forEach(([, before, after]) => { if (!code.includes(before)) throw new Error(`Script "${part}" changed: ${before}`); code = code.replace(before, () => after); });
+  // A name in front of a colon, as in { "London": 1 }, is not a text
+  return SPOKEN.reduce((all, text) => all.split(`"${text}"`).reduce((done, rest) => done + (/word\($/.test(done) || (/[{,]\s*$/.test(done) && /^\s*:/.test(rest)) ? `"${text}"` : `word("${text}")`) + rest), code);
+};
 const names = (code) => [...code.matchAll(/^const (\w+)/gm)].map(([, name]) => name);
-const core = read(CODE, "scripts", "core.js") + OLD.menu, shared = names(core);
-const own = Object.fromEntries(Object.entries(PARTS).map(([part, { from }]) => [part, from ? OLD[part] : read(CODE, "scripts", `${part}.js`)]));
+const core = read(CODE, "scripts", "words.js") + spoken(read(CODE, "scripts", "core.js") + OLD.menu, "core"), shared = names(core);
+const own = Object.fromEntries(Object.entries(PARTS).map(([part, { from }]) => [part, spoken(from ? OLD[part] : read(CODE, "scripts", `${part}.js`), part)]));
 Object.entries(own).forEach(([part, code]) => {
   const needs = shared.filter((name) => !names(code).includes(name) && new RegExp(`(?<![\\w.-])${name}\\b`).test(small(code)));
   write(`assets/js/${part}.js`, small(`${needs.length ? `import { ${needs.join(", ")} } from "./core.js?v=${VERSION}";\n` : ""}${code}`));

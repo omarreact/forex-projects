@@ -98,6 +98,25 @@ function glb_social_links($place) {
     return $links;
 }
 
+/** A fixed word of the theme, or what Site Panel > Words has in its place. The list is content/words.json. $html: for use in HTML. */
+function glb_word($text, $html = false) {
+    $own = trim((string) (glb_get('words')[preg_replace('/[^A-Za-z0-9]+/', '-', $text)] ?? ''));
+    return $html ? esc_attr(wp_strip_all_tags($own ?: $text)) : ($own ?: $text);
+}
+
+// The scripts get only the words that were changed
+add_action('wp_footer', function () {
+    $own = array_filter((array) glb_get('words'), fn($text) => trim((string) $text) !== '');
+    $keys = array_map(fn($text) => preg_replace('/[^A-Za-z0-9]+/', '-', $text), array_merge(...array_column(glb_json('words'), 'scripts')));
+    if ($own = array_intersect_key($own, array_flip($keys))) echo '<script type="application/json" id="glb-words">' . wp_json_encode(array_map('wp_strip_all_tags', $own), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) . "</script>\n";
+}, 1);
+
+/** Site Panel > Code: own codes, such as Google Analytics. Not in the preview of the panel, so that does not count as a visit. */
+foreach (['wp_head' => 'head', 'wp_body_open' => 'body', 'wp_footer' => 'end'] as $place => $key) add_action($place, function () use ($key) {
+    $code = trim((string) glb_get("code.$key"));
+    if ($code !== '' && empty($_GET['glb_preview'])) echo "$code\n";
+}, 99);
+
 /** Classes that hide something per device: ['m'] -> " hide-m". */
 function glb_hide($devices) {
     return implode('', array_map(fn($device) => " hide-$device", array_intersect(['d', 't', 'm'], (array) $devices)));
@@ -160,7 +179,7 @@ function glb_panel_css($for_editor = false) {
         if (!$for_editor) $rules .= glb_frame_css($s['header']['devices'][$device], $s['footer']['devices'][$device], $device, $px, $set, $off);
         if ($rules) $css .= "@media $media{{$rules}}";
     }
-    return $css;
+    return $css . glb_get('code.css'); // own CSS comes last
 }
 
 function glb_frame_css($h, $f, $device, $px, $set, $off) {

@@ -59,6 +59,7 @@ body.toplevel_page_fbt-panel #wpfooter, body.toplevel_page_fbt-panel #wpbody-con
 .fbt-badges button[title] { display: grid; place-items: center; height: 42px; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; }
 .fbt-badges button[title]:hover { background: #e4e8ef; }
 .fbt-badges button[title][aria-pressed=true] { border-color: #1438f5; }
+.fbt-code textarea { font: 13px/1.6 Consolas, Menlo, monospace; white-space: pre; overflow-x: auto; }
 .fbt-hide label { display: inline-flex; align-items: center; margin-right: 16px; }
 .fbt-switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
 .fbt-devices { display: inline-flex; justify-self: start; padding: 3px; border-radius: 8px; background: #e4e8ef; }

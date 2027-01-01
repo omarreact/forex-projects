@@ -17,7 +17,7 @@ function fbt_minutes($post = null) {
 
 /** The categories of the filter above the list: [name, address, is it this page]. */
 function fbt_blog_filter() {
-    $items = [['All', get_permalink((int) get_option('page_for_posts')) ?: home_url('/'), is_home()]];
+    $items = [[fbt_word('All'), get_permalink((int) get_option('page_for_posts')) ?: home_url('/'), is_home()]];
     foreach (get_categories(['orderby' => 'count', 'order' => 'DESC', 'number' => 8]) as $term) {
         if ($term->slug !== 'uncategorized') $items[] = [$term->name, get_category_link($term), is_category($term->term_id)];
     }
@@ -47,10 +47,13 @@ add_filter('the_content', function ($html) {
 /** Where an article can be shared: [name, address]. */
 function fbt_share_links($post) {
     [$url, $title] = array_map('rawurlencode', [get_permalink($post), html_entity_decode(get_the_title($post), ENT_QUOTES)]);
-    return [
+    $all = [
         'LinkedIn' => "https://www.linkedin.com/sharing/share-offsite/?url=$url", 'X' => "https://x.com/intent/post?url=$url&text=$title",
         'Facebook' => "https://www.facebook.com/sharer/sharer.php?u=$url", 'WhatsApp' => "https://wa.me/?text=$title%20$url",
+        'Telegram' => "https://t.me/share/url?url=$url&text=$title", 'Pinterest' => "https://www.pinterest.com/pin/create/button/?url=$url&description=$title",
+        'Reddit' => "https://www.reddit.com/submit?url=$url&title=$title", 'Email' => "mailto:?subject=$title&body=$url",
     ];
+    return array_intersect_key($all, array_filter(fbt_get('blog.share_to')));
 }
 
 /* ---------- Photos of the design as pictures of articles: known to the Media Library, loaded from FBT_MEDIA ---------- */

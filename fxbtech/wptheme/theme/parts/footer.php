@@ -25,7 +25,7 @@ $list = fn($items) => implode('', array_map(fn($item) => sprintf('<a href="%s" c
     </div>
     <div data-part="foot-line" class="flex mt-9 flex-wrap items-center justify-between gap-y-1 gap-x-8 border-t border-rule pt-4 max-sm:flex-col-reverse max-sm:items-start">
       <span><?php echo fxb_text($footer['copyright']); ?></span>
-      <?php if ($footer['links']) : ?><nav aria-label="Legal" class="flex flex-wrap gap-x-6"><?php echo $list($footer['links']); ?></nav><?php endif; ?>
+      <?php if ($footer['links']) : ?><nav aria-label="<?php echo fxb_word('Legal', true); ?>" class="flex flex-wrap gap-x-6"><?php echo $list($footer['links']); ?></nav><?php endif; ?>
     </div>
   </div>
 </footer>

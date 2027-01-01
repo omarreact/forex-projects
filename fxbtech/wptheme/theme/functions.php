@@ -15,11 +15,12 @@
  */
 defined('ABSPATH') || exit;
 
-define('FXB_VERSION', wp_get_theme(get_template())->get('Version'));
+// Changes with every build, so browsers take the new files although the version of the theme stays 1
+define('FXB_VERSION', trim(file_get_contents(get_template_directory() . '/content/build.txt')));
 define('FXB_DIR', get_template_directory());
 define('FXB_URI', get_template_directory_uri());
-// Photos are loaded from this address, the theme does not carry them. To use another one, define it in wp-config.php
-defined('FXB_MEDIA') || define('FXB_MEDIA', 'https://fxbtech.vercel.app');
+// Photos are loaded from this address, the theme does not carry them. Another one: Site Panel > Tools
+defined('FXB_MEDIA') || define('FXB_MEDIA', (((array) get_option('fxb_settings', []))['media'] ?? '') ?: 'https://fxbtech.vercel.app');
 
 foreach (['settings', 'render', 'editor', 'blog', 'setup', 'forms', 'seo', 'sitemap', 'speed', 'panel'] as $file) {
     require FXB_DIR . "/inc/$file.php";

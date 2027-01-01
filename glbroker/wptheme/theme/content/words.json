@@ -1,0 +1,107 @@
+[
+ {
+  "title": "Blog and articles",
+  "words": [
+   "Search articles",
+   "Search",
+   "Share",
+   "Copy link",
+   "Link copied",
+   "On this page",
+   "Written by",
+   "Previous article",
+   "Next article",
+   "More articles",
+   "Updated",
+   "min read",
+   "All",
+   "Previous",
+   "Next",
+   "Home",
+   "Page"
+  ],
+  "scripts": []
+ },
+ {
+  "title": "Page not found and list of pages",
+  "words": [
+   "Page not found",
+   "The page you are looking for does not exist or has moved.",
+   "More Pages",
+   "Get started",
+   "Our services",
+   "Legal"
+  ],
+  "scripts": []
+ },
+ {
+  "title": "Forms",
+  "words": [
+   "Choose one",
+   "(optional)",
+   "is required.",
+   "Enter a valid email address.",
+   "Please choose one of the options.",
+   "Please tick the box to continue.",
+   "Please wait a moment and try again.",
+   "Too many messages. Please try again later."
+  ],
+  "scripts": [
+   "Sending...",
+   "Yes",
+   "This field is required.",
+   "Please tick this box to continue.",
+   "Enter a valid email address, like name@company.com.",
+   "Enter a valid phone number.",
+   "Please fix the highlighted fields."
+  ]
+ },
+ {
+  "title": "Read aloud to blind visitors",
+  "words": [
+   "Main",
+   "Menu",
+   "You are here",
+   "Categories",
+   "Tags",
+   "Pages",
+   "More links",
+   "Footer",
+   "About this article",
+   "Share on",
+   "opens in a new tab",
+   "Show",
+   "pages"
+  ],
+  "scripts": []
+ },
+ {
+  "title": "Emails to you",
+  "words": [
+   "Sent from",
+   "All enquiries"
+  ],
+  "scripts": []
+ },
+ {
+  "title": "Globe and screens",
+  "words": [],
+  "scripts": [
+   "Chicago",
+   "Dubai",
+   "Frankfurt",
+   "Hong Kong",
+   "Johannesburg",
+   "London",
+   "Mumbai",
+   "New York",
+   "Sao Paulo",
+   "Singapore",
+   "Sydney",
+   "Tokyo",
+   "Toronto",
+   "Zurich",
+   "Your Brand"
+  ]
+ }
+]

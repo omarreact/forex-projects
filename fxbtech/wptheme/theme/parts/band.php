@@ -3,7 +3,7 @@
 defined('ABSPATH') || exit;
 $band = fxb_get('band');
 ?>
-<section data-part="band" aria-label="Get started" class="pt-[clamp(1rem,2vw,1.5rem)] pb-[clamp(4rem,7vw,6.5rem)]">
+<section data-part="band" aria-label="<?php echo fxb_word('Get started', true); ?>" class="pt-[clamp(1rem,2vw,1.5rem)] pb-[clamp(4rem,7vw,6.5rem)]">
   <div class="wrap">
     <div class="relative grid <?php if ($band['drawing']) echo 'grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] '; ?>items-center overflow-hidden rounded-3xl bg-[radial-gradient(38rem_26rem_at_88%_40%,#2E7BFF,transparent_72%)] bg-royal p-[clamp(1.75rem,4.5vw,4rem)] text-ice before:absolute before:inset-0 before:bg-[repeating-linear-gradient(30deg,#FFFFFF_0px,#FFFFFF_1px,transparent_1px,transparent_43px),repeating-linear-gradient(-30deg,#FFFFFF_0px,#FFFFFF_1px,transparent_1px,transparent_43px)] before:opacity-20 before:[mask:linear-gradient(90deg,transparent_35%,#000)] max-sm:grid-cols-1 max-sm:before:opacity-12 max-sm:before:[mask:none]">
       <div class="relative">

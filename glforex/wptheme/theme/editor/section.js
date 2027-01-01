@@ -77,6 +77,12 @@
       else if (name === "value") props.defaultValue = value;
       else props[NAMES[name] || name] = value;
     }
+    // React does not know !important, so the own colors and sizes are put on the part itself
+    const own = [...node.style].filter((name) => node.style.getPropertyPriority(name));
+    if (own.length) {
+      let part = null;
+      props.ref = (now) => { own.forEach((name) => (now || part)?.style[now ? "setProperty" : "removeProperty"](name, node.style.getPropertyValue(name), "important")); part = now; };
+    }
     return props;
   };
   const icons = (html) => html.replace(/(href=")\/assets\/icons\.svg#/g, `$1${GLF.theme}/assets/icons.svg?v=${GLF.version}#`);
@@ -387,6 +393,24 @@
     })));
   };
 
+  /* Any color and size, beside the looks of the design. Kept in the style of the part, stronger than the design */
+  const styled = (node, name, value) => { value ? node.style.setProperty(name, value, "important") : node.style.removeProperty(name); if (!node.getAttribute("style")) node.removeAttribute("style"); };
+  const numberOf = (value) => (value.match(/\d+(\.\d+)?/) || [""])[0];
+  const AnyColor = ({ label, value, onChange }) => el("div", { className: "glf-any" },
+    el(Dropdown, { popoverProps: { placement: "left-start" }, renderToggle: ({ onToggle, isOpen }) => el("button", { type: "button", onClick: onToggle, "aria-expanded": isOpen, "aria-label": `Choose: ${label}`, style: { background: value || "transparent" } }), renderContent: () => el(wp.components.ColorPicker, { color: value || "#ffffff", enableAlpha: true, onChange }) }),
+    el("span", null, label), value && el(Button, { size: "small", variant: "link", onClick: () => onChange("") }, "As designed"));
+  const AnyLook = ({ node, section, apply }) => {
+    const s = node.style, set = (name, value) => apply((n) => styled(n, name, value));
+    const size = (name, label, write = (v) => `${v}px`) => el(TextControl, { ...more, type: "number", min: 0, label: `${label} (px)`, placeholder: "as designed", value: numberOf(s.getPropertyValue(name)), onChange: (v) => set(name, v === "" ? "" : write(Math.max(0, +v || 0))) });
+    return el(PanelBody, { title: section ? "Section: any color, space and name" : `${label(node)}: any color and size`, initialOpen: false },
+      el(AnyColor, { label: "Text", value: s.color, onChange: (v) => set("color", v) }), el(AnyColor, { label: "Background", value: s.backgroundColor, onChange: (v) => apply((n) => { styled(n, "background-image", v ? "none" : ""); styled(n, "background-color", v); }) }),
+      section ? el(Fragment, null, size("padding-top", "Space above"), size("padding-bottom", "Space below"),
+        el(TextControl, { ...more, label: "Name for links", help: node.id ? `A link to this section: #${node.id}` : "With a name, a link such as /page/#prices jumps to this section.", value: node.id, onChange: (v) => apply((n) => { const id = v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-/, ""); id ? (n.id = id) : n.removeAttribute("id"); }) }))
+        // Large text gets smaller on phones by itself
+        : el(Fragment, null, size("font-size", "Text size", (v) => (v > 24 ? `min(${v}px, ${Math.round(v * 1.03 + 36) / 10}vw)` : `${v}px`)), size("border-radius", "Round corners")),
+      node.hasAttribute("aria-label") && el(TextControl, { ...more, label: "Read aloud to blind visitors", value: node.getAttribute("aria-label"), onChange: (v) => apply((n) => n.setAttribute("aria-label", v)) }));
+  };
+
   function Controls({ root, sel, setSel, update }) {
     const [linking, setLinking] = useState(false);
     const [linkButton, setLinkButton] = useState(null);
@@ -464,6 +488,8 @@
           }) })) : el("p", { className: "glf-note" }, "Click a line of the plan to change where it starts and how long it takes."),
           [["hour", "Word before the hour"], ["after", "Text after the two days"], ["ready", "Text at the end"]].map(([key, title]) => el(TextControl, { ...more, key, label: title, value: plan.dataset[key] ?? RUN[key], onChange: (v) => change(plan, (n) => { n.dataset[key] = v; }) }))),
 
+        real && el(AnyLook, { node: real, apply: (run) => change(real, run) }),
+
         item && el(PanelBody, { title: `${label(item)}: place and devices` },
           grid && el(SelectControl, { ...more, label: "Next to each other on wide screens", value: grid.match(COLUMNS)[1] || grid.match(COLUMNS)[2], options: [1, 2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: String(n) })), onChange: (v) => change(item.parentElement, (n) => swap(n, COLUMNS, `grid-cols-${v}`)) }),
           [["hide-d", "Hide on desktop"], ["hide-t", "Hide on tablet"], ["hide-m", "Hide on phone"]].map(([name, title]) => el(ToggleControl, { __nextHasNoMarginBottom: true, key: name, label: title, checked: item.classList.contains(name), onChange: () => change(item, (n) => n.classList.toggle(name)) }))),
@@ -475,7 +501,8 @@
           !hasBanner && el(SelectControl, { ...more, label: "Background", value: current(root, groundsFor(root)) || "bg-white", options: groundsFor(root), onChange: (v) => update((copy) => swap(copy, GROUND, v)) }),
           !hasBanner && el(SelectControl, { ...more, label: "Space above", value: spaceOf(root, "above"), options: SPACES("above"), onChange: (v) => update((copy) => setSpace(copy, "above", v)) }),
           !hasBanner && el(SelectControl, { ...more, label: "Space below", value: spaceOf(root, "below"), options: SPACES("below"), onChange: (v) => update((copy) => setSpace(copy, "below", v)) }),
-          [["hide-d", "Hide on desktop"], ["hide-t", "Hide on tablet"], ["hide-m", "Hide on phone"]].map(([name, title]) => el(ToggleControl, { __nextHasNoMarginBottom: true, key: name, label: title, checked: root.classList.contains(name), onChange: () => update((copy) => { copy.classList.toggle(name); }) })))));
+          [["hide-d", "Hide on desktop"], ["hide-t", "Hide on tablet"], ["hide-m", "Hide on phone"]].map(([name, title]) => el(ToggleControl, { __nextHasNoMarginBottom: true, key: name, label: title, checked: root.classList.contains(name), onChange: () => update((copy) => { copy.classList.toggle(name); }) }))),
+        el(AnyLook, { node: root, section: true, apply: (run) => update((copy) => { run(copy); }) })));
   }
 
   /* ---------- 6 Block ---------- */

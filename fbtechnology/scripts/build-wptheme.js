@@ -214,14 +214,28 @@ const PARTS = {
   social: { from: ["social"], attrs: ["data-social"] },
 };
 const CORE = [1, 2, 3, 4]; // helpers, menu, footer, scroll loop: on every page
-const VERSION = need(read(CODE, "style.css").match(/^Version: (.+)$/m), "the version in style.css")[1];
+// The version of the theme stays 1. This mark changes when something in it changes, so browsers take the new files
+const VERSION = (() => {
+  const hash = require("crypto").createHash("sha1"), add = (dir) => fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).forEach((entry) => (entry.isDirectory() ? add(path.join(dir, entry.name)) : hash.update(fs.readFileSync(path.join(dir, entry.name)))));
+  [CODE, path.join(OUT, "content")].forEach(add);
+  [__filename, ...[path.join(HTML, "assets", "js", "site.js"), path.join(HTML, "parts", "theme.css")]].forEach((file) => hash.update(fs.readFileSync(file)));
+  return hash.digest("hex").slice(0, 8);
+})();
+write("content/build.txt", VERSION);
+// Words that Site Panel > Words can change: in the scripts they go through word()
+const SPOKEN = JSON.parse(read(CODE, "content", "words.json")).flatMap(({ scripts }) => scripts), MIXED = [["risk", "`From ${n === 8 ? \"an\" : \"a\"} ${n}% move`", "`${n === 8 ? word(\"From an\") : word(\"From a\")} ${n}% ${word(\"move\")}`"], ["slides", "`Slide ${current + 1} of ${tabs.length}:", "`${word(\"Slide\")} ${current + 1} ${word(\"of\")} ${tabs.length}:"], ["forms", "`Where I want to operate: $", "`${word(\"Where I want to operate\")}: $"]];
+const spoken = (code, part) => {
+  MIXED.filter(([name]) => name === part).forEach(([, before, after]) => { if (!code.includes(before)) throw new Error(`Script "${part}" changed: ${before}`); code = code.replace(before, () => after); });
+  // A name in front of a colon, as in { "London": 1 }, is not a text
+  return SPOKEN.reduce((all, text) => all.split(`"${text}"`).reduce((done, rest) => done + (/word\($/.test(done) || (/[{,]\s*$/.test(done) && /^\s*:/.test(rest)) ? `"${text}"` : `word("${text}")`) + rest), code);
+};
 const blocks = Object.fromEntries(script.split(/^(?=\/\* -{10} \d+ )/m).slice(1).map((code) => [code.match(/\d+/)[0], code]));
 const names = (code) => [...code.matchAll(/^const (\w+)/gm)].map(([, name]) => name);
-const core = CORE.map((n) => blocks[n]).join("\n"), shared = names(core);
+const core = read(CODE, "scripts", "words.js") + spoken(CORE.map((n) => blocks[n]).join("\n"), "core"), shared = names(core);
 const codeOf = ({ from }) => from.map((source) => (typeof source === "number" ? need(blocks[source], `block ${source} of site.js`) : read(CODE, "scripts", `${source}.js`))).join("\n");
 const used = new Set([...CORE, ...Object.values(PARTS).flatMap(({ from }) => from)].map(String));
 Object.keys(blocks).forEach((n) => { if (!used.has(n)) throw new Error(`Block ${n} of site.js belongs to no part: update PARTS in build-wptheme.js`); });
-const own = Object.fromEntries(Object.entries(PARTS).map(([part, settings]) => [part, codeOf(settings)]));
+const own = Object.fromEntries(Object.entries(PARTS).map(([part, settings]) => [part, spoken(codeOf(settings), part)]));
 Object.entries(own).forEach(([part, code]) => {
   Object.entries(own).forEach(([other, theirs]) => names(theirs).forEach((name) => { if (other !== part && !names(code).includes(name) && new RegExp(`(?<![\\w.\\[-])${name}\\(`).test(code)) throw new Error(`Part "${part}" uses ${name} of part "${other}"`); }));
   const needs = shared.filter((name) => !names(code).includes(name) && new RegExp(`(?<![\\w.-])${name}\\b`).test(code));

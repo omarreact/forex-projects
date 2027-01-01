@@ -15,11 +15,12 @@
  */
 defined('ABSPATH') || exit;
 
-define('GLF_VERSION', wp_get_theme(get_template())->get('Version'));
+// Changes with every build, so browsers take the new files although the version of the theme stays 1
+define('GLF_VERSION', trim(file_get_contents(get_template_directory() . '/content/build.txt')));
 define('GLF_DIR', get_template_directory());
 define('GLF_URI', get_template_directory_uri());
-// Photos and films are loaded from this address, the theme does not carry them. To use another one, define it in wp-config.php
-defined('GLF_MEDIA') || define('GLF_MEDIA', 'https://glforex.vercel.app');
+// Photos and films are loaded from this address, the theme does not carry them. Another one: Site Panel > Tools
+defined('GLF_MEDIA') || define('GLF_MEDIA', (((array) get_option('glf_settings', []))['media'] ?? '') ?: 'https://glforex.vercel.app');
 
 foreach (['settings', 'render', 'editor', 'blog', 'setup', 'forms', 'seo', 'sitemap', 'speed', 'panel'] as $file) {
     require GLF_DIR . "/inc/$file.php";
